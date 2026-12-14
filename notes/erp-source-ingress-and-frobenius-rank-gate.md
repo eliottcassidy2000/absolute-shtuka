@@ -28,3 +28,9 @@ This is not a countermodel to the full Lean structure, which has further maps an
 ## Reproduce the source ingress
 
 Use the [MIT sources and SHA256 manifest](https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html). Without building the code, use `tar -xOzf Arithmetic_part12of14.tar.gz Arithmetic/project-zeros/src/P/M26845.lean`, then substitute the named paths above. For the literal scan, iterate regular tar members ending in `.lean` and search decoded lines, not just file names. The observations above are source-level dependency edges; no new independent Lean kernel replay is claimed here.
+
+## How the gate is actually proved
+
+Follow the proof of `w579531` in `P/M20829.lean` to `v359527.w797954` in `P/M65951.lean`. Its prime-by-prime construction chooses a reduction over F_p and base-changes it to the algebraic closure. The Frobenius equality it exports is `BaseChange.w266793` in `P/M83735.lean`. That lemma adjoins the finite list of matrix entries to F_p, chooses a basis of the resulting finite extension, and compares the regular-representation block matrices for t and its coefficientwise Frobenius. It then cancels the positive extension degree in the normalized size formula. In ordinary coordinates the regular-representation identity is (L_{sigma(a)}=sigma L_asigma^{-1}) on the F_p-vector space of the finite extension. This is the actual finite-scalar mechanism behind the gate. It is an invariance proof for a size, not by itself construction of a global semilinear modification.
+
+The narrow next question is whether the finite-extension conjugacies extend under the completion used by base change in `P/M88240.lean`, with meaningful action on extra marks and coherent restriction in the tower. That is distinct from demanding that every chosen marked line be fixed, which already fails the finite test above.
