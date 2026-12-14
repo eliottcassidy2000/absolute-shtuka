@@ -1,0 +1,19 @@
+# Reverse-engineering the December absolute-shtuka candidate
+
+## Source status
+
+- [Andrew Sutherland’s MIT verification page](https://math.mit.edu/~drew/alpoge-anon-claude/index.html) reports Lean kernel acceptance, statement comparison, and standard-axiom checks for all 41 published targets, with some alternate checkers hitting resource limits. This is distinct from interpretation of the target definitions.
+- The [14 MIT source volumes](https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html) are the underlying public code. We inspected the extracted Lean text. Identifiers are obfuscated; a word search for “shtuka” is not a method for locating a structure in it.
+- [Scholze’s public explanation](https://mathoverflow.net/questions/518553/would-a-shtuka-over-operatornamespec-mathbb-z-prove-effective-results-in-numbe/519575) distinguishes a candidate cohomological object from the base geometry and its arithmetic differential. Do not attach either of their meanings to a Lean identifier without a proof-level comparison.
+
+## First concrete source map
+
+Paths are relative to the unpacked `Arithmetic/` archive. These are source readings, not a reconstruction of the full proof graph.
+
+1. **An arithmetic comparison structure exists in the source.** `project-02/src/P/M32461.lean`, namespace `w357961`, structure `v746865`, extends a base over ℚ by a family of prime-indexed metric/valuation-side structures and a separate reduction to bases over algebraic closures of 𝔽ₚ. It retains mass and group action under reduction, direct sums, and controlled one-sided matrix-image comparison. Its weighted finite-place discrepancy uses \(\log p\). See `P/M69616.lean`: `w347031` asserts mass invariance when the **entries of a residual matrix** are raised to Frobenius powers; `w585747` adds marked maps through Witt-vector embeddings over a number field; `w122334` supplies a nonpositive degree and cuts/height loss for matrix operations. A cohomological object that one might call the “absolute shtuka” still needs semantic identification; these identifiers give a verifiable interface, not that identification.
+
+2. **Arithmetic differentiation has an exact testable definition in the source.** `project-02/src/P/M28987.lean`, `w439130.w906888.w780992`: for every polynomial presentation by generators \(s\) of a ring \(R\), \(z\) has an integral polynomial representative \(P\) whose Taylor expansion at \(s+X\) is the constant \(z\) through total degrees \(<m\). `w343613` and `P/M43045.lean` prove closure and truncation. `w225708` says multiplying by a specified power of an element of the different supplies this flatness.
+
+3. **The first deep targets have distinct entry points.** `project-02/src/Statements/AbcInequalityRelativeProvedB.lean` identifies the all-degrees statements with internal slope-two and slope-one statements via definitional equalities. `project-11/src/Statements/EffectiveRothProved.lean` maps to `P/M45653.lean`, then `w978737` in `P/M00090.lean`. That route invokes an auxiliary estimate proved in the same module that assembles rational abc (`P/M51623.lean`), rather than simply quoting the advertised abc inequality as effective Roth. `project-02/src/Statements/BogomolovMiyaokaYauProved.lean` calls `P/M09252.lean` and `P/M04018.lean`: the assembled records include integral local logarithmic differentials, complex norms, positivity and degree/intersection comparisons. `project-zeros/src/Statements/ExtendedRiemannHypothesisProvedB.lean` enters a separate `w920300` namespace via `P/M80051.lean`. These observations do not classify all transitive theorem dependencies or show independence of engines.
+
+The first new test is the exact flat-jet filtration on the Gaussian integers. It distinguishes the source Taylor condition from the ordinary diagonal-ideal replacement. See [the Gaussian calculation](gaussian-integral-flat-jets.md).
