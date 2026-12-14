@@ -16,3 +16,8 @@ This is a reconstruction project, not a claim to possess Alpöge's definition or
 4. **Proof-to-structure check.** Compare an actual proof dependency path with the candidate construction. Mark every identification as observed, inferred, or speculative. Do not use a model that merely stores the conclusions as its own proof of them.
 
 Finite Frobenius and Rule 90 charts in the math archive are diagnostics: a verified finite operator identity may inspire a compatibility test, not certify the existence of the proposed arithmetic base. The [Habiro course outline](https://people.mpim-bonn.mpg.de/scholze/ss2025_habiro.pdf) is a geometric lead; the archive's [binary conductor-allocation model](https://github.com/eliottcassidy2000/math/blob/c06b227324a5d80d703b2a1b9150e4f5e68cfa18/05-knowledge/results/fermat_habiro_optimal_conductor_allocation_rainbow_forest_20261210.md) makes a useful contrast, not a substitute.
+
+## First source traces and tests
+
+- [MIT source trace: abc, Roth, Subspace, and the local Witt bridge](notes/mit-release-source-trace-abc-roth-zilber-pink.md)
+- [Quadratic cross-place compatibility, including the real sign](notes/quadratic-shadow-cross-place-and-real-seams.md)
