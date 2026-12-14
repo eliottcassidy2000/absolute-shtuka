@@ -27,3 +27,5 @@ Finite Frobenius and Rule 90 charts in the math archive are diagnostics: a verif
 - [ERH / Artin ingress and the Frobenius rank gate](notes/erp-source-ingress-and-frobenius-rank-gate.md) identifies a shared proof package in the verified source archive and a sharp limitation of one actual interface field.
 - [Legendre Hodge-line transport modulo p²](notes/legendre-frobenius-lift-hodge-line-test.md) is an independent geometric control for the integral diagonal gate.
 - [Exact finite replay](replay/marked_frobenius_local.py) checks 6,561 F₉ matrices and 1,109 Legendre parameter sites. It is not a Lean kernel replay or a proof of global gluing.
+
+- [Decoded completed scalar extension](notes/decoded-base-change-frobenius-completion.md): source symbols for the measured-lattice base change, a derived same-prime Galois action, and the exact pointwise-versus-uniform distinction. [Finite replay](replay/completed_frobenius_charts.py).
