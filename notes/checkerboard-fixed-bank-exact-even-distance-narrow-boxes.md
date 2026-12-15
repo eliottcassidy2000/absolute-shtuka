@@ -5,7 +5,7 @@ Use the [fixed checkerboard model](https://github.com/eliottcassidy2000/math/blo
     D=2h:   n=hg+max(h, ceil(hg/(2h+1)))   for 1≤h≤g;
     D=2h+1: n=(h+1)g                      for 1≤h<g.
 
-Distance D tolerates e wrong returned labels and f flagged erasures whenever 2e+f<D. The even formula includes the narrow range h≤g≤2h+1, where simply extrapolating the wide-box expression can be too optimistic. At g=8, distance eight takes **36** reads, not 35.
+Distance D tolerates e wrong returned labels and f flagged erasures whenever 2e+f<D. The even formula includes the narrow range h≤g≤2h+1, where simply extrapolating the wide-box expression can be too optimistic. At g=8, distance ten takes **45** reads, not 44.
 
 ## Lower bounds, including a new narrow-box constraint
 
