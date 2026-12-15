@@ -1,0 +1,45 @@
+diff --git a/RationalAbc/Elimination/WeightedFiltrationNotes.md b/RationalAbc/Elimination/WeightedFiltrationNotes.md
+new file mode 100644
+--- /dev/null
++++ b/RationalAbc/Elimination/WeightedFiltrationNotes.md
+@@ -0,0 +1,40 @@
++# A degree bound behind weighted filtration
++
++This supplements [WeightedFiltration.lean](WeightedFiltration.lean) without
++changing its Lean statements. The original argument is
++[P.M72643, lines 232–262](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M72643.lean#L232-L262), by Alpöge–Anonymous–Claude.
++
++## Count the generators before applying integrality
++
++With \(d\) outer variables and \(r\) auxiliary generators, write the block
++generators as \(W=(X_1^{a_1},\ldots,X_d^{a_d},Z_1,\ldots,Z_r)\).
++Dividing every outer exponent by its \(a_i\) expresses a monomial as
++\(X^\rho W^\alpha\), where \(0\le\rho_i<a_i\). Each block product of degree
++\(s+1\) reduces to lower weight. Induction leaves only \(|\alpha|\le s\).
++Thus at most \(\left(\prod_i a_i\right)\binom{s+d+r}{d+r}\) generators are
++needed. If independently verified rewrites instead cut out a monomial
++ideal with finite standard set \(S\), replace the binomial factor by \(|S|\).
++
++Express multiplication by \(T\) on this generating list by a matrix \(A\).
++The adjugate of \(TI-A\) makes \(\det(TI-A)\) annihilate every generator,
++and hence \(1\). Its degree is at most the size of the list; the argument
++does not require a basis.
++
++## A sharp split example
++
++For \(m\) digit pairs, impose \(U_i^2=U_i,\ V_i^2=V_i,\ U_iV_i=0\), and
++\(T=\sum_i3^i(U_i+2V_i)\). Each pair contributes the three standard
++monomials \(1,U_i,V_i\); the allowed pairs of binary masks are the
++no-carry cells in Pascal's triangle modulo two. The quotient over
++\(\mathbb Z\) is a product of \(3^m\) copies of \(\mathbb Z\), on which \(T\)
++takes the distinct values \(0,\ldots,3^m-1\). The marked degree \(3^m\) is
++attained. Modulo \(p^n\) it is instead the lesser of \(3^m\) and the least
++\(j\) with \(p^n\mid j!\): the \(j\)-th forward difference of a monic
++degree-\(j\) polynomial is \(j!\), and a falling factorial attains the bound.
++
++This example is not an estimate used in the published proof. The actual
++consumer [P.M79590, lines 394–399](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M79590.lean#L394-L399) uses the
++monic relation without a numerical degree argument. The later
++[P.M78287 norm](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M78287.lean#L228-L255) has its own quotient basis.
++The sparse refinement and example are from the
++[parallel decomposition](https://github.com/eliottcassidy2000/absolute-shtuka/blob/484217e34b23e25a3a24b841a64e1022e8cd6c29/sources/project11-weighted-filtration-sierpinski-staircase-and-degrees.md) (Heraclitus and Kaczynski).
