@@ -1,0 +1,5 @@
+# Scalar face orders: a coherence classification, not a projective lift
+
+Use the [commuting deletion family](https://github.com/eliottcassidy2000/math/blob/6f44e94172e436d2b1dfec45404438d9cf50f1a8/research/project-zeros-scalar-commuting-frobenius-face-orders.md) as one construction. The [complete antichain classification](https://github.com/eliottcassidy2000/math/blob/e5aa0d43f49b4cfd06b7f3ade2a47e9f39227ebb/research/scalar-face-orders-classify-commuting-frobenius-under-label-antichain.md) makes compatibility explicit: each lift fixes its good vertices and writes constants on bad ones, and coherence is agreement on overlap. For the triangle boundary with labels 6,10,15, twenty-seven independent local choices shrink to four coherent families, for product or radical weights. Without the antichain there can be dependence on a lower label and individual idempotence no longer ensures commutativity.
+
+This is a finite scalar candidate test. The scalar face basis and its Möbius divisibilities are not identified with the projective source's marked realization, and there is no endpoint or height theorem transferred here.
