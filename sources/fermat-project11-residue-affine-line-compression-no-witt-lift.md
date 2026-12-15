@@ -17,3 +17,11 @@ F^27 θ − θ = λ(F^21 θ − θ).
 Over an algebraic closure F is diagonalizable since F^60=1. If an eigenvalue η has order divisible by 5, write η=ω ξ with ω of order dividing 12 and ξ primitive fifth. Then η^27−λη^21+λ−1 is a polynomial of degree two in ξ with nonzero leading term ω^27, because 27 and 21 reduce to 2 and 1 mod 5. The coefficients are in the unramified field Q5(μ12). The polynomial Φ5(X+1) is Eisenstein there, so ξ has degree four over it and cannot satisfy that quadratic. Therefore any θ satisfying the line equation has only eigenvalues of order dividing 12 and is fixed by F^12. Its residue would be fixed by F^12, contrary to β≠0: F^12(m)−m=12β in F5, and F^12(v)−v=12. This even rules out all base p-adic slopes, not just the midpoint coefficient 2.
 
 The scalar `u` alone has β=0 and need not satisfy this obstruction, but it loses the y motion. Allowing coefficients in the full unramified field makes every two distinct scalar values determine such a ratio; that is not a base-field affine line. This is an obstruction for normalized marked values Frobenius-related in the *same* unramified Witt chart. It does not decide the released Lean pivot or define an absolute shtuka.
+
+## The obstruction is already exact at the second Witt level
+
+Let E=(1/12) sum_{i=0}^{11} F^{5i} be the integral projection to the degree-five Witt subring. Modulo 5 it kills x and z and preserves y, so χ=Eθ has δχ≠0 modulo 5, where δ=F−1. If collinearity held mod 25 with a base-ring slope λ, projection to degree five would give (F²−λF+λ−1)χ=0 mod 25, because phases 27 and 21 reduce to 2 and 1. Reduction gives λ≡2 mod5; equivalently δ²χ≡5kδχ mod25 for some k. Applying δ shows δ^jχ≡0 mod25 for all j≥3. But F^5=1 implies
+```
+5δχ+10δ²χ+10δ³χ+5δ⁴χ+δ⁵χ=0.
+```
+All but the first term vanish mod 25, contradicting δχ≠0 mod 5. Thus the line survives at level one and fails for every lift at level two. This proof uses no eigenvalue decomposition.
