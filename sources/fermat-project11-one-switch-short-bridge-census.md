@@ -1,0 +1,15 @@
+# A single switch creates exactly 3·2^30 short-bridge banks
+
+In the [fixed-rim ternary census](https://github.com/eliottcassidy2000/absolute-shtuka/blob/f52d1f589a1a80c0e34788618218f888f0c274b0/sources/fermat-project11-pinned-erasure-subbank-census.md), replace edges 02,34 by 03,24 at left group 5 only. This preserves the error-correcting 288-read bank and its 27 pinned right links. After the switch the number of retained-rim optimal one-erasure sub-banks is **17·2^30** (=18,253,611,008). Precisely **3·2^30** (=3,221,225,472) have no pinned right link on their bridge path, which in these cases is just one edge. Every other bank still has all 27 pinned links on its bridge path.
+
+The six-digit gadget retains two choices of spanning port path. Its exactly three eligible exceptional words, by the same local four-case replay with this one replacement, are:
+
+- 03 04 13 15 24 35
+- 04 13 14 15 24 35
+- 04 13 15 24 25 35
+
+The common five reads are the 0–4–2 port path and triangle 1–3–5; the three extra edges 03,14,25 tie them together. Thus the external choices contribute 2^30, and each one admits those three links as a bridge. The other fourteen possible exceptional sites still use the ordinary path count two at group 5, so their total remains 14·2^30. To reproduce the census, in the original proof replay replace just the six-coordinate distinct-port input word and re-evaluate `stats[1]`; substitute its unchanged path count for group 5 only, with three exceptional choices there.
+
+There are **(17·166−2)·2^30** (=3,027,951,943,680) distinct clean 192-read sub-banks retaining the rim and extendable to one of the new parent's optimal erasure sub-banks. The subtraction matters: a clean sub-bank obtained by deleting one of 03,14,25 from its short-bridge parent is common to all three such parents with that outside path choice. There are no other coincidences. In the new case a clean bank is identifiable either by a cycle through the entire rim, or (if that cycle was opened) by the triangle in group 5. In the original long-bridge case at least one internal odd cycle survives outside group 5, identifying that exceptional group, and no rim cycle can be present. If an ordinary gadget's path was opened, both degree deficits identify its unique missing edge. If the special gadget was cut, the long-bridge case has a unique special word at its site; in the short-bridge case the retained bridge identifies that word unless the bridge itself was deleted. This distinguishes the number of nested pairs from the number of distinct clean banks.
+
+Separately, [the sums-only 194-read zero test](https://github.com/eliottcassidy2000/absolute-shtuka/blob/a9f9aa28e00f31dd1e6258ade6f4d3a22bf9d578/sources/fermat-project11-194-sums-only-zero-test-pinned-rim.md), independently obtained by [Hardy](https://github.com/eliottcassidy2000/absolute-shtuka/blob/0d6bcb7d0abeebb723d57149521af79968116f28/research/project11-exact-nested-subbank-census-fixed-right-rim.md), can use any of these erasure banks. The census is of the finite named observer, not the full shtuka.
