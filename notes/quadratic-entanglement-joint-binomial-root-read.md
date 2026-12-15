@@ -1,0 +1,3 @@
+# Shared affine root read with quadratic entanglement
+
+[Proof](https://github.com/eliottcassidy2000/math/blob/b01b2d2b5b32618f9c018e6b734ef87b8f7a6132/research/heraclitus_roth_joint_binomial_gates_quadratic_entanglement_20261215.md). For a positive rational radicand not a relevant rational power, the only nonmaximal translation restriction is quadratic: in a cyclotomic lane it fixes the parity of the translation. This can destroy independence even for coprime degrees with zero covariance (b=5, degrees 2 and 5). It controls full-slope root reports over good primes, not the fixed point selected by the terminal arithmetic argument.
