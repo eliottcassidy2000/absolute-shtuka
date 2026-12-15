@@ -1,0 +1,21 @@
+# Project 04: exact rank covers for shared norm equations
+
+This extends the [quadratic/cubic overlapping packet](https://github.com/eliottcassidy2000/absolute-shtuka/blob/7ef5fd956ec09d0bb0e233a14a5ea4ac3a15beff/notes/project04-overlapping-norm-bank.md), which in turn refers to the [original coefficient trace](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b0983db4e125c897b2e1c1d6f244b938e0340d99/sources/heraclitus-project04-finite-coefficient-descent-profile-20261215.md). All claims are pointwise on the specified comparison fields and concern norms of linear forms, not arbitrary polynomials, schematic origin, or Lean degree bounds.
+
+## Any two coprime degrees, every base field
+
+Allow x norm equations of degree a and y of degree b, with gcd(a,b)=1, and test both extensions of degrees a,b. The exact largest faithful rank is
+```
+min(x+b y, a x+y).
+```
+The inequalities are necessary because over the degree-a comparison each degree-a norm has a linear factor, while each degree-b norm can be forced to zero by b linear equations. Choose one factor from each norm; more variables than the sum of ranks always leave a nonzero common solution. Reverse the roles for degree b.
+
+For sufficiency assign every equation one private coordinate. Allocate min((a-1)x,(b-1)y) shared coordinates as edges of a bipartite multigraph, with degrees at most a-1 on the a-side and b-1 on the b-side. Such an allocation is obtained by pairing ports until one side runs out. Use independent base-field coefficients in each norm block, padding unused ports with zero. In the degree-a comparison the b-norms are nonsplit, so all edge coordinates and all b-private coordinates vanish. The a-norms have only their private coordinate left, and kill it through a nonzero scalar times its a-th power. Reverse comparisons to finish. Restricting coordinates attains any smaller rank. The packet x=b-1,y=a-1 has rank ab-1 with a+b-2 reports; partial packets are governed exactly by the two integer inequalities.
+
+## More degrees and comparisons: a sharp generic criterion
+
+Prescribe norm degrees a_j (one per report) and comparison residue degrees b in a finite bank. For each b put g_j=gcd(a_j,b) and d_j=a_j/g_j. Necessarily sum_j d_j>=r for every b, by the same chosen-factor argument. These inequalities are sufficient for a simultaneous bank whenever q exceeds the number of relevant tuples of factor choices, counted over the distinct gcd profiles. The bound need not be sharp in q.
+
+To prove it, write the coefficient of each input variable for each norm in an F_q-basis of F_(q^a_j), treating the base coordinates as parameters. Over the algebraic closure the embedding matrix of that basis is invertible. Thus the rows indexed by the a_j embeddings can be freely prescribed over the closure, separately for each report. Under degree-b comparison a selected factor for report j contributes precisely the orbit of d_j embedding rows. All the norms vanish if and only if *some* tuple of factors has all its selected rows vanishing. For each such tuple, choose any r selected rows. Their determinant is a nonzero polynomial in the base parameters because those selected rows can be prescribed freely. Its degree in each individual parameter is at most one: the parameter affects only its input-variable column. Multiply one such determinant per tuple. The product is nonzero and has individual degrees at most the total tuple count. If q is larger, the product cannot vanish on the entire F_q-grid, by induction on variables using the univariate root bound. One base-field assignment therefore witnesses full rank for all tuples at once. A factor row bank has full rank over F_(q^b) whenever its embedding expansion does over the closure. Finally a relative Frobenius orbit depends only on gcd(a_j,b), so one handles even an infinite list of comparison degrees by its finitely many distinct gcd profiles.
+
+The rank inequalities distinguish independent capacities from shared coordinates. If all comparisons are allowed, take b divisible by every a_j, making every d_j=1. Thus no pointwise compression below r equations can survive *universal* finite scalar extension, even with overlaps.
