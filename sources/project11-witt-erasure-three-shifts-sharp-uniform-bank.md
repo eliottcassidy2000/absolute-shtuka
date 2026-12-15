@@ -42,3 +42,46 @@ For q=p−4 and p≥11, the bank {0,1,2,4} is a concrete four-shift guarantee, o
 P · [ u^4/24 + Q₂ u²/48 + (5 Q₂²−2 Σ_i w_i^4)/5760 ].
 ```
 The same large-integer offset and valence-one factor construction meets all source premises for this lower arity too, keeping the intact scalar zero. The reflection criterion concerns a set of tested shifts of the modified scalar, not a license to change a fixed source equalizer.
+
+
+## Four is sharp at arity p−4
+
+For every prime p≥11, **no fixed triple** of shifts suffices at arity q=p−4. Given any distinct x,y,t, center the polynomial at c=(x+y)/2. Its squared root distances must be A=((x−y)/2)^2 and B=(t−c)^2. A labeling with
+```
+S=−2c, Q₂=−2(A+B), Σ w_i^4=(5Q₂²−240AB)/2
+```
+then makes the centered quartic proportional to (u²−A)(u²−B), killing x,y,t. The roles of x,y,t can be permuted, which matters for the finite p=11 case.
+
+For p≥37, **every** triple of such moments is attained by q=p−4 unit labels. For a nontrivial triple of character coefficients, the polynomial u x+v x²+w x⁴ is nonconstant of degree at most four and has degree prime to p. [Weil’s additive-character estimate](https://pmc.ncbi.nlm.nih.gov/articles/PMC1079093/) bounds the complete sum by 3√p, hence its restriction to the units by 3√p+1. By Fourier inversion the count for each target moment triple is at least
+```
+((p−1)^q − (p³−1)(3√p+1)^q) / p³ > 0.
+```
+Indeed (p−1)/(3√p+1)>p^(1/6) for p≥37 (divide by p and check the decreasing sum 1/p+3p^(−1/3)+p^(−5/6) at 37), and q/6>3. This argument proves existence of unit labels; the same source-height construction from the earlier section still applies.
+
+For the seven primes 11 through 31, the following reachable-moment recurrence checks the precise target triples. At p=11 eleven generic moment triples are not reachable, but every shift triple offers at least one successful center choice. At the remaining six primes every moment triple is reachable.
+
+```js
+for(const p of [11,13,17,19,23,29,31]){
+  const mod=x=>((x%p)+p)%p, N=p*p*p;
+  const id=(a,b,c)=>(a*p+b)*p+c, half=(p+1)/2;
+  let reach=new Uint8Array(N); reach[0]=1;
+  for(let k=0;k<p-4;k++){
+    const next=new Uint8Array(N);
+    for(let a=0;a<p;a++)for(let b=0;b<p;b++)for(let c=0;c<p;c++)
+      if(reach[id(a,b,c)])for(let w=1;w<p;w++){
+        const v=w*w%p; next[id((a+w)%p,(b+v)%p,(c+v*v)%p)]=1;
+      }
+    reach=next;
+  }
+  function hit(x,y,t){
+    const h=mod((x-y)*half), j=mod((2*t-x-y)*half);
+    const A=mod(h*h), B=mod(j*j), Q=mod(-2*(A+B));
+    const R=mod((5*Q*Q-240*A*B)*half);
+    return reach[id(mod(-x-y),Q,R)];
+  }
+  for(let x=0;x<p;x++)for(let y=x+1;y<p;y++)for(let t=y+1;t<p;t++)
+    if(!hit(x,y,t)&&!hit(x,t,y)&&!hit(y,t,x))throw Error("shift triple");
+}
+```
+
+Together with the asymmetric four-shift witness this gives the exact fixed-bank size four at arity p−4. A bank that may choose shifts after seeing all labels is a different problem.
