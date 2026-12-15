@@ -8,7 +8,7 @@ Let k have characteristic p>d≥2 and let F be homogeneous squarefree of degree 
 
     Ann_S(T_n) = S_(≥m+d−1).
 
-All homogeneous scalars of degree at least m+d−1 clear at once; none of lower degree clears the entire n-th strip. In particular the minimum total degree increases from m for the linear strip to m+d−1 for every strip starting at donor degree d. The result does not assert that d is the first degree where the annihilator has stabilized, only that it is the first degree where the monic certificate below can exist.
+All homogeneous scalars of degree at least m+d−1 clear at once; none of lower degree clears the entire n-th strip. In particular the minimum total degree increases from m for the linear strip to m+d−1 for every strip starting at donor degree d. Stabilization begins exactly at donor degree d: for n<d the strictly larger ideal S_(≥m+d−2) still clears the entire strip.
 
 ## Normalization and an exact named monic witness
 
@@ -25,3 +25,9 @@ For necessity let χ_w be the degree-d monic polynomial of w over k. The named t
 For the binomial (x^d−y^d) the monic witness is simply (u^d−v^d). In the quintic at p=11 the minimum uniform total head degree is 44 for donor degree one, but 48 in every donor degree at least five. Not even a nonmonomial head scalar of smaller degree can clear the named witness (u^5−v^5). This is distinct from the [weight discount ceiling for a fixed donor degree](https://github.com/eliottcassidy2000/math/blob/3c7459661b2dc25450d586de3d78b9de0389a728/research/roth_fixed_donor_degree_universal_first_witt_discount_ceiling.md), which optimizes a presentation using output digits; here the question is divisibility by the marked graded relation with no axis inverted.
 
 The [restricted-power Witt atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/7dfcb443749a6d082b9b1823979becb0df7a0027/abstract-concepts/witt-restricted-power-addresses-and-adapted-axis-loss.md) describes a separate operation that moves a marked higher donor. This theorem keeps both donor identities and their polynomial combinations: it applies before replacing them by field coefficients or selecting a point, and does not say the source can afford the clearing scalar inside its terminal multiplier cuts.
+
+## Why stabilization cannot occur earlier
+
+If n<d, evaluate a torsion polynomial in the normalized graph at y=0. Its coefficients, before normalization, are now scalars in k. Setting v=1 and u=w would give a relation of degree at most n for the degree-d element w. Thus every coefficient is zero at y=0. Monic division by u−wv preserves that common factor y in the normalization. Every H of head degree ≥m+d−2 has H/A in y^(d−2)E[y]; multiplying by the quotient, which is divisible by y, now lies in the conductor. Hence S_(≥m+d−2) kills T_n for n<d, while its nonzero degree-(m+d−2) part is no longer admitted at n=d. The degree threshold is exact.
+
+For intermediate degrees there is also a finite linear test, without selecting scalar representatives for the slopes. Write V_e=span_k(1,t,…,t^e)⊂E. For each e≥0, form the kernel of the map V_e^(n+1)→E sending a tuple to the evaluation at w of its donor polynomial (set v=1). Do monic division by u−w on this kernel and collect the span L_(n,e) of the resulting coefficient coordinates. A proposed homogeneous scalar H with H/A=y^s h in the normalized Laurent ring clears every degree-n class exactly when h·L_(n,e)⊆V_(s+e) for every e≥0, interpreting V_j=0 for j<0. Only e with s+e<d−1 need to be tested; above that V_(s+e)=E. This criterion retains arbitrary nonlinear combinations at fixed donor degree. It still operates only in the marked donor-graded graph, not in the terminal presentation with its output and multiplier cuts.
