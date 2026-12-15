@@ -1,0 +1,28 @@
+# A rank-dependent price for named point–hyperplane multiplication
+
+This extends [Heraclitus's seven-point calculation and Lean source trace](https://github.com/eliottcassidy2000/absolute-shtuka/blob/3960402e68d87476d4fc2e033450c769c09559bb/sources/heraclitus-project-zeros-fano-multiplication-tensor-dyadic-tradeoff-20261215.md) using the general [point–hyperplane comparison](https://github.com/eliottcassidy2000/math/blob/b651bd5ea0f7183952696c4fa8e56cc338948714/research/fermat_clipped_divisor_fano_frobenius_integral_seam_20261214.md). In [the pinned Project Zeros caller](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M78042.lean#L322-L325), the last argument to w283381 is (fun x => v335278.w889552 σ x s): it gives class invariance for the scalar inversion. Nothing here identifies a named multiplication operation in that argument. The comparison below is an exact finite obstruction to treating class invariance as such an operation.
+
+Let q=p^f and d≥3. Write n=(q^d−1)/(q−1), K=(q^(d−1)−1)/(q−1), λ=(q^(d−2)−1)/(q−1), A=q^(d−2) for the number of points, a hyperplane size, the pair intersection size, and K−λ. Use the 0/1 incidence matrix I, hyperplane by point. The two orbits of GL_d on a point paired with a hyperplane are incidence and nonincidence; hence every equivariant rational p-adic map preserving the constant unit has the form
+
+    T=δI+(1−Kδ)J/n, δ≠0.
+
+It is invertible since IIᵗ=A Id+λJ. For a matrix or tensor use the least g≥0 such that multiplying by p^g makes all entries p-adically integral. If k=v_p(δ), the exact guards are
+
+    T                    max(0,−k)
+    T⁻¹                  max(0,f(d−2)+k)
+    T((T⁻¹u)⊙(T⁻¹v))    max(0,f(d−1)+k,f(d−2)+2k).
+
+In particular an integral transfer needs at least f(d−1) guard digits for the product. The best simultaneous maximum over the map, inverse, and one directional product is ceil(f(d−1)/2). Requiring both directional multiplication tables raises the optimum to ceil(fd/2) (the two numbers can coincide). These are named integral bases with the constant unit fixed.
+
+## Proof, including the higher-rank incidence term
+
+Let w_y=Iᵗe_y−K1/n. Then T⁻¹e_y=1/n+w_y/(Aδ), and Tw_y=Aδ(e_y−1/n). The differences of two matrix entries are δ and 1/(Aδ) for T and its inverse; since n is a unit, they give the exact matrix guards. For the product on basis inputs y,z the constant and linear terms are integral. The remaining contributions are
+
+    avg(w_y w_z)/(A²δ²) · 1
+      + I(w_y w_z−avg(w_y w_z)1)/(A²δ),
+
+where products inside the two terms are coordinatewise. For distinct y,z, the average is −A/n², by K²=A+λn. On the diagonal it is K(n−K)/n² with valuation f(d−1). For the second numerator all entries are divisible by q^(d−3). Indeed each intersection of up to three hyperplanes has size (q^r−1)/(q−1) with r≥d−3; modulo q^(d−3) these sizes are the same. Also K/n≡1 mod q^(d−1), and the averages are divisible by A. Expanding the centered product cancels that common count.
+
+Take distinct y,z and compare two output hyperplanes a,b whose covectors are respectively in span(y,z) but distinct from y,z, and outside that span. All lower-order incidences cancel, and the difference of the two numerator entries is exactly q^(d−3). Thus the output coefficient difference is q^(d−3)/(A²δ), witnessing f(d−1)+k. For k>f the average off the diagonal has strictly worse valuation than the second term and cannot cancel; it witnesses f(d−2)+2k. At k≤f the incidence difference already witnesses the larger nontrivial exponent. This proves sharpness, not only an upper bound. In the inverse direction the corresponding coefficient has valuation −f(d−2)−k, giving two extra guard expressions f−k and −f(d−2)−2k. Minimizing the maxima over integer k gives precisely the two roundings above: center at −f(d−1)/2 for one product, and at −f(d−2)/2 for both.
+
+Exact integer coefficient replay at (p,d)=(2,3),(2,4),(3,3),(3,4),(5,3), with δ=p^k and −d≤k≤2, matched every predicted maximum. The rank cut is a triple-incidence cut at *every* dimension, not an artifact of the Fano plane. This neither recovers a missing global Frobenius multiplication nor shows that the cited Lean argument needs this test carrier.
