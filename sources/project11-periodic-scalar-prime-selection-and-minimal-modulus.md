@@ -4,7 +4,21 @@ The [fixed-input split head-type theorem](https://github.com/eliottcassidy2000/a
 
 Let M be a certified eventual modulus, G=(Z/M)^×, and S⊂G the eventual accepting unit classes. Enlarge the finitely many excluded primes so that p is above the eventual threshold and coprime to M. Treat n=1 separately: B=1 can lie in the transient. For exponent e=n−1≥1 the pass is a^e∈S, where a=p mod M.
 
-## Densities, synchronization, and the depth-one boundary
+## Dilation rules out a nontrivial unit table in the actual split model
+
+The [patched head-type theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b23e7a12615576d8ea9df81e67f230bd59255143/sources/project11-split-fixed-input-presburger-head-types.md#dilation-removes-the-apparent-good-prime-residue-dependence) proves that nonvanishing in the rational head model persists under **every** integer dilation B→mB. The [given-prime Frobenius embedding](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b57959380b55ff4c7fd974a603cf78e524ac871b/notes/project11-depth-period-stabilizes-on-power-chains.md) already gives the unit-class conclusion: for each a∈G take a sufficiently large good prime p≡a. Its depth reports are periodic and monotone, so the outcome for a equals that for a^ord(a)=1. Consequently for the fixed split hypotheses above, S is either empty or all G. The joint densities below describe tables *without* the persistence theorem; their intermediate values are ruled out in this split case.
+
+All-integer dilation has a stronger consequence for the nonunit head addresses. Write M for any eventual period and F for the eventual failing residue classes. If a∈F and gcd(a,M) divides b, the congruence ma≡b mod M has a positive solution m. Take a sufficiently large representative A≡a and dilate it by m. It follows that b∈F. Therefore F is completely encoded by a unique antichain D of divisors of M, its minimal failing gcd values:
+```
+for B beyond the threshold: failure ⇔ some d∈D divides B.
+```
+Conversely any such finite divisibility union is periodic and dilation-closed. This is a classification of the numeric closure, not a claim that every antichain can arise from the source.
+
+The **least eventual integer period** is L=lcm(D), with L=1 for the empty antichain. L is plainly a period. If m is a divisor of M and also a period, suppose d∈D does not divide m. There is a residue b≡d mod m with gcd(b,M)=gcd(d,m): at each prime power in M, keep the prescribed low digits and, where they are zero, arrange exactly the valuation contributed by m whenever there are any higher digits left. This is CRT. Its gcd is a proper divisor of d, so b is not failing, contradicting that m is a period. An arbitrary competing period P can be reduced to gcd(P,M), since on the eventual residue table shift by P generates exactly the cosets modulo that gcd. This proves minimality.
+
+In particular, on B=p^e beyond threshold at a comparison-good prime p, only 1 or a **pure power of p** in D can matter. If 1 is absent and the least pure p-power in D is p^v, the exact eventual failure test is e≥v; if there is none, every exponent beyond threshold passes. Divisors supported on several primes can change the head grid for general B and its least period, but are invisible on positive-depth prime powers. For example the abstract antichain {6,25} has least period 150, yet on all prime powers only the 5-adic switch at exponent 2 survives. Finite initial depths and primes excluded from the comparison are not decided by this rule.
+
+## General periodic gates: densities and synchronization
 
 For a requested finite set E of positive exponents define
 ```
