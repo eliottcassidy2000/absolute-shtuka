@@ -1,0 +1,25 @@
+# The exponent behind the square-root height law
+
+In the [fixed-slope excursion model](https://github.com/eliottcassidy2000/absolute-shtuka/blob/742225eb410424c4c2472d7129c455f69fd4968a/notes/haar-slope-law-for-expensive-height-excursions.md), constant-factor square-root control fails for Haar-typical slopes, although a single slope is used at every depth. The exponent still is exactly one half almost surely. More generally the worst height exponent of a fixed arithmetic slope is **one minus the reciprocal of its p-adic irrationality exponent**. This separates what long constant-size excursions mean from genuine power-size deficits.
+
+## Precise statement
+
+For c∈Z_p put L_n={(x,y)∈Z²:x+cy≡0 mod p^n}, and let H_n be the smallest bound on the Euclidean norm needed for representatives of **all** cosets. Any height on the determinant exponents bounded above and below by fixed multiples of the Euclidean norm has the same exponent. For irrational c, let μ(c) be the limsup of v_p(x+cy)/log_p||(x,y)|| on integer pairs with p∤y and norm tending to infinity. Then μ(c)≥2 and
+`limsup_n log_p H_n/n = 1−1/μ(c)`.
+For rational c there is a fixed short relation, and H_n is comparable to p^n. This is the infinite-μ case if rational slopes are assigned μ=∞.
+
+For 0<ε<1/2, slopes having H_n≥p^((1/2+ε)n) infinitely often form a Haar-null set of Hausdorff dimension at most 1−2ε (upper bound only). In particular H_n=p^(n/2+o(n)) almost surely, even alongside unbounded constant-factor losses and arbitrarily long runs. No assertion about μ of the fixed arithmetic ratio log₃(−5)/log₃(−2) follows.
+
+## Proof
+
+Let λ_n be the Euclidean shortest-vector length and N=p^n the lattice index. A shortest vector is primitive in L_n, so it extends to a basis. The perpendicular distance between adjacent parallel lattice lines in its direction is N/λ_n. Subtract multiples of the shortest vector to center the other basis vector's parallel component. Midpoints between lines and the resulting fundamental parallelogram give a continuous covering radius comparable to N/λ_n, using λ_n≪√N (e.g. pigeonhole on an integer square). Restricting the points to Z² changes the radius by at most √2/2 by nearest rounding. Thus H_n is also comparable to N/λ_n, with absolute constants as n grows.
+
+For irrational c, write a shortest vector as p^d w where w is primitive at p. Since λ_n≪p^(n/2), d≤n/2+O(1), so the congruence on w holds at growing depth n−d. This forces its second coordinate to be a p-unit, and ||w|| tends to infinity: a bounded set of primitive w has finite maximal contact order for irrational c. From the definition, for every δ>0 with μ finite, n−d≤(μ+δ)log_p||w|| eventually. The pigeonhole upper bound on λ_n gives μ≥2, since log_p||w||≤n/2−d+O(1). Hence log_p λ_n=d+log_p||w||≥n/(μ+δ). Conversely a sequence realizing the limsup in μ gives depths n=v_p(x+cy) at which λ_n≤||(x,y)||. This yields liminf log_p λ_n/n=1/μ (also when μ=∞, via arbitrarily strong approximants). Subtract from one using the radius comparison.
+
+For the metric bound, put R=C p^((1/2−ε)n). If λ_n≤R, split the candidate vectors by d=v_p(gcd(x,y)). There are O((R/p^d)^2) possible primitive w for 0≤d≤log_p R; each with p-unit denominator defines just one c-cylinder of radius p^−(n−d). Terms with nonunit denominator cannot contribute. The Haar bound is O(R²p^−n Σ_d p^−d)=O(p^−2εn), summable. More generally the sum of α-powers of cylinder diameters is O(R²p^−(αn) Σ_d p^−((2−α)d)), summable across n for 1−2ε<α≤1. These covers prove the Hausdorff upper bound. No independence is used. The universal lattice lower bound H_n≫p^(n/2) gives the almost-sure exponent.
+
+## What it costs an absolute gluing comparison
+
+Even in rank two, local image cardinality p^n determines neither the shortest relation nor the worst height. Euler's Haar recurrence speaks to constant factors; to obtain a square-root bound with subexponential loss on the arithmetic lane one needs a genuinely arithmetic estimate μ≤2, not an extrapolation from generic slopes. If a new unit acts as a shear on a fixed residue register, as in the Fibonacci–Ferrers discussion, record its bounded-height *integer relations* as well as whether it lies in the old image: those are different observables. No rank-three or simultaneous two-place height estimate is assumed here.
+
+For a complementary determinant family with exact height (only one auxiliary rational prime), see [3–5–7 higher marks and the Selfridge clock](https://github.com/eliottcassidy2000/math/blob/962e18f1bafdad67aff4ae876be6557521ecd65c/research/fermat_localized_determinant_height_selfridge_five_phase_20261215.md). There the graph is fixed and precision alone forces the exponential cost. [Pointwise Tate versus infinitesimal Kummer](https://github.com/eliottcassidy2000/math/blob/e97315f47d53e67d081747deb027fd7739cbcf50/research/fermat_absolute_shtuka_tate_point_jet_precision_20261214.md) is a different failure: all pointwise returns can lose exact cotangent digits. Neither is a construction of an absolute shtuka.
