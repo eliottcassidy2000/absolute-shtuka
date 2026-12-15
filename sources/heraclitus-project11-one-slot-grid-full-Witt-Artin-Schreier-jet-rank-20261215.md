@@ -1,0 +1,30 @@
+# Project 11's one-slot grid and an exact higher-digit model
+
+## Verified original dependency, not a new Lean build
+
+Upstream reading-edition [#31](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/pull/31) is merged in [2efdd7a8](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/commit/2efdd7a85f4d624d512b6acc11f3a54025d637a1); its [named translation](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/2efdd7a85f4d624d512b6acc11f3a54025d637a1/RationalAbc/Elimination/OneSlotGrid.lean) is the level-zero input, not the higher-digit extension below. I checked the original MIT [part 10](https://math.mit.edu/~drew/alpoge-anon-claude/source/Arithmetic_part10of14.tar.gz) and [part 11](https://math.mit.edu/~drew/alpoge-anon-claude/source/Arithmetic_part11of14.tar.gz) SHA256 checksums before reading declarations.
+
+| Original declaration | Exact job |
+|---|---|
+| [M36453:34–36, 81–89](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M36453.lean#L34-L89) | Digit j has weight p^(j−m) at length m+1. Translate by *Witt addition* before taking the low-weight coefficients. |
+| [M00775:70–73](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M00775.lean#L70-L73), [M62557:34–102](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M62557.lean#L34-L102) | w401401, proved by w200089: on [0,B] with B<p, use the zeroth digit only. Each root has ordinary multiplicity at least floor(p^m θ)+1. |
+| [M93701:46–55, 98–129](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M93701.lean#L98-L129) | w518375 first powers Q, then uses the descent input to get a nonzero **head-supported** R. The derivative-ideal transfer restores vanishing of R at the original integer centers; only then does it call w200089's interface. |
+| [M00775:96–106](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M00775.lean#L96-L106), [M85002:32–40](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M85002.lean#L32-L40) | Input 21 w200089 feeds the one-slot branch together with input 23 w518375. Input 24 propagates across slots; input 25 packages the grid result. The closed-field elimination output is the separate second branch. |
+
+## Exact rank at a saturated Witt grid
+
+Let K contain F_q, q=p^f, let the one-slot length be n=m+1, and assign integer digit weights w_j=p^j. The source's normalized weights are these divided by p^m. Take every marked center z in W_n(F_q). At each center read the coefficients of P(z+_W X) of weighted degree ≤H, for an integer H≥0. Filter input polynomials by weighted degree D. The cumulative rank at D is the coefficient sum through D of
+```
+   ∏_(j<n) (1+t^(w_j)+…+t^((q−1)w_j)) · Σ_(a·w≤H) t^(q a·w).
+```
+In particular the evaluation first has a nonzero kernel at D=q(H+1). This formula keeps the heavy higher-digit derivatives only when their full weight is allowed; it is not the ordinary Taylor-jet bound.
+
+**Invariant basis.** Use g(X)=F^f(X)−_W X, the additive Artin–Schreier–Witt map (classical construction: [original-source background](https://annals.math.princeton.edu/wp-content/uploads/annals-v180-n1-p06-p.pdf#page=5)). Each coordinate g_j is x_j^q−x_j plus lower-coordinate terms, and its only top-weight monomial is x_j^q. Indeed Witt addition and inversion are homogeneous in the digit weights before substituting the two inputs; every mixed term of addition uses both inputs, so replacing just the first by its q-th powers yields strict weight below q w_j. The same homogeneity shows that g_j has no monomial of weight below w_j. Its local linear diagonal is −1; in the formal ring the map g has a weight-preserving inverse for the decreasing weight filtration: solve successively using −x_j and the formally invertible scalar term x_j^q−x_j, with lower-digit terms already of weight at least w_j.
+
+The products x^r g^a, 0≤r_j<q, form a filtered polynomial basis because their monic leading monomials x^(r+qa) are distinct, exhaust all monomials, and leave only strictly lower weighted terms. Expand P=Σ_a Q_a(x) g^a with each Q_a digit degree <q. Since F^f(z)=z, Witt addition gives g(z+_W X)=g(X) exactly. Thus terms with a·w>H contribute no read. Conversely take the least weight a·w≤H with Q_a nonzero. The evaluation of Q_a is nonzero at some z in the grid, by ordinary interpolation in the digit coordinates. Expand at that z in local variables g, whose weighted jets are equivalent by the formal inverse above. At that weight the coefficients of the distinct g^a monomials are Q_a(z), so they cannot cancel. This proves both the exact kernel basis and the rank series. Because w_0=1, g_0^(H+1) attains the first kernel weight.
+
+## Why the original branch does not simply remove the head condition
+
+For p=q=2 and n=2, the invariant higher digit is g_1=y²+y+x³+x², not just y²+y. At center (1,0), naive ordinary digit translation misses a weight-one term: Witt addition sends y to y+x, so y²+y acquires x²+x. The invariant g_1 does not. Direct rank comparisons in the binary and ternary length-two models checked 240 weighted-degree/jet-cap pairs through input weight 14. For example at binary H=1 the ranks at D=0,…,5 are 1,2,4,6,7,8.
+
+A second, separate failure is the degree factor. At p=2, n=2 the full integer grid is [0,3]. At source-normalized threshold θ=1 (integer H=2), the nonzero polynomial (x²−x)³ has normalized weight 3 and vanishes in the required strict weighted sense at all four centers. Thus replacing the short B<p grid by all p^n integer representatives and keeping the degree scale Bθ fails even for a head polynomial. This does not contradict the released short-grid theorem, nor replace the descent-to-head argument in M93701 on its actual short centers. The new statement concerns the saturated grid and reports its exact weight law.
