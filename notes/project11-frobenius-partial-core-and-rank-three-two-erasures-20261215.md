@@ -10,7 +10,7 @@ Taking annihilators turns the intersections into row sums. Double a block using 
 
 ## Same rank and period; two-erasure capacity five versus six
 
-Use binary coefficients in F_256 = F_2[A]/(A⁸+A⁴+A³+A+1) and the coefficient packets h_good=(1,A,A²) and h_bad=(1,A,B), with B=0x60 in the polynomial basis (A⁶+A⁵), a root of B²+B+1. The named slots can be any three distinct monomials of one degree. A has degree eight, so both packets have Frobenius period eight, and the three entries of each are independent over F_2. The latter uses B∈F_4−F_2 and A∉F_4.
+Use binary coefficients in F_256 = F_2[A]/(A⁸+A⁴+A³+A+1) and the coefficient packets h_good=(1,A,A²) and h_bad=(1,A,B), with B=0xbc in the polynomial basis (A⁷+A⁵+A⁴+A³+A²), a root of B²+B+1. The named slots can be any three distinct monomials of one degree. A has degree eight, so both packets have Frobenius period eight, and the three entries of each are independent over F_2. The latter uses B∈F_4−F_2 and A∉F_4.
 
 In h_good, any three distinct copies form a Vandermonde matrix on the three distinct conjugates of A; hence **every** five-read bank survives any two erasures, and four is dimensionally too short. In h_bad, pick any five distinct copies; at least three have the same exponent parity. In just that parity B is constant, so those three copies have rank at most two. Erasing the other two defeats a five-read bank. The optimal larger bank follows from the parity counts below.
 
