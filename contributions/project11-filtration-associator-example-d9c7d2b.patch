@@ -1,0 +1,20 @@
+--- a/RationalAbc/LocalEstimate/FiltrationOperations.lean
++++ b/RationalAbc/LocalEstimate/FiltrationOperations.lean
+@@ -14,6 +14,17 @@
+ also allows a third summand on the right. No associativity of arbitrary
+ cone sums is used.
+ 
++Nonassociativity example (informal): in the subspace lattice of a
++two-dimensional vector space, take three distinct lines A, B, C and give
++each indicator grades 1 on its line and 0 on the quotient. The sum of
++two distinct indicators is the constant grade-1 filtration. Adding the
++third indicator then leaves grade 2 on the line added last and grade 1
++elsewhere. Distinct bracketings are therefore genuinely different even
++though they have the same distribution. By M68411's joint-measure
++distance their squared distance is 2. Pairwise midpoints all give the
++constant grade-3/2 filtration. This is a source-level example and adds
++no Lean declaration.
++
+ P.M72803 passes inequalities to limits on a dense set of levels and then
+ uses left continuity. P.M06609 measures truncation by the squared tail
+ of the levels and bounds discretization error by the mesh times the
