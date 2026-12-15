@@ -1,0 +1,17 @@
+# Near-dyadic orientation repair: the exact read–tap frontier
+
+Take order N−1, N=2^k≥4, with the cube tensor trusted. The residual Pascal gauge on N addresses consists of every even word. Encode singleton or pair XORs as edges with one extra vertex called ground; distance three is required for every nonempty even address cut, excluding ground. A singleton costs one physical tap, a pair costs two. The [minimum read count](https://github.com/eliottcassidy2000/absolute-shtuka/blob/cae1ba2854d5d1186ff398aa4e14e2b733f5b291/notes/chowla-near-dyadic-order-exact-two-pin-wrong-return-20261215.md) is m₀=N+1+ceil((N+1)/5). For budget m≥m₀ the exact minimum tap count is
+```
+3N−2−floor((m−1)/2),  m₀≤m≤2N−1;
+2N−1,                 m≥2N−1.
+```
+At order 15 the minimum-read bank needs exactly 36 taps for its 21 reads; at order 31 it needs 75 for 40. Two physical periods suffice for the entire frontier. At m₀ one period suffices.
+
+**Lower bound.** At most one address can be a leaf, degree-two addresses cannot be adjacent, and a leaf cannot touch a degree-two address. These follow by testing the cut of two addresses. If an address has degree zero, all the others have degree at least three, costing at least 3N−3 taps. Otherwise with a leaf and l degree-two addresses, their independent set contributes 2l+1 distinct reads, and total address degree is at least 3N−2−l. Without a leaf, the corresponding numbers are 2l and 3N−l, not cheaper. The ultimate floor 2N−1 follows because at most one nonzero degree can be one.
+
+**Construction.** For m∈[m₀,2N−1], take l=floor((m−1)/2), u=N−1−l, and D=2(m−1−l)−3u. Use a core with u nonground vertices of degree three and ground of degree D. Here D≥3 and D≡u mod 2. If u>0 demand 3-edge-connectivity apart from loops counted only toward degree.
+- For 3≤D≤u start with a wheel of D rim vertices; increase their number by replacing a cubic vertex with a triangle, making three cubic vertices. A cut splitting the new triangle incurs two edges and must have another crossing: otherwise the original core with that vertex deleted would be disconnected. That deletion leaves it connected since each component would need at least three edges to the deleted cubic vertex.
+- For u≤D≤3u start with the u-rim wheel and replace (D−u)/2 rim edges by their two spokes through ground. Old cuts cannot decrease. For u=2 the two-rim-edge multigraph becomes 3-edge-connected after at least one such replacement, which is required since D≥3 is even; for u=1 use three spokes.
+- If D>3u take three spokes per nonground vertex and (D−3u)/2 loops at ground. If u=0 the core consists solely of its loops.
+
+Subdivide l core edges once, choosing all ground loops. This leaves at most one unsubdivided edge, chosen nonloop when applicable. Finally add the address leaf at ground. This yields m reads and the required degrees. A cut separating original core vertices crosses at least three of their paths. If all the core is outside the allowed cut, that cut selects either at least two subdivision vertices or the leaf plus at least one subdivision vertex, again costing at least three. Subdivision of a ground loop gives two singleton reads on its address class; choose slots one physical period apart. At budget m₀ there are no such loops, and at most one direct core edge remains, so the resulting graph is simple. Results price faults in returned reads, not a fault on a reused physical orientation.
