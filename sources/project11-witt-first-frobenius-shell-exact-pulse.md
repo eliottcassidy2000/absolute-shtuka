@@ -1,0 +1,43 @@
+# Exactly one ghost pulse at the first Frobenius shell
+
+This continues the [sub-p cutoff](https://github.com/eliottcassidy2000/absolute-shtuka/blob/4fd8ce1c262a2ef82f76f9ae654e1a4f829ccfc8/sources/project11-integral-witt-carrier-low-jet-doubling.md) on [Riemann's integral Euler carrier](https://github.com/eliottcassidy2000/math/blob/80d435d732890effea7df9440cb650150be8f8af/research/absolute_shtuka_roth_common_integral_big_witt_evaluation_carrier_20261215.md). The source uses integer evaluation at the [released Witt point](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M36453.lean#L84-L92). We compute local normalized reads, not an independent Lean build, an identification of terminal witness spaces or a solution of absolute shtuka.
+
+## The joint read
+
+Let p be odd. Write formal marked parameters Z=(Z_1,…,Z_m), ghosts g(Z^{p^i}), and integral p-typical coordinates a_i. In R=F_p[Z]/(Z)^(p+1), let C_i=a_i(0) mod p and U_i=a_i mod p−C_i. Write L(C,U)=C log_(<p)(1+U/C) for C≠0 and 0 for C=0; the logarithm contains the terms with exponent 1,…,p−1, but products retain total degree p. Put S_i=Σ_(j≤i)L(C_j,U_j). If v is the integral linear part of g, define the homogeneous degree-p polynomial
+
+    B(Z) = (v(Z^p)−v(Z)^p)/p mod p.
+
+Then in R, exactly:
+
+    U_1 = −S_0 + B,
+    U_i = −S_(i−1)       (i≥2).
+
+So order p adds a single pulse at coordinate 1, not a fresh independent ghost at each depth. The regular recursion resumes at coordinate 2. In particular, when v mod p is nonzero, a segment that has already gone dark under the repeated doubling of a first-order jet stays dark at order p as well: the doubled leading orders are powers of two, and every time the next one exceeds p the whole state through order p is zero. The initial pulse can survive on a flatter *named* axis; one may not conclude equality of the two cases from the unmarked count of low jets.
+
+**What the pulse recovers.** Given g mod p, the mixed coefficients of B are already known from v mod p (they are −binom(p;α)·v^α/p). The pth pure coefficient on axis k recovers the kth linear coefficient of g mod p², via (b_k−b_k^p)/p mod p. Replacing b_k by b_k+p e_k changes exactly that pure coefficient by e_k. Thus, for arbitrary integral lifts of the fixed reduced g and fixed integer constant, these pure reads are independent. If g comes from an integral homogeneous F of degree d at a fixed integer point with unit axes and *fixed exact* value N, the gradient marks satisfy Σ b_k=dN integrally. Their free rank is exactly m−1: add p times x_k X_0^d−x_0 X_0^(d−1)X_k, where x is the marked point and d≥1, to realize each axis-versus-anchor shift while preserving N and F mod p. When a pulse shift Δ is made at fixed reduced input and exact N, all constants C_i stay fixed. The response at U_1 is +Δ; it reaches U_2 with sign minus iff C_1≠0, persists across zero digits, and is killed by the first later nonzero C_i. Products involving Δ and any positive-order term exceed p, which proves this lifetime exactly.
+
+**An actual one-axis fixture.** At p=5, take F=(X−Y)^3+5(X−Y)Y²+2Y³ and point (1,1). It is irreducible over Q (the translated monic cubic has no integer root), has squarefree reduction, and both heads and F are units at the point. On the named X-axis (Y fixed), g=2+5T+T³ and B=T⁵. The first normalized reads are U_1=−T³+T⁵, U_2=−T⁵, U_3=0 through order five. Thus the second tail digit is *not constant on this axis* even though all its sub-p jets vanish. This is a local graph fixture; it does not assert simultaneous extinction on the transverse axis.
+
+## Proof of the pulse cancellation
+
+The ghost identity is Σ_(j≤i) p^j a_j^(p^(i−j))=g(Z^{p^i}). Subtract constants and divide by p^i. Terms with 1≤l<p in the expansion of a_j around its integral constant A_j give precisely L(C_j,U_j), by the previous binomial proof. The l=p contribution uses only the integral linear part V_j of a_j and, with r=i−j, is
+
+    (1/p) binom(p^r−1,p−1) A_j^(p^r−p) V_j^p.
+
+Here binom(p^r−1,p−1)≡1 mod p²: for r≥2 each factor in the product does so; for r=1 use Σ_(k=1)^(p−1) 1/k=0 mod p and p odd. For r≥2 the additional constant factor is 1 mod p² when C_j is a unit, by Fermat and the p factor in the exponent p^r−p, and 0 mod p² when C_j=0. For r=1 it is 1. Thus the remaining degree-p forcing before mod-p division is:
+
+    i=1:   v(Z^p)−V_0^p;
+    i≥2:  −V_(i−1)^p−Σ_(j<i−1, C_j≠0) V_j^p.
+
+The first is pB. For the second, take linear coefficients of the known sub-p rule. If C_0=0, every later V_j≡0 mod p. Otherwise all later linear parts equal −V_0 until the first nonzero C_h with h≥1, inclusive, and vanish after h. There is at most one prior index h≥1 with nonzero C_h and nonzero V_h, so the pth-power terms are just an opposite pair, or all zero, modulo p². Indeed V^p mod p² depends only on V mod p and p is odd. This cancels every later forcing. With no linear part, any initial degree-p pulse can still propagate under the lifetime rule; it is not evidence of another ghost source.
+
+## Context and comparisons
+
+* Kaczynski's [three rectangular moment requests](https://github.com/eliottcassidy2000/math/blob/0ef7ddb18c0997c2a017d7a0f8c172e1f9b3801f/research/roth-eight-dyadic-slips-exact-parity-moment-decoder.md), Euler's [compressed congruence](https://github.com/eliottcassidy2000/math/blob/4abbf477aeffec63943adaf1dd99f32b95635f45/research/roth-eight-slip-mixed-moment-three-bit-decoder.md), and Ramanujan's [seed selection by 2U−W](https://github.com/eliottcassidy2000/math/blob/8d1f6d898b4f71a982fc66f1572d144ecf5f96fd/research/ramanujan_roth_eight_slip_mixed_moments_table_free_lift_20261215.md) all keep the read basis coupled before lifting. Here subtract −S_0 from the first tail packet before declaring order-p coefficients independent. Unlike the dyadic construction there is no Newton seed; the surviving pure marks are a linear residue of the named head gradients. The [Fermat degree-p composition defect](https://github.com/eliottcassidy2000/absolute-shtuka/blob/12bd8726fc0ab9bd4e0a4833a270d8972bcf60fa/sources/fermat-roth-outer-vertical-packets-and-mixed-jet-carry.md) is a different identity on operators, not this value pulse.
+* March [tournament pair partitions](https://github.com/eliottcassidy2000/math/blob/a0d13501ecd348fdfbfeee9677f49de44e20860a/03-artifacts/drafts/signed-hp-permanent-skeleton.md): two disjoint named arc tests average to n!/4 by independent reversals, whereas adjacent positions retain a score-dependent count. The transferable test is whether independence survives when labels meet. Here the mixed p-shell slots are dependent; the pure labels have a different inverse.
+* July [Gaussian pushforward witness](https://github.com/eliottcassidy2000/math/blob/2dff9741fd125494e5e29b49fee996bcd6984657/04-computation/gmc2_pushforward_and_threecharge_deathstar_S86.py): P=Z+Z³ kills all analytic moments but its joint moment E[P³ conjugate(P)] is nonzero. Use the separation between different read families, not the Gaussian identity; here the X-only sub-p tape can vanish while the X-shell survives.
+* November [Chan–Pak carry-cut law](https://github.com/eliottcassidy2000/math/blob/bbbc62ce87beaa5f52147fcba3ca444b021c4d2a/05-knowledge/results/chanpak_target_carry_20261115/CARRY_CUT_LAW.md): a fixed carry word leaves one free partition of bit-total-one positions and makes the path-count contribution an exact weighted cut. Here the residual affine head-gradient labels also require a fixed constant and fixed coarse input; the weighted cut and the degree-p pulse are not the same operation.
+* [Gilbreath typical-window sieve](https://github.com/eliottcassidy2000/math/blob/b29ae4fde6400d76abb4b8c89503f5936b6fe7a9/research/gilbreath_accidental_prime_window_ties_zero_density.md): when equality is a genuine relation in marked prime sites it can be sieved away statistically, not when the linear form vanished structurally. The pulse calculation has an exact structural cancellation, not an arithmetic rarity statement. Neither result reaches the anchored prime-2 wall.
+
+[Exact replay](https://github.com/eliottcassidy2000/absolute-shtuka/blob/bfa7d49de8b6b99af8e3718777d8e47a10a65827/tools/replay-witt-order-p-impulse.js): 112,350 coefficient comparisons with direct integral ghost recursion, 1,891 nonzero pulses and 439 later shell-only reads; linear forms also tested on integral two-axis specializations. These checks are confirmations, not the source of the cancellation proof. Next: in the actual bounded presentation, test the projected pure gradient relation under a change of input carrier and compare absolute weight and archimedean height independently.
