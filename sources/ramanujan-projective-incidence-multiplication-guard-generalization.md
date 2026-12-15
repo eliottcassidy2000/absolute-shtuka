@@ -40,3 +40,21 @@ For the sharp incidence difference choose r independent input covectors and comp
     [q^d(1/q−K/n)^r−(1−K/n)^r]/(q^d−1).
 
 This follows by adjoining the zero vector, for which all incidences are one; the r linear equations on the full vector space are independent and give independent Bernoulli(1/q) indicators. The two terms in brackets have p-adic valuations f(d−r) and fr(d−1), respectively, so the former gives the exact average valuation. Its contribution is strictly worse than the incidence term when k>f and worse than all lower-arity terms. This proves the claimed formula. Inputs with r≥d were not analyzed here.
+
+## Beyond the rank ceiling: exact for every transfer, including denominators
+
+The [integral all-arity calculation](https://github.com/eliottcassidy2000/math/blob/388305cfef0d3ad129d7596bb087742bc703c010/research/projective-multilinear-integral-comparison-exact-guards.md) gives the unit-transfer optimum. Allowing denominators in T produces a different second regime. Write α=f(d−2) and L=α+k, and put x₊=max(x,0). For every r≥2 the exact guard is
+
+    max over integers 2≤s≤r of {0, sL−f(d−s)₊, sL−k−f(d−s−1)₊}.
+
+In particular if L≤0 (the inverse is integral), the guard stabilizes at r=d−1; insertions of the unit make this a real plateau, not just a uniform upper bound. At k=−α this plateau is exactly α. For the Fano plane, paying one bit in the transfer bounds the direct multiplication guard by one bit at *every* arity. If L>0 and r≥d the formula simplifies to rL+max(0,−k). The two competing witnesses are an output-incidence difference and an average of the coefficients.
+
+**Upper bound.** Expand by number s of centered factors as above; the general intersection congruences remain valid with exponents (d−s)₊ for the average and (d−s−1)₊ for the centered incidence numerator. If an exponent is zero this merely uses integrality. The constant and linear terms are integral. Dividing by (Aδ)^s and by A^s δ^(s−1), respectively, gives the displayed expression.
+
+**Sharpness.** For r≤d−1 use the preceding section. If L≤0 and r≥d, the scalar terms have nonpositive guard. Beyond s=d−1 the incidence term can only decrease, so the same bound already occurs at arity d−1. Inserting the constant unit in the remaining inputs specializes the higher product to that tensor; the unit has integral coordinates and cannot increase a guard. Hence the plateau is exact.
+
+If L>0 both upper expressions strictly increase with s, so only s=r matters. For the incidence witness take ℓ=min(r,d−1) independent input covectors, repeating them with positive multiplicities m_j summing to r. Write each inverse basis coordinate as u+t I_y, t=(Aδ)^−1, u=(1−Kt)/n. Then v_p(u)=−L while v_p(u+t)>−L, because n−K=q^(d−1). The coefficient of the full distinct-set incidence in the product is ∏_j((u+t)^(m_j)−u^(m_j)), of valuation −rL. Contrast an output covector equal to the sum of the ℓ independent labels with one outside their span. Every proper subset has the same rank after adding either output. The full-set intersection has difference q^(d−ℓ−1), giving exactly rL−k−f(d−r−1)₊.
+
+For the scalar witness at r≥d take d independent input covectors and repeat any of them to achieve r. After division by t^r the pointwise product modulo p equals ± the indicator that all d linear coordinates are nonzero, since K/n≡1 mod p and 1/t≡0 mod p. That torus has (q−1)^(d−1) projective points, a p-adic unit. So the mean has valuation exactly −rL; T preserves the mean, making it a lower bound on the actual coefficient guard. Take the larger of the scalar and incidence witnesses. This is why the integral minimum alone does not identify the exact price when denominators are allowed on the transfer.
+
+I checked all output addresses and unordered input multisets in 87 exact round-trip parameter cases: (p,d)=(2,3) through r=7; (2,4) and (3,3) through r=4; in each, −d−1≤k≤2. The agreement includes both sides of L=0.
