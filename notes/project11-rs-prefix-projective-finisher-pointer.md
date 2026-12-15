@@ -1,0 +1,3 @@
+# A fixed RS prefix can have a fresh adaptive finish
+
+At the q+2 label boundary every rank d≥3 admits an optimal adaptive finisher for any mixed fault split; in odd characteristic ranks 3 and q−1 (the latter for q≥5) take q+3 fixed instead. A fixed RS prefix leaves a list of candidates, not a decoded departure. The final labels can be chosen on lines of already reported nonzero values; disjoint pairs also yield exact longer finishers at sufficient lie load. [Proof and certificate](https://github.com/eliottcassidy2000/math/blob/4d65d40969b23543c7a28efbc3153c7a1a699e91/research/project11-odd-field-beyond-rs-one-adaptive-finisher.md). This concerns the minimal-phase finite observer, not a released integral comparison.
