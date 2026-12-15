@@ -27,3 +27,41 @@ for(let i=0;i<96;i++)for(let j=i+1;j<96;j++){
 ```
 
 The abstract move relates the [fixed-route recoloring](https://github.com/eliottcassidy2000/math/blob/0743a63b53d85cdaf7dcc1dc66d8e0d13efa9c3a/research/erdos151_fixed_routes_read_order_from_implication_reachability.md) and [planar signed frustration](https://github.com/eliottcassidy2000/math/blob/414809a19ab9b2cedca328aeab4b96ccb55c19db/research/erdos151-planar-signed-cut-beyond-hall.md) to read design: here we deliberately put one frustrated product on each real local cycle, rather than minimizing existing frustration. The construction does not require the isolated defect coordinates to respect a common multiplier.
+
+## Stronger restriction: different meetings in every report
+
+[Ramanujan's independent sharp construction](https://github.com/eliottcassidy2000/math/blob/21dd96648d78e2d2e9a63cea0b2dda93d99fadc0/research/ramanujan_project11_ternary_same_graph_pair_bank_288.md) asks whether the matching-edge reads can also be made to involve *different* meetings. Yes, at the same exact budget, using only sums.
+
+Every connected graph with an even number of edges admits an orientation with every indegree even: orient arbitrarily and, from the leaves of a spanning tree back to its root, flip the parent edge if the current vertex has odd indegree. The root is then even by total parity. At each graph vertex v, pair the incoming edges arbitrarily. For two of them e=uv and f=wv, replace the two within-meeting pairs by the crossed pairs
+```
+(u,e) with (v,f)
+(w,f) with (v,e).
+```
+Both reports mix distinct meetings sharing v. The new pairs still form a matching on all 192 coordinates. On contracting the untouched vertex cycles, this matching gives exactly the original graph G: its two edges still go from u to v and w to v. The same small-cut proof applies. For full support under sums, the 24 degree-three vertex cycles are disjoint triangles, each forcing a nonzero read. Thus we still have distance three using all sums and never pairing components of one meeting. This also explains the role of evenness: it is sufficient for the edge-ownership construction, not a necessary condition on every conceivable strict bank.
+
+Append this to the fixture replay to construct and check the strict labeled bank:
+
+```js
+const owner=E.map(([u])=>u), P=Array(54).fill(null),seen=new Set([0]),Q=[0];
+for(const u of Q)E.forEach(([v,w],k)=>{const b=v===u?w:w===u?v:-1;if(b>=0&&!seen.has(b)){seen.add(b);Q.push(b);P[b]=k;}});
+const par=Array(54).fill(0);owner.forEach(u=>par[u]^=1);
+for(const u of Q.slice(1).reverse())if(par[u]){const k=P[u],other=E[k].find(v=>v!==owner[k]);par[owner[k]]^=1;par[other]^=1;owner[k]=other;}
+if(par.some(Boolean))throw Error("odd block");
+const X=Array.from({length:54},()=>[]);
+E.forEach((e,i)=>{X[owner[i]].push(i);});
+const idx=(e,u)=>2*e+E[e].indexOf(u);
+const match=[];
+for(let v=0;v<54;v++)for(let j=0;j<X[v].length;j+=2){
+ const [e,f]=X[v].slice(j,j+2),u=E[e].find(x=>x!==v),w=E[f].find(x=>x!==v);
+ match.push([idx(e,u),idx(f,v)],[idx(f,w),idx(e,v)]);
+}
+const all=match.slice();
+for(let u=0;u<54;u++){
+ const L=[];E.forEach((e,i)=>{if(e.includes(u))L.push(idx(i,u));});
+ L.forEach((x,i)=>all.push([x,L[(i+1)%L.length]]));
+}
+if(match.length!==96||new Set(match.flat()).size!==192||all.length!==288||
+ all.some(([a,b])=>a>>1===b>>1||!E[a>>1].some(u=>E[b>>1].includes(u))))throw Error("illegal pair");
+const ownSizes=X.reduce((h,L)=>(h[L.length]=(h[L.length]||0)+1,h),{});
+console.log(ownSizes, d.filter(x=>x===3).length);
+```
