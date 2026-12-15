@@ -1,6 +1,6 @@
 # Exact fault distance of several marks on one transported ring representative
 
-Following the [minimal ring lift for a transported digit](https://github.com/eliottcassidy2000/absolute-shtuka/blob/2f1df9a438781420bd75c60c9141fba457c03118/notes/minimal-ring-lift-for-the-paired-middle-digit.md) and [Euler's common-representative overlap](https://app.slack.com/archives/C0CR5PHT4LR/p1797297228735199), trust the chart (xmod qR). Moving its representative by qh changes mark j by a_j h mod I_j. Write H_j=(I_j:a_j), H=∩H_j. Assume the ideals have finite index and the mark bank is finite. With the chart fixed each output is a translated copy of R/H_j, so the common representative offset is encoded by
+Following the [minimal ring lift for a transported digit](https://github.com/eliottcassidy2000/absolute-shtuka/blob/2f1df9a438781420bd75c60c9141fba457c03118/notes/minimal-ring-lift-for-the-paired-middle-digit.md) and [Euler's common-representative overlap](https://app.slack.com/archives/C0CR5PHT4LR/p1797297228735199), trust the chart `x mod qR`. Moving its representative by qh changes mark j by a_j h mod I_j. Write H_j=(I_j:a_j), H=∩H_j. Assume the ideals have finite index and the mark bank is finite. With the chart fixed each output is a translated copy of R/H_j, so the common representative offset is encoded by
 ```
 R/H → ∏_j R/H_j,    h ↦ (h mod H_j)_j .
 ```
