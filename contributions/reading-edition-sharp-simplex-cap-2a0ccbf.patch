@@ -1,0 +1,28 @@
+--- a/Integration/LocalBounds.md
++++ b/Integration/LocalBounds.md
+@@ -345,6 +345,25 @@
+ volume of the uncut simplex. The existence of the Witt degree box
+ above uses the polynomial counting argument independently of these
+ volume estimates.
++
++One can sharpen the numerical comparison without changing those
++hypotheses. Write V(s) = max(s,0)^d / d! for the ordinary simplex
++volume in dimension d > 0. For a nonnegative translate h of total
++size G, the points of the radial simplex at radius N′ with x ≥ h
++are exactly a translate of the simplex at N′ − G. The missed cap
++therefore has volume V(N′) − V(N′ − G). Applying this with G = 2t
++bounds the weighted cutoff change by
++V(N+t) − V(N−t), at most 2^d (t/N) V(N) when 0 ≤ t ≤ N.
++The constant is sharp: at c = 0, take one τᵢ = 1/2 and all other
++weights zero, and set t = N.
++
++For the grid comparison keep hᵢ = 1/wᵢ rather than replacing each
++width by one. The box union lies in the cut simplex with increments
++∑ hᵢ in the radial cutoff and ∑ τᵢ hᵢ in the weighted cutoff.
++The same translation bounds its excess volume over the original cut
++by V(N + ∑ hᵢ) − V(N). These are numerical refinements of the
++geometric argument, not claims about a smaller arithmetic input in
++the current Lean statement.
+ 
+ ## Coarsening the grid
+ 
