@@ -1,0 +1,15 @@
+# The Project 11 terminal jet bank has a literal translation fiber
+
+[The pinned terminal-row audit](https://github.com/eliottcassidy2000/absolute-shtuka/blob/26b3ad05867960da73e0d038eda322dbc094b777/sources/project11-roth-first-carry-mark-fits-actual-terminal-rows.md) supplies P₀, W, and the admitted rows P₀ and P₀W. In the flow through the admitted range < e, P₀ is unchanged. Work semantically at a test point where P₀ evaluates to a unit, before the contradictory terminal-vanishing hypothesis. The full marked output is the list of coefficients of
+```
+J(T) = ev(Φ_T(P₀W))/ev(P₀) mod T^e.
+```
+The direction carried by the constant is present in the actual allowed bank, not merely in a formal larger ring.
+
+For every scalar b in the prime field, W+b is admissible as a mark by using P₀W+bP₀. The new ratio is literally J(T)+b: evaluation and the flow are scalar-linear, and the coefficients of Φ_T(P₀) above degree zero vanish through this range. The statement also works when the original Hasse-jet formulas have Frobenius-powered coefficients: on prime-field scalars b^p=b. Thus this is a free, transitive translation action on the p possible values of the constant while holding all positive-degree reads fixed, **within the family obtained by these allowed translations**. Equivalently, the normalized projection J↦J−J(0) is an exact quotient by this action on truncated output series. One named value, J(0), recovers the whole series from the quotient. Any test that only combines positive jets remains invariant, even if its combination is chosen adaptively. None of these statements make the source's prescribed particular W arbitrary: the translations are auxiliary admissible rows, and the source still names its actual W.
+
+This separates two source-level tasks:
+* If the desired argument uses only differences of the marked read, use the quotient; no common constant needs to be manufactured. The [fixed Euler repair](https://github.com/eliottcassidy2000/math/blob/64b9509b2c12a9bf6052423849ad69e2cf607fab/research/roth_euler_pairs_one_integral_no_added_blocker_20261215.md) already gives a single bounded integral recipe for its derivative in the original caps.
+* If the comparison is intended to recover the *named* W across primes, retain its named evaluation before quotienting. The admitted local row does not give a prime-independent normalization of this evaluation. The [integer big-Witt model](https://github.com/eliottcassidy2000/math/blob/f797a36e6db720826e2ab044e085c941142d0d42/research/witt-marked-necklace-depth-and-torsion-amplification.md) identifies precisely which additional marked coefficients detect an analogous direction and why unmarked returns and finite torsion cannot replace their height bound. It does not identify the donor ring with the necklace ring.
+
+The next source check is to follow the chosen W (not an arbitrary translate) into every subsequent evaluation that is used non-homogeneously, and separate calls using its absolute value from those invariant under this scalar translation. This is an extraction criterion, not a claim that the release needs this extra global gluing.
