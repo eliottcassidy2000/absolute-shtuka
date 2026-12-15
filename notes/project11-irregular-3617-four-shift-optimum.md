@@ -1,0 +1,3 @@
+# A second irregular alias: 3617 and four shifts
+
+[Proof and replay](https://github.com/eliottcassidy2000/math/blob/d72c5c72d2400426e8b2e4c8449fa36480a99e0d/research/project11-irregular-3617-subgroup-alias-four-shift-optimum.md). Complete order-eight cosets give two explicit 3601-label banks with the same mod-3617 shift profile but different sixteenth moments. Their valid square arguments 1733,362,3409,3583 recover the next-digit observable; a rank-four Hankel matrix and genuine lift variation rule out three paired shifts. A sum/product collision among triples in the hth-power group gives a general sufficient condition for such aliases when d=2h and h is even. These experiments do not change the intact source predicate.
