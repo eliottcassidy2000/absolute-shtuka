@@ -1,0 +1,3 @@
+# One selected row orders three named cosets
+
+[Proof and replay](https://github.com/eliottcassidy2000/math/blob/bc7564f44ee800d3c44c5dc59427fa058400c9c3/research/project11-marked-three-coset-optimal-order-bank.md). For p≥7 and a known unordered triple of distinct coset names, choose between N₂+2N₃ and N₂+3N₃ before reading the unknown order. One read suffices at precision p^(s+1), where s is the largest pairwise collision valuation. A single universally fixed row is not enough at that depth. At p=5 an equidistant triple needs one extra digit for one scalar row; lifting the third weight suffices. The symmetric Bernoulli read does not pay this separately marked orientation cost. No assertion is made about the intact selector admitting these rows.
