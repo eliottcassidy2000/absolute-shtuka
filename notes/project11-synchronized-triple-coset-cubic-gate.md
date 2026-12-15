@@ -1,0 +1,3 @@
+# Triple-root gate for synchronized coset observations
+
+[Proof and finite replay](https://github.com/eliottcassidy2000/math/blob/e859af322b7659fc4a8816b3400c09cfd8364534/research/project11-synchronized-coset-witt-triple-root-cubic-gate.md). After centering at a=S/3, the cubic is Z³+uZ+(au+c) with c=a³−P. Blow up a triple residue as long as both required divisibilities hold. At the first nontriple layer, simple residues lift and a double residue is governed by its exact square discriminant. When c=0, a nonzero u can split only at valuation 3j, with a cube unit and p≡1 mod3. The relative local Haar density in that balanced chart is 1/[3(p²+p+1)]. This is a fixed local synchronized fixture, not a construction of the absolute source selector.
