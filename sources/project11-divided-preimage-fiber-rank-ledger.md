@@ -1,0 +1,13 @@
+# Conditional rank on the divided seam fiber
+
+Take the [conditional marked preimage graph](project11-divided-seam-as-marked-preimage.md). Fix one nonempty coset of the known finite-precision reports. On its remaining allowed divided digits use a finite-dimensional F_p coordinate space V, and write the other fixed linear marks as a map A:V→W with prescribed value w. This can represent a particular lifted fiber; a general integral congruence with mixed precisions needs a justified presentation at this digit before applying the calculation. Let F:V→K be the signed seam row on that same presentation.
+
+The allowed pairs (x,z) with Ax=w and z=Fx form an affine graph. Its direction space projects isomorphically to ker A by forgetting z, so adjoining the named output does not create any witness freedom. Under uniform choice on the finite fiber, the rank of any joint subset of linear observation rows B_J on x (including seam rows, pulled back along the graph) is exactly
+
+    dim B_J(ker A) = rank([A;B_J]) − rank A.
+
+Indeed the kernel of the restriction is ker A ∩ ker B_J. The affine offsets change none of the ranks. Thus the weighted common-prefix envelope from the [rank polygon](https://github.com/eliottcassidy2000/math/blob/0d1974a80a5171248cb661664098b49570e204a5/research/ulam-optimal-common-prefix-entropy-rank-polygon.md) can be computed using this contraction rank, without changing the underlying witness. The resulting optimal prefix is an information read of the fiber, not an alteration of its membership conditions.
+
+For the full unresolved cyclotomic seam with no additional coupling constraints, V=K⊕K and F(u,v)=u−v, so its m Hasse-coordinate rows have joint rank |J| on each index subset J. If the old extra digit is fixed and s primitive uniformizer digits impose v∈ε^sK, the unresolved signed output has image ε^sK, and the rank of an indicated Hasse subset is exactly the number of its indices in [s,m−1]. In particular no prefix optimization recovers one of those independent unknown coordinates for free. Conversely if an extra mark aligns u and v exactly, A contains the difference map on its row span and the signed output has conditional rank zero, even though each component may have high rank separately.
+
+This checks precisely what an actual source implementation would have to supply: one finite-digit affine fiber with its chart rows on the same variables. [M32461](https://github.com/Deicyde/alpoge-dec14/blob/main/Arithmetic/project-11/src/P/M32461.lean#L29-L63) gives an exact preimage comparison of subobjects, but not an identified cyclotomic frame or a uniform measure on that hypothetical source fiber. The calculation does not presume either.
