@@ -1,0 +1,15 @@
+# The entire divided-character filtration is projective Reed–Muller
+
+The [higher-digit threshold theorem](https://github.com/eliottcassidy2000/math/commit/b596b5e0feb25645503f370737a39faf31a136ab) proves minimum support and exact lifts of minimum words. Here is the full leading-digit image, with explicit lifts of every residue word, without claiming those lifts retain its exact support.
+
+Let R0 be the rational virtual character lattice on the nonidentity projective marks of G=F_p^n, with the identity value zero. For k≥1 put C_k={ p^(−k) f mod p : f∈R0, all values divisible by p^k }. Then
+
+    C_k = PRM_p(k(p−1), n−1).
+
+Evaluation is independent of a nonzero representative of the projective mark. Equivalently a basis is given by all reduced monomials with exponents 0,…,p−1 whose positive degree is a multiple of p−1 and at most k(p−1).
+
+**Lower divisibility via finite differences.** On the grid of vectors represented by 0,…,p−1 in each coordinate, use the product Newton basis ∏ binom(x_i,j_i); its coefficient at j is the iterated forward difference there at zero. For a centered orbit character p([ell=0]−1), any positive-order difference of total order h is p times the coefficient of the identity in ∏_i (z^ell(e_i)−1)^j_i in Z[C_p]. Since I^p⊂pI for the augmentation ideal I, this is divisible by p^ceil(h/(p−1)). If f itself is divisible pointwise by p^k, every Newton coefficient is also divisible by p^k (the evaluation basis is integral triangular). Therefore f/p^k mod p has reduced degree ≤k(p−1). It vanishes at 0 and is scalar-invariant. Uniqueness of the reduced polynomial implies that only positive-degree multiples of p−1 occur. Each monomial can be homogenized to k(p−1) by raising any already positive exponent in multiples of p−1, without changing evaluations or losing the zero at 0.
+
+**Attainment via multiplication.** The first layer is spanned by (p−1)-st powers of linear forms, using coefficient extraction in their parameters. Every homogeneous monomial of degree k(p−1) factors into k degree-(p−1) monomials. Lift each factor to a centered virtual character divisible by p, then multiply, producing an actual element of R0 divisible by p^k with the prescribed leading digit. Add these integral lifts over monomials. This is a construction of a representative, but a mark where the leading digit is zero may still carry a higher nonzero digit.
+
+**Smith consequence.** Inside the maximal scalar order with identity fixed, the number of invariant factors with exponent exactly k−1 is [z^(k(p−1))](1+z+…+z^(p−1))^n for 1≤k≤n. Indeed dim C_k counts invariant factors of the character lattice inside the unnormalized coordinate lattice whose exponent is ≤k. Consecutive dimensions give the multiplicities, and normalizing the maximal order removes one p from each coordinate. At p=3,n=4 the multiplicities at exponents 0,1,2,3 are 10,19,10,1. This computes the entire elementary-abelian Smith spectrum using a digit basis, not an asserted integral basis for the two-long angular matrix. It is a scalar comparison, not a projective Lean lift.
