@@ -1,0 +1,17 @@
+# One quadratic scalar per point separates common-line transversals
+
+This answers the common-deleted-line question from the [three punctured planes bound](https://github.com/eliottcassidy2000/math/blob/403f3af32f0df0e313dcd5380e52fdedbd7772cc/research/ramanujan_project11_three_punctured_planes_all_field_nonlinear_incidence.md). The marked placements are (a,b,0), (0,b,a), and (λa,b,(1−λ)a), with a nonzero and λ≠0,1. Suppose a triple has already passed ordinary collinearity and takes one point from each slice. One fixed quadratic scalar **per point**, the same map in all slices, distinguishes matched transversals without recovering either grid address. One fixed affine-linear scalar per point cannot do so, even allowing an arbitrary decoder of its three values.
+
+Choose a quadratic field extension E/F_q and ω outside F_q. Read
+```
+Q(x,y,z) = Norm_(E/F_q)(x+z+ωy).
+```
+At q=5 one may take Q=(x+z)^2−2y². A genuine transversal has direction v0=(−1,0,1) and all three Q values agree. Conversely restrict Q to the candidate line P+t v. If the three values agree, the polynomial of degree at most two is constant, because the three t are distinct. Its quadratic coefficient is Norm(v_x+v_z+ωv_y), whose vanishing forces v_y=v_x+v_z=0, also in characteristic two. Thus the line has direction v0. Its intersections have common a=x+z and b=y, exactly the matched addresses.
+
+## No affine-linear read with even an arbitrary three-value decoder
+
+Ignore the constant term; it just shifts every read. If L(v0)=0 and L≠0, the direction plane ker L contains v0. Each of the three slice planes excludes at most one of its projective directions, since v0 does not lie in any slice plane direction. There are q+1 projective directions in ker L, so for q≥4 one can select a direction v other than v0 that is parallel to none of the slices. In the two-dimensional quotient by the common line, choose a line with that direction that misses the origin. The lifted line meets all three slices off their holes. Its three L reads are the same scalar. This scalar is attained on genuine transversals: on the first slice (a,b,0), for each nonzero a all scalars occur when the y coefficient is nonzero; otherwise the values are all nonzero. In that last case choose a nonzero level of L explicitly: its quotient line misses the origin automatically. An identically zero L is plainly insufficient.
+
+If L(v0)≠0, choose a genuine transversal and its three distinct L-values. Let d be the common-line direction (0,1,0). When L(d)=0, for the genuine points P_0,P_1,P_2, keep P_0 fixed, and replace P_1 by P_1+d and P_2 by P_2+(1−λ)d. The three slice memberships, original joining parameter and read values are unchanged, but b no longer matches. When L(d)≠0, choose a new common nonzero radial a'≠a, where a is that of the original genuine triple. For each slice choose the unique b_i' so that its L-value equals the genuine value. As the three radial vectors are in the fixed affine ratio λ and the three target L-values have that same ratio, the new b_i' also have the ratio λ; this produces a collinear triple. Their two endpoint b values differ, since L(v0)≠0 and a'≠a. The scalar data therefore collide with a genuine transversal. This completes the lower bound.
+
+The proof uses the supplied marked placement and the collinearity premise. It does not classify nonlinear encodings that scramble the matches, nor prove a Witt lift; over Witt rings the unit and valuation of the transverse direction would need separate treatment.
