@@ -25,6 +25,14 @@ Take ρ=x+y−z, a=(1,1,2). The omitted digit is (2−2^p)/p mod p: at p=5 this 
 
 A named scalar test only fixes this conormal restriction. It does not identify the whole first fresh submodule. In [the Project 11 reading edition](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/efefbbd2a8412928ebe6e649964f1e05a4f5bcb9/Integration/Vanishing.lean), the integer Witt point and the substitution of the relations are both in the definition of the selected-prime test. This computation concerns the initial length-two `head lift versus integer lift` at that point, not a proof that the lowered chart or all primed inputs share one integral presentation.
 
+## Depth three adds a second marked term, not another copy of the first
+
+For the Teichmüller lift modulo p³ choose T_i=a_i^(p²) mod p³: successive raises to the p-th power stabilize one extra digit, since congruence mod p^j implies congruence of p-th powers mod p^(j+1). Put d̃=(a−T)/p modulo p² and write Q_ρ(a;v) for the coefficient of t² in ρ(a+t v) (the integral second Hasse derivative in that direction). Then
+```
+ρ(T)/p ≡ −J_ρ(a)d̃ + p Q_ρ(a;d̃)   (mod p²).
+```
+Here J is evaluated integrally, and the final quadratic term depends only on d̃ mod p. This is Taylor expansion with T=a−p d̃, so no division by 2 or odd-prime restriction is needed. If the first conormal read is zero, the next observable is the reduction of −Jd̃/p+Q_ρ(a;d̃), not just a scaled copy of J modulo p. For ρ=(x+y−z)² at (1,1,2), the integral linear term vanishes and the quadratic term is the square of the first carry of x+y−z. At p=5 the head inputs modulo 125 are (1,1,57); the squared relation reads 25 mod 125, although the complete integer point gives zero and the entire length-two evaluation is zero. This is a length-three *point read*, not the complete symbolic carry interaction in the lowered source chart.
+
 ## Replay
 
 ```js
