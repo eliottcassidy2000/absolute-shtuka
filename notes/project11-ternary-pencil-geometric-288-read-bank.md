@@ -65,3 +65,12 @@ if(match.length!==96||new Set(match.flat()).size!==192||all.length!==288||
 const ownSizes=X.reduce((h,L)=>(h[L.length]=(h[L.length]||0)+1,h),{});
 console.log(ownSizes, d.filter(x=>x===3).length);
 ```
+
+## All graph–pencil meetings as well: 360 sums, still no repeated meeting
+
+[Shannon's independent signed prism](https://github.com/eliottcassidy2000/math/blob/c62aefe1cf06436fdd9cc0b477368d29bbc80d7d/research/project11_ternary_pencil_same_named_graph_sparse_optimal_prism.md) also prices the entire 120-meeting fixture. The crossed-pair construction gives the same exact 360 bound and needs only sums. Add all eight named pencil lines as vertices, four per side. Each has three distinct graph-line neighbors across the pair of covers: its three noncore points lie on distinct opposite graph lines, since a line meeting it in two points would be the same line. There are no noncore pencil–pencil meetings since the marked pencil planes meet only in the core. Thus adding these vertices preserves 3-edge-connectivity, all graph vertices have degree four, and eight vertex cycles are triangles. The full 120-edge meeting graph is still even for the ownership argument. The same all-sums distance proof and three-occurrence lower bound apply to the 240 free reported scalars with the named reflection/coordinate conventions of the fixture.
+
+Full fixture: append the following extra edges to E; increase the number of original vertices to 62 and the expected matching size, coordinate count and total reads to 120, 240 and 360 in the crossing replay above.
+```js
+E.push(...[[2,59],[5,58],[10,60],[11,59],[13,58],[14,60],[15,60],[18,61],[20,59],[21,58],[23,61],[25,61],[54,43],[54,36],[54,41],[55,28],[55,46],[55,37],[56,42],[56,34],[56,53],[57,47],[57,48],[57,52]]);
+```
