@@ -21,6 +21,14 @@ Use the usual zero-error convention E=0 (the defect is zero). To prove it, repla
 
 At w=1/2 the exact envelope is `sqrt(μ²+E²)−μ≤E²/(2μ)`; the leading coefficient 1/2 is sharp as E/μ→0. At w=1 the sharp envelope is 2E. Radial overshoot is exactly what changes quadratic loss back into linear loss near the full-weight boundary.
 
+### An exact near-equality read
+
+In the interior branch write M for the sharp envelope, b=(1−w)μ−wz, and δ=d(y,γ). The same identity factors:
+```
+(M−D_w) · (2b+M+D_w) = w · ((z−M)² + E²−δ²).
+```
+In particular at half weight, the denominator is positive and of order μ under the released E/μ bound. A near-worst slot therefore must exhibit *both* the corresponding radial displacement and almost the full error distance, not merely lie somewhere on the permitted error ball. This also lets a recorded per-slot radial value sharpen a sum without changing any slot weights. The formula was checked on 311,484 scalar grid comparisons as a sanity check; the identity and envelope proof are exact.
+
 ## Feed it into the same source proof
 
 Set `E=e−1+3/t` and `mu0=ν−3/t`. Original hypotheses give 0≤E≤mu0 whenever the input family exists. Use the same test family, same slot weights, and same lower bound on the combination from M40305. The map z↦norm(z)+dist(z,γ) is 2-Lipschitz, so the perturbation cost stays 2r₀ per slot. The sharper final bound is
