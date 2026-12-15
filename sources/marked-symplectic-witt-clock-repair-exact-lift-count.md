@@ -42,3 +42,10 @@ At p=2, now add a **named quadratic refinement on the residue space**, with pola
 C = [[a,a²],[1,1]] diag(1,(a−a²)⁻¹),    T = C⁻¹ σ C.
 ```
 C has determinant one, so T is an exact order-two symplectic clock with a common symplectic frame. Modulo 2, the determinant correction is 1 and σ simply exchanges the two columns, so T acts by (x,y)↦(y²,x²), preserving q. Its invariant vectors are (u,u²) with u in F₄. On nonzero invariant vectors q=u³=1. Thus the descended form over F₂ is anisotropic even though the supplied refinement over F₄ is visibly split. No common split quadratic frame exists, already at the first digit. The defect is not a failure of Witt lifting, a determinant obstruction, or evidence about the Lean theorem's hypotheses.
+
+
+## Holding anchors exactly fixed and retuning the other clocks
+
+If an exactly compatible symplectic anchor subfamily must stay unchanged and projects onto H0≤H, first descend that whole subfamily to its fixed ring R1. This makes the test a repair of H/H0 on its invariant symplectic module; all exact marks remain there. The formula is then p^((m/|H0|−f) l D), with the same D, and a full coefficient anchor makes the compatible repair unique. This is the symplectic counterpart of [the anchored ordinary-frame count](https://github.com/eliottcassidy2000/abstract-structures/blob/ec90fde270e629671e9ec9b4555c0329d0cd47e6/abstract-concepts/witt-clock-anchored-repair-fiber-count.md).
+ 
+There is also no need to discard individually exact input symplectic clocks. For each, descend just that clock and lift the chosen common truncated **symplectic** basis to its own exact invariant symplectic frame C_i, retaining the prescribed exact fixed columns. Any common repair frame C with the same truncation is realized by the independent symplectic conjugacies C C_i⁻¹, which are identity through precision k and fix the marks exactly. This recovers every repair in the count, not only one repair. It is the symplectic variant of [finite-digit retuning](https://github.com/eliottcassidy2000/absolute-shtuka/blob/6497a723445bee553f634e9c57da53411053de08/sources/witt-frame-finite-digit-retuning-without-exact-commutation.md).
