@@ -1,0 +1,20 @@
+# When a cyclic character host adds hidden digits to scalar Frobenius
+
+Use the [incoming-depth maximal-order criterion](project-zeros-scalar-frobenius-incoming-depth-maximal-order.md) and the [character realization of deletion face orders](https://github.com/eliottcassidy2000/math/blob/9347fb1a4330f1effaaecf7e550f20889ad05a22/research/scalar-deletion-face-orders-as-rational-character-quotients.md). The next case with non-idempotent power maps has an exact answer. A larger host can impose extra digits on a short fiber even if the missing higher elements are never marked.
+
+Let X be a nonempty divisor-closed set of marked element orders of C_N. The prime map sends order d to d/gcd(d,p). For p|N write H=v_p(N). For each prime-to-p part m represented in X, let h_m be the top exponent with mp^{h_m}∈X. Write f_j=f(mp^j) on that chain. Then:
+- The maximal integral Frobenius order on the marked rational coordinates requires v_p(f_j−f_(j−1))≥h_m−j+1 for 1≤j≤h_m.
+- The image of rational C_N characters on the same coordinates requires v_p(f_j−f_(j−1))≥H−j+1.
+- The p-primary additive quotient of the first lattice by the second is the direct sum, over chains m, of **h_m copies of Z/p^(H−h_m)** (trivial cyclic factors ignored).
+
+## Why the host exponent persists after restriction
+
+On the full divisor lattice of N the incoming-depth criterion already gives the edge digits H−j+1. For a|N use the permutation character of C_N acting on the quotient by its order-a subgroup. Its value at order d is N/a when d|a and zero otherwise. It satisfies those edge digits: the only edge in a fixed prime-to-p chain where its value changes is j=v_p(a)+1, and N/a has exactly the required p-valuation there. Order the marks and the characters by increasing divisor order. Their evaluation matrix is triangular with diagonal N/a. The p-valuation of its index is the sum of H−v_p(a) over a|N, equal on each prime-to-p chain to H(H+1)/2, exactly the sum of the full Frobenius edge digits. So these permutation characters already span the entire maximal order on full marks.
+
+Every rational character has integral values and, under the power-map Adams operations, satisfies the Frobenius congruences in the character ring; thus its evaluation belongs to the full maximal order too. Alternatively, the rational group algebra decomposes into cyclotomic fields indexed by the divisors of N, and the quotient permutation characters span its rational representation Grothendieck group over Z by divisor Möbius inversion. See [Meir–Szymik for the power-map formula](https://markussz.folk.ntnu.no/papers/meir%2Bszymik.adams.pdf#page=4).
+
+Restrict this full order to X. Locally at p the chains are independent: use the root value and successive edge differences as coordinates. The marked part of each chain is an initial segment; any missing tail can extend a permitted function by repeating its last value. Other primes can be treated independently and the unmarked integral values patched by CRT, since there are only finitely many congruences and the marked values stay fixed. Thus restriction keeps the host-powered edge exponents H−j+1, not a new exponent computed from the shortened chain. The index quotient follows immediately in difference coordinates.
+
+The best cyclic host is C_lcm(X); a larger exponent cannot relax a constraint. Equality holds exactly when, for each prime, all **nontrivial** marked chains reach the same maximal height. At X={1,2,3,4,6}, the least host is C_12. The chain 1→2→4 in order of increasing exponent has height two, but 3→6 has height one. The maximal marked Frobenius order requires f(6)−f(3) divisible by 2, while every cyclic host character makes it divisible by 4. The additive index of the best character image is exactly two. With squarefree N all nontrivial chains already have height one, recovering the cyclic squarefree face case.
+
+This tests an integral character realization of prescribed rational scalar maps. It is not a projective Lean lift or an absolute-shtuka reconstruction.
