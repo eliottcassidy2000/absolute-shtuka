@@ -1,0 +1,27 @@
+# Maximal safe exposure for both sides of the source shear
+
+This combines the [residue-head cutoff for one positive carry](https://github.com/eliottcassidy2000/math/blob/34bd514c9eb01743d5e384f37ba3a99cfb2dff45/research/absolute_shtuka_release_carry_conditioning_exact_head_cutoff_20261215.md) with the [two-sided source trace](./project-zeros-exact-shear-carry-range-and-comparison-handoff-20261215.md) and the [all-threshold pooling comparison](./digit-lower-carry-named-bank-all-fault-thresholds-20261215.md). Instead of requiring a residue head, we optimize over any deterministic partition of the actual finite coefficient address space.
+
+Let middle X be uniform on [0,q−1] and donor Y independent and uniform on [0,r−1]. For nonnegative shift magnitudes u,v, define two bits for wrap on X+uY and X−vY, each rooted at the original X. More generally allow any pair of magnitudes at most U,V, respectively, with U(r−1)+V(r−1)≤q (disjoint worst-case tails). Set
+
+    L=V(r−1),  R=U(r−1),  M=q−L−R.
+
+Reveal the donor and the cell of a fixed partition of X. We ask that conditioning on any positive-probability joint event in these exposed labels, arbitrarily coupling coordinates, keep the joint vector of two-sided carry bits coordinatewise antitone.
+
+## Exact criterion and information price
+
+This holds iff every cell has at least as many middle addresses as it has left-tail addresses, and also at least as many as it has right-tail addresses, at the worst tails of lengths L,R. In particular a safe partition exists iff M≥max(L,R); the maximum number of exposed cells is exactly M. The same partition works for every allowed choice of magnitudes and every donor value. It can be chosen before either of them is known.
+
+At the extreme shift and donor, the two-bit patterns are 00 for middle, 10 or 01 in the tails, and never 11. Conditional on one cell, the normalized counts therefore give exactly the two required mass comparisons. A smaller tail only changes a carry to 00, so the same comparisons continue to hold. For several coordinates, a fully exposed tuple leaves a product of these two-bit laws, which is antitone also on the joint Boolean cube. An arbitrary event in the exposed labels makes a mixture of these laws. Conversely pin one offending cell and the largest donor with the extreme shift; its mass comparison already fails. If carried bits need not be antitone there is no appeal to the all-threshold result.
+
+Each nonempty cell must contain a middle address. Conversely under M≥max(L,R), give each middle address its own cell, inject left-tail addresses into these cells once each, and do the same independently for right-tail addresses. Every safe partition can be refined in exactly this fashion within each of its cells. Hence every Shannon-entropy optimum may be sought among cells of sizes 1,2,3 with one middle address each. The optimal overlap between the two injections is
+
+    n3=max(0,L+R−M),   n2=L+R−2 n3.
+
+The smallest overlap maximizes entropy by strict convexity of x log x. The exact maximum information about X exposed in this way is log q−(2 n2 log 2+3 n3 log 3)/q. Exhaustive partitions checked all 164 combinations of disjoint two-tail sizes in boxes q≤8. For q=9,r=3,U=V=1, the optimal release has five cells (four pairs and one singleton); in the same finite model a coarse residue head is a different partition with different leakage.
+
+## The actual source scale is sufficient, but this is not an extra source read
+
+At one comparison, [M17243:68–82](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M17243.lean#L68-L82) requires q≥Γr. Let R₀ be the local scale called w465045 there, T=sc.T, and P the prime. The same proof has R₀≥100, T=R₀³⁰, P≤R₀, β≥R₀³⁹, and Γ≥(βR₀)³ ([M17243:89–114](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M17243.lean#L89-L114), [M18490:70–82](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M18490.lean#L70-L82)). The auxiliary integers selected in the comparison are each at most U₀=floor(8PβT²). These inequalities imply Γ≥3U₀: check β² R₀²≥24 R₀⁶⁰ using β≥R₀³⁹. Therefore q≥3U₀(r−1), so the robust balanced-cell construction exists with U=V=U₀. On the jointly uniform coefficient-pair law, it can be fixed without knowing which +u₀ or −u₁ the estimate selects. Those branches are separate comparisons rooted at the original labels in [M17243:241–314](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M17243.lean#L241-L314), not successive shears.
+
+This is a sharp safe exposure family for the product label law, not proof that the original norm or selector conditions only on such cells. It offers a check: does each actual retained mark factor through some balancing partition, or can it distinguish a tail element from its allocated middle mate? The [carry translation](https://github.com/eliottcassidy2000/translations/blob/main/absolute-shtuka/released-measured-shear-and-canonical-carry.md) and [problem card](https://github.com/eliottcassidy2000/each-problem/blob/main/absolute-shtuka/README.md) keep the residue permutation, marked lift, and scalar comparison separate. A characteristic-polynomial collision or signed first-return cancellation is not this partition obstruction.
