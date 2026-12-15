@@ -122,3 +122,7 @@ for(const {q,M,polynomial:f} of cases){
  console.log({q,variables:x.vars,equations:x.eq,rank:x.rank,certificate:x.obstruction??null});
 }
 ~~~
+
+## Follow-up: no smaller forcing sub-bank at three
+
+Fermat asked whether a small set of complementary-pencil incidences forces the rest. For this ternary fixture, the full row rank proves the exact opposite. Use the same unit pivots to keep a fixed pair of Schur-complement coordinates per noncore meeting. Their joint map has surjective differential and vanishes at a lift. Given any desired output in 3·Z₃²⁴⁰, the same successive correction argument reaches that output exactly, using the fixed residue chart. In particular set one entry for the omitted meeting to 3, and all other entries to zero. Every retained meeting still lifts exactly; the omitted one already fails modulo 9. Thus **all 120 noncore meetings are necessary** in an incidence sub-bank forcing every other one within the stated normalized chart. The core incidences are automatic from the exact pencil condition. This is a consequence of submersion, not a minimum over other residue cover pairs.
