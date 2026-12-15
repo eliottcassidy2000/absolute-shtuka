@@ -1,0 +1,9 @@
+# Exact joint rank/ramification budget for named Newton depths
+
+Combine [binary multiplicity naming](https://github.com/eliottcassidy2000/absolute-shtuka/blob/ad24ee15bf18afef76d72d8be1b3be53782cc154/notes/project04-named-newton-depths-binary-multiplicity-cost.md) and [ramified slope tags](https://github.com/eliottcassidy2000/math/blob/01275d77361033eed45c2ff137f6749809b09a05/research/ramanujan_project04_named_depths_ramified_slope_tags.md). For g named unramified rank-d factors, allow one tag w^t per factor with w^E=pi and 0<=t<E, and positive integer repetitions m of each tagged multiplication operator. Given just the resulting characteristic polynomial, the exact smallest combined rank that recovers all named valuations is d[(E-j)(2^h-1)+j(2^(h+1)-1)], where g=Eh+j and 0<=j<E.
+
+Slopes are E v+t, of multiplicity d m. Within one tag class, all subset sums of the copy counts must differ. If two collide, put scalar 1 on one subset and scalar pi on its complement in that class, and do the same with the other subset for the second input. Other factors stay unchanged. Even the whole characteristic polynomial agrees, while the named depths differ. Distinct subset sums suffice, since each slope multiplicity selects its subset; names absent from all finite slopes have infinite depth.
+
+A class of n factors therefore requires total repeat count at least 2^n-1 by counting the integer sums, and powers of two attain it. If class sizes differ by at least two, moving one factor from the larger to the smaller strictly improves this cost. Thus h or h+1 names per class give the optimum. E=1 gives the exponential replication budget and E>=g gives native rank.
+
+The factors must already be named when the tags are installed; this neither unscrambles a forgotten comparison nor proves a bound for more general preprocessing operators.
