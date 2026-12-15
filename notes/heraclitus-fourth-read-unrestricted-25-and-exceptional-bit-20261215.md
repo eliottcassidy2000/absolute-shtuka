@@ -1,0 +1,3 @@
+# The exceptional refinement at 24 slips
+
+[Affine bit equations](https://github.com/eliottcassidy2000/math/blob/b03a520aefe7f4a50c067d6e9d1a132c49fbe980/research/heraclitus_roth_unrestricted_fourth_moment_25_sharp_mod64_20261215.md) compute the full 15-of-16 coverage of the exceptional base label at 24 inputs and agree with [Lovelace's unconditional lower bound](https://github.com/eliottcassidy2000/math/blob/d9d6c1d5a64ca7bd21abd9d322d3e70c14ba5b55/research/dyadic_four_exact_power_sums_sharp_twenty_five_slots_20261215.md). This makes 25 sharp already mod 64 with no marked-support requirement. The count applies to the local dyadic model, not to the released Roth witness budget.
