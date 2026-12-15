@@ -1,0 +1,27 @@
+# One certificate, two cofactors: the exact overlap in the ABC terminal test
+
+## Source boundary
+
+The independent deobfuscation [at ff8c60f](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/tree/ff8c60f8ecdc617f21a4988338937c4d66c74d57) is a reading aid, not a new checked full build. Its [BinaryForms.lean](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/ff8c60f8ecdc617f21a4988338937c4d66c74d57/RationalAbc/Membership/BinaryForms.lean) maps to original [P.M42316.lean:99–142](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M42316.lean#L99-L142); I compared the two declarations. The earlier auxiliary frames are identity, swap, and a shear, not the involution used here. The [released-project interface](https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html#AbcInequalityRationalsProved) concerns the complete original project; the statements here extend just the terminal binary-form sector, not elimination, prime selection, or a general shtuka construction.
+
+In that sector set L=Y, M=X+Y. For a homogeneous h of degree δ, the proof needs two decompositions of F=(LM)^a, one modulo L^b and the other modulo M^b. Parameters are a=2κ+1, b=3κ+2, δ≤κ. The involution (X,Y)↦(−X,X+Y) swaps L,M and preserves F. The certificate h and F stay fixed for the finished statements; the quotient multiplying h is allowed to depend on the view.
+
+## Exact local criterion and sharp generic budget
+
+Assume b>a, since otherwise both local tests are trivial. Dehomogenize in coordinates (M,L) and put z=L/M. Write h(1,z)=z^k u(z), u(0)≠0. If k>a the L test is impossible. Otherwise the L test is precisely that the truncated series z^(a−k)/u(z) mod z^(b−k) has degree at most D=2a−δ (if D<0 the only allowed polynomial is zero). This follows by dividing by z^k and inverting u, then homogenizing the quotient and the remainder. The M test is exactly the reflected version.
+
+For every form of a fixed degree δ>0, the two tests are guaranteed if and only if δ≤a and δ+b≤2a+1, over infinite fields or characteristic p>b. Sufficiency follows immediately from the jet degree b−k−1≤D. If δ>a, use h=L^δ. Otherwise, if δ+b>2a+1 use h=M^(δ−1)(M+cL). With k=0 the coefficient of z^(b−1) in z^a/(1+cz) is (−c)^(b−1−a), nonzero for any c≠0, independently of field size. In fact the universal sharp statement holds over every field. The source bound δ+b≤2a is therefore one step inside the universal boundary at this isolated terminal step. This does not relax the full proof's other inequalities.
+
+## Precisely what fails to glue when one requires the same cofactor
+
+Let k_L and k_M be the multiplicities of L and M in h. If both local choices exist, their difference in homogeneous degree D is determined modulo (L^(b−k_L),M^(b−k_M)). Indeed all L-cofactors differ by a multiple of L^(b−k_L), and analogously on the other side. A common cofactor exists iff this difference class is zero. This is a transition mark between two views, not two new independent witnesses. In the coordinate pair L,M its degree-D basis consists of monomials L^i M^(D−i) with i<b−k_L and D−i<b−k_M. At the ABC parameters its dimension is 2κ+1+δ−k_L−k_M.
+
+There is a smaller exact test for this particular F: if one cofactor Q worked in both views, F−hQ would be divisible by L^b M^b, but its degree is 2a<2b, so it would be zero. Thus the same cofactor works exactly when h divides F. At the source parameter sizes, that says all prime factors of h are the two named linear directions. For example, h=X passes both local tests but cannot have a common cofactor. So the proof is already using a common *object*, not a common *coordinate witness*. In a marked metagraph, store h at both nodes and put the quotient difference class on the edge only if the task demands merging the witnesses.
+
+## Comparative control: exact Collatz maps at identical marks
+
+[Banthia's additive-routing source](https://github.com/anotb/collatz-density/blob/e2506e612ad0d5487cf78c55e98f13b6e1a47a91/additive-routing/collatz-routing.tex) explicitly distinguishes the inverse letter J_d(v)=(2^d v−1)/3 from statistics marked by total waiting time. For two Syracuse departures with halving word (d,e) the inverse as a function of odd target v is (2^(d+e)v−3−2^d)/9. Integrality of this expression certifies both inverse steps: modulo 3 its numerator forces 2^e v≡1, then the full modulus 9 certifies the second division. For positive sufficiently large v in that class both steps stay positive, with odd intermediates and exact declared halving counts.
+
+Take words (1,1+P) and (1+P,1) with P=2·3^s, s≥1. They have the same slope, halving count and allowed terminal residue modulo 9. Their returned odd values differ by 2(2^P−1)/9, of 3-adic valuation s−1, because v_3(4^(3^s)−1)=s+1. The swap can be invisible to any preassigned number of ternary output digits without being the same transport. At s=1, the common target 17 gives starts 483 and 469; both paths are explicit. This finite model does not challenge the density estimate (which uses phase to bound a marked statistic), nor prove Collatz descent. It separates “the same mark” from “the same lift” in a genuine transport, whereas the ABC terminal test has compatible use of one h without requiring the local cofactors to be identical.
+
+The companion replay compared the single-lane jet criterion to direct finite-field linear ranks in 11,016 instances, plus five dyadic packet valuations.
