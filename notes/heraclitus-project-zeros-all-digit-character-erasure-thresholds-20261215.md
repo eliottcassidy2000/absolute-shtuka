@@ -1,0 +1,3 @@
+# Project Zeros scalar character marks: all erasure digits
+
+[Main proof and replay](https://github.com/eliottcassidy2000/math/blob/b596b5e0feb25645503f370737a39faf31a136ab/research/heraclitus_scalar_character_erasure_every_prime_digit_rank_20261215.md). A variation divisible by p^a produces a leading word orthogonal to projective a-flats, not simply hyperplanes. At a<r, the exact minimum is 2 p^(r−1−a); for a=r one mark can change. Minimum support is the symmetric difference of adjacent flats and its incidence difference lifts over the integers on the same support. This distinguishes the scalar character lattice from a maximal Frobenius order and from the unpublished projective comparison.
