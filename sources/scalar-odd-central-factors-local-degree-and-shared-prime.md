@@ -1,0 +1,5 @@
+# Two different odd central-factor tests
+
+[Coprime central factor](https://github.com/eliottcassidy2000/math/blob/a2dd01a171919ddec90a01d4946b1749369557ce/research/scalar-metacyclic-odd-central-factor-local-degree-filter.md): for the prime-kernel inversion groups, compare the relative residue degree `ord_d(p)/gcd(ord_d(p),ord_(2^j)(p))`, not the degree of the central field in isolation. Different Schur blocks see different degrees over their marked pre-existing fields. The independent central scalar defect is carried at its own odd primes.
+
+[Central copy of the kernel prime](https://github.com/eliottcassidy2000/math/blob/055a4d80494bf42715f679a3e4bd0615f7ffa2bc/research/scalar-metacyclic-central-same-prime-defect.md): the new scalar defect is exactly (Z/p)^k by rational class weights, incoming depths, and the projection onto odd Sylow invariants. Nontrivial central characters split the quadratic algebras, so no new Schur bits are added. These finite scalar comparisons do not supply a projective or global height lift.
