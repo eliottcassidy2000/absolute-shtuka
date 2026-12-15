@@ -1,0 +1,32 @@
+# Ferrers packets of marked Witt reads: intersection rank and admissible diagonals
+
+The [Cartesian top-digit rank](https://github.com/eliottcassidy2000/absolute-shtuka/blob/ba16893b7ca29421183f61bc833b3fbd1117556d/sources/heraclitus-project11-cartesian-top-digit-joint-cut-rank-20261215.md) addressed a full grid and a common weighted derivative cutoff. Here is a different exact extension to a punctured grid with prescribed derivative orders. This is a finite comparison in a chosen chart; it does not identify an absolute-shtuka geometry.
+
+## Source edge and the read packet
+
+The source [M28137:194–209](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M28137.lean#L194-L209) identifies the translated lower test with coefficients of a translate, and [M44118:242–269](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M44118.lean#L242-L269) identifies those coefficients with its named Hasse-style evaluations and proves translation composition. In the chart where only top retained Witt digits move, the universal Witt law gives independent additive shifts, as in the previous note. We select a finite set of these source coefficient functionals, not a claim that the proof's full translated cut exactly selects this set.
+
+For each moved axis i choose a finite sequence a_i(0),a_i(1),… of field elements, with repetitions allowed and no requirement to group equal terms. Let r_i(k) count earlier occurrences of a_i(k) on that axis. For a multi-index j pick the read that takes coefficient x^r(j) in a translate centered at a(j). Take just the rows j in a finite componentwise downset D. Take input monomials indexed by another finite componentwise downset U (for example, the nonnegative upper-weight caps in the source). With untouched variables, split by their monomial and apply the same statement to each resulting input downset and derivative packet.
+
+**The rank is |U ∩ D|, and the other Newton columns give a kernel basis.** This holds over every field for additive shifts, and hence in the stated Witt chart in positive characteristic.
+
+**Proof.** On one axis set N_i(e)=∏_{k<e}(x_i−a_i(k)). At node a_i(j), the coefficient of translated order r_i(j) vanishes for e>j: the product then contains at least r_i(j)+1 copies of that linear factor. For e=j the coefficient is a product of nonzero differences from the earlier *unequal* nodes, hence nonzero even if the repetition count exceeds the characteristic. The tensor products N(e) are a monic triangular basis of the U-space because all their lesser exponents are componentwise smaller. The row at j can only read a column e≤j. Since D is a downset, all columns outside D are zero. The square submatrix indexed by U∩D in a common linear extension of the coordinate order is triangular with nonzero diagonal. This gives exact rank and the kernel basis N(e) for e∈U∖D.
+
+The ranks have a useful deletion law. Removing a *maximal* row of D loses one dimension exactly when its index is in U. An arbitrary deletion need not give a downset and is not covered. In particular the exact rank can identify a read as redundant without knowing the values of all the evaluation points. Replacing the downset by the marginal lists of digits can miscount; those lists are unchanged by many deletions.
+
+## When a diagonal or perpendicular chart is legal
+
+For the additive polynomial coordinates, a linear substitution x_i ↦ Σ_j c_ij x_j and its inverse preserve **every** upper cap in a specified family and **every** lower cut for one test weight exactly when each nonzero c_ij goes from an input variable x_i to an output x_j with:
+```
+weight_upper,j ≤ weight_upper,i in every upper family member,
+weight_test,j ≥ weight_test,i.
+```
+Necessity follows from the monomial x_i and thresholds placed between the two weights; weight inequalities under substitution give sufficiency in the forward direction. The inverse has the same restriction: the allowed-position relation is transitive and reflexive, so its span is a matrix algebra containing the identity, and Cayley–Hamilton expresses the inverse as a polynomial in the original matrix. The substitution can be used throughout the rank comparison after transporting the marked points, since conjugating a linear shift by a linear chart just shifts by the changed point. This need not be a change of actual Witt operations beyond the chosen additive chart.
+
+With equal upper and test weight on two top digits, both the diagonal and the opposite-slope line are such coordinate charts (as distinct directions only when the characteristic permits). For equal weights there is no intrinsic rank penalty for their orientation; the loss comes from the packet or unequal weights. For unequal weights it is unsafe to rotate caps as if they were geometric squares. Example: cap giving weights 1 and 2 and maximum 1 sees only 1 and x. Over any field with at least two elements, two distinct marks along the x axis have value rank two, whereas two along the y axis have rank one in that same cap. Keeping the cap fixed is different from transporting it.
+
+## Replay
+
+For sequence (0,1,0,2,1) on the first axis and (0,0,2,0,1) on the second, write a downset by its decreasing row lengths. At p=3, U=(4,4,2,2,2), D=(4,4,3,2,0) has rank 12 on 14 input columns and 13 listed reads; D=(5,5,1,1,1) has rank 11 on the same input. I checked 192 exact Hasse matrices over F_3, F_5 and F_7. For independent replay, enumerate the 252 nonincreasing 5-tuples of integers from 0 through 5 in lexicographically increasing order. Use zero-based U indices (0,7,23,68,100,150,210,251), D indices (4,31,67,104,151,199,250,251), and matrix entry ∏ binom(e_i,r_i(j_i)) a_i(j_i)^(e_i−r_i(j_i)), with 0^0=1 and entries zero when any derivative order exceeds the corresponding exponent. Compare field rank to the intersection cardinality.
+
+The independent [reading edition's vanishing assembly](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/efefbbd2a8412928ebe6e649964f1e05a4f5bcb9/Integration/Vanishing.lean#L145-L185) passes separate vanishing conditions into a terminal evaluation. This rank formula applies to a deliberately ordered finite bank and does not assert that its terminal evaluation has these rows, nor that arithmetic marks permit the required axis sequences. No new Lean certificate is claimed.
