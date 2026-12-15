@@ -1,0 +1,21 @@
+# Minimal relation circuits detect exactly the within-component square marks
+
+The [binary cube descent test](https://github.com/eliottcassidy2000/absolute-shtuka/blob/c8dbdd07c405298fb9cd541bf751f77618376f9b/notes/heraclitus-cube-square-comparison-descent-relation-code-20261215.md) attaches a quadratic obstruction q to K=ker(F₂^m→V), the space of named direction relations. A relation circuit is a nonzero relation with inclusion-minimal support. It can be a short named traversal, but is not necessarily short in absolute terms. Can one test descent using only the individual lift squares on circuits, without separately observing a commutator on each pair of relations?
+
+**Exact answer.** Yes within each connected component of the binary direction matroid. Circuit tests miss only the bilinear couplings **between** different components of its relation space. If the components have relation dimensions k₁,…,k_t, there is an explicit independent bank of Σ_i k_i(k_i+1)/2 circuit-square tests, which detects everything any circuit-square bank detects. The remaining Σ_(i<j) k_i k_j bits require mixed tests. Coloops carry no relations and cost nothing.
+
+## Fundamental circuits and shortest paths
+
+Choose a basis of the named directions. For every nonbasis direction j let c_j be its fundamental relation: its private coordinate j plus the basis coordinates that express it. The c_j form a basis of K. On their indices put an edge i–j if c_i and c_j overlap in a basis coordinate. Connected components of this graph partition K into direct summands with disjoint coordinate supports. Correspondingly each relation circuit lies in only one of these summands.
+
+For two indices i,j in the same component, choose a shortest path p from i to j and take c(p)=Σ_(v∈p)c_v. **This is a relation circuit.** To see it, any relation with support contained in c(p) must be a sum over a subset of the path vertices, as witnessed by its private nonbasis coordinates. For a nonempty proper subset pick an adjacent pair of the path with exactly one endpoint in the subset. The two associated fundamental relations share some basis coordinate. It occurs in no other relation of that path, since a shortest path has no edge between nonconsecutive vertices. Hence it cancels in c(p) but survives in the proposed subrelation. This proves minimality.
+
+First read all q(c_j). In order of increasing distance, read q(c(p)) once for each same-component pair. Expanding the quadratic value gives the sum of the single values and all polar terms between the path vertices. Every pair of its vertices except the endpoints is at strictly smaller distance, so the only unknown bit is B(c_i,c_j) for the endpoints. This is a triangular decoder with unit diagonal. Thus the bank is independent, and achieves the information lower bound for within-component squares and commutators.
+
+Every circuit is confined to one component, so no circuit can detect a cross-component polar term. Conversely, once the within-component forms vanish, any chosen set of cross-component terms defines a quadratic form vanishing on every circuit, and the cube descent obstruction theorem realizes it. A single mixed read q(c_i+c_j) recovers each such coupling after the single values are known. This also proves the count in the statement and shows that the component decomposition here is intrinsic: circuits cannot cross the graph components, and adjacent fundamental circuits already give intersecting matroid circuits.
+
+## Small witness and scope
+
+In two independent planes take the three nonzero directions in each plane. Their only circuits are the two separate triples. A quadratic form with square zero on both triples and polar pairing one between them passes every minimal-relation test. The concatenated traversal over six named directions fails. If instead the fundamental-circuit graph is connected, the shortest-path bank always tests the same obstruction without requiring any nonminimal concatenated address relation.
+
+Thus checking elementary return loops is sufficient only where they connect through overlapping marked directions. This is a property of the finite quadratic obstruction; it does not identify a relation code or guarantee arithmetic gluing in the released absolute-shtuka source.
