@@ -87,3 +87,7 @@ for(const [e,poly] of [[2,7],[3,11],[4,19],[5,37]]){
 }
 console.log({random,sharp});
 ```
+
+### Every decreasing-drop profile is realized
+
+Apart from nonnegativity, monotonicity, and zero by step e (there are at most e−1 strict drops), there is no further numerical restriction on the sequence of drops when the ambient slot budget is unrestricted. Given such a sequence, choose run lengths ℓ≤e−1 whose numbers at least j are the required d_j. This is the usual conjugate partition. For each run, use its own coordinate block of dimension e. A full-rank witness with an F_p-basis of L as its coefficient list has e independent consecutive Moore rows and Frobenius permutes them as an e-cycle. Take W to contain the span of a contiguous run of ℓ rows in that block. The jth intersection in the block has dimension max(0,ℓ−j+1): a coordinate survives exactly when its j consecutive cyclic positions all belong to that run. Sum the independent blocks and add any number of stable coordinate rows to realize the desired final dimension. Also, whenever a supplied bank from **a single** full-rank witness is a proper subset of its e cyclic coordinates, the same formula sums over the marked runs in that one mask. This gives an exact stopping rule there, not merely a worst-case dimension bound. It is a construction for possible row spaces and full-rank model masks, not a model of the released selection.
