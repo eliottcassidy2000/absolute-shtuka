@@ -1,0 +1,3 @@
+# Three paired shifts, optimal for this marked read
+
+[Proof and exact elimination](https://github.com/eliottcassidy2000/math/blob/46b1ba2e0efcedce5386a57049b37a02a5a54e1c/research/project11-691-three-shift-exact-marked-quadrature.md). With actual P,S marks but without lifted lower moments, the hidden log coefficient for the 691 banks is an exact functional of three centered corrected shifts s=222,291,326. Their square arguments are 223,379,553 and weights 449,66,177. The Hankel determinant 379 rules out two shifts; the rank-seven lift variation realizes the resulting ambiguity by actual integral lifts with equal P,S. This counts the modified paired reads, not the intact selector or methods with extra lower-moment information.
