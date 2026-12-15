@@ -1,0 +1,3 @@
+# Exact zero-price tie for a short first higher output
+
+At equality, paired donor remainders satisfy t^p P+Q=λf^k. The λ=0 system has no nonzero solution by a sparse Hasse determinant even at equality. Normalize λ=1 to find at most one admissible effective multiplier, in a single exponent residue class, via a quotient remainder test. This calculation is for primitive short bare-output multipliers at zero price. It neither localizes away the thickening nor proves a new terminal cap. [Proof and direct rank checks](https://github.com/eliottcassidy2000/math/blob/d52f2c88521a0f629659c093d92ad85b7527761c/research/heraclitus_roth_zero_price_tie_unique_named_multiplier_20261215.md).
