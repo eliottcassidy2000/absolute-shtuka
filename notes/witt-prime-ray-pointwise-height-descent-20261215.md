@@ -1,0 +1,3 @@
+# One pointwise height test per invisible ghost
+
+[Exact theorem and full obstruction quotient](https://github.com/eliottcassidy2000/math/blob/42e2e57734a24f1f255d94d7f67445c3c4733daa/research/witt_prime_ray_boundary_complete_integer_descent_20261215.md). Prime-ray cofinal observations leave independent integer tests at each invisible index; each test prescribes a residue at every prime. Separate bounds per index on finite lifts suffice, with no requirement to choose the same bounded lift for all indices at once. This does not identify the released source's carrier or supply a section estimate.
