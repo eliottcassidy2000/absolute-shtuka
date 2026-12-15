@@ -1,0 +1,54 @@
+# All optimal nested one-erasure banks on Littlewood’s fixed right rim
+
+[Lagrange proved nesting is possible on an independently labeled route](https://github.com/eliottcassidy2000/math/blob/c4e4ccb8f541ac135a6e301fbba91d69ca590f73/research/project11_ternary_nested_clean_erasure_error_banks_same_right_links.md). Here count all optimal nested erasure subbanks of [Littlewood’s different literal four-gadget 288-edge bank](https://github.com/eliottcassidy2000/math/blob/ec026bc4c8c50d683a0e8b1c03b01daaab26c995/research/project11-pencil-288-sums-exactly-27-right-shore-links.md), with all its 27 named right edges retained. There are **14 possible split sites and exactly 14·2³⁰ labeled 193-read subbanks**. In this bank, every retained right edge in every one-erasure subbank is a bridge. This last property is not universal: [Nemenyi’s independently constructed rim bank](https://github.com/eliottcassidy2000/absolute-shtuka/blob/446119edd5e7d473edf7cb3a07eb67dbf6fd8c29/notes/project11-ternary-pencil-exact-right-shore-link-budget.md) has a triangle attached to a long odd cycle instead.
+
+## Why the local test is complete
+
+For odd characteristic, a connected component of a sums-only graph has an injective observer exactly when it is nonbipartite (alternate signs along an edge in the kernel). After deleting any one read every component must be nonbipartite. Consequently each component before deletion has minimum degree at least two and at least two independent cycles: a unicyclic component loses its only cycle upon deleting an edge. With 192 vertices and 193 edges there can be only one component; it is cubic or subcubic, with two degree-three vertices and all others degree two. Suppressing its degree-two paths leaves either a theta or a barbell. In a theta, two of the three branch lengths have the same parity, so deleting an edge of the other branch leaves an even cycle and fails. A barbell works precisely when both end cycles are odd.
+
+Every internal connected component of a left gadget must contain a port, because there is no other route to a distinct block. Thus either no gadget separates its two ports or exactly one does: if two did, the retained right rim would break into at least two components. If one separates, both of its components must contain an odd cycle, since a finite tree would have a leaf other than the one possible port, or an isolated port with global degree one. This exhausts the two cycles; all other gadgets are port-to-port spanning paths.
+
+If no block separates, the unique port-to-port routes traversed by the rim form one of the barbell’s cycles, and there is exactly one internal gadget with an extra cycle. In that gadget the port route is disjoint from the internal odd cycle, attached to it by a bridge. Every other block supplies a spanning port path of odd length, because it has 6 or 8 vertices. The unmodified outer rim has even length 192, so the exceptional port route would have to have even length. The finite local enumeration below verifies zero such configurations for each of the four gadgets. Any allowed configuration in the split case automatically gives an odd barbell.
+
+| gadget | instances | spanning paths | two odd port components | attached odd cycle and even port path |
+|---|---:|---:|---:|---:|
+| 3 meetings, same | 3 | 2 | 1 | 0 |
+| 3 meetings, different | 9 | 2 | 0 | 0 |
+| 4 meetings, same | 4 | 4 | 0 | 0 |
+| 4 meetings, different | 11 | 2 | 1 | 0 |
+
+Replacing one of the 14 eligible two-path blocks by its unique split yields 2³⁰ choices elsewhere. For each such erasure bank *any* of its 166 left edges may be deleted to give a clean bank keeping the rim (not only an odd-cycle edge). This classifies nested pairs, not distinct clean banks without a prescribed parent. The result depends on the literal right links and local edge sets: it is neither a Witt incidence lift nor a general count across all optimal observers.
+
+```js
+const B=[[26,3,4,8],[10,19,7,20],[1,22,16],[6,7,26,1],[8,3,6,23],[8,21,10],[10,26,13,5],[23,6,1,18],[7,17,9,15],[13,16,8,20],[15,9,12],[19,24,23],[18,13,24,0],[12,5,22],[24,0,12],[4,18,17],[2,22,11,5],[13,4,17,21],[0,11,19],[2,14,18,16],[21,20,25],[15,9,12],[2,14,24,5],[25,17,6],[3,11,2,4],[3,14,22],[0,25,23,11]], cycle=[0,5,20,1,3,8,10,21,13,2,9,6,17,23,15,7,4,25,19,16,22,11,12,14,18,26,24], rim=[8,21,20,7,7,9,15,12,22,16,13,13,17,17,18,23,3,14,2,2,24,24,24,0,0,11,3];
+const boxes=[[6,1,"02 04 13 15 24 25 34 35"],[6,2,"02 04 13 14 15 25 34 35"],[8,1,"02 03 12 14 25 36 37 46 47 56 57"],[8,2,"02 03 12 14 16 35 37 46 47 56 57"]];
+function reach(es,s,n) {const adj=Array.from({length:n},()=>[]);for(const [a,b] of es){adj[a].push(b);adj[b].push(a);}
+ const d=Array(n).fill(-1);d[s]=0;const queue=[s];let odd=false;for(const v of queue)for(const w of adj[v]){
+  if(d[w]<0){d[w]=d[v]+1;queue.push(w);}else if((d[w]-d[v])%2===0)odd=true;
+ }return {queue,d,odd};}
+function count(n,p,word){
+ const edges=word.split(" ").map(w=>[+w[0],+w[1]]),out=[0,0,0];
+ for(let m=0;m<2**edges.length;m++){
+  const E=edges.filter((_,i)=>m>>i&1);
+  if(E.length<n-1||E.length>n)continue;
+  const degree=Array(n).fill(0);degree[0]++;degree[p]++;for(const [a,b] of E){degree[a]++;degree[b]++;}
+  if(degree.some(d=>d<2||d>3))continue;
+  const L=reach(E,0,n),R=reach(E,p,n);
+  if(E.length===n-1){if(L.queue.length===n)out[0]++;continue;}
+  if(L.queue.length<n){if(L.d[p]<0&&L.queue.length+R.queue.length===n&&L.odd&&R.odd)out[1]++;continue;}
+  const C=E.filter((_,i)=>reach(E.filter((_,j)=>i!==j),0,n).queue.length===n);
+  if(C.length%2===0)continue;const T=E.filter(e=>!C.includes(e)), r=reach(T,0,n);
+  if(r.d[p]<0||r.d[p]%2)continue;
+  const P=C.flat().some(v=>r.d[v]>=0&&r.d[v]+reach(T,p,n).d[v]===r.d[p]);
+  if(!P)out[2]++;
+ }return out;
+}
+const tally=boxes.map(args=>count(...args));
+if(JSON.stringify(tally)!=="[[2,1,0],[2,0,0],[4,0,0],[2,1,0]]")throw Error(tally);
+const types=cycle.map((v,i)=>(B[v].length-3)*2+ +(rim[i]!==rim[(i+26)%27]));
+const labels=cycle.filter((_,i)=>tally[types[i]][1]);
+const total=tally.map((_,t)=>types.filter(i=>i===t).length);
+const T=types.reduce((s,t)=>s*BigInt(tally[t][0]),1n);
+const erasure=types.reduce((s,t)=>s+T/BigInt(tally[t][0])*BigInt(tally[t][1]),0n);
+if(total.join()!=="3,9,4,11"||erasure!==15032385536n||labels.length!==14)throw Error("count");
+```
