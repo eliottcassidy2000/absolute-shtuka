@@ -1,0 +1,3 @@
+# Clean integral return buckets and sharp cancellation
+
+[Proof and original source-height comparison](https://github.com/eliottcassidy2000/math/blob/3a3cc99cb21cda1ca9fba4235f4799a1328d485e/research/mc3_clean_anchor_buckets_exact_cancellation_budget_20261215.md). In the signed MC3 completion, the exact projected kernel on clean buckets is P times the row kernel, and the hidden first-ghost examples attain the fixed-point budget p(P−1)/2. This is an attainable benchmark, not a powered-head coefficient bound.
