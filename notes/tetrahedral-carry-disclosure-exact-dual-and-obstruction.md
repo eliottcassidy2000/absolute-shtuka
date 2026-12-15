@@ -32,7 +32,9 @@ The deterministic optimum remains the earlier exact certificate 4−log₂(2²·
 
 At equality every positive-weight template is tight. The total weight of center-containing cells is 1, but the three distinct spokes require total weight 3. Thus **each** used center cell has all three spokes: the center triangles cannot participate. These full-spoke cells carry exactly 3 of the total 6 peripheral vertex occurrences. The only remaining nonempty tight type is a peripheral edge, which uses two peripheral occurrences. Its total weight is therefore 3/2. This is the obstruction: the residual triangle shares the same three vertex capacities, and separating those incidences cannot make an integer tight cover.
 
-The remaining total weights are forced too. The peripheral-edge budget is 3, so the two full-spoke types have total weights 1/2 and 1/2. Empty-only weight is then 1/2 from the total number of empty masks. This classification constrains the total weights by type, not the exact choice of each labeled cell. The fractional optimum does not have to produce a deterministic partition or survive arbitrary tail shrink.
+The remaining total weights are forced too. The peripheral-edge budget is 3, so the two full-spoke types have total weights 1/2 and 1/2. Empty-only weight is then 1/2 from the total number of empty masks. This classification constrains the total weights by type, not the exact choice of each labeled cell.
+
+**Exact multiplicity test.** Replace every raw address by m indistinguishable-in-flags but distinctly named copies. The same dual and fractional cover scale by m. An integral optimum attains the randomized bound iff m is even: if m is odd the peripheral edge weight 3m/2 is still fractional, whereas for even m all six coefficients m/2 give an integer realization. Adding extra neutral addresses alone does not cure the original gap: the zero-price blank cell absorbs them and the peripheral equality constraints are unchanged. The fractional optimum does not have to produce a deterministic partition or survive arbitrary tail shrink.
 
 ## What transfers, and what does not
 
