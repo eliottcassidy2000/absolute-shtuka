@@ -1,0 +1,24 @@
+# Quaternionic tournament charts can cover directions they cannot glue
+
+Consider binary address translations V=F₂^d and real signed permutation lifts U_i(g) in chart i, where the signed maps preserve the chart orientation and compose up to a global sign. The square mark q_i(g) is defined by U_i(g)^2=(-1)^q_i(g). As in the [coherent-chart construction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/82d72437eaad67e37e54053b954cfeb587f7c241/notes/coherent-cube-translations-force-quaternionic-tournament-charts.md), q_i is quadratic and only q_i(h)=1 directions can be measured.
+
+A direction agrees if the two charts give the same oriented comparison at **every** pair {x,x+h}, with the same address labels. Charts may choose orientation seeds and signed lifts but must have the specified square marks. For a set H of directions positive in both charts, simultaneous agreement is possible **iff q₁ and q₂ agree on span(H)**. Thus the set of positive directions and the square mark on their span are different data.
+
+## Proof
+
+On the Cayley graph using directions H, agreeing orientations mean the two lifts of any g act as symmetries of one and the same signed adjacency. Their ratio is diagonal (they give the same translation permutation). A diagonal sign preserving nonzero comparisons has equal signs at the endpoints of every measured edge, hence is constant on each coset of W=span(H). For g in W, it has the same value at x and x+g. The product of the two ratio signs gives the ratio of lift squares, so the squares coincide on W. This necessity also survives arbitrary vertex switches in the two charts before comparing them, since switches conjugate the lifts.
+
+Conversely choose a basis starting with W. Put Q=q₁+q₂, assumed zero on W. There is a bilinear b with diagonal Q and b(x,w)=0 for all w in W: assign every cross term to a matrix entry whose right argument lies outside W, and likewise for every nonzero square term. Choose b₁ with diagonal q₁ and take b₂=b₁+b. The lift U_i(g)e_x=(-1)^b_i(g,x)e_(x+g) has the required projective law and square mark. For direction h positive in chart i, seed its comparison at (0,h) and translate, giving at (x,x+h) the seed times (-1)^b_i(x,h). It is antisymmetric because b_i(h,h)=1. On H both b_i(x,h) are identical, so the same seeds give agreement. The other directions can keep their own independent seeds.
+
+## Sharp price for two different largest-support charts
+
+A largest-support chart is an anisotropic binary quadratic plane pulled back along a surjection, so q_i is the indicator that its pair of linear coordinates is not (0,0). Let L_i⊂V* be the two-dimensional plane of coordinate forms. Equal L_i imply equal square marks. For different planes, pass to the quotient dual to L₁+L₂. The common kernel lies in the radical of each q_i. Both the number of overlapping directions and the optimum number of agreeing directions are multiplied by its size, since subspaces on the quotient can lift to full inverse images and projection of any eligible W remains eligible.
+
+- **Independent planes.** The quotient is F₂²⊕F₂². Both coordinates must be nonzero for overlap, giving nine directions. The difference q₁+q₂ has a nondegenerate polar form; a subspace on which it vanishes is totally isotropic, of dimension at most two. The diagonal plane attains three simultaneous agreements. Exactly **one third** of the overlapping directions can agree.
+- **Planes sharing one form.** Choose coordinates (a,b,c) with the two reads (a,b),(a,c). Five directions overlap: four with a=1 and one with a=0,b=c=1. The difference is (1+a)(b+c), not identically zero, so an eligible subspace has dimension at most two. The plane b=c attains three agreements. Exactly **three fifths** of the overlapping directions can agree.
+
+These are fractions of full translated directions, not an upper bound on individual coincident edges. As a finite replay, enumerating all subspaces of the two quotient spaces (16 and 67 respectively in dimensions three and four) gives maximal agreeing-direction count three in both cases.
+
+## Source boundary
+
+The [Chowla cube source](https://github.com/Vlado-V/ordinary-chowla/blob/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/Reverse/Gowers.lean) uses marked products over arithmetic cube addresses. A scalar cube product need not expose the pair comparisons from which a tournament representation is assembled. This theorem says that even if a collection of tournament charts covers every direction of an auxiliary binary address cube, maximal charts with different quadratic marks cannot generally be identified on their shared comparison edges by a vertex switch. Chart provenance or a weaker comparison must be retained before using that cover as a single tensor symmetry. It asserts neither arithmetic cancellation nor a resolved seam in the released absolute-shtuka construction.
