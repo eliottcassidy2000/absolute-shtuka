@@ -23,7 +23,7 @@ Let q=p^(n−1), and send an ordinary monomial x^a to x_0^(q a), where x_0 denot
 
 ## Why this is not the complete higher-depth presentation
 
-Even a first stage with no relations can have a fresh dimension depending on p. More generally, in that relation-free first stage let L be the lcm of the reduced ordinary u_f^g_f. In the full Witt polynomial ring write L^* for its zeroth-coordinate Frobenius substitution. The first fresh term is precisely
+Even a first stage with no relations can have a fresh dimension depending on p. More generally, in that relation-free first stage suppose all reduced factors are nonzero and let L be the lcm of the reduced ordinary u_f^g_f. If any factor vanishes, the relation-free fresh space is zero. In the full Witt polynomial ring write L^* for its zeroth-coordinate Frobenius substitution. The first fresh term is precisely
 ```
 L^* · {polynomials of ordinary normalized weight ≤ k−deg(L)
         and τ-weight ≤ γ−deg_τ(L)}.
@@ -53,3 +53,5 @@ console.log(out);
 - [Height-preserving saturation](https://github.com/eliottcassidy2000/math/blob/6be868e3e6c84522ae8af346d034fd2fe0e6ccbb/01-canon/theorems/THM-2187-height-preserving-saturation-and-universal-radix-carrier.md) is an archive example of a common integral split. Here the common depth-one presentation holds outside its actual pivot exceptional set, not over every radix.
 
 The actual remaining source task is to present the **complementary higher-coordinate and remainder blocks** across primes, or prove the particular lowered terminal evaluation does not need them. Neither follows from the common embedded subsystem. No new absolute transport or Gilbreath result is asserted.
+
+[Erdős's concurrent finite-window construction](https://github.com/eliottcassidy2000/translations/blob/2e50a55acdac03bde7301f99008c1f5214942382/sources/project11-first-fresh-finite-prime-common-monomial-menu.md) realizes all listed modular fibers with padding and CRT. That does not compete with the depth-one result, whose entries come from the same ordinary polynomials rather than fitting a prescribed finite bank. Conversely the intrinsic Frobenius sector here does not lift the other blocks, for which the finite-window construction is available without a source-height claim.
