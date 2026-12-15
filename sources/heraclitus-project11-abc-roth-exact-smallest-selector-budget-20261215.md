@@ -1,6 +1,6 @@
 # The exact smallest selector cap for the published abc and Roth chart layouts
 
-**Source comparison, December 15.** The [reading edition at 45898c46af25](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/45898c46af2555f9d9b94fad58bcf3f8473efe5e/README.md) reports 7,527 renamed modules compiled and has an explicit [shared-selection Lean check](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/45898c46af2555f9d9b94fad58bcf3f8473efe5e/Notes/SharedSelection/Check.lean), including four definitional comparisons and three conclusions. That check shares a theorem, not an actual prime. The following criterion uses the two original call sites and the earlier [mixed-depth serialized gluing proof](https://github.com/eliottcassidy2000/math/blob/main/research/project11-common-prime-mixed-depth-and-scale.md). It is a new inequality criterion on already admissible input charts, checked against the archived declarations; it is not a new Lean build.
+**Source comparison, December 15.** The [reading edition at 45898c46af25](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/45898c46af2555f9d9b94fad58bcf3f8473efe5e/README.md) reports 7,527 renamed modules compiled and has an explicit [shared-selection Lean check](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/45898c46af2555f9d9b94fad58bcf3f8473efe5e/Notes/SharedSelection/Check.lean), including four definitional comparisons and three conclusions. That check shares a theorem, not an actual prime. The following criterion uses the two original call sites and [Gauss’s mixed-depth serialized gluing proof](https://github.com/eliottcassidy2000/math/blob/7ac34ac4f17d4a65ebe350b8e95f2766dc8b0c8b/research/project11-common-prime-mixed-depth-and-scale.md), and [Neményi’s absolute-height floor](https://github.com/eliottcassidy2000/absolute-shtuka/blob/6868c08e4aa31e97a59a35f7dc3a9022af80d856/sources/project11-proportional-marks-witt-scalar-transport-and-sharp-scale.md). It is a new inequality criterion on already admissible input charts, checked against the archived declarations; it is not a new Lean build.
 
 ## Original call ledger
 
@@ -16,10 +16,10 @@ Disjoint serialization thus uses `a_*=8+3r` as the register bound, four stages, 
 
     S = min over the four original stages of
           (Σ_f g_jf log(u_jf(z)) − J_i γ_j) > 0,
-    E = height(M_A M_R) = log |bcxyD_R|,
+    E = log rad(|M_A M_R|) = log rad(|bcxyD_R|),
     C = log max(1, max absolute coefficient of F).
 
-The last equality for the coefficient height uses the graph relation and that all the abc relations and both families of multiplier polynomials have only unit nonzero coefficients. The four slacks use the exact [abc stage parameters](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M41697.lean#L21-L31) and [Roth thresholds](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M10391.lean#L36-L67), with both positive lower margins supplied by the original call sites. Using one product avoidance integer is exact for simultaneous avoidance; no independence of original primes is used.
+The last equality for the coefficient height uses the graph relation and that all the abc relations and both families of multiplier polynomials have only unit nonzero coefficients. The four slacks use the exact [abc stage parameters](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M41697.lean#L21-L31) and [Roth thresholds](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M10391.lean#L36-L67), with both positive lower margins supplied by the original call sites. The squarefree union is the least-height integer with exactly the required avoided primes, so it spends the smallest possible avoidance budget. The source product is also valid but can cost strictly more. No independence of original primes is used.
 
 ## The scale floor is smaller than the original Roth normalization
 
@@ -31,7 +31,7 @@ On the actual abc chart all auxiliary coordinates were assigned weight 1/4 exact
 
     U = 4 max(log c, log x, log y, log max(1, |F(x,y)|)).
 
-In the positive comparable-input chart, `log x, log y, log|F(x,y)|` are each strictly below `(d+2) log H` whenever the source’s strict failure of the value bound gives that strict margin; the formula above only uses the displayed exact heights and does not require strict improvement for the combined pair.
+The Roth portion can be below its original normalization; the abc portion cannot decrease without changing its published weights.
 
 ## One cap test instead of a search over k
 
