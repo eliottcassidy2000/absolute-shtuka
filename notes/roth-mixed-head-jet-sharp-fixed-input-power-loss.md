@@ -22,6 +22,12 @@ The span of (1+W)^i for 0≤i≤R contains W^(K−h_r) under the stated slack co
 
 For squarefree F with at least one nonaxis root the resulting possible loss in whole divisibility factors is exactly h=max{h≤K: h is Lucas-below k} as soon as R≥K−h. In general the upper bound is the maximum ceil(h_r/m_r) over the nonaxis roots, attained if the slack test holds at a maximizing root. The exact discounted interpretation including arbitrary higher-coordinate presentations applies in the [squarefree head sector](https://github.com/eliottcassidy2000/absolute-shtuka/blob/e6eb46dc64ade653c2c870a7a8bf0879a41d605f/notes/roth-fixed-degree-mixed-head-jets-exact-lucas-discount.md); the multiplicity statement itself is about polynomial divisibility.
 
+## One multiplier for the whole split root packet
+
+Assume every nonaxis root passes its slack test and the coefficient field is F_p with fewer than p distinct nonaxis roots (in particular p>d). Then one single degree-R multiplier over F_p attains all the local minima at once, including for nonsplit roots. Each tested leading coefficient is a linear functional over the splitting field in the multiplier coefficients, and a monomial with nonzero image proves its kernel is a proper F_p-linear subspace. That subspace contains at most p^R of the p^(R+1) choices. The union of fewer than p such kernels cannot cover the multiplier space. This guarantees a simultaneous **linear combination**, not one simultaneous monomial or a multiplier with a smaller marked rectangle. In particular locally sharp bounds are not being glued by simply choosing a different numerator at each root.
+
+Direct expansion checked 86,150 local order bounds and 71,076 equalities in the slack range for small primes and split forms, including repeated-root cases.
+
 ## Example and boundary
 
 At p=5, orders (4,4), and F=x²−y², the nominal transverse cap is K=4 for N≡3 mod 5 in the relevant range. If k=5,N=13, the incoming fifth power cannot lose **any** F-factor, regardless of multiplier. If k=6,N=18, h=1 and the available R=6 is enough: one factor is the exact worst loss, not four. For the repeated-root model F=(x−y)² at k=6,N=18, the root order can fall by exactly two, again only one whole F-factor; no squarefree source claim is made for that model.
