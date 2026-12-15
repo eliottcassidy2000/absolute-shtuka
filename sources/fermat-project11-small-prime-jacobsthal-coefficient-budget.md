@@ -14,6 +14,8 @@ Indeed 2R+1≥J(N) guarantees a survivor for every shift. If 2R+1<J(N), use a tr
 
 With all p>b, a b+1 term interval loses at most one integer per prime; J(N)≤b+1 and this recovers the centered radius ceil(b/2). With small primes the effect is not uniform: J(105)=5 and J(70)=6, whereas J(210)=10. For the four primes 2,3,5,7, the centered interval [−4,4] can be completely blocked: shift it by 6 to [2,10]. The exact worst-case radius for that group is 5. These small values are checked by a complete residue-period scan.
 
+For a mixed group one can avoid scanning the whole period. Split N=P Q with Q a product of b large primes. If every q|Q is at least L=(b+1)J(P), then J(N)≤L: divide any length-L interval into b+1 disjoint blocks of length J(P), obtaining b+1 survivors of the small core; each large prime can remove at most one from the whole interval. More generally for any chosen L the same counting argument proves survival when floor(L/J(P))>Σ_(q|Q) ceil(L/q). This gives a simple certified upper bound on the exact radius, not a replacement for the exact worst-case value.
+
 ## Exact robust-radius peeling
 
 Give each direction j an allowed radius R_j. Make the hypergraph whose edges are watched primes and whose support lists every direction with nonzero read for that prime. In the current graph let N_j be the product of primes on the edges incident to j. Reverse-peel any nonisolated direction with
