@@ -25,3 +25,17 @@ The displayed orders are exact because expanding the parity factors produces res
 ## A neighboring finite comparison
 
 The [partial-calibration chart](https://github.com/eliottcassidy2000/math/blob/dbcd71700c61bfe470efc2c125692342e7697a50/research/project11-partial-calibration-mixed-checksum-exact-one-lie-gap.md) distinguishes a permanently common read from a direction one must keep through a joint comparison. The analogue here is a permanent powered orbit versus a switching orbit. In the order-six example B is permanent. Order eight is the first at which each phase needs a private nontrivial orbit. This is a structural comparison, not an identification of the measurement menus with the recurrence source. It settles a sharp field-selection threshold, not the Skolem zero bound, a Lean rebuild, or global descent.
+
+## Three pairwise incomparable class fields first occur at order twelve
+
+For any collection of phases with pairwise incomparable fields, the corresponding sets of **switching nonrational powered Galois orbits** are an antichain. Indeed discard the nonrational orbits common to all these phases and every rational orbit; containment among the remaining sets would still imply containment of their generated fields. With only two switching nonrational orbits, at most two pairwise incomparable sets exist. Three fields thus require at least three switching nonrational orbits, each costing four original roots. More generally k pairwise incomparable phase fields force at least four times the least t with binomial(t,floor(t/2))≥k, by the Boolean antichain bound. Only the k=2,3 instances are claimed sharp here.
+
+For equality at three, let z be a primitive cube root of unity and take three independent squareclasses d=2,3,5. For these d in order, assign r_d=0,1,2. Put
+```
+T_d(n) = (10+√d)^n + (10−√d)^n,
+J_r(n) = (z^(n−r) − z^(−(n−r))) / (z−z^(−1)),
+u_n = Σ_d J_(r_d)(n) T_d(n).
+```
+The periodic factor J_r is integer-valued (0 at r, +1 at r+1, −1 at r+2 modulo three). Thus u_n is an integer recurrence. Its twelve distinct original bases are (10±√d)z and (10±√d)z^(−1), each with a nonzero coefficient. Distinct positive moduli exclude cross-pair torsion ratios; L=3 suffices for grouping. No positive power of 10+√d loses its quadratic field, since its two positive conjugates have unequal magnitudes.
+
+On a phase r exactly the d with r_d=r disappears and both other trace pairs survive. The active field is therefore one of Q(√2,√3), Q(√2,√5), Q(√3,√5). They are distinct biquadratic fields (the underlying quadratic squareclasses are independent), hence pairwise incomparable. The lower bound twelve is attained. This mechanism is different from simply repeating a known comparison: each phase really removes one original powered orbit and leaves both others.
