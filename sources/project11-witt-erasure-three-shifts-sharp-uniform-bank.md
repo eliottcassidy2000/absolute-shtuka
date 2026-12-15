@@ -25,3 +25,20 @@ In F_p^5, impose the affine sum equation. Its direction has dimension four and t
 ## Preserve the original premises
 
 Lift w_i to their positive representatives and t to its least nonnegative representative. On each Boolean face take X_i=L+b_i with L a large positive multiple of p³. Define the integer point Z=p(t+Σw_i X_i) and use the same polynomial relation, with the supplied constant pt. Set k=p−1, the sole factor to u=Z with exponent k, all weights to 1/4, and the first fresh upper threshold to 1/4. With the same height choice J=4 log(max Z) as the unweighted construction, all fixed coefficient costs, including pt and pw_i, eventually fit any specified Q. The normalized factor-value height tends uniformly over the finitely many faces to k/4 after multiplying by its exponent, more than 1/4+1/k. The relation generator fits the cuts by affine-linear Witt weights; the factor and every relation generator evaluate to zero at the intact marked point modulo p. Keeping L divisible by p³ leaves f(t+Σw_i b_i) unchanged. This is a fully source-admissible family of modified observation tests, not permission to change the actual source evaluation or use the shifts on an already-fixed input without changing its relation.
+
+
+## Below maximal arity: reflection saves a query
+
+[Ramanujan independently obtained the sharp three-shift bank](https://github.com/eliottcassidy2000/abstract-structures/blob/5aa4d889666a039e2c1feed3214b27953e525c6a/translations/absolute-shtuka/witt-erasure-three-shifts.md) and the arithmetic-progression test one arity down. There is a uniform reason for that progression, applying to all remaining arities.
+
+Let q be the number of input labels, with 2≤q≤p−2, and put d=p−q. Modulo p the q-way erased coefficient is
+```
+P · [z^d] exp((t+S/2)z) · product_i (sinh(w_i z/2)/(w_i z/2)).
+```
+This follows by splitting each e^(w_i z)−1 as w_i z · exp(w_i z/2) times its even hyperbolic-sine quotient in the earlier generating expression. The coefficients through degree d use only factorials up to d+1<p, so this identity makes sense over F_p. The degree is exactly d because the leading coefficient is P/d!. Since the product after the exponential is even, the polynomial in t+S/2 has parity d. A bank of **d distinct shifts not invariant under any point reflection in F_p** therefore detects this q-way interaction for *all* unit labelings: if all d were roots they would be the full root set, which necessarily is invariant under t→−S−t. For odd d the fixed center is itself a root. This does not assert an optimal bank at every q.
+
+For q=p−4 and p≥11, the bank {0,1,2,4} is a concrete four-shift guarantee, one less than the degree bound alone. Its six pair sums cannot be partitioned into two disjoint equal-sum pairs at these primes, which rules out central reflection of the four sites. In centered coordinate u=t+S/2, the actual polynomial in this case is
+```
+P · [ u^4/24 + Q₂ u²/48 + (5 Q₂²−2 Σ_i w_i^4)/5760 ].
+```
+The same large-integer offset and valence-one factor construction meets all source premises for this lower arity too, keeping the intact scalar zero. The reflection criterion concerns a set of tested shifts of the modified scalar, not a license to change a fixed source equalizer.
