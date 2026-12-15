@@ -1,0 +1,30 @@
+# Exact supercritical multiplier constant on every finite prime bank
+
+Extend [Riemann's two-place coefficient](https://github.com/eliottcassidy2000/math/blob/e95582e390266bc3226e18f7edf0ce5e16918e00/research/joint-haar-multiplier-moment-transition-20261215.md#exact-supercritical-constant-at-two-places) to any fixed number of places at least two. The constant factors into a **central slice volume** and a **line series depending on the old jet**. The marked law differs both from [weight by M](https://github.com/eliottcassidy2000/absolute-shtuka/blob/48020cd96f461add7d829b563cecb75e4bbbc8d6/research/joint-haar-multiplier-size-biased-envelope.md), which fills a half-box, and from large-threshold conditioning at mesoscopic depths.
+
+Take independent Haar slopes at a finite rational prime set S (|S|≥2), possibly conditioned on one fixed jet of joint index D_0. All t_p tend to infinity, in arbitrary relative rates. Put A_p=t_p log p, L=ΣA_p=log D, and choose i with A_i maximum. Fix 0<ε<1, so a joint vector of length at most ε√D has a unique primitive line w up to sign, by the determinant inequality. Let d_p be the deficits, M=∏p^d_p the least allowed multiplier on that line, and short the event M||w||≤ε√D. Let W_0 be all primitive unoriented integer lines having denominator prime to every p in S and satisfying the old jet. For q>1 put
+`V_i(A) = vol {u∈[0,1]^(S\{i}) : |Σ_(p≠i) A_p(u_p−1/2)| ≤ A_i/2}.`
+Then, uniformly along every sequence with min_p t_p→∞,
+```
+E[M^q | short, old jet]  ~
+ [π ε^(q−1) D_0 ∏(1−1/p) / (3(q+1))]
+ × [V_i(A) ∏t_p / A_i] × D^((q−1)/2)
+ × Σ_(w∈W_0) ||w||^(−q−1).
+```
+The expression V_i(A)/A_i is the density at L/2 of the sum of independent uniforms on [0,A_p]; it therefore does not depend on how a tie for i is broken. It is 1/A_i if the largest weighted depth is at least the sum of the others. Three equal log-depths give V_i=3/4, so freezing a pivot without charging its feasible slice overcounts the constant. At two places V_i is always 1, giving exactly the earlier coefficient.
+
+## Why one irrational step suffices in any dimension
+
+For a fixed w∈W_0 let h=L/2+log(ε/||w||), a=q+1. Except for endpoint rows in the deficit box, the probability of exact d on this line, conditional on the old jet, is D_0 ∏(1−1/p) exp(Σd_p log p)/D. Thus the needed exponential sum is over Σd_p log p≤h. Freeze every coordinate except i and write B=Σ_(p≠i)d_p log p. Where the threshold h−B is well inside [0,A_i], summing the i-coordinate yields, after division by exp(ah), the one-period function
+`G((h−B)/log i)= exp(−a log(i)·frac((h−B)/log i))/(1−i^(−a))`
+up to an exponentially small error in the distance to the lower face. It averages to 1/(a log i).
+
+For any fixed j≠i, and with all other frozen coordinates fixed, feasibility of the threshold is an interval of d_j's. Along that interval the phase advances by the irrational step log j/log i. Uniform equidistribution over interval lengths, starts and initial phase gives discrepancy o(t_j) for the bounded one-jump function G, uniformly over intervals of length ≤t_j. This follows from bounded partial exponential sums for each fixed nonzero Fourier mode, using trigonometric upper/lower envelopes; very short intervals contribute at most their length. Sum over the other frozen coordinates. Counts of feasible frozen coordinates are (V_i(A)+o(1))∏_(p≠i)t_p: normalized slab boundaries can be bounded by slicing at the largest nonpivot A_p, which tends to infinity and also absorbs the O_w(1) shift of h. A fixed-width neighborhood of either threshold face costs o(∏_(p≠i)t_p). Frozen coordinates above the upper i threshold leave an additional geometric decay beyond that face, and those below the lower threshold contribute zero. The slice volume is bounded below in terms of |S| by taking every frozen coordinate close enough to 1/2. The resulting relative asymptotic for the sum is exp(ah) V_i(A)∏t_p/(a A_i).
+
+Endpoint rows of the original deficit box can be discarded in this asymptotic: a fixed terminal or initial coordinate leaves a critically-sized slab count smaller by O(1/min t_p), using the largest remaining pivot if the deleted coordinate was i. This also discards nonunit-denominator lines, which force terminal deficits. To pass from finitely many selected lines to all lines: a line of length>R forces log M≤L/2+log ε−log R. The all-assignment bound P(short,d | old jet)≪1/M and the O_S(∏t_p/max t_p) capacity of a bounded-width slab give a contribution normalized by the claimed moment scale of O(R^(1−q)). This tends to zero uniformly, and the line series converges for q+1>2. Finally divide by P(short | old jet)→3ε²/π to obtain the formula.
+
+## What a supercritical draw remembers
+
+Bias by M^q on short draws. Along any subsequence with A/L→α and a fixed maximizing index i, the normalized deficit vector lies asymptotically on Σα_p u_p=1/2. Its projection to coordinates p≠i is uniform on the slice region in the definition of V_i with A replaced by α. The line w is asymptotically independent of that vector, with probabilities proportional to ||w||^(−q−1) on W_0. The normalized radius ρ=M||w||/(ε√D) is independently distributed with CDF u^(q+1) on [0,1]. To prove the joint statements, insert a continuous slice test (first approximate it by rectangular steps), restrict to any finite line set, and replace ε by uε in the **unnormalized** moment for the radius test. Centering at h shifts the normalized slice by o(1) and multiplies the unnormalized moment by u^(q+1); bounded-line tail control is uniform. This keeps old-jet line memory even though the slice and radius distributions forget it. It is a Haar theorem, not a prediction for the actual S-unit tuple.
+
+**Finite calibration of the slice calculation only.** Direct geometric summation over the pivot gave exact-sum to slice-prediction ratios about 1.018, 1.033, 1.065 for depths (231,146,100), (40,250,162) at 2,3,5 with a=2.5 and (150,65,55,39) at 2,3,5,7 with a=3. The predicted volume was estimated by the corresponding projected grid fraction, so these are finite sanity checks, not error bounds.
