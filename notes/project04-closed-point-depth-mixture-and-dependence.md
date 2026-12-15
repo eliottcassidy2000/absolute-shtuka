@@ -1,0 +1,11 @@
+# The closed-point depth law has a single shared geometric digit count
+
+For the unramified degree-<r polynomial evaluation register, [Euler's joint floor law](https://github.com/eliottcassidy2000/math/blob/4b3e4f13f07b022ada2ce50a4ce5ae5b64bca88e/research/project04-closed-point-depth-joint-enumerator.md) admits a direct generative factorization. Work with Haar-distributed integral coefficients; clipping outputs gives every finite precision. Distinct closed points have degrees d_i and evaluations have depths V_i.
+
+Let K be the minimum coefficient depth. It has tail q^(-r k) and is independent of the primitive polynomial residue U after dividing by pi^K, which is uniform among nonzero polynomials of degree <r. Let S(U) be the set of point polynomials dividing U. The total degree of S(U) is <r. Conditional on U, every depth outside S is K. The depths within S are K+1+G_i, where the G_i are independent with tail q^(-d_i t) and independent of K. Indeed remaining coefficient digits are Haar; evaluation at points of S is surjective by monic CRT, so any affine shift from lifting U leaves the remaining normalized values independent uniform. Thus an arbitrarily coupled many-factor depth vector can be sampled by one shared offset, a finite residue pattern, and independent tails. If desired, the probability for exactly S is obtained by inclusion–exclusion from P(T subset S(U))=(q^(r-min(r,sum_(i in T) d_i))-1)/(q^r-1).
+
+For i≠j put u=q^(-min(r,d_i)), v=q^(-min(r,d_j)), w=q^(-min(r,d_i+d_j)). The joint moment sums evaluate to
+```
+Cov(V_i,V_j) = (w-u v)/((1-w)(1-u)(1-v)).
+```
+Indeed at positive floors h,k, the probability is w^min(h,k)u^max(h-k,0)v^max(k-h,0), by the joint floor law. Split the sum into the diagonal and the two open triangles. More generally a subset is jointly independent iff its total degree is <=r: sufficiency by CRT, necessity by the common first-digit constraint. In particular at r=2 three distinct linear points are pairwise independent at *all* depths, yet all three vanish modulo pi with probability q^(-2), not q^(-3). This is a concrete comparison warning against multiplying pairwise bounds into an arithmetic section estimate. No independence or depth model for actual prime gaps is inferred.
