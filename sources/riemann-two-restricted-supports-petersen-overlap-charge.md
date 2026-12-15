@@ -1,0 +1,17 @@
+# Two named restricted comparison supports: the exact overlap charge
+
+This is a finite diagnostic for the marked-clock reconstruction. The pinned [Lean caller](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-13/src/P/M57077.lean#L16-L23) combines named row lemmas. It does not supply the allowed-pair graph below or assert that arbitrary local charts commute. Here is a sharp obstruction once such a graph has actually been identified.
+
+Let G be a finite connected allowed-pair graph. Suppose two marked supports A,B have nonempty intersection I and both induced allowed graphs G[A],G[B] are connected. Require an edge bank connecting every vertex of G and connecting each support without leaving it. Let c be the number of connected components of **G[I]**. Then the smallest bank has
+```
+|V(G)|−1 + (c−1)
+```
+edges. If one of the support graphs is disconnected the requirement is impossible. In particular a globally minimal tree succeeds iff the allowed intersection is connected; knowing just the sizes or local ranks of A and B cannot decide that.
+
+For the lower bound choose spanning trees on A and B from any feasible bank. Common edges form a forest in G[I], of size at most |I|−c. Their union is connected on A∪B. Adding the outside vertices consumes at least |V(G)|−|A∪B| more edges. Conversely choose one spanning forest of G[I], extend it to trees on the two supports independently, and take the union. Any extension edge with both endpoints in I would either be prohibited between two components or close a cycle within one, so their overlap is exactly the shared forest. Finally extend this connected union to all vertices with precisely one edge per new vertex. The extra c−1 is the cycle rank of the union. This argument gives a marked construction, not just an invariant.
+
+## The Petersen threshold as an audit fixture
+
+In KG(n,2), let A and B be the duads avoiding one named symbol each. At n=5 the support graphs KG(4,2) are disconnected. At n=6 the supports are Petersen and their allowed intersection KG(4,2) consists of three matching edges; on 15 vertices the budget jumps from 14 to 16. At n≥7 their intersection KG(n−2,2) is connected, so there is no extra comparison charge. For connectivity when the label set has at least five elements, two intersecting duads have a common neighbor outside their union; disjoint duads are already adjacent. The [six-guard calculation](https://github.com/eliottcassidy2000/math/blob/94ecbf37081fc05051883b0a649203d2ada1726d/research/paley-nine-joint-seams-and-six-comparison-guard-budgets.md) shows that pairwise counting ceases to suffice at higher arity: four guards need a separately counted bridge inside each support, leading to 20 comparisons.
+
+The [p²qr complement chart](https://github.com/eliottcassidy2000/math/blob/eedf3fb133353d33e16d871f661422a03a7b42a3/research/petersen-p2qr-divisor-complement-exact-edge-defect.md) gives an independent ten-address stress test: preserving both arithmetic marks forces four additional graph edges even though the arithmetic count F=U+S balances after tagging. Do not read that edge defect or the Petersen charge as a claim about a source-selected global field, one common integral Frobenius frame, or height bounds. The reusable test is simply to price connectivity of the **allowed overlap**, not just agreement of its reported dimensions.
