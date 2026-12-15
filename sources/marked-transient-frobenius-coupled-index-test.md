@@ -1,0 +1,3 @@
+# Marked transient Frobenius: a coupled-order test
+
+[Proof on math/main](https://github.com/eliottcassidy2000/math/blob/e597b784acd36b4524a462fdc2ecb336b48642ce/research/frobenius-transient-arbitrary-coupled-orders-index-bound.md). For a fixed root-to-rung shift in Q_p × K^r, no diagonal-order hypothesis is needed to force an order-index exponent of order at least r²/log r at fixed local field. Frobenius on the special-fiber nilradical vanishes after ceil(log_p(rank)) steps; the named shift then loses one p-adic layer at every such interval. If p is at least the rank, this already matches the diagonal uniformizer bound exactly. This is an independent local comparison test, not an extracted Project 11 theorem or a global height estimate.
