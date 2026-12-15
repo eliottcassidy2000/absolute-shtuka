@@ -28,7 +28,7 @@ The [partial-calibration chart](https://github.com/eliottcassidy2000/math/blob/d
 
 ## Three pairwise incomparable class fields first occur at order twelve
 
-For any collection of phases with pairwise incomparable fields, the corresponding sets of **switching nonrational powered Galois orbits** are an antichain. Indeed discard the nonrational orbits common to all these phases and every rational orbit; containment among the remaining sets would still imply containment of their generated fields. With only two switching nonrational orbits, at most two pairwise incomparable sets exist. Three fields thus require at least three switching nonrational orbits, each costing four original roots. More generally k pairwise incomparable phase fields force at least four times the least t with binomial(t,floor(t/2))≥k, by the Boolean antichain bound. Only the k=2,3 instances are claimed sharp here.
+For any collection of phases with pairwise incomparable fields, the corresponding sets of **switching nonrational powered Galois orbits** are an antichain. Indeed discard the nonrational orbits common to all these phases and every rational orbit; containment among the remaining sets would still imply containment of their generated fields. With only two switching nonrational orbits, at most two pairwise incomparable sets exist. Three fields thus require at least three switching nonrational orbits, each costing four original roots. More generally k pairwise incomparable phase fields force at least four times the least t with binomial(t,floor(t/2))≥k, by the Boolean antichain bound. The k=2,3,4 instances are sharp, as shown here.
 
 For equality at three, let z be a primitive cube root of unity and take three independent squareclasses d=2,3,5. For these d in order, assign r_d=0,1,2. Put
 ```
@@ -39,3 +39,12 @@ u_n = Σ_d J_(r_d)(n) T_d(n).
 The periodic factor J_r is integer-valued (0 at r, +1 at r+1, −1 at r+2 modulo three). Thus u_n is an integer recurrence. Its twelve distinct original bases are (10±√d)z and (10±√d)z^(−1), each with a nonzero coefficient. Distinct positive moduli exclude cross-pair torsion ratios; L=3 suffices for grouping. No positive power of 10+√d loses its quadratic field, since its two positive conjugates have unequal magnitudes.
 
 On a phase r exactly the d with r_d=r disappears and both other trace pairs survive. The active field is therefore one of Q(√2,√3), Q(√2,√5), Q(√3,√5). They are distinct biquadratic fields (the underlying quadratic squareclasses are independent), hence pairwise incomparable. The lower bound twelve is attained. This mechanism is different from simply repeating a known comparison: each phase really removes one original powered orbit and leaves both others.
+
+## Four incomparable fields attain order sixteen
+
+Use four independent quadratic traces T_d defined as above, for d=2,3,5,7. Set
+```
+w_n = (1+(-1)^n)T_2(n) + (1-(-1)^n)T_3(n)
+      + J_0(n)T_5(n) + J_1(n)T_7(n).
+```
+Each of the four terms contributes four distinct original bases; all sixteen are distinct by their moduli and phase factors. The period L=6 kills all torsion ratios. Restrict attention to residues 0 or 1 mod 3, where exactly one of the last two terms survives. Independently mod 2 selects exactly one of the first two terms. CRT gives four phases whose active fields are Q(√a,√b), with a∈{2,3} and b∈{5,7}. They are distinct, of equal degree four, and thus pairwise incomparable. Four incomparable sets need at least four switching orbits, since the maximum antichain size on three elements is three. This gives the matching lower bound sixteen. The two original phase clocks are essential to this construction; it is not a four-way inference from the parity trace alone.
