@@ -34,3 +34,27 @@ A local repair is to adjoin the **named** Hasse derivative \(D_t^{(r-1)}H\). Its
 For example \(F=X^3+XY^2+Y^3\) at \(p=17\) has \(r=2\) at each of the 15 nonroots in \(\mathbb F_{17}^{\times}\), giving rank 9 instead of 17 in the marked fiber. At the simple root 11, \(r=1\) and all 17 lanes survive. The small characteristic example is a local model, not a prime allowed by the released Roth parameter margins. Direct second-ghost expansion and truncated Taylor checks covered 768 slope inputs across six primes.
 
 This complements [the vertical torsion calculation](https://github.com/eliottcassidy2000/math/blob/605c974487b1d9083f288b23bc402831c6ab1dd9/research/roth_first_higher_witt_graph_exact_vertical_torsion_20261215.md): that calculation measures the axis failure of the discounted associated graded ring, while this one measures the slope-lane failure at actual rational residue marks off the form's zero locus. The [residue-tree atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/residue-tree-precision/README.md) and [named phase translation](https://github.com/eliottcassidy2000/translations/blob/4b11fa1baf5634f6a1ddf3ee62ac821738af3cb5/absolute-shtuka/witt-digit-cutoff-and-sierpinski-phase-certificates.md) motivate comparing the full filtered state, not just generic rank or point labels. No terminal nonvanishing witness, arithmetic blocker saving, or cross-prime descent is claimed.
+
+
+## The source's Witt derivative is not the raw slope derivative
+
+At depth two, write \(x=X_0,\ u=X_1\), keep \(Y,Z\) fixed, and let
+\[
+ L=Z_1-f_X(X_0^p,Y_0^p)X_1-f_Y(X_0^p,Y_0^p)Y_1-C_F(X_0,Y_0)
+\]
+be the named graph equation. The Witt derivative is coefficient extraction after Witt addition (see the [original comparison with ordinary translation, M26972:26–39](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M26972.lean#L26-L39)); its translation in a single head increment \(h\) with zero tail sends
+\[
+             x\mapsto x+h,\qquad
+             u\mapsto u-\sum_{j=1}^{p-1} c_j x^{p-j}h^j,
+             \qquad c_j=\binom pj/p\bmod p .
+\]
+Let \(\mathcal D_{0,j}\) extract \(h^j\) in this operation, and \(\mathcal D_{1,1}\) denote translation in just the first tail. On any expression affine in \(u\) with its \(u\)-coefficient in the powered heads, the powered coefficient changes only at degree \(\ge p\) in \(h\). Thus for \(1\le j<p\) its ordinary raw-head Hasse derivative is exactly
+\[
+ \partial_x^{[j]}=\mathcal D_{0,j}+c_j x^{p-j}\mathcal D_{1,1}
+ \quad\text{on this affine class}.
+\]
+In particular \(\partial_x^{[j]}C_F=-(\mathcal D_{0,j}+c_j x^{p-j}\mathcal D_{1,1})L\). For \(j=1\), \(\mathcal D_{0,1}L=f_X f^{p-1}\) while \(-\partial_x L=\partial_x C_F\); the first quantity may be nonzero at a prime-field nonroot even when the latter vanishes there. Fixing \(Y_0=1\) gives the same exact comparison for the projective \(t\) used above.
+
+Within the bank of pure-head Witt derivatives of order at most \(j\) and linear combinations with polynomial coefficients, a tail term is genuinely needed to reproduce raw \(\partial_x^{[j]}\) on the entire affine class: test \(1,x,\ldots,x^j\) successively to force the coefficients of orders \(0,\ldots,j-1\) to be zero and that of order \(j\) to be one; then test \(u\), on which \(\mathcal D_{0,j}\) is nonzero while the raw derivative vanishes. The correction has the same **output weight drop** \(j/p\) as the raw head read: the tail derivative drops one and the multiplier restores \((p-j)/p\). But its **derivative index weight** is one, not \(j/p\), so an ideal generated only by derivative indices \(\le j/p\) does not thereby gain this extra generator. This isolates the exact source-facing cost of trying the Hasse repair; it does not say that the terminal relation span admits either derivative for free.
+
+The simultaneous [local Smith computation](https://github.com/eliottcassidy2000/math/blob/fa8c6f38ebae1fa998264a2f5d9cd42cf5e3692a/research/absolute_shtuka_roth_first_carry_rational_centers_local_smith_20261215.md) and [conductor calculation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/e690b50f874438728e30f333f849cef455676dc7/notes/roth-first-witt-carry-exact-conductor.md) corroborate the rational-center losses. The additional comparison here is the sharp local Hasse repair and the tail compensation needed when expressing it in the released derivative coordinates.
