@@ -129,3 +129,33 @@ for(let a=0;a<288;a++)for(let b=a+1;b<288;b++){
 console.log({C,anchors,queries:E.length,rightShore:27,checked:288*287/2});
 
 ```
+
+## The same links support a nested optimal one-erasure bank
+
+Keep **all 27 right-shore reads unchanged**. In all but one block retain a Hamiltonian path between its two ports. In local numbering, the six-digit path is 0–1–2–5–4–3, and the eight-digit path is 6–0–1–2–5–3–4–7. In one eight-digit block instead use path 6–3–5–4–7, retain the triangle on 0,1,2, and include the bridge from 6 to 0. This is a literal sub-bank of the 288 reads. The inter-block paths give a cycle of length 189, connected by one edge to a triangle. There are 189+3+1=193 reads. Deleting the bridge leaves two odd cycles; deleting any other edge leaves a connected component with the other odd cycle intact. Thus one erasure is correctable. At least 193 were necessary since after one erasure 192 free ternary digits must still be determined.
+
+This gives a nested clean/one-erasure/one-error bank if desired: delete one edge of the 193-read bank that is not one of the 27 right-shore reads to obtain a clean 192-read bank. A clean bank cannot use fewer than 192 symbols. The [independent two-port result](https://github.com/eliottcassidy2000/math/blob/ec026bc4c8c50d683a0e8b1c03b01daaab26c995/research/project11-pencil-288-sums-exactly-27-right-shore-links.md) uses the same outside-incidence lower bound; the path-and-triangle construction answers its nesting question without changing any chosen external link.
+
+Append to the replay above:
+```js
+
+const K=[],s0=C.findIndex(i=>nbr[i].length===4);
+function path(I){for(let i=0;i+1<I.length;i++)K.push([I[i],I[i+1]]);}
+for(let s=0;s<27;s++){
+ const size=2*nbr[C[s]].length,off=last[s][0]-(size===6?0:6);
+ if(s===s0){path([6,3,5,4,7].map(i=>i+off));path([0,1,2,0].map(i=>i+off));K.push([off,off+6]);}
+ else path((size===6?[0,1,2,5,4,3]:[6,0,1,2,5,3,4,7]).map(i=>i+off));
+ K.push([last[s][1],last[(s+1)%27][0]]);
+}
+if(K.length!==193||K.some(([a,b])=>!unique.has([Math.min(a,b),Math.max(a,b)].join(","))))throw Error("not nested");
+for(let e=0;e<K.length;e++){
+ const adj=Array.from({length:192},()=>[]);for(let i=0;i<K.length;i++)if(i!==e){const [a,b]=K[i];adj[a].push(b);adj[b].push(a);}
+ const c=new Int8Array(192);
+ for(let u=0;u<192;u++)if(!c[u]){c[u]=1;const W=[u];let ok=false;
+  for(let j=0;j<W.length;j++){let a=W[j];for(let b of adj[a])if(!c[b]){c[b]=-c[a];W.push(b);}else if(c[b]===c[a])ok=true;}
+  if(!ok)throw Error("not robust");
+ }
+}
+console.log({nested:K.length,right:27,indices:C});
+
+```
