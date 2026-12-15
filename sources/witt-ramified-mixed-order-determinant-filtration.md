@@ -1,0 +1,3 @@
+# Digit factorization of the ramified determinant obstruction
+
+[Proof on math/main](https://github.com/eliottcassidy2000/math/blob/48032685325f0119812e67ac712f9f31404d3c3f/research/witt-ramified-projective-budget-determinant-quotient.md). The mixed fixed unit group factors as bottom-field units followed by (1+π^{j-1}S_j), where (S_j) is the active fixed ring at digit j. The quotient of upstairs units by this group and nth powers is the exact transition obstruction. It is finite at the root-depth cutoff, and the residue degrees give a closed index formula before nth powers. This complements Shannon's one-entry normalization proof.
