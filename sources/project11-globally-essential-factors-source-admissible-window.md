@@ -23,3 +23,8 @@ Take z arbitrarily far along the progression and put J=4 log(z+max c_f). Then th
 At p_f the f-th ordinary factor becomes X and all others become X+1. By [Erdős's LCM test](https://github.com/eliottcassidy2000/translations/blob/075bffe51c07aaebc3581633a1f7c7f3c268ee9b/sources/project11_relation_free_first_stage_exact_evaluation.md), the full stage contains its lifted LCM X(X+1), interpreted by head powers at higher depths. It fits the upper cuts, with ordinary degree 2 and τ-degree 1/2, and evaluating it at z=0 gives zero, hence so does the entire fresh space. Factor f alone also forces a zero. Omitting f makes all remaining factors X+1, or the LCM 1 when the subfamily is empty; either yields an admitted polynomial with scalar 1. All integer witness considerations for bounded factor membership are already accounted for by the exact relation-free LCM criterion.
 
 This isolates a real global factor-selection obstruction, distinct from the question of the first carry's dual-generator count in a chart with nonzero relations.
+
+
+## Fully numeric window
+
+Take k=5, (p₁,p₂,p₃)=(7,11,13), (c₁,c₂,c₃)=(5292,2640,78), and z=13013. Then (u₁(z),u₂(z),u₃(z))=(18305,15653,13091). The three pairwise gcds are 1, and their modular value rows on the three marked primes are (0,1,1), (1,0,1), and (1,1,0) when each row represents one prime. Choose Q=4, J₀=0 and J=4 log(18305). The threshold γ+1/k=7/10 follows from the exact inequality (18305·15653·13091)^5>18305^14, and the other height bounds follow by monotonicity of log. This is a concrete first-stage example at each positive Witt depth.
