@@ -1,0 +1,19 @@
+# Exact unequal-depth test for the Witt shear in the rational abc frame
+
+[The reading edition's frame analysis](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/ff8c60f8ecdc617f21a4988338937c4d66c74d57/RationalAbc/Weights/Frame.lean) uses the fixed-prime action in project 11. The [released depth chart](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M58801.lean#L15-L50) is a different map. To compose them in an unequal-depth chart, one must check that the shear preserves the chart subring. The result below is a fixed-prime consequence, not a claim about what the release proves between different primes.
+
+Let K have characteristic p, D be a common ambient Witt depth, and e_i, e_j be the retained depths in two slots X and Y. Their chart subring is generated over K by X_k^(p^(D−e_i)) for k<e_i and Y_k^(p^(D−e_j)) for k<e_j. On the deep points take the shear X ↦ X+_W p^u Y, Y ↦ Y, with u a nonnegative integer. Then:
+
+**The shear descends to the chart if and only if e_i ≤ e_j+u.** In shallow point coordinates it is
+```
+ X ↦ X +_W V^u F^(u+e_j−e_i)Y,     Y ↦ Y,
+```
+where the V-shifted term is read only up to slot X's depth. If u≥e_i the added term is zero. The inverse subtracts the same term.
+
+Proof: the coordinate formula for multiplication by p^u over characteristic p is [Mathlib's mul_pow_charP_coeff_succ](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/WittVector/Identities.html#WittVector.mul_pow_charP_coeff_succ): the first u digits are zero, and digit k≥u is Y_(k−u)^(p^u). Frobenius commutes with Witt addition, so after applying the output chart power p^(D−e_i) its contribution is Y_(k−u)^(p^(u+D−e_i)). It uses only registered donor digits and allowable exponents exactly as in the displayed condition. For necessity when that condition fails, set X=0 and inspect digit u, which exists since u<e_i. The exposed monomial in Y_0 has exponent p^(u+D−e_i), strictly below the stride p^(D−e_j). It is not in the chart subring, so no polynomial substitute using just the registered data exists. Integer evaluation over F_p would miss this obstruction.
+
+For the ordinary shear u=0, one direction works exactly from a donor at least as deep as the receiver. Both directions work exactly at equal depths. Example (e_i,e_j)=(3,1): the ordinary shear fails, and multiplying the donor by p² is necessary and sufficient. The shallow map is then V² with no leftover Frobenius power.
+
+**Budget compatibility.** The map on translation variables is additive and both it and its inverse are homogeneous for weights p^(k+1−e_i) in slot i. For the donor term at coordinate k its normalized weight is p^(u+e_j−e_i)·p^(k−u+1−e_j)=p^(k+1−e_i). Changing translation variables by the shear therefore mixes only coefficients of equal normalized index weight. The filtered Witt derivative ideal is taken to the corresponding filtered ideal at exactly the same budget (apply the inverse for equality). Thus a support-removal argument can change to this registered frame without a new derivative budget, but cannot treat an unregistered shear as a harmless relabeling.
+
+More generally, for an invertible deep matrix with coefficients in Z_p acting by Witt addition and scalar multiplication, the criterion per entry is v_p(a_ij)≥max(0,e_i−e_j). This is necessary by zeroing all but the donor and inspecting the first nonzero digit; a unit scalar multiplies that first exposed digit by a nonzero prime-field scalar. It is sufficient by adding the individually registered terms. Equivalently the deep matrix preserves the marked lattice ⊕_i p^(e_i) Z_p: conjugate its coefficient matrix by diag(p^(−e_i)) on the left and diag(p^(e_i)) on the right. The conjugate has unit determinant, so its inverse is integral as well. This matrix test classifies allowed frame changes at one p; it supplies no change-of-prime comparison or absolute shtuka.
