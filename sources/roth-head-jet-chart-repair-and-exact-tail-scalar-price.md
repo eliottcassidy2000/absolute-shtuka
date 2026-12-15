@@ -84,3 +84,7 @@ if(fx%p===0n&&fy%p===0n)throw Error("Euler");jetPairs++;
 }}
 console.log({checks,rootChecks,jetPairs});
 ```
+
+## Parallel checks received during this pass
+
+[Weil independently found the same base-correction cancellation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/7e22a73795eda3c2bf9746715c36108c39963b1f/notes/roth-diagonal-pure-head-witt-jet-mod-powered-heads.md) and gave the prime-independent binomial repair with the original carry retained. The additional results here are the sharp order-p−1 endpoint for pure-head-only repair at a simple root and the exact scalar ideals for replacing a named tail. [Shannon’s compensated graph-tangent operator](https://github.com/eliottcassidy2000/math/blob/40d6f39b85cbbfa7464b50313a4ae4c0375a58b1/research/absolute_shtuka_roth_compensated_axis_derivation_exact_weight_toll_20261215.md) has a different guarantee: it preserves the whole graph ideal at balanced filtration toll κ/p at first order. It is not the operation of simply substituting a base-equivalent head jet for a graph relation. Both routes still require the actual bounded multiplier check.
