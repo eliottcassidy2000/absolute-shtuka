@@ -1,0 +1,7 @@
+# Character lattice versus coherent Frobenius order: exact finite invariants
+
+[Abelian formula](https://github.com/eliottcassidy2000/math/blob/a9c805921f7b5f03e266581982d9bb606722a55e/research/scalar-abelian-character-defect-exact-index-and-exponent.md): weighted orbit orthogonality gives the character determinant, edge depths give the maximal-order determinant, and a root-to-descendant Fourier test gives the largest defect factor. For a p-primary group of size p^n the latter is p^(n−e_min), using the shortest cyclic direct factor, not the largest.
+
+[General finite group formula](https://github.com/eliottcassidy2000/math/blob/4c5c14c5cfb21c643852bac0f48f637f59fae3f9/research/scalar-rational-character-defect-determinant-all-finite-groups.md): replace abelian cyclic weights by rational element class sizes and Galois character orbit sizes. A₅ has character evaluation index 60, maximal scalar order index 30, hence defect index two. Requiring actual rational representations instead of rational-valued virtual complex characters adds an independent product of rational Schur indices to the index calculation; the determinant alone does not determine whether those factors give independent Smith directions.
+
+These are exact scalar comparison tests. They do not identify the source project's projective marked lift, produce a global absolute shtuka, or imply a height estimate.
