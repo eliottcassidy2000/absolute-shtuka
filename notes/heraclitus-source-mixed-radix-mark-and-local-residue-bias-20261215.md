@@ -1,0 +1,22 @@
+# The released paired alphabet is mixed-radix; its marked residue is not uniform
+
+This follows the [paired-label gate](./heraclitus-source-paired-label-gate-ferrers-one-digit-alias-20261215.md) into the actual alphabets passed to it. Source: [MIT release](https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html), hash-verified part 12 (SHA-256 824760f2607481c851d00aa8c5c52718ac53d715400694bda23120e6219d9334), under Arithmetic/project-zeros/src/P. This is static declaration and call inspection, not a Lean replay or identification of absolute shtukas.
+
+## Exact source objects
+
+- **M04957:20–27, w645413/w521362/w050270.** For one integer-basis coordinate, write q=m₀Mv and the canonical representative x in [0,q) as b+m₀d+m₀Mc, with b∈[0,m₀), d∈[0,M), c∈[0,v). The active read is the middle digit d. The accompanying label is (c,b). This is Euclidean division on representatives, not CRT splitting of rings; the radices need not be coprime. The earlier cut reduces the high coordinate to the smaller radix v₁ inside v=v₁v′.
+- **M51347:20–47,176–193.** The bijection is proved by reconstructing x from the three digits and matching finite cardinalities. The proof uses it coordinatewise to push joint uniformity of X to the active-plus-side tuple, calls the exact gate w782170 with that pair, then uses the inverse bijection to recover uniformity of (X,Z). The auxiliary Z is a separate new label. The same step does not prove additivity, or give a multiplication table for Z.
+- **M63480:24–53, M25680:43–44, M22030:50.** The active digit vector is interpreted as an algebraic integer using the integral basis. At a marked place the gate uses a pair consisting of the reduction of that integer and the retained side digit tuple. At M51347:199–206 this is exactly the label in the local pairing, not an independent uniform residue chosen at the prime. The gate's log p plus log side-alphabet cardinality is a size bound, not a statement that this pair is uniform.
+- **M56340:191–213 and 248–256.** In the actual use of this wrapper, the auxiliary prime product N₀ is formed from Qs disjoint from the observed places. The middle modulus in this call is M=N₀·2^i, while the observed rational prime p is above the size cutoff (in particular odd). Thus p does not divide M for these marked places. The spelling and namespaces of individual record fields should not be inferred across archive projects.
+
+## Independent test: exact local bias after a uniform label split
+
+Take one of the copied input coordinates indexed by a tile (with all integral basis coordinates retained). The middle vector d=(d_j) is uniform on [0,M)^D, independently of the side digits by the source bijection. Reduction at a marked degree-one prime takes d to Σa_j d_j mod p, where a_j is the reduction of basis element j. At least one a_j is nonzero because the basis spans 1. The residue distribution is uniform **iff p divides M**: for p dividing M the nonzero coordinate gives uniformity, whereas for p not dividing M the sample space has size M^|D| coprime to p and cannot have equal fibers.
+
+One can price the discrepancy exactly by its Fourier factors. With ζ a primitive pth root of unity and u≠0, the coefficient is
+```text
+product over a_j≠0 of (1−ζ^(u a_j M))/(M(1−ζ^(u a_j))).
+```
+Every nontrivial coefficient is nonzero when p does not divide M. If s is the number of nonzero basis coordinates at this place, summing the absolute Fourier coefficients bounds total variation from uniform by (p−1)/2 times min(1,p/(2M))^s; the denominator uses sin(π/p)≥2/p. The side digits remain independent of this nonuniform residue, and Z independent of the original full input remains independent after the read. No extra uniform-residue hypothesis is needed or implied.
+
+As a different test on the same source labels, addition of lifts has ordinary mixed-radix carries: sum the two low digits, feed the quotient by m₀ into the middle digit, then feed the quotient by M into the high digit before reducing mod v. For large radices both carries occur, even though all three digits are independent under the uniform input law. This is precisely where the [mixed Ferrers carry](./heraclitus-ferrers-dyadic-ternary-s-unit-carry-20261215.md) suggests looking before replacing a common alphabet by a componentwise group law. The source provides the canonical marked representatives and the step that controls their local pairing; a compatible composition on different chosen places or packets is a separate question.
