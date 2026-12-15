@@ -73,3 +73,22 @@ function check(p,e,K,base){
 }
 console.log(check(2,1,2,4),check(2,2,3,8),check(3,1,1,3));
 ```
+
+
+## Equal-precision multiplicative norms: no logarithm required
+
+There is a second, genuinely shallow extension. Apply exactly the same **integer** incidence map to any finite abelian group U, replacing sums by products and integer coefficients by powers. In particular U can be the full unit group (R/π^k)^× of the split torsor, not just a deep principal-unit ball. For d requested directions at equal precision, membership is exact:
+1. Every parallel-class product must be the same unit.
+2. Test the same homogeneous moments, now in the F_p-vector space U/U^p: the degree-j margin moment is the class of the product of y_(i,t) raised to t^j, with exponents interpreted in F_p.
+
+Necessity follows from the residue-field incidence matrix in that vector space. To prove sufficiency, lift an array matching the margins in U/U^p. Its residual margins are coordinatewise p-th powers and still have a common total. They are p-th powers of a **compatible** margin list: independently take a root of the total and of the first p−1 margins in each class, then use the total to set the last margin. The integral backprojection formula realizes the p-th powers of all compatible lists, so it corrects this residual exactly. This argument uses no p-adic logarithm and no choice of individual roots that has to be compatible across intersecting lines.
+
+The full fiber size at every attainable target is
+```
+|U|^(p²−r_d) · |U[p]|^b_d .
+```
+Indeed the Smith calculation holds over Z: its cokernel is killed by p by the integral backprojection, and reduction mod p gives exactly b_d factors p. The unimodular row and column changes act on any abelian group U. A unit Smith factor is bijective, a p factor contributes exactly |U[p]| choices, and free point coordinates contribute |U|.
+
+For the Klein-four plane with all three directions, r_d=4 and b_d=1. Hence the actual full-unit norm fiber is counted by square roots of unity, *not* by the additive trace size unless one is in a linearizable ball. For a dyadic ramified base, the [exact square-root count](https://github.com/eliottcassidy2000/absolute-shtuka/blob/6a34819a61e89605810bec2c9c1f6886eaea7338/sources/hardy-projective-symplectic-ramified-sign-gate-and-counts.md) gives q^floor(k/2) through 2e and 2q^e above it. Thus in Z/8 the trivial three-class target has four correcting unit arrays, while the additive target has two; the former all come from putting the same square root of 1 at all four points. Exhausting the four units confirms the example. This section makes no claim that different unit-depth caps follow directly from the additive unequal-depth calculation.
+
+The [independent partial-direction Smith proof](https://github.com/eliottcassidy2000/absolute-shtuka/blob/eca6f344d36394b889953f725020cf0ddaf8ccdb/sources/witt-affine-plane-partial-norm-margins-sharp-helly.md) and the [independent unequal-depth unramified calculation](https://github.com/eliottcassidy2000/abstract-structures/blob/5bde02847a4ca0b36555876644ecd2f81a02cf87/abstract-concepts/witt-split-noncyclic-partial-margins-exact-smith-and-unequal-depth.md) agree with the directions and first-digit findings. The extensions here retain the full ramified layer range and the separate shallow multiplicative count.
