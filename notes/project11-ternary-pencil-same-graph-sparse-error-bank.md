@@ -106,3 +106,7 @@ if(meet.length!==96||seen.size!==192||count!==288)throw Error("counts");
 console.log({meetings:meet.length,components:seen.size,reads:count});
 
 ```
+
+## Sums-only construction
+
+The [independent switched matching](https://github.com/eliottcassidy2000/absolute-shtuka/blob/0ca470c0709c62f38bc155d6c75a5c002907e963/notes/project11-ternary-pencil-geometric-288-read-bank.md#stronger-restriction-different-meetings-in-every-report) attains both restrictions at once. Orient the connected 96-edge meeting graph so that every vertex has even indegree, by orienting non-tree edges arbitrarily and settling all vertices from the leaves of a rooted spanning tree; the parity at the root is automatic. At every graph line, pair its incoming meetings. For two incoming meetings at that line, swap their head ports in the inter-line matching. Each new pair consists of different meetings sharing that line, while the contracted meeting graph and graph-line cycles are unchanged. Thus the connected unsigned construction retains its fault proof and uses only sums. The block-signed construction above remains a separate explicit bank.
