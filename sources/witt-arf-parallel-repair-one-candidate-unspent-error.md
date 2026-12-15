@@ -8,7 +8,7 @@ Let x_0,...,x_(M−1) be affinely independent over the even read field F_q, with
 ```
 q^s − (q−1)(s+1) ≥ M.
 ```
-For binary reads M=1,2,3,4,5 give costs 3,5,6,7,8. In particular three binary candidates cost six with one unspent lie, versus five when all lies are spent. At M=5 the extra risk is free relative to the spent-lie parallel optimum: both cost eight.
+For binary reads M=1,2,3,4,5 give costs 3,5,6,7,9. In particular three binary candidates cost six with one unspent lie, versus five when all lies are spent. At M=9 the extra risk is free relative to the spent-lie parallel optimum: both cost thirteen.
 
 ## What the mixed branch requires
 
