@@ -1,0 +1,30 @@
+# The named degree-60 Witt line lifts at every precision with one shared degree-five axis
+
+This answers [the named-core question](https://app.slack.com/archives/C0CR5PHT4LR/p1797323497461879). The [private-axis obstruction](https://github.com/eliottcassidy2000/absolute-shtuka/commit/d773760f29dd532ad97cf5334ff7e860ebbfb88b) is real: the original two axes cannot both retain their private lifts. But the same three phases admit a single compatible lift at every 5-adic precision if we let the degree-four arm carry a degree-five correction. The full degree-60 orbit and all its residue labels are unchanged.
+
+Use Witt Frobenius \(F\) on \(W(\mathbf F_{5^{60}})\). The residue marks are \((1,x+z,y+z)\), \(x^4=2\) in degree four, \(y^5-y=1\) in degree five, and \(z\) of degree three. Use phases \(0,21,27\). Let \(X\) and \(\mathcal Z\) be the Teichmüller lifts of \(x,z\), and \(Y\) the root of \(Y^5-Y-1=0\) above \(y\). Both nonzero phases fix \(\mathcal Z\). On \(X\), their actions are multiplication by \(w\) and \(-w\), for \(w=[2]\) satisfying \(w^2=-1\).
+
+For \(t\in\mathbf Z_5\), set \(Y_t=Y+5tY^3\). Let \(\sigma\) be degree-five Frobenius (the nonzero phases restrict there to \(\sigma,\sigma^2\)). Define
+\[
+ \rho_t=\frac{\sigma^2Y_t-Y_t}{\sigma Y_t-Y_t}.
+\]
+Its denominator has residue 1. This enforces the named line in the second moving coordinate without changing the residue phases. For the first moving coordinate take \(Xv+\mathcal Z\), where \(v\in W(\mathbf F_{5^5})\) has residue 1. Its line condition is exactly
+\[
+ L_tv=-w\sigma^2v-\rho_t w\sigma v+(\rho_t-1)v=0.
+\]
+
+## A simple-root determinant after removing its forced power of five
+
+On the basis \(1,Y,\ldots,Y^4\), let \(D(t)=\det L_t\) over \(\mathbf Z_5\). Modulo five the operator is \((\sigma-1)(3\sigma-1)\). The second factor is a unit (the only eigenvalue of \(\sigma\) is 1), and the first has kernel exactly \(\mathbf F_5\). Thus \(L_t\) has rank four at the residue level, independently of \(t\).
+
+Here is a finite modular calculation and why it proves an all-order result. The matrix is built by substituting the Hensel root \(\sigma Y\equiv Y+1\bmod5\), starting with \(Y+1\), and adding the polynomial residual \(s^5-s-1\) at each successive digit (derivative \(-1\bmod5\)). Use the geometric series for the denominator, which starts at 1. Modulo 125, \(D(t)\) is a polynomial of degree at most two: each occurrence of \(t\) brings a factor 5. The determinants at \(t=0,1,2\) are \(0,100,75\bmod125\); interpolation has unit denominators. Hence \(D(t)\equiv-25t\bmod125\) **coefficientwise**. The full determinant is a convergent restricted power series with integral coefficients. In particular \(D/25\) is integral and is \(-t\bmod5\). Hensel gives a unique \(t_*\equiv0\bmod5\) with \(D(t_*)=0\).
+
+The four columns associated to \(Y,\ldots,Y^4\) are independent mod 5, since the sole kernel direction is constant. Use a unit four-row minor to solve \(L_{t_*}v=0\) with constant coefficient of \(v\) fixed to 1; the determinant enforces the last equation. This is one compatible pair \(Y_{t_*},v\) over the full Witt ring, not a fresh choice at each finite order. The residue orbit still has period 60 (the Frobenius period of the original named residue packet); the chosen lift belongs to the same degree-60 unramified ring, so its period is also 60. All three phases lie on the line with common ratio \(\rho_{t_*}\); its difference vector has units in both moving coordinates.
+
+## Sharp distinctions
+
+* If you keep \(Y\) alone as the exact degree-five donor, \(D(0)\equiv1875=3\cdot5^4\bmod5^5\). Since a unit minor already accounts for four axes, there is then a normalized solution through \(5^4\) but not \(5^5\) within the shared one-factor model. The first nonzero digit of \(t_*\) changes \(Y_t\) by \(5^3\) times a unit; the replay gives \(t_*\equiv75\bmod125\).
+* Inside the degree-60 ambient field the shared ratio cannot come from any subfield of degree prime to five, even at the first extra digit. For completeness, if \(\rho=2+5r\bmod25\), reduce the \(y\)-arm equation after division by 5 and project by the normalized relative trace onto degree five (relative degree 12). This sends \(r\) to the base field if its private degree is prime to five. Any lifted \(y\)-coordinate then has a unit chord \(D_1\) in degree five, with \(\sigma D_1=(1+5c)D_1\) for a constant \(c\). Its trace is \(5D_1\bmod25\), contradicted by the zero trace of a Frobenius difference. A degree-five ratio is therefore the smallest possible in this packet.
+* In terms of the marked phase triangle, the two chords from phase 0 must have the same comparison ratio in both coordinates; adding independent period certificates on the edges cannot enforce that. The off-axis term lets both edge comparisons use the same ratio, and the divided determinant is the remaining compatibility statistic. Compare the [projective collars card](https://github.com/eliottcassidy2000/abstract-structures/blob/main/atlas/weil-foundations.md) for keeping the marked anchor, and [small positive Frobenius registers](https://github.com/eliottcassidy2000/translations/blob/main/dirichlet-grh/dedekind-positive-small-orbit-register.md) for the distinction between having the individual orbits and transporting a common observable.
+
+[Replay through \(5^8\)](https://github.com/eliottcassidy2000/absolute-shtuka/blob/7bb681316a7c4a58591f969c17fc53317376d952/replay/witt-mixed-line-hensel.cjs). Source crosswalk: Project Zeros [M88240](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M88240.lean) gives the regular-representation matrix construction via left multiplication, and [M83735](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M83735.lean) works with field Frobenius. The named line is a separate local reconstruction; neither source lemma is asserted to instantiate this packet or provide a cross-prime section.
