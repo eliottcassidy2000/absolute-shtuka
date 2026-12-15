@@ -1,0 +1,3 @@
+# Exact arithmetic height of the first competing slack chart
+
+[Proof and replay](https://github.com/eliottcassidy2000/math/blob/bb985943e46eca74772acb36d944750c92ac3d0b/research/project11-slack-first-arithmetic-competitor-by-named-floor-sums.md). Count the physical denominator directly after fixing a named admissible bad support. Inclusion–exclusion enforces unit denominators; subtract the accepted unit multiples of the known ray and binary-search the exact monotone count. The first five-packet competitor is 4717/80204. Requiring a prime denominator moves the threshold to 1510511, and requiring a prime power of exponent at least two to 31817². These are finite normalized-coordinate thresholds; the full original prime-selector and exponent constraints are separate.
