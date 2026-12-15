@@ -1,0 +1,23 @@
+# Wrong reads in the named rank-two defect oracle
+
+This extends the [fault-free adaptive prefix theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/72a470b8eace6063d3ae6cc5598e442f0fdcd7ad/notes/rank-two-defect-probes-unknown-smith-depth.md), a local model of a named projection in [Project 11 M33392](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M33392.lean#L26-L36). No change to that Lean oracle or cross-prime theorem is asserted.
+
+Let M be a sublattice of R² containing π^k R² for a DVR R with residue cardinality q. Each query in one primitive projective direction reports the valuation of the image of M. The response can be corrupted on up to f calls; up to e additional calls may be flagged erased.
+
+## Sharp fixed bank at every depth
+
+The exact minimum fixed bank size is (2f+e+1)(q+1)q^(k−1). For each finest projective prefix, the corresponding primitive kernel at depth k and the kernel at its parent depth k−1 differ on that one query direction only. Thus a bank with fewer than 2f+e+1 copies of any such direction cannot separate this pair under the allowed faults. Conversely read each finest direction that many times; after erasure a strict majority still gives every truthful response, which reconstructs M. Equivalently, if no repeated reads at a direction are permitted, arbitrary full-depth embedded lattices cannot tolerate even one flagged erasure.
+
+## Sharp adaptive formula at depth one
+
+At depth one there are N=q+1 directions, and the truthful vectors are all zero, all one, or a single one in a named direction. The exact worst case is (f+1)N+f+e. For the upper bound, read each direction until one of its binary values has appeared f+1 times, ignoring flagged erasures. Then that value is correct. Every extra call is a lie or erasure, so the total is at most the stated budget. For the lower bound, spend the e erasures on the first calls. Then compare all zero to the single-one candidates. Answer zero until the last direction that would reach f+1 reads first reaches that threshold. Before that all-zero is not identifiable, since a direction with at most f observed zeros can still hide a one. Respond 1 to this threshold query. All-zero and the one in the chosen direction are still compatible (for f≥1). Respond 1 to the next f−1 queries on it and keep other replies zero. The ambiguity persists until at least f more calls are made in that direction. The f=0 case is simply one read per direction. This proves the lower bound even before allowing the all-one candidate.
+
+## Exact one-lie computations beyond depth one
+
+The finite recurrence retains two disjoint sets: candidates agreeing with all replies so far, and candidates that have already used one lie. For a chosen direction and reported value r, keep the agreeing candidates of each set; move the disagreeing candidates of the first set to the second. The terminal state has at most one candidate in the union. Testing every projective direction and every possible reply gives an exact adaptive minimax. The optional counting prune uses the disjoint full-depth transcripts: a clean candidate has at least 1+kD transcripts with D calls remaining and k possible alternative replies per call; a used-lie candidate has at least one. A finished transcript can be padded to the same depth.
+
+For binary fields, depths 1 through 6 give exact one-lie costs **7, 7, 8, 9, 10, 11** with both Smith lengths unknown. The candidate counts are 5,15,37,83,177,367. At depth 4, the truthful adaptive cost is 6 and the truthful fixed bank size is 24; with one lie these become 9 and 72 respectively. The apparent rule k+5 for k≥2 is a finite observation, not proved here.
+
+## Archive routes
+
+The [marked-lattice index](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/marked-integral-lattice/README.md) and [projective read-cost translation](https://github.com/eliottcassidy2000/translations/blob/main/dirichlet-grh/projective-quadratic-read-cost.md) distinguish a fixed read family from knowing which row matters. The [mixed-prime fault index](https://github.com/eliottcassidy2000/numerology/commit/75da359f8104aa352b2fed482a666965e8b0e759) is a separate numerical cue, not an algebraic transfer. The [Paley feedback guard entry](https://github.com/eliottcassidy2000/each-problem/commit/00f3acde7ae3f94d30396cd8642eed176a4c7499) suggested quarantining the remaining error budget rather than repeating every adaptive read. The fault-free unknown Smith-depth result and the preliminary selection's numerical guard are distinct: this theorem prices unknown output reliability, not existence of a comparison witness under a changed admissibility margin.
