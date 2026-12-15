@@ -1,0 +1,37 @@
+diff --git a/RationalAbc/LocalEstimate/Division.md b/RationalAbc/LocalEstimate/Division.md
+--- a/RationalAbc/LocalEstimate/Division.md
++++ b/RationalAbc/LocalEstimate/Division.md
+@@ -46,3 +46,33 @@
+ Finally [the two interpretations](Constraints.lean) use $N'=(1-e)N$. On a point constraint the rescaled threshold is $((1-e)\theta-e+e)N=\theta N'$. On a weight constraint it is $((1-e)\gamma+e-e)N=\gamma N'$. The polynomial already belongs to the space of weight strictly below $N'$ in either case.
+ 
+ The [transfer proof](Transfer.lean) follows the tree of constraints. A join of constraints gives an intersection of polynomial subspaces, so both child conditions are needed. A meet gives a sum, so it suffices to map each summand into the target. The [integration proof](../../Integration/LocalArithmetic.lean) checks both interpretations on the original tree.
++
++### Exact prefix under the total-weight cutoff
++
++For one point constraint, keep the ambient strict total weight bound H and let C
++be the active-weight threshold. Assume at least one active coordinate. Write ε
++for the smallest active coordinate weight, B = ceil(H/ε) − 1 and Q = floor(C/ε).
++If C < 0 the constraint is automatic, and if 0 ≤ B ≤ Q it forces zero. In the
++nontrivial range 0 ≤ Q < B, equality of the bounded point-test spaces is
++equivalent to agreement in each active slot on the digits with weight < H.
++
++Sufficiency follows from truncation-compatible Witt addition: the bounded
++polynomial cannot involve a coordinate of weight ≥ H. The original normalized
++weights are retained after deleting the unused upper digits. For necessity let
++the first unequal digit of an active slot have weight Aε < H. Set
++m = max(A,Q+1) and b = m−A. Translate the monomial given by that digit
++coordinate times a weight-ε zeroth coordinate to the power b back from the
++first center. Its weight at that center is mε > C and its global weight is
++< H. At the second center the first factor has nonzero constant coefficient,
++and the second has minimum active weight at most bε ≤ C. The polynomial
++therefore fails the test. Minimum weights add for nonzero products over the
++coefficient field. This is sharp for a single atom; it gives a sufficient
++leaf-by-leaf condition for a constraint tree, not necessarily the minimal
++register of an assembled sum or intersection.
++
++For p = 3 and one slot of depth four, at H = 1/3 and C = 1/9 the usable
++digit weights are 1/27 and 1/9. Congruence mod 9 is exact for this atom;
++the digit of weight 1/3 is excluded by the strict ambient cap.
++
++This refinement is separate from the original proof in P.M81580:28–33 and
++P.M13441:8–36. [Proof and source comparison](https://github.com/eliottcassidy2000/absolute-shtuka/blob/211f1f6eeabddbe5ccc1afdf86116ca6a6946578/notes/heraclitus-witt-transfer-sharp-digit-cutoff-and-sierpinski-phase-20261215.md).
