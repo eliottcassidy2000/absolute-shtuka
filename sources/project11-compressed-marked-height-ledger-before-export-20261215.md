@@ -1,0 +1,3 @@
+# Marked height ledger before export
+
+[Proof and pinned implementation crosswalk](https://github.com/eliottcassidy2000/math/blob/c8c999dec1956f5e75350f0f2df0f9284cadc538/research/project11_actual_height_ledger_compression_before_export_20261215.md). The λ⁵ field of the exported approximate-fixed-point interface is a weakening, not the start cost. The same source construction starts with B at most λ², can retain its actual centered-fiber degree charge, and can stop with the same energy threshold. This yields B at most λ²+ε⁴λ⁵/(50T²) under the existing assumptions. Distinguish this improvement from reducing the stronger global scale hypotheses.
