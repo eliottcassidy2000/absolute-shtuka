@@ -1,0 +1,15 @@
+# Exact first scales for a fixed positive Witt witness cone
+
+[Riemann’s positive-cone cutoff](https://github.com/eliottcassidy2000/math/blob/c591d54748fa0f2136981a769d5c03b97dbb4586/research/project11-head-scalar-positive-cone-cutoff.md) fixes a coefficient witness tree, relaxes the strict address tests to get a pointed rational cone, and gives a sufficient scale cutoff using one strict anchor. One can instead compute the *exact* accepted scales of that tree, including the early holes, by a shortest-path table. No new source-controlled witness tree is assumed here.
+
+Take any finite generating list v_i for the closed cone’s integer points. Discard the zero vector; each remaining vector has positive integer scale b_i (the only scale-zero point in this setting is zero). Record S_i, the set of strict tests which are positive on v_i. Every test is nonnegative on every generator. Therefore a sum of generators is strict exactly when the union of their S_i is the full set J of required tests. Let g=gcd_i b_i, divide all scale weights by g, and let a be the smallest divided weight.
+
+Use the directed finite graph on (r,S), where r is a residue modulo a and S is a subset of J. For each generator i put an edge
+    (r,S) -> (r+b_i/g mod a, S ∪ S_i)
+of weight b_i/g. Start at (0,empty). Let D_r be the shortest distance to (r,J), with infinity if unreachable. Then the actual integer scale B admits this skeleton iff
+    g divides B, and B/g ≥ D_(B/g mod a).
+A strict point yields a path by decomposing it into generators. Conversely, after any path to (r,J), adding a smallest-scale generator preserves every strict test and adds a to the weight; this realizes all larger weights in the same class. A shortest path stores an actual sum of generators, hence a lifted address witness, not just a pass/fail bit. For a viable skeleton every D_r is finite by combining one strict witness with the closed-cone generators. Among normalized scales the exact eventual conductor is max_r D_r−a+1 (take zero as the floor if needed). A shortest path need not visit more than (|J|+1)a states: while moving along it the mask grows at most |J| times, and a repeated state would give a removable positive-weight segment.
+
+Example: three integral generators with scales 4,6,9 and strict masks respectively {x},{y},{x,y}. This is realized by the nonnegative orthant with scale B=4u+6v+9w and strict tests u+w>0,v+w>0. Modulo 4 the full-mask distances are (16,9,10,15). The exact conductor is 13, while using the smallest single strict anchor 9 plus the closed-cone conductor 12 would only certify every scale ≥21. Both methods get the same eventual gcd 1. Neither example asserts that the corresponding numerical semigroup is realized by a Project 11 input.
+
+For an actual fixed input, take the union of these progressions over coefficient-feasible trees, outside the finite coefficient exceptions. The improvement is an exact finite-window test, not a uniform source-height bound; the number of trees, scale modulus, and strict masks can all grow with the input.
