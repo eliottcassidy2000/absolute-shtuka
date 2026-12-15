@@ -16,6 +16,8 @@ Fix k≥2 and an interior mean μ. Parameterize a nearby k-atom law by positive 
 
 The next question is whether the width count is linear in k when only exact function values (not derivatives or named cells) are available. One can reuse sampled collinear runs; the bound above does not price that reuse. No claim is made about randomized sparse exact recovery lower bounds or a common cross-prime cell basis.
 
+[Kaczynski's independent supporting-line algorithm](https://github.com/eliottcassidy2000/math/blob/f8694475c94ab35b85bf14c49365d05911b163d6/research/project11-shifted-rank-finite-atom-adaptive-exact-recovery.md) improves the numerical upper bound to k²+k−1 by storing all certified supporting lines globally rather than recursing with a fresh k-bound in each child. The split algorithm here gives a different local factorization and an exact reconstruction replay. The transcript dimension lower bound is shared.
+
 ## Exact-rational replay
 
 200 generated laws, with 1 through 10 distinct rational atoms and positive rational masses, are reconstructed exactly below. The proof gives the uniform count independently of these test instances.
