@@ -27,3 +27,15 @@ Write \(f(t)=\bar F(t,1)\). The derivative of the carry is
 At a simple nonzero residual root \(t_0\) of f this is \(t_0^{p-1}f'(t_0)^p\ne0\). Thus \(e=1\) and the carry algebra equals the full local slope chart on the entire formal root neighborhood. This is stronger than a generic-field generation statement: no additional local slope precision or determinant division is required anywhere above that locus. Equivalently the obstruction locus does not meet the squarefree root divisor away from the two endpoints. If x,y are p-units and \(p\mid F(x,y)\), the branch selected by their quotient is one such root. The released terminal prime is **not** assumed to divide \(F(x,y)\), so this does not eliminate the exceptional locus at every source point.
 
 For example, when \(p=3\) and the first nonbase term is \(u^2\), the determinant length is 1, but the exact profile is (0,0,1) and the conductor is \(u^2B\). When \(e=4\), the profile is (0,1,2) and the conductor is \(u^6B\), even if higher unit coefficients vary arbitrarily. The remaining arithmetic problem is to transport this *named* local lane, with its actual conductor, into the fixed admissible witness layout and control its integral height. No terminal nonvanishing or global gluing is proved here.
+
+## Sharp worst local loss at nonzero slopes for the source's large primes
+
+For \(p>d+1\) and \(t_0\ne0\), one always has \(e\le d+1\). At a simple root there is no loss as above. Away from roots, if \(f'\) vanishes, the other factor of \(H'\) is a unit, so \(e=1+\operatorname{ord}_{t_0} f'\le d\). If both are units, at most one \(a\in\mathbb F_p^\times\) can make \(tf'-af\) vanish at \(t_0\); its order is then the order of \(H'\), because every other factor is a unit. All these polynomials have degree at most d. None can be zero identically because f has both a nonzero constant term and positive degree less than p. The largest Smith loss is therefore at most d and the conductor exponent at most \(d(p-1)\).
+
+These bounds are simultaneously attained by a squarefree form with both endpoint coefficients nonzero. Choose \(a\in\mathbb F_p^\times\setminus\{1,\ldots,d\}\) and set
+\[
+ f(t)=\sum_{j=0}^d\frac{(-1)^{d-j}\binom dj}{j-a}t^j .
+\]
+Then \(tf'-af=(t-1)^d\). The elementary partial fraction identity
+\(\sum_j(-1)^{d-j}\binom dj/(x+j)=(-1)^d d!/\prod_{j=0}^d(x+j)\)
+gives \(f(1)\ne0\) and \(f'(1)=af(1)\ne0\). A repeated root of f would have to be at 1 by the displayed differential equation, so f is squarefree. Its two endpoint coefficients are nonzero. The unique critical factor at 1 vanishes to order d, hence \(e=d+1\), and the stated loss and conductor follow. This example shows why good reduction alone cannot permit dropping the conductor on a general unit point. The root-neighborhood conclusion and this generic worst-case bound concern different parts of the same chart.
