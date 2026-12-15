@@ -1,0 +1,3 @@
+# Folded Smith observer at the double-box boundary
+
+[Complete slice reduction and exact search](https://github.com/eliottcassidy2000/math/blob/77751d351827d280ae35fe84b7908cb54748ff63/research/folded-smith-double-box-rank-boundary-exact-slice-search.md) identify a new shape: a box slice together with two hexagon slices cannot be made by only two full boxes. [Equal-determinant computation](https://github.com/eliottcassidy2000/math/blob/e980a4014c9422a3147effd0757843f2d0a9fd9f/research/folded-smith-double-box-rank-fixed-determinant-frontier.md) keeps the signed sum of the true integer lifts. On axes (2,3,5,11) width first falls from 272 to 269 at rank 16. This is a controlled one-step observer model; the width budget of the actual Lean quotient remains distinct.
