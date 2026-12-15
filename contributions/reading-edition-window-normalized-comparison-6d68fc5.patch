@@ -1,0 +1,25 @@
+--- a/RationalAbc/WindowMoments.md
++++ b/RationalAbc/WindowMoments.md
+@@ -84,6 +84,22 @@
+ equivariance and reduction of the modulus in P.M69044 lines 52–74
+ and P.M26719 lines 139–149. That transport remains part of the input.
+ 
++## Exact size of the normalized comparison
++
++The third conclusion of P.M47456.w541533 uses an upper bound for the
++distance to the constant transfer $1/k$. Its exact value follows from
++the same profile moments. After normalization by $ka$, the two
++profiles are $\alpha-\mu/(ka)$ and $\mu/(ka)$ on $W$.
++A constant transfer $\beta$ has profiles $\alpha-\beta,\beta$.
++The common base cancels, so the squared distance is
++$2\int_W(\mu/(ka)-\beta)^2\,d\nu$.
++
++This evaluates the original comparison at $\beta=1/k$ without changing
++its normalization. If the constant is free, the unique optimum is
++$\beta=(b-a)/(kaL)$. It lies below $b/(ka)\le\alpha/2$, so both constant
++profiles are still admissible. Replacing the original normalization in
++subsequent exchange steps is a separate question.
++
+ ## Bringing back the supplied operators
+ 
+ The archive's [two requirements](ExternalLevels.lean#L43-L49)
