@@ -1,0 +1,3 @@
+# Repeated-prime Fourier gluing and its exact cost
+
+[Proof](https://github.com/eliottcassidy2000/math/blob/041a117f55ff906d241c3b94489d78a0f92c9415/research/project11-repeated-prime-cyclotomic-seams-and-sharp-precision.md). For the p^a cyclic group ring, the stage-j pullback glues the new primitive block along F_p[ε]/ε^(p^(j−1)), not just F_p. The conductor depth d_j is the exact extra precision beyond p^h in each independent block needed to reconstruct coefficients mod p^h. Under the coefficient pairing the product of primitive block rings has dual equal to this conductor, and the glued coefficient lattice modulo it is its own annihilator. Other unramified Fourier support blocks are independent. This is a supplied local comparison, not a global shtuka construction.
