@@ -24,3 +24,18 @@ Use a weighted coefficient norm with \(\|X_d\|\le M^d/(4d)\) on the named input 
 The subtraction uses only the old named p-head \(x_i\); its qth power costs at most \(M^{q p^i}/p^i\) in this norm. Thus the overlap correction stays in the same normalized coefficient-height frame, before specializing either prime. It requires the actual mixed coordinate, not just a scalar determinant of the overlap.
 
 This is a distinct-prime comparison for the form graph and fixed-p row presentation. Repeated-prime shift is not a second independent donor chart of this kind; it moves down the same p-typical tower. For three shifts the underlying \(\Phi\)'s commute, while the divided coordinates retain their integral correction law rather than themselves forming commuting derivations. No common higher-coordinate terminal lattice or global witness height is claimed.
+
+## The first overlap square, with its named correction
+
+At depth two write \(A=X_1,\ B=X_p,\ C=X_q,\ D=X_{pq}\). The normalized cross-donor satisfies
+\[
+ \delta_q X_p=D-E_{p,q}(A,C),\quad
+ E_{p,q}(A,C)=\frac{(A^q+qC)^p-A^{pq}-qC^p}{pq},
+\]
+where \(\delta_q X_p=(\Phi_q X_p-X_p^q)/q\). Interchanging p,q gives \(\delta_p X_q=D-E_{q,p}(A,B)\). The signs follow by solving the degree-p ghost of the q-shift for its second coordinate. Both correction polynomials are integral by the two prime congruences. Thus the two routes share literally the same coefficient D with coefficient one; their difference is a forced polynomial in the three lower faces, not a freely chosen change of lattice. It is the first distinct-prime coherence check in this marked frame.
+
+On the repeated-prime face instead,
+\[
+ \delta_p X_p=X_{p^2}-\frac{(A^p+pB)^p-A^{p^2}}{p^2}.
+\]
+There is no separate \(X_q\)-donor; this is the next slot of the same p-tower. The correction is still integral by the binomial expansion, including at p=2. These two squares have different integral correction terms despite the same ghost-shift rule.
