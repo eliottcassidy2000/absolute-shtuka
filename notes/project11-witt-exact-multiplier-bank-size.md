@@ -1,0 +1,23 @@
+# Exact number of multiplier combinations needed to retain Witt mode valuations
+
+[Single-form compression can fail](https://github.com/eliottcassidy2000/absolute-shtuka/blob/07b012aa323f668f7e5c2a742e35eb8f7bc3525d/notes/project11-witt-cyclic-wedge-measures-finite-mode-loss.md). Here a bank of s combinations of the same named multipliers is allowed. The readout takes the minimum conjugate-difference valuation across its s combinations separately for each Frobenius mode. These combinations have coefficients in Z_p; they do not mix different places. This is a supplied unramified chart and does not select an arithmetic pivot.
+
+For extension degree f>1, let e=Ω(f), counting prime factors with multiplicity, and write N_j=(p^j−1)/(p−1). Then the worst-case minimum number is exactly
+```
+  r = max { j >= 1 : N_j <= e }.
+```
+Equivalently the first extension degree that can require r combinations is **2^N_r**. Thus one can need 2 at f=8 in characteristic 2 or f=16 in characteristic 3; the first case requiring 3 is f=128 in characteristic 2 and f=8192 in characteristic 3. The result refines [Hadamard's coordinatewise late-mark valuations](https://github.com/eliottcassidy2000/absolute-shtuka/blob/f67548b716b8f8b064ddce4a3d88ba06b0cf90fb/notes/project11-witt-marked-multiplication-exact-projection-and-stable-kernel.md), not the number of compatible maps in the released proof.
+
+## Upper bound: find a small subspace of good tests
+
+Let V=F_p^m be the coefficient space for m named multipliers. At depth k, the generated residue subfield degree d_k increases along a divisibility chain. To preserve the joint degree d_k in the outputs of the bank, at least one combination must avoid each of the proper bad subspaces attached to the maximal proper divisors of d_k containing d_(k−1). These bad subspaces are kernels of the first nonzero divided conjugate-difference maps. If all previous degrees are preserved, violating any next degree is exactly being contained in one of these kernels. Across the whole chain there are at most Ω(f) such kernels: each one uses an increase in the multiplicity of some prime factor of the degree. Preserving every degree is equivalent to preserving every mode valuation.
+
+Replace each bad subspace by any containing hyperplane; its normal is a projective point in V*. Call their set S, with |S|≤e<N_(r+1). If m≤r, take an entire basis of V. Otherwise find a subspace W⊂V* of dimension m−r avoiding S by greedily extending the zero subspace. From an S-free k-space there are N_(m−k) one-dimensional extensions of it (lines in the quotient). Each point of S blocks at most one extension. At the last step k=m−r−1, so there are at least N_(r+1)>|S| choices, and earlier steps have no fewer. Hence we can extend W each time. The r-dimensional annihilator W^⊥ is contained in none of the chosen hyperplanes. Taking a basis of it provides the required bank. This is the projective-dual analogue of choosing a parity-check space to avoid all bad differences, as in the [cap-drop fault bank](https://github.com/eliottcassidy2000/each-problem/blob/9c07fdbcd9e98658bb78cb255e6d27434280bd3d/gilbreath/cap-eight-million-prime-handoff-exact-fixed-xor-fault-price.md), but the forbidden objects here are Frobenius valuation losses.
+
+## Lower bound: place every projective condition in a different layer
+
+Choose a divisor ladder of length N_r from 1 to f, possible since Ω(f)≥N_r. Use r named multipliers. At the jth layer choose a residue generator t_j of the new field degree and a nonzero coefficient row b_j representing the jth point of projective (r−1)-space. In multiplier i put the Teichmüller digit [b_ji t_j] at level j−1. Applying the Frobenius fixing the previous field isolates that first nonzero difference; attaining its minimum needs at least one combination α with b_j·α≠0. Covering all N_r conditions requires the combined coefficient vectors to span F_p^r. Any bank of fewer than r vectors misses one projective functional. Earlier or later digits cannot repair this first-level failure. The construction works at every specified f with Ω(f)≥N_r: if the ladder has spare factors, absorb them into the last step.
+
+## Random bank
+
+For s independent uniform residue coefficient vectors, the chance of failure is at most e p^(−s): each one of the at most e bad subspaces contains the entire bank with probability at most p^(−s). In the sharp ladder family, success occurs exactly when the s×r coefficient matrix has rank r. For s≥r its probability is Π_(i=0)^(r−1)(1−p^(i−s)), and it is zero at s<r. Thus a worst-case optimal sized bank may work deterministically but fail with positive probability if chosen blindly. This is a different mechanism from mixing or forgetting a prefix in a shuffled filtration tripod.
