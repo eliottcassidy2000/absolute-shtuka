@@ -18,10 +18,15 @@ G^2=2^d\sum_{w\in W}(-1)^{q(w)}.
 \]
 If \(q\) is nonzero on \(W\), its restriction there is a nonzero linear functional and \(G=0\). Otherwise, if \(B\ne0\), \(\mathrm{rank}(B)\ge2\) and \(|G|\le 2^{d-1}\). The remaining case \(q=0\) has no ones. Thus the one-count is at most \(3\cdot2^{d-2}\), with equality precisely for an anisotropic rank-two quotient and \(q|_W=0\). The model \(q=x_1+x_2+x_1x_2\) attains it; every pair in different radical cosets is oriented and every pair in the same coset is blank. The four-coset quotient is the quaternionic K4: the two independent lifts square to \(-1\) and anticommute, and their product also squares to \(-1\). At \(d=3\) exactly six of seven nonzero directions can be carried on one chart; the missing direction has four unordered pairs.
 
-## Two explicit gluing rules
+## Exact gluing cost even without a chart-type promise
 
-1. **A coherent atlas built from the optimal K4 chart.** For \(d\ge2\), charts of maximal directional support cover all directions iff their codimension-two radicals have zero intersection. The least number of these charts is \(\lceil d/2\rceil\). The lower bound sums codimensions; the upper bound uses pairs of coordinate projections whose union includes all coordinates (reuse one coordinate at odd dimension). This covers comparisons with *named* chart provenance. It does not give one tournament with all translations as symmetries, and the proof does not ask different charts to give identical signs.
-2. **An unrestricted control.** For any \(d\ge2\), choose \(q_1=x_1+x_2+x_1x_2\) and add more charts as needed; in dimension three one additional linear chart \(q_2=x_3\) covers the one missing direction. In general a bank of the \(d\) linear charts \(q_i=x_i\) also covers. The \(\lceil d/2\rceil\) optimality above is only for maximal-support K4 charts, not an unrestricted lower bound for arbitrary quadratic charts.
+For \(d\ge2\) the fewest coherent charts covering all nonzero directions is **\(\lceil d/2\rceil\)**, even when one can choose quadratic forms of arbitrary rank. Indeed, directions omitted by every chart are exactly the common zeros of \(q_1,\ldots,q_m\). Over \(\mathbb F_2\) their number modulo two is
+\[
+\sum_{x\in V}\prod_{i=1}^m(1+q_i(x)).
+\]
+If \(2m<d\), every monomial in the product lacks some coordinate, so summing that coordinate gives zero modulo two. The common zero set has even size and contains \(0\), hence contains a nonzero missed direction. This is the elementary parity proof of the needed Chevalley–Warning special case. The bound is attained by optimal K4 charts: choose pairs of coordinate projections whose union contains every coordinate (reuse one at odd dimension). For such charts the omitted set is the intersection of their codimension-two radicals. At \(d=1\) one chart suffices and at \(d=0\) none is needed.
+
+This is a cover with named chart provenance. It does not give one all-symmetry tournament; different charts need not give identical signs at a common edge.
 
 ## Relation to the sources
 
