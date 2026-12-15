@@ -1,0 +1,14 @@
+# Weighted blind tails on a lower input cut
+
+[Input odds proof](https://github.com/eliottcassidy2000/math/blob/c01e9212c67046d1a9409625cb479dad25ce0832/research/weil_selector_lower_input_cut_carry_odds_and_prime_endpoint_barrier_20261215.md) · [Newton matching proof](https://github.com/eliottcassidy2000/math/blob/85bd3b1721d6ad8c53e4b9c140f24ac4e0a8592f/research/witt_carry_antitone_all_fault_thresholds_20261215.md) · [Nonnegative multiple-wrap extension](https://github.com/eliottcassidy2000/math/blob/a6faf2332f5ac3862f02395341efb374436464f3/research/witt_shear_digits_downward_coupling_pushes_to_monotone_carries_20261215.md).
+
+Let L be a rank-r binary pool and P a set of r pivot columns for r retained independent rows. For each pivot i let ρ_i=δ_i/(1−δ_i), the uncut one-wrap odds for disjoint unit-shear input pairs. Suppose the raw cut is lower as in the input odds proof. Order the pivot odds nonincreasingly as ρ_(1),…,ρ_(r). For integers f,t≥0 with f+t≤r, the joint tail satisfies
+```
+Pr(wt(L C) ≤ f and wt(C_P) ≥ f+t)
+  ≤ (product of the t largest ρ_i on P) Pr(wt(C_P) ≤ f).
+```
+For f+t>r the left side is zero. This bounds the mass of highly occupied inputs that hide near a zero report; it is not an error-correction guarantee or an assertion about a cut already imposed by Lean.
+
+**Proof.** Drop extra rows and fix every nonpivot bit. Let T be the resulting affine bijection on pivot words, and B the ordinary radius-f Hamming ball. Low-degree Boolean evaluation is invertible on B and remains invertible after affine substitution, hence its Newton matrix evaluated on T⁻¹(B) has nonzero determinant. Each nonzero determinant term pairs x in T⁻¹(B) with a distinct submask y in B. If wt(x)≥f+t then at least t pivot ones are erased. The conditional odds proof applied successively to those bits gives μ(x)≤μ(y) times the product of the erased-bit odds (holding the nonpivots fixed). Since all the odds are ≤1, that product is at most the product of the t largest. Injectivity permits summing over the matched subsequence; then sum over nonpivots. More finely one can retain the actual product for each matched pair; no independence of the carry bits is used.
+
+The determinant here certifies existence of a matching of input states. It does not evaluate the [signed disjoint-support sum at a named first-return coefficient](https://github.com/eliottcassidy2000/absolute-shtuka/blob/63c1438ffed6321043c722941ee4dc3032d86239/notes/project11-first-return-box-mixed-characteristic-matching-cost.md). The lower-input and [safe residue-head](https://github.com/eliottcassidy2000/math/blob/34bd514c9eb01743d5e384f37ba3a99cfb2dff45/research/absolute_shtuka_release_carry_conditioning_exact_head_cutoff_20261215.md) conditions are separate sufficient mechanisms; the latter cannot use the original odds as a surviving bound without a new estimate.
