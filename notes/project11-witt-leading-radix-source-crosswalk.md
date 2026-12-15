@@ -1,0 +1,3 @@
+# Project 11: the named witness before inverse transfer
+
+[Proof with source anchors](https://github.com/eliottcassidy2000/math/blob/20f21c8f7ab4291335c4eaf87aa7fdd415b9de52/research/project11-witt-elimination-radix-leading-witness.md). In original M82888 `w612176`, the last nonzero derivative is not a black-box choice: reduce affected monomial exponents modulo p, take the largest base-p address r, and keep the coefficient times the digit factorials. Its exact charge is r/p^t. This preserves a single integral coefficient across good primes for common integral input. The earlier determinant and the absolute section bound still require separate transport proofs.
