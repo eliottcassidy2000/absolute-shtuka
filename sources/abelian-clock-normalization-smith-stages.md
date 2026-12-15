@@ -1,0 +1,3 @@
+# Finite Frobenius comparator: normalization Smith stages
+
+[Proof on math/main](https://github.com/eliottcassidy2000/math/blob/7853082b20ada81d99093a6a7d0aef96d3513ca5/research/abelian-clock-normalization-smith-prunes-character-tree.md). For maximal Frobenius-compatible order M of a finite abelian clock, the full additive normalization quotient Ω/M, together with the rank, recovers the address-group type. Each p-colon of M prunes the cyclic-character tree by one leaf level. Consequently log_p|p^a(Ω/M)_p| = #H·(#(p^aP)−1)/(p−1), where G=P×H at p. Equal total index can hide unequal transport, but the stage-by-stage Smith profile does not in this model. This is independent finite comparison math, not extracted Project 11 height or cohomology.
