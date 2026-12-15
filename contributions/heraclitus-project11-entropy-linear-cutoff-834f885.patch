@@ -1,0 +1,30 @@
+--- a/RationalAbc/Lifts/PrimeParameterBounds.md
++++ b/RationalAbc/Lifts/PrimeParameterBounds.md
+@@ -33,6 +33,27 @@
+ inequality to $(16\lambda)^2(3J^{-1}) = 768\lambda^2 J^{-1} \le 1$, revealing
+ why the exact threshold constant $768 = 16^2 \cdot 3$ appears in the scale law.
+ 
++## Intrinsic entropy threshold (informal strengthening)
++
++The cutoff $768\lambda^2$ above is sufficient, not sharp for the scalar
++entropy inequality. Write $L=16\sqrt2\,\lambda$. The real threshold is
++\[
++J_* = L + (3\log L-\log 2+1)/2 + O((\log L)^2/L).
++\]
++Indeed $H(q)=q(\log(1/q)+1)+O(q^2)$ as $q$ decreases to zero, and the
++left side of the entropy inequality decreases strictly for $J\ge2$.
++Squaring and inserting the expansion gives
++$J_*^2=L^2(1+(3\log J_*-\log 2+1)/J_*+O(J_*^{-4}))$.
++Testing $L+4\log L$ with the upper bound
++$H(q)\le q(\log(1/q)+1)$ brackets the root to $L+O(\log L)$,
++and substitution gives the displayed correction.
++
++For the local package, $\lambda\ge225$ and $J\ge22.7\lambda$ imply
++$J\ge5000$ and $(3\log J+1)/J\le3/500$. The square of the left side
++is bounded by $512(1+3/500)/22.7^2<1$.
++The width-side predicate still follows from $p\ge J^{10}\ge768\lambda^2$.
++This does not alter the formal theorem or its stronger cofinal scale selection.
++
+ ## Step Widths and Complementary Radii
+ 
+ Set $\varepsilon = t^{-2}$, $A = 8nt^{2a}$, and $\eta = \varepsilon + 2/A$
