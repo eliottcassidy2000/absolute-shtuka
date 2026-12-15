@@ -1,0 +1,3 @@
+# Sparse two-moment width in a unit coset
+
+[Proof on math/main](https://github.com/eliottcassidy2000/math/blob/bb1af12c8def4a241906ed653b20ed81220d6fe1/research/heraclitus_roth_sparse_first_and_mth_unit_coset_exact_cutoff_20261215.md). With only orders 1,m requested, the sharp p-adic width is p^(2r+v_p(m)), except odd m at r=1,p=2 where it is 2. The ternary correction can be cubic as a polynomial but is quadratic as a first-bit function; the shared derivative offset cancels in the two-mark determinant. Replayed 345 generic prime/depth/order instances and 21 exceptional dyadic-even constructions at finite precision. This exact count neither controls the real height of an approximant nor enlarges the terminal Roth presentation.
