@@ -7,10 +7,12 @@ If the center may be chosen anywhere in M₂(F_q), the price is **two scalar rea
 If the output must come from a **given minimum three-center binary cover**, the sharp comparison is different:
 ```
 pairwise ranks of centers   covers   adaptive named entries  adaptive linear   fixed linear
-111                         96              3                       3                4
-122                        144              4                       3                4
+111                         32              3                       3                4
+111                         64              4                       3                4
+122                         64              3                       3                4
+122                         80              4                       3                4
 ```
-So arbitrary adaptive linear combinations always save one read, but named entries save it only for the first geometry. Fixed linear forms do not save it on either. These are selection costs for a supplied bank, separate from how small that bank can be.
+So arbitrary adaptive linear combinations always save one read, but named entries save it for only 96 of the 240 banks. The pairwise-rank type alone does not fix that entry-read cost; it also depends on the marked coordinate frame. Fixed linear forms do not save it on either. These are selection costs for a supplied bank, separate from how small that bank can be.
 
 ## Why three fixed linear reads never suffice
 
@@ -42,7 +44,7 @@ for(let x=0;x<16;x++)for(let y=x+1;y<16;y++)for(let z=y+1;z<16;z++){
  const k=[ [rank(x^y),rank(x^z),rank(y^z)].sort().join(""),depth(B,named),depth(B,linear)].join();
  out[k]=(out[k]??0)+1;
 }
-if(out["111,3,3"]!==96||out["122,4,3"]!==144||Object.keys(out).length!==2)throw Error(out);
+if(out["111,3,3"]!==32||out["111,4,3"]!==64||out["122,3,3"]!==64||out["122,4,3"]!==80||Object.keys(out).length!==4)throw Error(JSON.stringify(out));
 for(const v of [1,9])if(M.filter(x=>rank(x)<=1&&rank(x^v)<=1).length!==6)throw Error(v);
 ```
 
