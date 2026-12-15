@@ -1,0 +1,9 @@
+# The common residue norm bank reads integral register depth
+
+Suppose the [shared comparison norm bank](https://github.com/eliottcassidy2000/absolute-shtuka/blob/abf993a2ebf3ceb9f08ddf8c2c7e0fc4f185ee43/notes/project04-shared-norm-rank-cover-for-comparison-fields.md) is faithful on the residue field of the chosen comparison DVR S: all its homogeneous reductions vanish only at the origin. Lift each bank polynomial F_j integrally with the same homogeneous degree a_j (for example by unramified norm forms). Then for any input vector x in S^r,
+```
+min_i v(x_i) = min_j v(F_j(x))/a_j.
+```
+For nonzero x, divide by the highest common uniformizer power. All normalized reports are integral and at least one is a unit by residue faithfulness. Homogeneity gives the equality. The zero vector gives infinity. Thus divisibility by pi^N is equivalent to the reports all vanishing modulo pi^(a_j(N-1)+1). This precision is attained independently for every requested comparison whose residue bank is faithful, including ramified comparison DVRs, with valuation normalized at the new uniformizer. The result concerns minimum register depth; it does not identify component names or their separate depths.
+
+For a *particular* reported modulus to be necessary, it suffices that some primitive residue point kills all other norm forms and not that one. Try a lift of this point multiplied by pi^(N-1): all other reports vanish at their assigned precisions, and lowering this report's precision to a_j(N-1) also makes it vanish, despite a nondivisible register. In the bipartite coprime packet this witness is the private coordinate of each norm, over either comparison field. Thus all listed precision slots are individually sharp in that direct norm-residue menu without assuming the individual norm stays a field after comparison.
