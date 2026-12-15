@@ -31,4 +31,14 @@ Indeed the annulus [2^jλ_b,2^(j+1)λ_b) contains O(4^j λ_b²) vectors, and sum
 
 If a rational frame at fixed J is desired, approximate the three quadratic coefficients within cJ^(−6) for a sufficiently small absolute c. Positivity and an O(J) bound on the minimizing vectors hold uniformly in this neighborhood. Since length-square perturbations on that bounded region are O(J²·J^(−6)), the same separation proof applies. The exact fixed irrational frame is convenient for all J simultaneously; this finite rational substitute may change with J.
 
+## Trading a changing rational frame for a lower moment order
+
+If changing the frame with the old precision J is acceptable, use
+```
+Q_J(x,y)=(x+y/4)^2+J² y².
+```
+The shortest eligible line for any jet has y=1 up to sign: the centered choice of x in its congruence class has norm-square at most 5J²/4, whereas |y|≥2 costs at least 4J². Its minimum is J²+(x_b+1/4)², and two distinct centered integers have distinct minima with square difference at least 1/2, since their difference factors as (x_b−x_b')(x_b+x_b'+1/2). The logarithmic separation of their lengths is therefore ≳J^(-2).
+
+Here even the annular overhead is uniform in J. The ellipse of radius R bounds |y|≤R/J; for each such y, the allowed x are in one progression modulo J and number O(1+R/J). Thus the line count is O((1+R/J)^2). Since λ_b is comparable to J, summing dyadic annuli gives λ_b^(−t)≤Z_b(t)≤C λ_b^(−t) for all t≥3 with absolute C. Hence **one moment of order O(J²) suffices with a factor-two margin** in this rational frame. This sharper bound changes the metric with J; the cubic-algebraic frame above is literally fixed at all precisions.
+
 The opening reflection symmetry explains why merely measuring an unmarked radial coefficient is not the same recovery problem. This is a concrete same-frame decoder for the statistical model, not evidence that a released Frobenius transport produces the indicated frame, nor an observable of the fixed arithmetic slope.
