@@ -107,3 +107,7 @@ for(let p=3;p<=199;p+=2){
 console.log({ranks,wronskians,examples});
 
 ```
+
+### A fixed half-address distinguishes two prime classes
+
+At the fixed smooth parameter t=1/2, the leading donor mark B(t) vanishes **exactly** for p≡3 mod 4. Translate X=Z+1/2 in the elliptic cubic: X(X−1)(X−1/2)=Z(Z²−1/4). The coefficient in degree p−1 does not change under translation, since any higher original exponent n with p≤n≤3h has binom(n,p−1)=0 mod p. In Z^h(Z²−1/4)^h the sought coefficient is absent when h is odd and is binom(h,h/2)(−1/4)^(h/2) when h is even, nonzero in F_p. Thus at the same rational address every positive donor-budget extremizer loses its highest donor mark for the first prime class, but retains a nonzero head correction by the Wronskian identity. Rescaling the line cannot undo the zero. This is an explicit warning against uniformly normalizing an extremal donor coefficient, not a restriction on the released choice of auxiliary.
