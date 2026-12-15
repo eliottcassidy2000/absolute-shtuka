@@ -18,6 +18,20 @@ s = (a−1)v + min(v, v_p(a)),    2av−s.
 
 Thus two value-and-slope jets at separation 2 have nonunit exponents (2,2), not (1,3). They have the same total valuation as the large-prime pattern and the same rank after reduction. Nevertheless at precision mod 4 the two nonunit directions in this example both disappear, whereas the large-prime pattern at v=1 would retain one binary digit of information.
 
+## Three reads at the shorter node, at every prime
+
+Write w(n)=v_p(n). For b=3 let D_k denote the minimum k-minor valuation of the reduced block. Then
+
+```
+D1 = (a−2)v + min(w(binomial(a,2)), v+w(a), v+w(binomial(a+1,2)), 2v)
+D2 = 2(a−1)v + min(w(binomial(a+1,2)), v+w(a), 2v)
+D3 = 3av.
+```
+
+The three exponents are D1, D2−D1, D3−D2. No large-prime or deep-separation assumption is needed. Indeed, beyond the unique extremal minor, only one or two extra powers of δ can matter: there is already a unit binomial minor at offset two for each of k=1 and k=2. For k=1 the two offset-one coefficients are a and binomial(a+1,2). For k=2 the offset-one coefficients are a and a(a+2) (the latter cannot do better), and the offset-two unit comes from rows (0,1) and columns (a,a+1), with columns here named by degree. The offset-zero k=2 coefficient is binomial(a+1,2). The caps at 2v cover all remaining minors. For a=b=3, p=2 and v=1 the losses are (1,4,4), instead of the large-prime (1,3,5).
+
+Parallel work: [Littlewood's independent large-prime proof](https://github.com/eliottcassidy2000/math/blob/05b861461f2a0b8e4a1f34129a5861aa4d5b1cda/research/confluent-ferrers-two-mark-integral-precision.md), [Ramanujan's deep-separation correction](https://github.com/eliottcassidy2000/math/blob/7aa03f85115391784efa9bad6176334c3875f3c3/research/ramanujan_project11_two_node_hasse_precision_smith.md), and the [scaled Ferrers Smith calculation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/ee2fc33c82b774347554d1880f609d621b5ae852/sources/project11-greedy-scaled-confluent-ferrers-smith.md). The two- and three-read formulas here concern unscaled derivatives and include shallow collisions.
+
 ## Proof
 
 The first a reads simply extract the first a polynomial coefficients, so integral row elimination leaves the b-by-b block B with rows r=0,…,b−1 and columns j=0,…,b−1:
@@ -69,6 +83,12 @@ for(const p of [2,3,5,7,11,13,17,19,23])for(let a=1;a<=10;a++)for(let b=1;b<=a;b
     let t=0,z=a;while(z%p===0){t++;z/=p}
     const x=(a-1)*v+Math.min(v,t);
     if(got[0]!==x||got[1]!==2*a*v-x)throw Error('two jets');
+  }
+  if(b===3){
+    function vp(n){let u=0;while(n%p===0){n/=p;u++}return u}
+    const s1=(a-2)*v+Math.min(vp(a*(a-1)/2),v+vp(a),v+vp(a*(a+1)/2),2*v);
+    const s2=2*(a-1)*v+Math.min(vp(a*(a+1)/2),v+vp(a),2*v);
+    if(String(got)!==String([s1,s2-s1,3*a*v-s2]))throw Error('three jets');
   }
   tests++;
 }
