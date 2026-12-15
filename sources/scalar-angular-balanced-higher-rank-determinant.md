@@ -38,6 +38,8 @@ For instance at p=5,r=3,t=3 each flag has 25 coordinates; weight one gives 225/4
 
 ## Direct check
 
+The complete direct Smith multiplicities in the rank-three depth-two example p=5, ordered by exponents 0 through 5, are `(3,49,277,306,161,10)` at weight 1, `(6,94,303,303,94,6)` at weight 2, and `(10,161,306,277,49,3)` at weight 3 by reciprocal reversal. These are exact finite pivots, not a general higher-rank Smith formula.
+
 The following computes the matrix over Z/p^(rb+1) directly, with a unit-adjusted minimum-valuation pivot, keeping actual cyclic marks rather than a rational wave basis. It verifies the rank-three self-reciprocal example and the non-self-dual rank-two case. The optional larger rank-three cases display the three values above.
 
 ```js
@@ -53,7 +55,7 @@ function direct(p,r,b,j){
   marks.push([x,h/p]);
  }
  const A=marks.map(([x,h])=>Int32Array.from(marks,([y])=>{const u=x.reduce((s,v,i)=>s+v*y[i],0)%q;return u%(q/p)?0:h*E[u/(q/p)]%O;}));
- const N=A.length;let det=0,u=1,e=0;
+ const N=A.length;let det=0,u=1,e=0,counts=[];
  for(let i=0;i<N;i++){
   let a=-1,col=-1;
   pick:for(;e<=r*b;e++,u*=p)for(let x=i;x<N;x++)for(let y=i;y<N;y++)if(A[x][y]%(u*p)){a=x;col=y;break pick;}
@@ -63,15 +65,17 @@ function direct(p,r,b,j){
   for(let k=i+1;k<N;k++){
    const v=A[k][i]/u*t%O;
    if(v)for(let l=i;l<N;l++)A[k][l]=mod(A[k][l]-v*A[i][l]);
-  }det+=e;
+  }det+=e;counts[e]=(counts[e]??0)+1;
  }
- return [N,det];
+ return [N,det,counts];
 }
 const got=[direct(3,3,2,1),direct(7,2,2,2)];
-if(String(got)!=="130,325,64,106")throw Error("determinant");
+if(String(got.map(x=>x.slice(0,2)))!=="130,325,64,106")throw Error("determinant");
 console.log(got);
 // Optional longer checks:
-// for(let j=1;j<=3;j++) console.log(direct(5,3,2,j));
+// const hist=[direct(5,3,2,1),direct(5,3,2,2)].map(z=>z[2]);
+// if(String(hist)!=="3,49,277,306,161,10,6,94,303,303,94,6")throw Error("histogram");
+// console.log(hist);
 ```
 
 ## Archive transfers
