@@ -1,0 +1,20 @@
+# The determinant-one projective clock has a sharp delayed dyadic obstruction
+
+Combine the [projective overlap norm](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b57830d03e4d3fa56d7a1f17a40a9c9b1319aab7/sources/witt-projective-overlap-norm-and-special-linear-obstruction.md) with the [one-generator repair radius](https://github.com/eliottcassidy2000/absolute-shtuka/blob/e8e9488ad511608a02c8610dd41e6871c274bd14/sources/witt-clock-exact-repair-radius-single-generator.md). Work over R/p^k with unramified coefficient automorphism τ of order d, fixed ring R_0/p^k. Input marks have determinant-one matrices. In addition to the projective gate (the comparisons to powers of a generator word agree projectively), write W for that generator word and suppose W^d=λI projectively, with scalar λ in the fixed unit group. Then an **SL projective frame** exists exactly when λ is in the norm of μ_n(R/p^k). Here μ_n means units with nth power one, not general units. Hence there is an exact repair criterion at any precision, even when p divides n.
+
+## Proof
+
+Because det(W)=1, λ^n=1. If an SL frame exists, W differs from the conjugated coefficient automorphism by an nth root of unity c, so λ=Norm(c). Conversely use c to remove the scalar from the power relation while keeping determinant one. The now honest cyclic action has an invariant basis by finite étale descent. Its determinant is fixed under τ; modify one column by that inverse determinant in the fixed ring. This gives an SL frame. If the input marks are only given approximately, an SL frame mod p^k lifts to an SL frame over R by lifting a basis then correcting its determinant by a unit congruent to 1 modulo p^k. Conjugating the coefficient powers by that frame gives an exact repair of the *projective* marks at that precision. If desired, preserve the exact matrices modulo p^k by multiplying each repaired projective representative by a matching scalar residue; lifting such scalar residues as exact nth roots is a separate requirement and is not asserted.
+
+## Norm image of the root-of-unity group
+
+Write n=p^a n_0, (n_0,p)=1; let q and q_0 be the two residue cardinalities. The prime-to-p part is Teichmüller. Its norm image is the subgroup of order A/gcd(A,E), with A=gcd(n_0,q−1), E=(q−1)/(q_0−1).
+
+- At odd p the principal p-primary part of μ_n is 1+p^max(1,k−a)R modulo p^k. Log turns it into that additive group; the unramified trace is onto on every associated digit, so the norm hits all of the base principal p-primary μ_n. There is no wild unit-norm obstruction here, even if n is divisible by p.
+- At p=2 and a=0 the principal part is trivial. At p=2 and a≥1, for k≤a+1 the entire principal unit group is killed by 2^a and the norm onto the base principal group is surjective, by trace on successive digits. For k≥a+2 the principal root group is exactly ±(1+2^(k−a)R) modulo 2^k. Indeed v_2(u^(2^a)−1)=v_2(u−1)+v_2(u+1)+a−1 for a≥1; if this first requires ≥a+2, reduction modulo 4 forces precisely one of v_2(u±1) to be 1 and the other to be ≥k−a. The log applies on the latter principal group, and the norm on the separate sign is (±1)^d. Therefore an even coefficient degree loses exactly the *negative sign* at the first possible digit k=a+2; odd degree loses none.
+
+## Sharp witness in rank 2^a
+
+Take the unramified quadratic at p=2 and any a≥1. Choose c with unit norm −1. Since Norm(c^n)=1 for n=2^a, choose a unit b with τ(b)/b=c^n by Hilbert 90. Put B=diag(b,1,…,1) and W=c Bτ(B)^−1 τ. Its coefficient determinant is one and W²=−I, so it gives an exact projective clock. It has SL projective frames through digit a+1, but none at digit a+2, or over the full ring. In rank two this means mod 4 passes and mod 8 fails. Unlike a truncated unipotent example, the projective action here is exact from the start, and the delay is purely determinant/sign data.
+
+This is a local marked comparison and a separate determinant-one obstruction. It does not add a projective or all-prime hypothesis to the original Witt completion.
