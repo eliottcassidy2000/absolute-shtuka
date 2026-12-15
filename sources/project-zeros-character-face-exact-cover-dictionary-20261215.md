@@ -1,0 +1,11 @@
+# Character-face loss equals a marked hypergraph cover number
+
+In the [higher-mark face model](https://github.com/eliottcassidy2000/absolute-shtuka/commit/2451a66cbd8f03110b4191f8ee9e67b6e0374f7a), keep any chosen feature family H of nonempty faces, containing all singleton features. Mark T by its containment bits u_A(T), A in H. Let τ_H(S) be the least number of selected features contained in S whose union is S. Then the exact rational-character coefficient ideal at nonempty S is
+
+    p^ceil(τ_H(S)/(p−1)) Z.
+
+In the group-ring expansion, every monomial contributing to S selects a collection with union S, hence has at least τ_H(S) augmentation factors. Use I^p⊆pI for the lower divisibility. Conversely partition a minimum feature cover into groups of at most p−1. For each group pull back the character giving p times the product of those Boolean coordinates (the singleton theorem); multiply them. Overlaps between features do not matter because the indicators are idempotent. The result is precisely the asserted basis element. This recovers the bound for all features of size ≤r, and shows exactly which of those features can be omitted.
+
+**Graph dictionary.** If H consists of all singletons plus the edges of a graph Γ, τ_H(S)=|S|−ν(Γ[S]), where ν is maximum matching size. The matching plus leftover singles gives the upper bound; conversely a minimal edge/singleton cover has no singleton touching a selected edge and its selected edges form a star forest (otherwise some edge has both endpoints still covered and can be removed). One edge per star is a matching, so the saving over |S| is at most ν. This ties the exact p-adic loss to combinatorial matching, not just to the number of pair reports.
+
+**Sharp tetrahedral example.** For p=3 on the full four-vertex simplex, exactly six incidence features suffice and are necessary within the singleton-plus-edge model: the four singleton marks and two opposite edges. Every triple contains a chosen edge and the full face has a matching of size two, so all covers cost at most p−1. One edge misses some triple. Two incident edges also miss one triple and cannot match the full face. This is a scalar character reconstruction result, not a lift of the projective interpolation or a global shtuka.
