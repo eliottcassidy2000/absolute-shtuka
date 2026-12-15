@@ -1,0 +1,3 @@
+# Joint marked digit profiles
+
+[Full proof on math/main](https://github.com/eliottcassidy2000/math/blob/721b858be1864d9038e35aaf1e125ae7185f5c9d/research/witt-clock-joint-precision-profile-pairwise.md). The coordinatewise-preservation vector is feasible iff each requested precision passes its singleton repair test and each pair passes at the smaller of its two requested precisions. Finite cyclic coefficient subgroups assemble primary by primary. Decreasing active marks allow successive frames to be aligned by a fixed-ring change of basis, preserving residue-independent prescribed columns literally. General coefficient groups can have a triple obstruction even with all pairs passing. No global height estimate is claimed.
