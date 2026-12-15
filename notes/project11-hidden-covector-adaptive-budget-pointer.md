@@ -1,0 +1,3 @@
+# Hidden shared intercepts: exact adaptive budget
+
+First-digit comparison with one arbitrary intercept per named covector, reused at the three phases: exact adaptive costs are 2d+3 against one lie and 2d+1 against one erasure for d≥2. In dimension two, seven and five replace the fixed eight and six. The final phase query uses the same physical label and needs no calibration read. [Proof](https://github.com/eliottcassidy2000/math/blob/9730c9392292da000c01b476b23866c80301e5d6/research/project11-hidden-covector-exact-adaptive-fault-frontier.md). This is a scoped derivative-chart result.
