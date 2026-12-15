@@ -2,18 +2,17 @@
 
 ## Source extraction
 
-[P.M78287:34–98](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M78287.lean#L34-L98) turns unique box remainders into a free monomial basis. [Lines 185–216](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M78287.lean#L185-L216) construct the relations (G_i=y_i^{a_i}+T h_i), with (T) the outer polynomial variable. Each leading box power has total weight (g), and every term in its correction has total weight at most (gamma<g); (T) is not charged in this weight. The determinant later used in the proof is still the whole multiplication norm. The following is a separate consequence of its actual box hypotheses.
+[P.M78287:34–98](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M78287.lean#L34-L98) turns unique box remainders into a free monomial basis. [Lines 185–216](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M78287.lean#L185-L216) construct the relations \(G_i=y_i^{a_i}+T h_i\), with \(T\) the outer polynomial variable. Each leading box power has total weight \(g\), and every term in its correction has total weight at most \(\gamma<g\); \(T\) is not charged in this weight. The determinant used later is still the whole multiplication norm. The following is a separate consequence of the actual box hypotheses.
 
 ## No denominator and no extra weighted degree
 
-Write (b_alpha=y^alpha) for the box monomials, (w_alpha) for their weights, and (b_Omega=prod y_i^{a_i-1}) for the top corner, of weight (W). Let (lambda) read its coefficient in the unique remainder. The complement of (eta) is (areta=Omega-eta). In the fixed box define
-[
-C_{alphaeta}=lambda(b_alpha b_{areta}).
-]
-The normal-form reduction by replacing a divisible pure power strictly lowers the box-monomial weight, and strictly lowers total weight after carrying its coefficient weight. It terminates and agrees with the unique Lean remainder. If (w_alpha<w_eta), the input box weight is already below (W), so (C_{alphaeta}=0). If (w_alpha=w_eta), a nontrivial reduction goes below (W); an unreduced product gives the top corner exactly when (alpha=eta). Hence (C) is triangular with identity diagonal, including whole identity blocks at ties. Each off-diagonal entry has coefficient weight at most (w_alpha-w_eta).
+Write \(b_\alpha=y^\alpha\) for the box monomials, \(w_\alpha\) for their weights, and \(b_\Omega=\prod y_i^{a_i-1}\) for the top corner, of weight \(W\). Let \(\lambda\) read its coefficient in the unique remainder. The complement of \(\beta\) is \(\bar\beta=\Omega-\beta\). Define
+\[
+C_{\alpha\beta}=\lambda(b_\alpha b_{\bar\beta}).
+\]
+Reduction by replacing a divisible pure power strictly lowers the box-monomial weight and the total weight including coefficient weights. It terminates and agrees with the unique Lean remainder. If \(w_\alpha<w_\beta\), the input box weight is already below \(W\), so \(C_{\alpha\beta}=0\). If \(w_\alpha=w_\beta\), a nontrivial reduction goes below \(W\); an unreduced product gives the top corner exactly when \(\alpha=\beta\). Hence \(C\) is lower triangular with identity diagonal, including identity blocks at ties. Each off-diagonal entry has coefficient weight at most \(w_\alpha-w_\beta\).
 
-Write (C=I+U). The finite sum (C^{-1}=I-U+U^2-cdots) is integral, with exactly the same entrywise weight bounds: along any decreasing chain the weight differences telescope. No residual determinant has to be inverted, no auxiliary prime has to change, and no height claim beyond these formal degree bounds is implied. In particular the fixed marked reads (lambda(b_{areta}x)) recover every coefficient of (x) using one common top coefficient functional and named multipliers. For a matrix of multiplication by (x), recover each column by using input (x b_
-u). This is an exact retention mechanism in the fixed box, not an assertion that the comparison lemma accepts an extra read or that the mark has low archimedean height.
+Write \(C=I+U\). The finite sum \(C^{-1}=I-U+U^2-\cdots\) is integral, with the same entrywise weight bounds: along any chain the weight differences telescope. More precisely, if \(q_\beta=\lambda(b_{\bar\beta}x)\) and \(x=\sum_\alpha x_\alpha b_\alpha\), then \(q=C^{\mathsf T}x\) in column notation. For a matrix of multiplication by \(x\), recover each column by replacing input \(x\) by \(xb_\nu\). No determinant has to be inverted, no auxiliary prime has to change, and no height claim beyond these formal degree bounds is implied. This is an exact retention mechanism in the fixed box, not an assertion that the comparison lemma accepts an extra read.
 
 For a nontrivial triangular entry take the box R[x]/(x³−Tx²) with w(x)=1. The row x² and column x give C = T, whereas row x and column x give 1. The inverse has −T in that slot. No norm-line splitting is needed.
 
