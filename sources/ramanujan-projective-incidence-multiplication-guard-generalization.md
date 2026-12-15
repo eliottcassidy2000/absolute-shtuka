@@ -26,3 +26,17 @@ where products inside the two terms are coordinatewise. For distinct y,z, the av
 Take distinct y,z and compare two output hyperplanes a,b whose covectors are respectively in span(y,z) but distinct from y,z, and outside that span. All lower-order incidences cancel, and the difference of the two numerator entries is exactly q^(d−3). Thus the output coefficient difference is q^(d−3)/(A²δ), witnessing f(d−1)+k. For k>f the average off the diagonal has strictly worse valuation than the second term and cannot cancel; it witnesses f(d−2)+2k. At k≤f the incidence difference already witnesses the larger nontrivial exponent. This proves sharpness, not only an upper bound. In the inverse direction the corresponding coefficient has valuation −f(d−2)−k, giving two extra guard expressions f−k and −f(d−2)−2k. Minimizing the maxima over integer k gives precisely the two roundings above: center at −f(d−1)/2 for one product, and at −f(d−2)/2 for both.
 
 Exact integer coefficient replay at (p,d)=(2,3),(2,4),(3,3),(3,4),(5,3), with δ=p^k and −d≤k≤2, matched every predicted maximum. The rank cut is a triple-incidence cut at *every* dimension, not an artifact of the Fano plane. This neither recovers a missing global Frobenius multiplication nor shows that the cited Lean argument needs this test carrier.
+
+## Higher arity: a sharp rank-(r+1) read
+
+For 2≤r≤d−1 replace the binary product by r named inputs and transport their coordinatewise product via the same T. Its exact guard is
+
+    max(0, (r−1)[f(d−1)+k], (r−1)f(d−1)−f+rk).
+
+In particular the optimal integral transfer now costs exactly (r−1)f(d−1), and a genuinely (r+1)-way test witnesses that growth. To see this, expand the product using T⁻¹e_y=1/n+w_y/(Aδ). In a term with s≥2 centered factors the average is divisible by q^(d−s), because all projective intersection counts of those s hyperplanes agree modulo q^(d−s), and K/n≡1 mod q^(d−1). Likewise the incidence numerator (including its centering) is divisible by q^(d−s−1). These two bounds give the two displayed expressions with r replaced by s. They increase with s when f(d−1)+k≥0; otherwise they are nonpositive. The constant and linear terms remain integral.
+
+For the sharp incidence difference choose r independent input covectors and compare the output indexed by their sum to an output outside their span. For every proper subset of inputs the two output ranks are equal; only the full intersection changes, by exactly q^(d−r−1). Therefore the difference of product coefficients is q^(d−r−1)/(A^r δ^(r−1)), with no cancellation by lower arities. For k>f it is the scalar part that dominates. On the nonzero-vector space, the centered average of r independent incidences is
+
+    [q^d(1/q−K/n)^r−(1−K/n)^r]/(q^d−1).
+
+This follows by adjoining the zero vector, for which all incidences are one; the r linear equations on the full vector space are independent and give independent Bernoulli(1/q) indicators. The two terms in brackets have p-adic valuations f(d−r) and fr(d−1), respectively, so the former gives the exact average valuation. Its contribution is strictly worse than the incidence term when k>f and worse than all lower-arity terms. This proves the claimed formula. Inputs with r≥d were not analyzed here.
