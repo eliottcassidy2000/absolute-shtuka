@@ -1,0 +1,3 @@
+# Sharp outside-link budget for the ternary pencil observer
+
+[Proof and marked replay](https://github.com/eliottcassidy2000/math/blob/ec026bc4c8c50d683a0e8b1c03b01daaab26c995/research/project11-pencil-288-sums-exactly-27-right-shore-links.md). At distance three the 192 free digits require 288 sums. Each even-sized left group must have at least two outside incidences, giving 27 right links, and the explicit named cycle with four local gadgets attains it. The three local tests cover support concentrated on one group, on two, or on at least three. This improves routing under the supplied defect model, but does not prove new incidence lifts.
