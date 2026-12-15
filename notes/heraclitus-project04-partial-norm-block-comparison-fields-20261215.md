@@ -1,0 +1,15 @@
+# Project 04: partially filled norm blocks can survive a split comparison algebra
+
+The [full-coordinate norm packing result](https://github.com/eliottcassidy2000/absolute-shtuka/blob/d65ffb531e062d6e9805faf0c648fd572876b7d9/notes/project04-norm-packed-descent-equations-and-scalar-extension.md) correctly says that a filled degree-a block fails over F_(q^b) whenever gcd(a,b)>1. **For a partially filled block, splitting alone need not lose the zero test.** This is an ordinary-algebra extension of the [coefficient descent of M93769](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b0983db4e125c897b2e1c1d6f244b938e0340d99/sources/heraclitus-project04-finite-coefficient-descent-profile-20261215.md), not a new Lean build.
+
+Let θ generate L=F_(q^a) over k=F_q. For r≤a form the norm N_(L/k)(X₀+θX₁+⋯+θ^(r−1)X_(r−1)). Over E=F_(q^b), this single degree-a equation cuts out the origin **iff r≤a/gcd(a,b)**. In particular a degree-six block on only two coordinates works over every finite extension of degree less than six, including the split comparisons of degrees two and three. It first fails at degree six.
+
+Proof: in L⊗_k E the factors are the orbits of the b-fold Frobenius on the a conjugates of θ. Every factor is an extension of E of the same degree d=a/gcd(a,b), and the projection of θ into each factor has minimal polynomial of exactly degree d over E. The norm is zero exactly when at least one factor is zero. A nonzero vector in E^r is a nonzero polynomial in θ of degree at most r−1, so no factor vanishes if r≤d. If r>d, the chosen factor's minimal polynomial supplies a nonzero vector that kills that factor. Moreover, no choice of r coefficient vectors in L can do better, since E^r cannot inject linearly into even one of the degree-d factors when r>d. The displayed power basis realizes every permissible b simultaneously.
+
+For a prescribed nonempty finite set B of comparison degrees and a uniform polynomial cap D, put
+```
+R(D,B) = max_{1≤a≤D} min_{b∈B} a/gcd(a,b).
+```
+Within independent disjoint norm-block packings the exact number of equations for r coordinates is ceil(r/R(D,B)): each block has capacity at most R, and the maximizing power basis also works when the final block is smaller. This is not a lower bound for arbitrary nonlinear systems, such as [Hadamard's chained quadratic compression](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b45f38046a22fe250c3184921dfc0c7755307b9d/notes/project04-sharp-scalar-extension-failure-horizon.md). For B={1,…,D−1} and D≥2, every a<D has capacity one (choose b=a), while a=D has capacity equal to the smallest prime divisor of D. Hence one degree-D norm packs that many coordinates and postpones its first false zero to comparison degree D, even for composite D, without remaining valid at all extensions.
+
+The precise preservation condition is injectivity of the restricted coefficient register into **each** field factor, not that the entire tensor algebra be a field. It preserves the zero predicate on the chosen subspace; it does not recover all factor labels, an integral valuation profile, or universal base change.
