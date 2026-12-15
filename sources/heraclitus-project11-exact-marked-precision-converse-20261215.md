@@ -1,0 +1,32 @@
+# The translated Witt cut has an exact converse for its marked point
+
+[Euler's comparison](https://github.com/eliottcassidy2000/absolute-shtuka/blob/6228279870c0761f81d35242af7377e3027a5215/sources/project11-truncated-point-versus-cyclotomic-overlap.md) identifies the exact point replacement, not an integral cyclotomic overlap. Following its two actual dependencies farther gives a converse: for nonnegative coordinate weights and any fixed nonnegative threshold, equality of the **whole translated cut** really does determine the positive-weight Witt digits. There is also an exact finite-menu version at threshold zero. This is a mathematical consequence of the source definitions, not a new compiled Lean declaration.
+
+## The named generator is already in the original source
+
+In [M04007:200–214](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M04007.lean#L200-L214), the standard representative gives the same point modulo the requested coordinate powers. [M44118:63–73](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M44118.lean#L63-L73) turns an integer congruence mod p^d into equality of truncations. [M28137:216–235](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M28137.lean#L216-L235) is more precise than its caller's uniform statement: the hypothesis only asks for truncation agreement on coordinates with nonzero weight. Hence coordinate-specific precisions n_l≥dep(l) on that support suffice, even if the other coordinates are replaced arbitrarily. This follows directly from the named premise, without transporting new coefficients.
+
+Write τ_y for the polynomial translation v159054 at Witt point y, and C_y(ω,γ) for w084218. [M28137:194–201](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M28137.lean#L194-L201) describes C_y by requiring every monomial of τ_y Q to have weight strictly greater than γ. The private but explicit [M28137:296–312](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M28137.lean#L296-L312), w101100, gives
+```
+G_(y,l,j) = j-th coefficient of (universal Witt vector at l − y_l),
+τ_y(G_(y,l,j)) = X_(l,j),   0≤j<dep(l).
+```
+This is a first-class *polynomial*, not generally the difference of two j-th coordinates. [M44118:243–269](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M44118.lean#L243-L269) gives the evaluation/translation identity and addition law. The weight of X_(l,j) is λ=ω_l·w269440(p,(l,j)); the latter factor is strictly positive by [M28137:46–52](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M28137.lean#L46-L52).
+
+Suppose y,y' differ in a marked truncation with ω_l>0. There is a j<dep(l) with nonzero j-th digit of y'_l−y_l. Pick any r with rλ>γ, for instance r=floor(γ/λ)+1. The power Q=G_(y,l,j)^r lies in C_y because its translate is just X_(l,j)^r. It is **not** in C_y': the constant term of τ_y'Q is that nonzero difference digit to the r-th power, and has weight zero≤γ. Thus
+```
+C_y(ω,γ)=C_y'(ω,γ)
+    iff y_l,y'_l have identical dep(l)-truncations for all l with ω_l>0
+       (ω≥0, γ≥0, unrestricted polynomial ring).
+```
+This proves a converse for one fixed full cut, not just a family of threshold scans. For integer points the truncated Witt map of the prime field identifies the retained digits with the integer class mod p^dep(l); base change to the residue field of the project preserves distinction. The point has not become a cyclotomic row: the result concerns the named Witt-coordinate variables in this polynomial algebra.
+
+## Which digits survive a finite menu?
+
+Give the input polynomial any finite stack of nonnegative upper weight caps (including the source's degree-style cap). Translation and its inverse preserve each such upper menu, using the support comparison [M28137:161–169](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M28137.lean#L161-L169) and the addition law. Consequently the separating power above is allowed whenever r times its named variable's weight lies below **all** upper caps. This is a sufficient row at general γ; it does not identify the exact loss of a general finite positive-threshold cut.
+
+At γ=0 there is an exact criterion. Mark each variable that on its own satisfies all upper caps. For each coordinate l these allowed digit indices are an initial segment, since its successive Witt weights increase, and weights are nonnegative. Every allowed monomial uses only those variables. Restrict to the truncated variable family of those initial segments: its translation is closed because lower Witt digits of a sum only use lower digits of its inputs. Equality of the visible positive-ω digits then gives equality of the menu-restricted cuts by the same w958461 argument on that truncated family. Conversely, at a visible digit where two marked points differ, take r=1 and the polynomial from w101100 to separate. Thus the exact marked precision at threshold zero is the number of visible initial digits at each positive-weight coordinate, not the greatest depth in an ambient shared modulus. No analogous necessity for an arbitrary narrower Lean subobject, a rank readout, or a fixed terminal scalar is asserted.
+
+## Reading edition and the distinct overlap
+
+The reading edition remains [efefbbd2](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/tree/efefbbd2a8412928ebe6e649964f1e05a4f5bcb9). Its [Vanishing formulation](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/efefbbd2a8412928ebe6e649964f1e05a4f5bcb9/Integration/Vanishing.lean#L145-L185) supplies finite caps, separate factor membership, and a marked evaluation; equality of the whole ideal of point tests is more information than that final pass/fail condition. [M32461:33–41,52–63](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M32461.lean#L33-L63) supplies an exact local specialization of a *given* integer-matrix preimage and a defect on an image. It does not identify a cyclic integral comparison module on which a divided cyclotomic ghost would be a point coordinate. These two observations must stay separate.
