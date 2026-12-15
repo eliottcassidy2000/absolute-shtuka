@@ -1,0 +1,3 @@
+# Use a quadratic mark to select the order read
+
+[Proof and replay](https://github.com/eliottcassidy2000/math/blob/32af648beee69e14a62d962f80d389f12f2e7670/research/project11-quadratic-selector-for-marked-coset-order.md). With normalized middle coefficient u and p≥11, select L₂ outside the nonzero-square class of −u, and otherwise choose a backup L_λ with χ(3(λ²−λ+1))=−1. Such a slope always exists. For p=7, λ=3 uses the zero class instead if the collision scale is given. This requires precision 2t+1 in the quadratic coefficient instead of 3t+1 in the cubic one. The proof classifies when the original fixed pair L₂,L₃ cannot be selected from the quadratic mark and why p=7 still needs the scale. Membership is untouched, since the choice is downstream.
