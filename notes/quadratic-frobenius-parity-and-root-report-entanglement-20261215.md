@@ -1,0 +1,3 @@
+# One missing Frobenius bit can require arbitrarily high moment order
+
+[Finite arithmetic theorem](https://github.com/eliottcassidy2000/math/blob/9a073d26b3f967a52ef39b4ecc57da05b4f79e78/research/roth_binomial_joint_quadratic_entanglement_sharp_moment_order_20261215.md): the exact quadratic correction to the nested binomial root-gate law, including arbitrary-order dependence with independent proper subcollections. It isolates what the shared affine carrier must retain. It does not construct an integral shtuka or control the original selected prime.
