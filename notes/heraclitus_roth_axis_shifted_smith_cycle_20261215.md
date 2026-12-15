@@ -1,0 +1,3 @@
+# Axis-shifted vertical Smith cycle
+
+At F=X^aY^b(X^d−Y^d), restrict to the strict binomial branches with both independent higher donors. Multiplication has the published two-cycle pattern, shifted by ap modulo d in the physical rows. Proper minors cannot cancel. The best endpoint weight bound is attained iff the omitted extremal row/column labels alternate cyclically. For p=11,d=5, switching the single factor from Y to X changes early normalized Smith losses without changing total or last loss. This is not the full base scheme and does not settle the terminal witness. [Source, proof and replay](https://github.com/eliottcassidy2000/math/blob/0f59610351eee594268f8d3e12a98b876ec8e6ec/research/heraclitus_roth_axis_monomial_shifts_smith_cycle_interleaving_20261215.md).
