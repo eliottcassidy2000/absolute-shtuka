@@ -1,0 +1,3 @@
+# Short third-frame carry cancellations and a finite scale test
+
+[Proof and exact examples](https://github.com/eliottcassidy2000/math/blob/bd4dbbf40a9323392b7af804315ce789a1ec0221/research/project11_short_shear_logarithmic_pade_rank_and_scale_jet_20261215.md). The fixed head/positive-digit logarithmic chart has sharp Hermite-Padé rank and an explicit rational extremizer. A bidegree slack s makes each forbidden all-scale packet a polynomial of degree at most s after a known factor. These statements do not identify the actual joint certificate space or prove that its restricted image contains the extremizer.
