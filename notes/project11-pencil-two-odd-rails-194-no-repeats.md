@@ -1,0 +1,3 @@
+# Fresh sums reach 194 after changing the prefix
+
+[Proof and replay](https://github.com/eliottcassidy2000/math/blob/73c46c9b1fc5c25e9af6ea260022a1288141b00c/research/project11-ternary-pencil-194-fresh-adaptive-zero-test-two-odd-rails.md). The 192-dimensional supplied ternary pencil admits a 192-read basis of two named odd rails (97 and 95). At most two adaptive fresh pair sums decide whether the entire report is zero despite one wrong reply. On a singleton basis reply the two new normalized comparison rows never agree at a nonzero value on any other basis coordinate. The fixed 193-prefix obstruction therefore does not apply. This does not claim to preserve the separate pinned 27-link subset or lift any new geometric incidences.
