@@ -28,3 +28,14 @@ The **image direction** still contains U^q and the wrapped U-columns; the expone
 For a short concrete separation take p=3, e=4, G=3, K=2 and F=3y. With h₀=3+y², Q=y works. With h₁=3+y²+9y there is no such short quotient: the constant equation forces q₀=0 mod 27, the linear equation then forces q₁=1 mod 27, and the quadratic coefficient q₀+9q₁ is 9 mod 27 instead of zero. Both companion tests have a single allowed column of Smith depth one, so the same abstract loss does not determine which target survives. If K=3, the corrected Q=y−3y² works for h₁. This is a direct targeted audit of the difference between local inversion and a joint cap.
 
 The [MC3 ray criterion](https://github.com/eliottcassidy2000/math/blob/ee3aa91fc97a323e88fb06db71dfa9e4d2c7b590/research/nemenyi_mc3_prime_power_returns_exact_ghost_height_marks_20261215.md) is a different carrier. The analogy is that a named image condition carries more information than a list of losses. Here the next source question is whether a named Project 11 carry and its original capped remainder pass the same companion-image condition. The present theorem neither identifies that carry with a necklace coordinate nor derives a cross-prime height bound.
+
+## A joint height certificate when the source inputs really are fixed over the integers
+
+The original unit-pivot case has a concrete bound on **one shared coefficient packet**, under a hypothesis that must be checked rather than inferred from the field theorem. Let h(0)=a be a nonzero integer and assume h,F are the same integer polynomials before choosing p. Put B=max|f_j| and H=max_(i>0)|h_i|. For the source's zero-tail choice write q_j=[y^j](F/h), 0≤j<G. The normalized values
+    
+    b_j=a^(j+1)q_j
+       = Σ_(u=0)^j (−1)^u a^(j−u) [y^j] F(h−a)^u
+
+are integers of absolute value at most B(|a|+H)^j. Indeed there are at most binom(j,u) ways to distribute the exponent among the F term and the u positive-degree factors. Choosing each relevant f_j=B and each h_i=−H for a>0 attains this coefficient bound when enough degrees are available. A single denominator a^G works for the whole packet with each numerator bounded by B(|a|+H)^(G−1). At every characteristic not dividing a, reduction gives the same truncated division, because division by the constant term commutes with that reduction. The [M58801 powered-head substitution](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M58801.lean#L14-L54) merely dilates exponents and retains those already fixed scalars.
+
+This certifies simultaneous heights when h and F genuinely have a common integral choice. It cannot be applied by asserting that each prime has *some* admissible h and F, or by bounding them in separate local frames. Establishing a prime-independent numerator and pivot in the released application is separate from the formal truncation.
