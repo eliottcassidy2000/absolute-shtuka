@@ -49,3 +49,27 @@ be supplied in a future absolute-shtuka construction, the marked
 tournament/CRT comparison can certify uniqueness above a finite
 threshold. The cap on certificate complexity, or a proof of existence
 for the fixed arithmetic carrier, does not come from the tournament.
+
+
+## Sharpness even when both candidates prolong at all observed primes
+
+Take \(H=2^k\) with \(k\ge3\) odd, and use instead
+\[
+ F=X^2+(H+1)X+(H+2),\qquad G=X^2+X-H-1 .
+\]
+Here \(\ell=-H,\ m=-2H-3\) and \(R=-H^3+H^2+9H+9\). For this sequence
+\(R\) is odd and coprime to \(3\) (since \(H=2\bmod3\)); consequently it is
+coprime to \(\ell\) and the marked root \(r=-m/\ell\bmod |R|\) exists.
+Its jet product is again asymptotic to the cube of the coefficient bound.
+
+Both polynomials are irreducible: the discriminant \(H^2-2H-7\) of \(F\)
+lies strictly between \((H-2)^2\) and \((H-1)^2\), while the discriminant
+\(4H+5\) of \(G\) is \(5\bmod8\). Both are coprime to \(R\). For \(F\),
+reduce the polynomial expression for \(R\) modulo \(H^2-2H-7\), obtaining
+2. For \(G\), the congruence \(4H=-5\) yields \(64R=81\).
+Thus the common root is simple for both at every prime dividing \(R\).
+Hensel extends it, separately for the two polynomials, at every one of
+those primes. The cubic-scale ambiguity therefore persists even for jets
+with two actual algebraic continuations at all stipulated primes, as long
+as the prime set is allowed to vary with \(H\). Fixed-prime sharpness is
+not implied.
