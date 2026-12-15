@@ -28,7 +28,7 @@ The [partial-calibration chart](https://github.com/eliottcassidy2000/math/blob/d
 
 ## Three pairwise incomparable class fields first occur at order twelve
 
-For any collection of phases with pairwise incomparable fields, the corresponding sets of **switching nonrational powered Galois orbits** are an antichain. Indeed discard the nonrational orbits common to all these phases and every rational orbit; containment among the remaining sets would still imply containment of their generated fields. With only two switching nonrational orbits, at most two pairwise incomparable sets exist. Three fields thus require at least three switching nonrational orbits, each costing four original roots. More generally k pairwise incomparable phase fields force at least four times the least t with binomial(t,floor(t/2))≥k, by the Boolean antichain bound. The k=2,3,4 instances are sharp, as shown here.
+For any collection of phases with pairwise incomparable fields, the corresponding sets of **switching nonrational powered Galois orbits** are an antichain. Indeed discard the nonrational orbits common to all these phases and every rational orbit; containment among the remaining sets would still imply containment of their generated fields. With only two switching nonrational orbits, at most two pairwise incomparable sets exist. Three fields thus require at least three switching nonrational orbits, each costing four original roots. More generally k pairwise incomparable phase fields force at least four times the least t with binomial(t,floor(t/2))≥k, by the Boolean antichain bound. The bound is sharp for k=2,3,4,5; the k=6 case has an extra cyclotomic obstruction.
 
 For equality at three, let z be a primitive cube root of unity and take three independent squareclasses d=2,3,5. For these d in order, assign r_d=0,1,2. Put
 ```
@@ -48,3 +48,37 @@ w_n = (1+(-1)^n)T_2(n) + (1-(-1)^n)T_3(n)
       + J_0(n)T_5(n) + J_1(n)T_7(n).
 ```
 Each of the four terms contributes four distinct original bases; all sixteen are distinct by their moduli and phase factors. The period L=6 kills all torsion ratios. Restrict attention to residues 0 or 1 mod 3, where exactly one of the last two terms survives. Independently mod 2 selects exactly one of the first two terms. CRT gives four phases whose active fields are Q(√a,√b), with a∈{2,3} and b∈{5,7}. They are distinct, of equal degree four, and thus pairwise incomparable. Four incomparable sets need at least four switching orbits, since the maximum antichain size on three elements is three. This gives the matching lower bound sixteen. The two original phase clocks are essential to this construction; it is not a four-way inference from the parity trace alone.
+
+## Five incomparable fields need sixteen roots; six need eighteen
+
+**Five at order sixteen.** Use four independent quadratic fields with squareclasses 2,3,7,5. Give their powered orbits respective *vanishing* conditions n=0 mod 2, n=0 mod 3, n=1 mod 3, n=0 mod 5. The parity and two ternary gates above give the first three conditions. The quinary gate uses the relative trace construction below and also costs four roots. Of the six possible pairs of vanished orbits, exactly five are realized: the two incompatible ternary conditions cannot both hold, and CRT realizes each other pair with neither remaining condition true. The five surviving pairs generate distinct biquadratic fields. Four switching orbits are necessary for five incomparable fields by the antichain bound.
+
+**Why sixteen or seventeen cannot give six.** At either order, six incomparable fields would need exactly four switching nonrational orbits. Each must be quadratic with exactly two distinct original roots over each powered base: otherwise that orbit alone costs at least six, bringing the total to eighteen. In a two-root fiber, vanishing in one entire class implies the two original nonzero polynomials are proportional. In fact the grouped polynomial is obtained by substituting the same invertible affine index into both original polynomials and adding with the two root powers as weights. Writing q for the order of their root ratio, the vanishing classes then form precisely one congruence modulo q. The Galois group fixing that powered base acts on the pair of original roots by identity or swap, so it sends the root ratio to itself or its inverse. Thus its degree over the quadratic powered-base field is at most two; consequently phi(q)≤4. The possible q>1 are {2,3,4,5,6,8,10,12}.
+
+An antichain of size six on four coordinates is necessarily all six pairs: a singleton leaves at most three incomparable sets on the other three coordinates, and a triple is dual. This forces every two vanishing congruences to be compatible, hence all four have a common solution by generalized CRT. Center at that solution. An exact pair i,j of vanishing conditions is then possible only if lcm(q_i,q_j) is divisible by neither remaining q. Repeated q values already fail. For the eight allowed values, no four distinct q pass all six tests, as checked by the following 70-case replay.
+
+```js
+const A=[2,3,4,5,6,8,10,12];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+let checked=0;
+for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++)
+for(let k=j+1;k<A.length;k++)for(let l=k+1;l<A.length;l++){
+ const O=[A[i],A[j],A[k],A[l]];
+ let good=0;
+ for(let p=0;p<4;p++)for(let q=p+1;q<4;q++){
+  const L=O[p]*O[q]/gcd(O[p],O[q]);
+  if(O.every((v,r)=>r===p||r===q||L%v!==0))good++;
+ }
+ if(good===6)throw Error("all pairs "+O);
+ checked++;
+}
+if(checked!==70)throw Error("enumeration");
+```
+
+**Six at order eighteen.** Use independent clocks of prime orders 2,3,5,7, with vanishing at residue zero in each clock. Their quadratic powered fields can be Q(√2), Q(√3), Q(√5), Q(√−7). The original-root costs are 4,4,4,6. CRT now gives all six pairs of vanished orbits, and the complementary pairs generate six distinct biquadratic fields.
+
+The last two gates are genuine integer recurrences. For q=5 or 7 let E=Q(z) with z of order q, and F its quadratic subfield. Pick an algebraic integer c∈E with relative trace zero but with Tr_(E/F)(c z^t) nonzero for every nonzero t mod q. Such c exists: each z^t is outside F, and the nondegenerate trace pairing means it does not annihilate the entire trace-zero space (whose annihilator is F). Avoid the finitely many proper F-linear subspaces and clear denominators. For r a prescribed vanish residue, put
+```
+V(n) = Tr_(E/Q)(c z^(n-r) theta^n).
+```
+For q=5 take theta=10+√5 in F; for q=7 take theta=2+√−7. The sum is integral. With L a multiple of q, grouping produces the two powered bases conjugate to theta^L, with relative trace weight zero exactly in the desired class. The two powered conjugates are distinct: for q=5 they have distinct positive magnitudes, and for q=7 the ratio of theta and its conjugate is neither ±1 and is not a root of unity in Q(√−7). Thus the original trace has respectively four or six distinct bases with nonzero coefficients. Across the four clocks one may use theta=1+√2 for parity and 10+√3 for the ternary clock; their original-base magnitudes are disjoint from those of the quinary and septenary choices. L=210 works. The three switched signs, the finite cover check, and the original algebraic trace retain separate roles.
