@@ -35,4 +35,56 @@ It follows that changing \(j\) changes the determinant valuation by \((|D|-1)\) 
 
 Let \(j'=p-1-j\). The [reciprocal angular identity](https://github.com/eliottcassidy2000/math/blob/877ea21d7eda40e68b046ec22bf1e75362fef343/research/scalar-angular-incidence-reciprocal-smith-duality.md) says \(V_a(j)+V_a(j')=(a+n-1)M_a\), where \(V_a=v_p\det X\), and the number of marks increases by \(|D|\) at \(a=b+1\). Subtract the identity at \(a=b\) and compare with the two determinant increments. This gives \(\kappa_j+\kappa_{j'}=(n-b)|D|+M_b\). Together with their difference this proves the formula.
 
-It gives exactly the archived intercepts 38, 146, 184, 122, and predicts **510 for p=7, \(D=C_{49}\times C_7\), weight 1**: here \(M_b=449\), \(|D|=343\), \(n-b=1\); the center is 396 and the weight correction is +114, hence **510**. The opposite weight has intercept **282**. The borderline Smith split in the long-tail theorem can now be determined from the old high-band count and this closed formula alone.
+It gives the archived intercepts 38, 146, 184, 122. For \(p=7\), \(D=C_{49}\times C_7\), it gives \(\kappa_j=510,453,396,339,282\): the short chart has \(M_b=449\), hence the common midpoint is 396. At the boundary \(a=n=3\), direct elimination modulo \(7^3\) independently gives the first three bins in each row below; reciprocal duality gives the last three. The old high-band count for weight \(j\) is the sum of the first two bins for weight \(6-j\) by truncation. Subtracting it from \(\kappa_j\) recovers the fourth bin without further elimination.
+
+| j | Smith multiplicities from exponent 0 through 5 |
+|---:|---|
+| 1 | 3, 41, 238, 336, 153, 21 |
+| 2 | 6, 60, 273, 322, 116, 15 |
+| 3 | 10, 85, 301, 301, 85, 10 |
+| 4 | 15, 116, 322, 273, 60, 6 |
+| 5 | 21, 153, 336, 238, 41, 3 |
+
+For every larger \(a\), insert 343 factors at each new middle exponent by the stable law. The following replay checks just the required low factors, retaining the Teichmüller unit for each marked generator.
+
+```js
+function profile(p,A,j,prec=A.reduce((a,b)=>a+b,0)){
+ const n=prec, O=p**n, max=Math.max(...A), H=p**max,D=A.map(x=>p**x), N=D.reduce((a,b)=>a*b,1);
+ if(O**2>Number.MAX_SAFE_INTEGER)throw Error("precision");
+ const mod=x=>((x%O)+O)%O;
+ const pow=(t,k)=>{let y=1;for(;k;k=Math.floor(k/2),t=mod(t*t))if(k%2)y=mod(y*t);return y;};
+ const eta=Array.from({length:p},(_,i)=>i?pow(pow(i,O/p),j):0);
+ const seen=new Uint8Array(N), M=[];
+ for(let t=1;t<N;t++)if(!seen[t]){
+  let x=t,mul=1, h=1;
+  const v=D.map(d=>{const z=x%d;x=(x-z)/d;let u=z,r=d;while(r>1&&u%p===0){u/=p;r/=p;}h=Math.max(h,r);return z;});
+  for(let u=1;u<h;u++)if(u%p){let k=0,w=1;for(let i=0;i<D.length;i++){k+=w*(v[i]*u%D[i]);w*=D[i];}seen[k]=1;}
+  M.push([v,h/p]);
+ }
+ const T=M.map(([v,h])=>Uint32Array.from(M,([w])=>{let z=0;for(let i=0;i<D.length;i++)z+=v[i]*w[i]*(H/D[i]);z%=H;return z%(H/p)?0:h*eta[z/(H/p)]%O;}));
+ const ord=new Uint8Array(O);ord[0]=n;for(let z=p;z<O;z+=p)ord[z]=1+ord[z/p];
+ const bins=Array(n).fill(0),m=M.length;
+ for(let i=0;i<m;i++){
+  let r=i,c=i,k=n;out:for(let a=i;a<m;a++)for(let b=i;b<m;b++){const u=ord[T[a][b]];
+  if(u<k){r=a;c=b;k=u;if(!k)break out;}}
+  if(k===n)break;
+  [T[r],T[i]]=[T[i],T[r]];for(let a=i;a<m;a++){const x=T[a][i];T[a][i]=T[a][c];T[a][c]=x;}
+  const g=p**k, u=pow(T[i][i]/g,(p-1)*O/p-1);
+  for(let a=i+1;a<m;a++)if(T[a][i]){
+   const v=mod(T[a][i]/g*u);T[a][i]=0;for(let b=i+1;b<m;b++)T[a][b]=mod(T[a][b]-v*T[i][b]);
+  }
+  bins[k]++;
+ }
+ return bins;
+}
+
+const expected=[[3,41,238],[6,60,273],[10,85,301],[15,116,322],[21,153,336]];
+const kap=[510,453,396,339,282];
+for(let j=1;j<=5;j++){
+ const seen=profile(7,[3,2,1],j,3);
+ if(String(seen)!==String(expected[j-1]))throw Error("pivot list "+j);
+ const dual=expected[5-j];
+ if(seen[0]+seen[1]+seen[2]+dual[0]+dual[1]+dual[2]!==792||
+    kap[j-1]-dual[0]-dual[1]!==dual[2])throw Error("middle split "+j);
+}
+```
