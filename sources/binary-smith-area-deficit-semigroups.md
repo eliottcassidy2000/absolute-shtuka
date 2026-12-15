@@ -1,0 +1,3 @@
+# Binary Smith-area deficits count numerical-semigroup gaps
+
+[Uniform proof and exact checks](https://github.com/eliottcassidy2000/math/blob/22434c4a7905327f133f1870be3411780d7966d9/research/marked-smith-binary-discriminant-gap-numerical-semigroups.md). Reindex the deficit of each prefix by its mechanical residue. The lightest-window closure inequalities become exactly the Apéry-set inequalities for a numerical semigroup, and the area deficit becomes genus. At coprime interior density all small-genus semigroups arise; for noncoprime density the first possible deficit and its unique marked word follow from the smallest nontrivial period. This is an explicit description of order index in the binary cyclic model, not an identification with the released quotient.
