@@ -1,0 +1,3 @@
+# Joint scalar norm budget across intermediate fields
+
+[Proof and exact count](https://github.com/eliottcassidy2000/math/blob/ad4b13e4d8ba923c86895203cf8a43a0fe467cce/research/witt-scalar-multiple-subfield-norms-divisor-profile.md). A single integral normal-basis chart resolves all logarithmic norms into divisor-indexed blocks. Each block costs its maximum requested depth, with multiplicity φ of its divisor. Arbitrary targets glue iff their projections to pairwise common subfields agree; nth-root targets have no new holdout after matching shallow seed values. The shallow existence/count calculation remains one joint marked Smith test.
