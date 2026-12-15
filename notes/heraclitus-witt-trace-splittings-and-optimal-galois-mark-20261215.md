@@ -1,0 +1,25 @@
+# Witt trace towers: which retractions fix the smaller chart?
+
+The [hidden-digit rank tower](https://github.com/eliottcassidy2000/math/blob/87d48dc222cbaf22729250214004ee415aa3c8c9/research/absolute_shtuka_hidden_witt_slope_rank_tower_20261215.md) uses relative trace to send a larger same-prime register back to a smaller one. That arrow is surjective and commutes with Frobenius, but it need not return a previously embedded value unchanged. Keeping the old marked chart pointwise fixed imposes a different condition, with an exact cost in symmetry.
+
+## Exact relative result
+
+Let A=W_n(K) and B=W_n(L) for finite fields K⊂L of characteristic p, n≥1. Write G=Gal(L/K), m=[L:K], and let H≤G. An A-linear map R:B→A with R|A=id and R∘h=R for every h∈H exists **iff p does not divide |H|**. In particular, the smallest G-orbit of a retraction has exactly p^v_p(m) elements. Full deck equivariance is possible exactly in the prime-to-p case, and then the unique retraction is Tr/m. These maps are additive, not generally multiplicative.
+
+Proof. The finite étale trace pairing is perfect: mod p this is the separable finite-field trace pairing, and any matrix for it lifts from an invertible matrix over K. Hence R(x)=Tr(λx) for a unique λ∈B; fixing A means Tr(λ)=1. Trace invariance and perfectness show R∘h=R iff h(λ)=λ. Witt coordinates identify B^H with W_n(L^H). The trace of a fixed weight λ is |H|·Tr_{L^H/K}(λ), so a trace-one weight is impossible if p divides |H|, already modulo p. Conversely the trace on W_n(L^H) surjects by reduction and Nakayama; take a weight there of trace |H|^{-1}. The greatest attainable stabilizer has order the prime-to-p part of m, which proves the orbit claim. In fact the restrictions to A of all H-invariant linear maps form precisely the ideal |H|A of possible scalar factors. A ring retraction for L≠K would reduce to a unital field map L→K, impossible.
+
+## One mark works throughout a finite tower
+
+For K_0⊂⋯⊂K_s, choose λ_s of total trace 1 fixed by the prime-to-p part of Gal(K_s/K_0), and let λ_i=Tr_{K_s/K_i}(λ_s), working over full Witt rings. Then every λ_i is a unit: its residue has total trace 1 and cannot be zero. Define
+[
+R_{ji}(x)=\lambda_i^{-1}\operatorname{Tr}_{K_j/K_i}(\lambda_j x).
+]
+Trace transitivity proves R_{ji}|W(K_i)=id and R_{ki}=R_{ji}R_{kj} for i≤j≤k. These equations commute with truncation, so they also apply across any finite mixed sequence of depths by truncating before comparison. The image of the top prime-to-p subgroup in each intermediate Galois group is its full prime-to-p subgroup. Thus each arrow preserves the maximal possible relative subgroup and attains its own minimum orbit cost simultaneously. No comparison of distinct primes is constructed.
+
+Example: take L=F_27=F_3[θ], θ³−θ−1=0. The roots are θ,θ+1,θ+2; Tr(θ²)=2, so λ=2θ² has trace 1. Enumerating the 27 weights gives nine trace-one weights and none fixed by Frobenius. Their retractions form three orbits of length three. In full Witt rings lift λ and rescale by its total trace (which is a unit). For a slope 1+3[θ] the hidden-digit tower jumps to degree three at depth two; the same-depth reduction of its transition cannot both fix the old chart and commute with all relative Frobenius. In contrast the quadratic F_9/F_3 example has invertible degree and the normalized trace works.
+
+## Source boundary and prior mechanisms
+
+The [M63074 comparison](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/785fd7a2210a7948128a70d9078ca02b55a98150/Edition/P/Elimination/W/WittEliminationScalarDescent.lean) projects a chosen coefficient functional across fixed coefficients; it does not ask for all deck actions, or a tower retraction fixing old registers. The finite trace-pairing premise is [Stacks 0BIE](https://stacks.math.columbia.edu/tag/0BIE). The older [Habiro trace-one/normal-basis analysis](https://github.com/eliottcassidy2000/math/blob/a3a4735b70a5944767ac008c4edf202691894b72/05-knowledge/results/fermat_actual_habiro_p_group_normal_bases_witt_20261210.md) uses a marked trace-one vector, while the [augmentation-only Frobenius defect](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/frobenius-precision-trace-augmentation-only-defect.md) is a nonlinear lifting problem with a related denominator, not the theorem here.
+
+In a marked path-frame comparison, a coefficient you embed then read back is the test, rather than surjectivity of the table. The [fixed-layout reciprocal guard](https://github.com/eliottcassidy2000/math/blob/7b0d51e1b06e9cb8048c9d04199259c364b26f09/research/project11_preliminary_prime_scope_and_shrink_margin_20261215.md) supplies a different instance of the same distinction: the label maps compose without retaining all of the admissibility data. Here one trace-one weight on the top chart marks all compatible returns, and deck invariance is the independently priced condition. Neither claim transports witnesses from one prime to another or recovers the unpublished global definition.
