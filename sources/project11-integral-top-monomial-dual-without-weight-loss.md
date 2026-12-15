@@ -1,0 +1,24 @@
+# The released box has an integral top-monomial dual in the same weight frame
+
+## Source extraction
+
+[P.M78287:34–98](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M78287.lean#L34-L98) turns unique box remainders into a free monomial basis. [Lines 185–216](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/P/M78287.lean#L185-L216) construct the relations (G_i=y_i^{a_i}+T h_i), with (T) the outer polynomial variable. Each leading box power has total weight (g), and every term in its correction has total weight at most (gamma<g); (T) is not charged in this weight. The determinant later used in the proof is still the whole multiplication norm. The following is a separate consequence of its actual box hypotheses.
+
+## No denominator and no extra weighted degree
+
+Write (b_alpha=y^alpha) for the box monomials, (w_alpha) for their weights, and (b_Omega=prod y_i^{a_i-1}) for the top corner, of weight (W). Let (lambda) read its coefficient in the unique remainder. The complement of (eta) is (areta=Omega-eta). In the fixed box define
+[
+C_{alphaeta}=lambda(b_alpha b_{areta}).
+]
+The normal-form reduction by replacing a divisible pure power strictly lowers the box-monomial weight, and strictly lowers total weight after carrying its coefficient weight. It terminates and agrees with the unique Lean remainder. If (w_alpha<w_eta), the input box weight is already below (W), so (C_{alphaeta}=0). If (w_alpha=w_eta), a nontrivial reduction goes below (W); an unreduced product gives the top corner exactly when (alpha=eta). Hence (C) is triangular with identity diagonal, including whole identity blocks at ties. Each off-diagonal entry has coefficient weight at most (w_alpha-w_eta).
+
+Write (C=I+U). The finite sum (C^{-1}=I-U+U^2-cdots) is integral, with exactly the same entrywise weight bounds: along any decreasing chain the weight differences telescope. No residual determinant has to be inverted, no auxiliary prime has to change, and no height claim beyond these formal degree bounds is implied. In particular the fixed marked reads (lambda(b_{areta}x)) recover every coefficient of (x) using one common top coefficient functional and named multipliers. For a matrix of multiplication by (x), recover each column by using input (x b_
+u). This is an exact retention mechanism in the fixed box, not an assertion that the comparison lemma accepts an extra read or that the mark has low archimedean height.
+
+For a nontrivial triangular entry take the box R[x]/(x³−Tx²) with w(x)=1. The row x² and column x give C = T, whereas row x and column x give 1. The inverse has −T in that slot. No norm-line splitting is needed.
+
+## Why one cyclic lane can fail, even on an actual special fiber
+
+Setting (T=0) gives the truncated polynomial algebra exactly, not just a comparison of the two Hilbert functions. The multiplied element (g_0=T	au f_0) itself becomes zero there; one may instead test its normalized polynomial representative or any box element. For a positive-characteristic specialization (k[y_i]/(y_i^{a_i})), the largest nilpotence index of an augmentation element is one plus the largest no-carry base-(p) sum of numbers (d_ile a_i-1). To prove the upper bound for an arbitrary polynomial, expand its power over its surviving monomials. A nonzero multinomial term has carry-free multiplicities; assign each such multiplicity to any variable occurring in that monomial. Grouping remains carry-free, and no variable receives more than its surviving exponent. The linear form (sum y_i) attains the bound by the multinomial form of Lucas's theorem. If the highest overflowing digit among (a_i-1) has position (h), keep all higher digits at their cap and fill positions (0,ldots,h) with (p-1): at (h) at least one box cap is loosened, leaving that coordinate free below. If no digit overflows, take their ordinary sum. E.g. in characteristic two with all (a_i=2), every augmentation element squares to zero while the box rank is (2^{#i}).
+
+Thus the [one-cofactor cyclic read](../notes/marked-krylov-cofactor-repetition-and-binary-split-exception.md) cannot be assumed for the entire box. The complementary monomial dual survives even in that fiber. [Cantor-like selector slice](https://github.com/eliottcassidy2000/absolute-shtuka/blob/1bb8f988fb54343f0ad2b8ad7dde4d7760764e00/research/project11-linear-selector-slice-odd-midpoint-collision.md) asks what a fixed layout permits; this gives exact algebraic observables on the layout once the box exists, not a new selector guarantee. [Named-row obstruction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/50ccb4314631a992f3ffd268ba2c706a58592c8c/notes/project11-newton-basis-row-ideal-transport-obstruction.md) is consistent: one still carries the original covector through a change of basis.
