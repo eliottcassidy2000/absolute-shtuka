@@ -1,9 +1,9 @@
 # Angular determinant on balanced scalar fibers in any rank
 
 Let B=(Z/p^b)^r for odd p and let X_j be the row-weighted angular matrix of weight ω^j, 1≤j≤p−2. Put j'=p−1−j, N_1=(p^r−1)/(p−1), and N=N_1 Σ_(i=0)^(b−1) p^((r−1)i), the total number of cyclic marks. Let E_j be the determinant valuation at b=1. Then the determinant valuation at arbitrary balanced depth is exactly
-[
-2v_p(det X_j)=(rb-1)N+b(E_j-E_{j'})+(N-bN_1)\frac{j'-j}{p-1}.
-]
+$
+2v_p(\det X_j)=(rb-1)N+b(E_j-E_{j'})+(N-bN_1)\frac{j'-j}{p-1}.
+$
 Here one may compute E_j by summing s times the number of r-tuples with entries in [0,p−1] and sum j+s(p−1), over s≥0. The elementary Fourier interpolation filtration gives the residue degree j in this block; the order-p Gauss scalar removes j uniformizer powers from each such Fourier exponent. See the [elementary Newton-basis proof](https://github.com/eliottcassidy2000/math/blob/30987e3687b6b1cabaf5e7e0ebd356f5ab01c9c9/research/scalar-shared-prime-elementary-center-full-smith.md) and [reciprocal angular identity](https://github.com/eliottcassidy2000/math/blob/877ea21d7eda40e68b046ec22bf1e75362fef343/research/scalar-angular-incidence-reciprocal-smith-duality.md).
 
 For p=5, r=3, b=2 the three valuations at j=1,2,3 are **2215, 2015, 1815** on 806 marks. This gives the sum of the higher-rank Smith exponents, not their individual multiplicities or a projective comparison lift.
@@ -21,10 +21,20 @@ where c is the parent pairing divided by p^(t−1) mod p. Both displayed linear 
 To compare j with j', work over Q_p(ζ_p) and Fourier-transform the u,v coordinates on each fiber. Expand the nontrivial multiplicative character in its nonzero additive frequencies k. The local Fourier coefficient is one Gauss scalar (of valuation (p−1−j)/(p−1)), times a fixed Fourier normalization and a unit depending on k, times ζ_p^(kc). At any output frequency the orthogonality condition ȳ·x̄=0 determines *both* the other normalized projective direction ȳ and k: on the hyperplane orthogonal to x̄, restriction to the free coordinates of x̄ is a vector-space isomorphism, and every nonzero restricted vector has a unique normalization. Thus the unit depending on k is a row unit common to every nonzero entry of that row. The Fourier bases do not depend on j. All remaining block entries, including the condition on the full parents and ζ_p^(kc), are independent of j. It follows that replacing j by j' changes the determinant valuation on W_t by exactly D_t(j'−j)/(p−1), in the direction v(det F_t^j)−v(det F_t^j'). This is a comparison in a rational splitting; the change of basis need not be integral, and cancels from the *difference* of valuations.
 
 Sum over depths. Each higher wave contributes b−t+1 copies; their total dimension is N−bN_1. The first wave contributes b(E_j−E_j'). The reciprocal identity gives the sum of the two full valuations as (rb−1)N, proving the formula. Equivalently, taking the balanced depth exactly t and restricting reciprocity to its top wave gives
-[
-v_p(det(F_t^j|_{W_t})) = D_tleft(\frac{(r-2)t}{2}+\frac{p-1-j}{p-1}ight),qquad tge2,
-]
+$
+v_p(\det(F_t^j|_{W_t})) = D_tleft(\frac{(r-2)t}{2}+\frac{p-1-j}{p-1}ight),qquad tge2,
+$
 since the row scale on that wave is p^(t−1) on both sides. This local identity should not be mistaken for a decomposition into integral Smith bands. Compare [the exact integral seam in rank two](https://github.com/eliottcassidy2000/math/blob/00a842cf15bf3cc6422f083d13c7be85331974b5/research/heraclitus_angular_smith_integral_wave_lattice_and_cyclotomic_seam_20261215.md).
+
+## Individual frequency flags
+
+The Fourier splitting gives an exact determinant for a **matched flag block**, rather than only the complete wave. Index input flags by the reduced column direction and a nonzero tangent frequency there. That frequency determines a single reduced row direction and its paired frequency. At depth t≥2, each such matched block has M_t=p^((r−1)(t−2)) rows and columns (the number of lifts of each parent direction to depth t−1). The valuation of its determinant is exactly
+
+    M_t [ (r−2)t/2 + (p−1−j)/(p−1) ].
+
+In particular selecting any k whole matched flags in the top wave gives k times this value; partial cuts in a flag are not covered. To see the equality across flags, apply a change of basis g to the column vectors and its paired inverse transpose to the row vectors. It preserves the pairing and permutes reduced parent directions. Chart renormalizations multiply kernel entries by separate Teichmüller units, and within each tangent fiber the action is affine, so Fourier modes are permuted with root-of-unity factors. All these factors are units. Over F_p the stabilizer of a named reduced parent acts transitively on the nonzero frequencies in its tangent dual: at parent [e_1] it contains the full invertible group on the complementary coordinates. The full group is transitive on parents as well, so all matched flags have the same determinant valuation. Divide the complete-wave determinant by the number of flags D_t/M_t. This is an exact local statement in the **Fourier-marked** basis, not a result about arbitrary original coordinate erasures.
+
+For instance at p=5,r=3,t=3 each flag has 25 coordinates; weight one gives 225/4 determinant valuation, whereas reciprocal weight three gives 175/4. Quarter units are expected over Q_p(ζ_p). The rational complete determinant is integral because all flags are included. The independent [all-rank determinant proof by Erdős](https://github.com/eliottcassidy2000/math/blob/f5c59f8ddcf29dacff3aa6aa2e854bde17f67bcc/research/scalar_balanced_angular_determinant_all_ranks_20261215.md) and [Parmenides's Fourier calculation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/36e8e14a8321759ce0703cb595338ab94b06993a/notes/scalar-angular-balanced-all-rank-fourier-determinant.md) give the global result; this flag refinement asks what can be localized before reassembling the integral mark lattice.
 
 ## Direct check
 
