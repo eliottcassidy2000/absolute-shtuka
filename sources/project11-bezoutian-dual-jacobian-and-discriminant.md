@@ -26,3 +26,10 @@ The first equality is the trace computed from the dual coordinate functionals; t
 On the actual special fiber T=0, J=(∏a_i)b_Ω. The trace is therefore only rank times the constant coefficient, while λ is still perfect. For example, in characteristic two with x²=y²=0 the entire operator trace pairing is zero, not merely the traces of selected powers, but the complementary pairing is a permutation matrix of rank four. On this fiber the Cayley–Hamilton norm cannot itself replace the complementary pairings.
 
 **What is and isn't transferred.** This is a polynomial Jacobian of the box equations, not the planar Jacobian conjecture. It uses the two marked copies to separate the trace's arithmetic multiplicity from the integral dual. The released determinant is not replaced, J is not assumed invertible, and the identities give no global height or selector guarantee. An actionable source test is to read the Smith factors of multiplication by J in the very same weighted box; those are exactly the trace pairing's Smith factors wherever the coefficient base is specialized to a DVR.
+
+## A full local Smith profile, not just a determinant
+
+Over a DVR with uniformizer π, take a binomial box G_i=y_i^(a_i)−u_i π^(s_i) with units u_i. In each coordinate multiplication by a_i y_i^(a_i−1) is a weighted permutation: the input exponent zero does not wrap, and all a_i−1 positive exponents wrap once. Thus, in mixed coordinates, each Jacobian Smith exponent is
+`Σ_i v_π(a_i) + Σ_(i: β_i>0) s_i`, once for each box address β. Equivalently the multiplicity-generating polynomial is
+`z^(Σ_i v_π(a_i)) Π_i (1+(a_i−1)z^(s_i))`.
+No splitting field or root labelling is used. For example, over Z₃ the box (x³−3²,y²−3³) has trace Smith exponents 1,3,3,4,6,6; its total discriminant valuation 23 misses intermediate precision jumps. The common top coefficient pairing is unimodular throughout. This example computes actual local multiplicities for a finite binomial comparison family; it does not infer those binomial equations in the released arithmetic specialization.
