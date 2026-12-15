@@ -1,0 +1,3 @@
+# Projective SL gluing through unequal digit budgets
+
+[Full proof on math/main](https://github.com/eliottcassidy2000/math/blob/96fc22f519faf67effde555cf8a16956279d0c2f/research/witt-projective-unequal-precision-pairwise-gluing.md). Singleton and pair norm gates at their respective paid depths suffice for a common integral determinant-one projective frame. At each transition the projective gauge divides into a principal scalar coboundary that restricts from the full coefficient group, and a Teichmüller or genuine-sign part that lifts inside the remaining group. These two operations preserve every previously paid projective comparison, even when representative frames are changed. This does not assert that arbitrary congruence scalar residues lift as exact roots of unity.
