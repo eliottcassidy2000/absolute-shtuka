@@ -33,3 +33,41 @@ q^((h−1)(k−d(k))) if d(k)<=m or p∤h;
 These count scalars modulo π^k, not frames. Since F(m)=p^(b−1)m+(a−b+1)e=c+(a−b+1)e, this gives the gate. When p∤h the exact μ_{p^b}(K) norm is already surjective. At k beyond the first cyclotomic band e≥(p−1)p^b, roots of order p^(b+1) can be close to L-valued points; this proof does not replace them by roots inside L.
 
 For an actual scalar clock take u∈O_L^× with norm λ and A diagonal with p^a−1 entries u and last entry u^{−(p^a−1)}. Its determinant is one and all diagonal entries have norm λ. Dividing by any admissible correcting scalar at level k gives a genuine finite étale semilinear action and a determinant-one invariant basis. The archived Witt frame completion preserves marked rows and repairs a determinant; it does not itself supply this scalar norm relation or all-prime absolute-shtuka descent.
+
+## Binary order-four replay
+
+Take K=Q₂(i), π=i−1, and L=K(ω) with ω²+ω+1=0. Here b=a=2, e=2, h=2, so the last good precision is 4. Enumerate the four representatives 0, 1, ω and 1+ω at each successive π digit. For k=1 through 6 the numbers of correcting scalars with target λ=i are 1, 2, 4, 8, 0, 0. Ordinary fourth roots before the norm test number 1, 4, 16, 64, 128, 512.
+
+```js
+function gaussianReplay(max=6){
+ const add=(x,y)=>x.map((v,i)=>v+y[i]);
+ const G=(a,b,c,d)=>[a*c-b*d,a*d+b*c];
+ function mul(x,y){
+  const [a,b]=G(x[0],x[1],y[0],y[1]),[c,d]=G(x[2],x[3],y[2],y[3]);
+  const [u,v]=G(x[0],x[1],y[2],y[3]),[s,t]=G(x[2],x[3],y[0],y[1]);
+  return [a-c,b-d,u+s-c,v+t-d];
+ }
+ const conj=x=>[x[0]-x[2],x[1]-x[3],-x[2],-x[3]];
+ const pi=[-1,1,0,0],one=[1,0,0,0],i=[0,1,0,0],zero=[0,0,0,0];
+ function equalMod(x,y,k){
+   let [a,b,c,d]=x.map((v,i)=>v-y[i]);
+   for(let t=0;t<k;t++){
+      if((a+b)%2||(c+d)%2)return false;
+      [a,b,c,d]=[(b-a)/2,(-a-b)/2,(d-c)/2,(-c-d)/2];
+   }
+   return true;
+ }
+ const result=[];
+ for(let k=1;k<=max;k++) {
+   let S=0,N=0;
+   function visit(x,e,j){
+     if(j===k){const xx=mul(x,x);if(equalMod(mul(xx,xx),one,k)){S++;if(equalMod(mul(x,conj(x)),i,k))N++;}return;}
+     const f=mul(e,pi);
+     for(const a of [0,1])for(const b of [0,1])visit(add(x,mul(e,[a,0,b,0])),f,j+1);
+   }
+   visit(zero,one,0);result.push([k,S,N]);
+ }
+ return result;
+}
+console.log(gaussianReplay());
+```
