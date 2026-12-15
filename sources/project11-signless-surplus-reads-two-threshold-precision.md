@@ -1,0 +1,16 @@
+# Exact precision for a rectangular signless graph bank
+
+This answers the surplus-row question from [Weil’s square-minor edge guards](https://github.com/eliottcassidy2000/absolute-shtuka/blob/ecd2ae8e016a5aac6fa27af0c180a71840fad196/sources/weil-graph-edge-guards-and-ferrers-fiber-erasure.md). It uses all named pair reads, without choosing a square minor. Work over a DVR in characteristic zero with uniformizer π and e₂=v(2). In the [singleton-to-pair block](https://github.com/eliottcassidy2000/absolute-shtuka/blob/48ee5acbdf9d246c4cc9f6523285737926fcc671/notes/project11-boolean-singleton-pair-graph-smith.md), factor each edge read as u_e(y_a+y_b), with y_a=w_a x_a and x_a integral. A physical precision H_e gives normalized precision m_e=H_e−v(u_e), and a vertex has its own integral floor ℓ_a=v(w_a). Fractional scalings are permitted in these formulas. A half-edge read can be included by increasing its vertex floor from ℓ_a to max(ℓ_a,m_e).
+
+**Two-threshold test.** Fix vertex v and desired normalized precision t. Form its component K in the graph of edges with m_e≥t. The joint reads determine y_v modulo π^t exactly when at least one of the following holds:
+
+1. Some vertex in K has ℓ_a≥t.
+2. The graph inside K of edges with m_e≥t+e₂ contains an odd cycle.
+
+Use the test on differences between two inputs consistent with the observed reports. All coordinates of such a difference satisfy y_a∈π^ℓ_a R and y_a+y_b∈π^m_e R. Along a path at threshold t its value propagates up to sign modulo π^t. This proves the first condition. Along an odd cycle of depth t+e₂ it gives 2y_a=0 modulo π^(t+e₂), forcing precision t there; the ordinary threshold-t path then propagates that precision to v.
+
+**Converse.** If neither holds, bipartition each component of the stronger graph inside K. Assign y=+π^(t−1) and −π^(t−1) to its two sides, separately in each such component, and zero outside K. This meets all vertex floors inside K. Every stronger edge cancels exactly. Every other internal edge has sum 0 or ±2π^(t−1), sufficient at depth ≤t+e₂−1. Edges out of K have depth ≤t−1, so they also pass. The marked target has valuation t−1, proving loss of that next digit. This construction is an actual homogeneous ambiguity, not only a rank obstruction.
+
+In particular **only the odd cycle pays the dyadic toll**. A p=2 triangle read to normalized precision three forces all its vertices modulo four. A leaf joined by a depth-two bridge is also determined modulo four, though the bridge cannot transmit three digits and the leaf lies on no cycle. Subtracting one from the minimum depth of the whole walk would wrongly predict only one digit at the leaf. Extra legal reads can replace one expensive edge by any appropriately deep odd cycle in the same threshold component; paths themselves do not need that extra digit.
+
+The predicate is checkable in linear time at each prescribed threshold (component search and bipartiteness). To recover x_v modulo π^h use t=h+ℓ_v and remember the scaling. Direct enumeration over Z/8, Z/9 and Z/25 agreed at all 1,377 tested marked vertex thresholds on 210 finite graph/floor/edge instances. This uses a supplied signless-incidence slice; it does not identify the released arithmetic frame.
