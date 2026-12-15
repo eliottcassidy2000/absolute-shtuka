@@ -37,3 +37,13 @@ Let |H|=p^s and i(χ)=log_p ord(χ). The group-element trace pairing on the regu
 If H is cyclic, chain maximality gives equality with [O:R]. If it is not, i(χ)≤s−1; the difference between the group-ring exponent and the maximal-order exponent is positive, since |H|s−Σi(χ)−(|H|−1)/(p−1)≥|H|+s−1−(|H|−1)/(p−1)>0. Thus group-ring maximality holds exactly for cyclic p-Sylow, including the trivial group. As a small check H=C2² has four Q₂ factors; R is the common-residue order of index 2³, whereas the character matrix is Hadamard of determinant magnitude 2⁴. H=C4×C2 has level counts (1,3,2), maximal index exponent 7 and group-ring index exponent 10.
 
 These are local orders for a specified lift and finite abelian character system; no assertion about the missing all-prime absolute-shtuka geometry follows.
+
+## All primes on one finite abelian ring
+
+The local orders patch for the full set of marked maps ψ_q:g↦g^q, not just one prime. This generalizes the [cyclic clock and the Hadamard gap](https://github.com/eliottcassidy2000/math/blob/ec7d2f32b46a53c653f9fce7ca0d077aa3a2a9bb/research/cyclic-clock-canonical-all-prime-frobenius-order.md) and [the elementary residue ring](https://github.com/eliottcassidy2000/math/blob/d1c7bc3dd39cd2900d576e46e2fc27f6dd0aff6f/research/elementary-abelian-frobenius-largest-order-and-boolean-smith-gap.md). For finite abelian G, let R_p be the largest p-local order above, and define the rational intersection R_Z=Q[G]∩∏_p R_p. Only finitely many primes impose a nonnormal lattice. The maps ψ_p commute. Thus ψ_q(R_p) is a finite p-compatible ring, possibly not full, but adjoining it to R_p still produces a p-compatible full order inside the normalization (the congruence survives sums/products); maximality gives ψ_q(R_p)⊂R_p. At q the congruence is then the local one, and at the other primes q is a unit. Conversely every finite order with all named lifts is contained in each localization, hence in the intersection.
+
+Consequently the normalization index of the unique largest all-prime order is
+
+    ∏_(p | |G|) p^[ |G_(p′)| (|G_p|−1)/(p−1) ].
+
+In particular the original Z[G] is already largest exactly for cyclic G, while all finite abelian groups of a given order have the same index of the largest order in their respective normalizations. Their conductor and transient marks need not agree. This is a finite global Λ-order in the sense of the cited primary source, not a vector bundle with the comparison data sought in the absolute-shtuka problem.
