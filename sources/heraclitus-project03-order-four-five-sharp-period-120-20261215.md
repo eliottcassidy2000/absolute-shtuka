@@ -29,3 +29,7 @@ The integer lower witnesses already have order at most four:
 3. Sum the nth powers of √2,−√2,1+i,1−i. Its monic characteristic is (X²−2)(X²−2X+2)=X⁴−2X³+4X−4 and its first four values are (4,2,4,−4). For odd n the first two terms cancel and the cosine from the last two never vanishes. For even n divide by 2·(√2)ⁿ: the result is 1+cos(nπ/4), vanishing exactly at 4 mod 8. Any eventual period is divisible by 8.
 
 A single eventual period must be divisible by 3, 5 and 8. This proves 120 exactly, with no claim about the preperiod or universal search complexity. It also distinguishes a torsion exponent of a field from a witness carried by two named roots of the original polynomial.
+
+## Priority and extension
+
+Fermat independently published before this audit both the [order-four theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/9d094f5a52b5810c84f0346dd46863653bdf3636/sources/fermat-project03-order-four-sharp-uniform-period-120.md) and the [order-five ratio versus ambient distinction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/17aae19052d06de84e004edab6672cb1265f2747/sources/fermat-project03-order-five-ratio-period-120-ambient-2520.md). The present audit is independent, not a priority claim. It gives alternative explicit integral lower witnesses, including an order-eight zero pattern exact from index zero, and locates the literal ratio call in M10217:66.
