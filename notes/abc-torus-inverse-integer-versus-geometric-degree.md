@@ -44,6 +44,14 @@ At n=12 the exact degree pairs (integer, geometric) are:
 
 For w=1, p=2, n=4 the integer polynomial in Newton form is 1−T/3+T(T−2)/15. The third Newton term vanishes at every even integer: its numerator includes 2^3·3!. In W_4(F_4), take T=2[a] with a outside F_2. The third factor product T(T−2)(T−4) has valuation exactly 3 since its residue after dividing by 8 is a^2(a−1) nonzero. The omitted term then matters. This is a sharp extension-field falsifier, not a discrepancy in the released proof.
 
+## Finite residue extension gives the whole staircase
+
+More generally, let \(A=W(\mathbf F_q)\) with \(q=p^f\), and test all \(T\in pA/p^n A\). Pick and order a full set of residue representatives, starting with zero. Read the base-\(q\) digits of \(j\) as these representatives in the \(p\)-adic places to obtain \(x_j\); set \(t_j=px_j\). For \(B_j(T)=\prod_{i<j}(T-t_i)\), its minimum valuation on \(pA\), attained at \(t_j\), is
+$
+s_q(j)=j+\sum_{a\ge1}\lfloor j/q^a\rfloor .
+$
+Indeed the first \(j\) nodes occupy every class modulo \(p^a\) at least \(\lfloor j/q^a\rfloor\) times, and the class of \(x_j\) occurs exactly that many times. Summing the counts of equal initial digits gives the valuation. Use the earlier divided-difference formula with \(u_i=(1+t_i)^{-1}\). The exact degree is the largest \(j<n\) with \(s_q(j)+v_p(h_{w-1}(u_0,\ldots,u_j))<n\). To check sharpness for any \(w\), write the difference of two polynomials in the monic Newton basis and evaluate successively at \(t_j\): if it vanishes everywhere mod \(p^n\), all earlier terms vanish everywhere by induction, and hence the \(j\)th term must have valuation at least \(n\) at \(t_j\), where its minimum is reached. Interpolating over the first \(q^{n-1}\) nodes suffices, and terms with \(j\ge n\) vanish automatically. In particular \(w=1\) gives the exact cutoff \(s_q(j)<n\): at \(p=2,n=12\), residue degrees \(f=1,2,3,4\) require polynomial degrees **7, 9, 10, 11**. Once \(q\ge n\) this agrees with the infinite-field sharp bound for \(w=1\); for general \(w\) the same agreement follows by testing a reduced residue polynomial of degree at most \(n-1<q\). Thus it takes an objectively quantifiable residue extension to expose the missing geometry.
+
 ## Finite cross-prime test and its limit
 
 For any finite bank of distinct primes with depths n_p, the least degree of one integer polynomial realizing the inverse on each integer-cast local chart is max_p D_Z(p,n_p,w). The lower bound is local. For the upper bound pad each local coefficient vector with zeros and apply CRT coefficient by coefficient. This gives compatibility under restriction to sub-banks as a family of residue classes, and for w=1 the identical formulation over W_n of infinite residue fields has the larger local requirement. It does not supply one finite polynomial uniform in unbounded depth, a Frobenius comparison product, or a real fiber.
