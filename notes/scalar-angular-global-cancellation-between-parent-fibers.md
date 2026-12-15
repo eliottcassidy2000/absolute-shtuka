@@ -58,3 +58,20 @@ function visit(i){
 visit(0);
 if(piv.length!==18||JSON.stringify(hist)!==JSON.stringify({0:1,8:234,9:104,10:468,11:1872,12:2730,13:1152}))throw Error("unexpected census");
 ```
+
+### The zeroth-moment hypothesis is forced in the ternary rank-three case
+
+Vary a full right read with fixed root y by adding p times a tangent vector. Subtracting the two readings leaves the degree-two tests α(P)λ(P) against the zeroth moments of the parents on y⊥. Both linear forms vary freely on that projective line: tangent coefficient vectors on the right restrict onto its full dual, since the normalized coordinate of y is a unit. The quadratics on a projective line have the constant vector as their only annihilator (rank three on the four points). Therefore the sums at the parents on any line are constant, hence the same constant at every parent. If nonzero, scale all sums to one. The full read at the canonical lift of y would then require
+```
+sum_{P·y=0 mod 3} P (m_P·y) = −sum_{P·y=0 mod 3} P ((P·y)/3)
+```
+where the pairing on the right uses the ordinary integer representatives. This is the previous rank-18 matrix with one appended column. The augmented rank is **19**. For a replay, save the following vector immediately after defining C above and before its elimination; then rerun the elimination, replacing the two loop tests `w<n` by `w<=n`, and append the test shown here after elimination.
+```js
+const intDot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0);
+const rhs=P.flatMap(y=>[0,1,2].map(i=>
+ (3-(P.filter(q=>!dot(y,q)).reduce((s,q)=>s+q[i]*intDot(q,y)/3,0)%3))%3));
+C.forEach((row,i)=>row.push(rhs[i]));
+// After elimination:
+if(!C.some(row=>!row.slice(0,26).some(Boolean)&&row[26]))throw Error("expected inconsistency");
+```
+Thus every bank passing the first test has zeroth moment zero in every parent. The **16-switch minimum holds without that hypothesis**, for genuinely cross-parent cancellation at port depth two in ternary rank three. This is separate from the smaller three-child banks that pass their own local test and do not use cross-parent cancellation.
