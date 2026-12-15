@@ -1,0 +1,25 @@
+diff --git a/RationalAbc/RecursiveGrid.md b/RationalAbc/RecursiveGrid.md
+--- a/RationalAbc/RecursiveGrid.md
++++ b/RationalAbc/RecursiveGrid.md
+@@ -110,3 +110,21 @@
+ [Interpolation](RecursiveGrid.lean#L154) now forces H = 0, a contradiction.
+ This kills the pulled-back derivative. Evaluating it at an arbitrary integer
+ point proves the desired order of vanishing for Q.
++
++## Optional sharpening of the resultant witness (not wired into the declarations)
++
++The Sylvester determinant's row shifts and column exponents imply that
++every determinant term uses coefficient exponents summing to mn, where
++m and n are the two degrees in the top variable. Thus the upper weight
++is U=(m+n)N−mnW. Since mW,nW≤N, we have WU≤N².
++
++For S=Σ max(0,s−iW), if (m+n)W≥s then 2WS≥s(s+W); if
++(m+n)W≤s then 2S≥(m+n)(s+W). These give U/S≤2M²s/(s+W).
++After the existing coprime-shift step doubles M, the recursive update
++can therefore be 8M² rather than 8(2M+1)². The new cutoff at d=1,n=2
++is 16M²+2M, versus (4M+1)² for the factorial branch. The first-digit
++interpolation can also use the integer simplex of total degree B:
++the product binomial basis has unit triangular values on that set.
++
++[Details and original-source verification](https://github.com/eliottcassidy2000/absolute-shtuka/blob/da761ce425c8e6226166f1421cb4d8add4e477e5/sources/heraclitus-project11-sylvester-balanced-sharp-recursive-grid-20261215.md).
++This is a separate mathematical refinement, not a compiled Lean change.
