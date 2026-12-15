@@ -1,0 +1,3 @@
+# One scalar for a marked transversal: sharp Witt precision
+
+On the supplied common-line chart, a quadratic-extension norm tests grid-address equality with one scalar. At precision m, any integral polynomial or unit-denominator regular scalar requires 2m−1 output digits, by a primitive tangent-kernel edit at the last input digit. The norm attains this threshold; over odd residue fields its leading square class also names a failed comparison. [Main proof and replay](https://github.com/eliottcassidy2000/math/blob/248dc4ffb15c77f3d17c346a4e93e6558b50dc2c/research/heraclitus_project11_marked_transversal_sharp_norm_read_precision_20261215.md). Two linear reads at the original precision suffice, and independent unknown slice relabelings are not covered.
