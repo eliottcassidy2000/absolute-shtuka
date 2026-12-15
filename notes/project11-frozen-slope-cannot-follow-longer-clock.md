@@ -1,0 +1,3 @@
+# A longer clock must move the slope
+
+[Proof and determinant replay](https://github.com/eliottcassidy2000/math/blob/be62fd69a56492e5ff8067d18913f41440182509/research/project11-degree60-frozen-slope-universal-mod25-obstruction.md). The degree-60 quartet lifts coherently when both corrections and unramified field may vary, but retaining the original Teichmüller covariance of its slope makes a lift impossible already modulo 25 in every unramified extension. Two named shift filters share a degree-two factor; their cofactor resultant has valuation one, making the remaining factor read the old Artin–Schreier shift. This is a marked fixture and does not identify the released pivot.
