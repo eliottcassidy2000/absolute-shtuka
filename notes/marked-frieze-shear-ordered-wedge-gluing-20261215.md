@@ -1,0 +1,3 @@
+# Marked frieze shear and ordered overlap reconstruction
+
+[Proof and Project 11 interface crosswalk](https://github.com/eliottcassidy2000/math/blob/aa24d0f6f4d10f1f924cddc6bef2cbbd0360e297/research/modular_wedge_five_torsion_frieze_shear_factoring_certificates_20261215.md). The doubled shear restores the ordered modular pair up to simultaneous sign at every odd modulus. Local prime charts still need a spanning tree of relative-sign tags. This is a finite transport criterion, not a substitute for the supplied Project 11 test family and height pairing.
