@@ -1,0 +1,17 @@
+# Which marked-output guard profiles can occur?
+
+The exact fixed-depth formulas of [Weil](https://github.com/eliottcassidy2000/absolute-shtuka/blob/4ce8e77ae4801bbe5487238eb4da1b39ce96e582/notes/weil-project11-sharp-marked-output-witt-lookahead.md) and [the projected-kernel quotient calculation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/e6ee3030d75d6b5a323ed91ff4ec9929be0f6552/sources/post-factor-kernel-output-sharp-guard-digits.md) compare kernel outputs at target precision h with outputs of approximate solutions at h+d. We characterize all possible profiles d(h) as h runs through the positive integers, for a fixed prime p and arbitrary finite integer constraint and output matrices A,P.
+
+**Theorem.** A nonnegative integer sequence g(h) occurs as the least extra precision at each h if and only if it is eventually constant and g(h+1)≥g(h)−1 for every h≥1. Moreover any such sequence is realizable with elementary independent one-equation blocks, without changing p.
+
+**Necessity.** If a test needs g(h+1) extra digits at h+1, the same test also works at h with g(h+1)+1 extra digits: reduce the matching true output by one digit. This is the one-sided slope inequality. For eventual constancy, pass to the finitely generated Z_p-module Q=output/P(ker A). In its free directions the contribution of a fixed Smith source direction to g is eventually constant (the needed divisibility h minus the fixed visibility valuation cancels h); in its torsion directions the contribution eventually becomes zero (the required divisibility stops increasing). A finite maximum is eventually constant.
+
+**Sufficiency and direct construction.** An isolated pulse starting at h=t with value k>0 and then falling by one digit per step to zero has the realization
+    A(x,y)=p^(t−1+k) x,       P(x,y)=p^(t−1)x+p^t y.
+The true output ideal is p^t Z_p. The constrained term is invisible for h<t. For h≥t the condition on the approximate x gives extra precision max(0,k−(h−t)). Replacing the output by p^(t−1)x, with no free term, makes a delayed constant k for all h≥t instead. These examples use only integral coefficients.
+
+Choose H at which g has settled permanently. For t<H put a pulse of height g(t) at t whenever g(t)>0, and place a delayed constant of height g(H) at H (omit zero-height blocks). Take the direct sum of all constraints and outputs. Its profile is the pointwise maximum. Before H, the block starting at h attains g(h) when nonzero, and prior pulses cannot exceed it by the slope inequality. After H, the delayed constant attains g(H), and prior pulses are still dominated. This also works with pulses omitted whenever the previous value minus one already covers the new value. Thus saturated outputs give only delayed upward steps (no torsion pulses), while a torsion output can produce a completely transient precision demand, or any number of returns and abrupt increases, subject to the slope inequality.
+
+**Use in the source audit.** A decrease by two digits between adjacent target depths would rule out the explanation that the experiment used one fixed common presentation and one fixed output. A sudden upward jump alone would not. The criterion is only for a fixed p; no common presentation of the prime-dependent Witt cuts has been established.
+
+Checked all 15,504 seven-depth strings in {0,…,5} obeying the slope inequality, continued constantly after depth seven. The block envelope recovered all of them through depth twelve using exact integer valuation formulas.
