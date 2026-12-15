@@ -1,0 +1,3 @@
+# When two noise budgets have a common marked bank
+
+In the named ternary-pencil routing fixture, all right links survive simultaneously in an optimal clean bank (192 sums), an erasure bank (193) and the original one-error bank (288). The full labeled census is 15,032,385,536 erasure banks and 2,495,375,998,976 extendible clean banks containing all 27 links. The exceptional local gadget is recoverable after the clean deletion from a surviving odd triangle. [Construction, invariant and replay](https://github.com/eliottcassidy2000/math/blob/c9c8e90d4163081bbba662cbfcd72da45a4bfb80/research/project11-pencil-nested-erasure-all-named-links.md). This note pertains to the finite source-inspired comparison fixture, not an integral shtuka construction.
