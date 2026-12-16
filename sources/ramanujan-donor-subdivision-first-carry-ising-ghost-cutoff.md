@@ -12,7 +12,7 @@ The marked enumerator is a degree-field Ising model, not the zero-field Ising co
 
 ## Exact first cap
 
-Use the ten-vertex rooted parenthesis trees `(()()((())(((())))))` and `(()((()))(()((()))))` from the P6 comparison. They have nine edges each and equal degree multiset, independent-set count and both P5 counts. Their signed spin polynomials already differ. After adding the phase reversal, the lowest unequal Laurent exponent is **−8**, where the first tree has coefficient 653 and the second 654. The other terms in the full donor mass enumerator depend only on shore degrees, which agree. At alphabet span B, y=z^(B−1), the phase shift is z^(9B). Thus **the first unequal cumulative cap is B+8 for every B≥3**, differing by one accepted lift. At B=3, cap 11 counts 2193 versus 2194; every smaller cap agrees.
+Use the ten-vertex rooted parenthesis trees `(()()((())(((())))))` and `(()((()))(()((()))))` from the P6 comparison. They have nine edges each and equal degree multiset, independent-set count and both P5 counts. Their signed spin polynomials already differ. After adding the phase reversal, the lowest unequal Laurent exponent is **−8**, where the first tree has coefficient 653 and the second 654. The other terms in the full donor mass enumerator depend only on shore degrees, which agree. At alphabet span B, y=z^(B−1), the donor graph after subdivision has 18 edges, so the phase shift is z^(18B), not z^(9B). Thus **the first unequal cumulative cap is 10B+8 for every B≥3**, differing by one accepted lift. At B=3, cap 38 counts 2200 versus 2201; every smaller cap agrees.
 
 There is no earlier-size example in this subdivision family: through nine original vertices, any two trees with the same degree multiset and the same unweighted independent-set count of the subdivision have the same signed first-carry polynomial. The replay enumerates all rooted trees through nine, so it covers all unrooted trees. This is a finite minimality statement for the subdivision family, not for arbitrary bipartite boards or the Lean coefficient mass.
 
@@ -59,10 +59,10 @@ const j=X.sym.findIndex((v,i)=>v!==Y.sym[i]);
 if(j-18!==-8||X.sym[j]!==653||Y.sym[j]!==654)throw Error("first coefficient");
 const small=census(9);
 if(small.map(x=>x[1]).join()!=="1,2,4,9,20,48,115,286"||small.some(x=>x[2]||x[3]))throw Error("small");
-function mass11(x){
- // At B=3, the non-spin contributions through 11 are the base phases
- // of sum 0 and 1 (3 total). The explicit -2 z^9 removes mixed duplicates.
- return 1+x.sym.reduce((tot,v,i)=>tot+(27+2*(i-18)<=11?v:0),0);
+function mass38(x){
+ // At B=3, z^0,z^18,z^36 contribute 1+2+3 from base phases;
+ // remove two mixed-phase duplicates. Four leaf terms occur at 38.
+ return 8+x.sym.reduce((tot,v,i)=>tot+(54+2*(i-18)<=38?v:0),0);
 }
-if(mass11(X)!==2193||mass11(Y)!==2194)throw Error("cap");
+if(mass38(X)!==2200||mass38(Y)!==2201)throw Error("cap");
 ```
