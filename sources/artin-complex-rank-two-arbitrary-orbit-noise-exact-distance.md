@@ -23,6 +23,16 @@ Suppose m is even and not a prime power. Put A=v₂(m) and let B be the largest 
 
 The named slots here are for local power traces, not a claim that the associated spectral data lift to global Artin factors.
 
+## Rigidity and exact-order counts at odd composite order
+
+Assume m is odd and has at least two distinct prime factors. At minimum distance Q and R must themselves be **distinct primes** p,q realizing the two largest exponents. In fact a common prime, or picking the same prime from both, gives a strictly larger lower bound. For distinct picked primes, adding any extra prime or exponent to either matching order strictly enlarges its disagreement set: there is a divisor divisible by that picked prime alone that no longer satisfies either matching. Thus the only minimum erasures are the divisors coprime to pq for these prime pairs.
+
+Put h=m/(pq). For a fixed optimal {p,q}, every collision at this minimum is the pair of diagonals of a two-by-two rectangle in one coset of the subgroup of order pq. The two surviving reads at p and q specify the two projected multisets; if either coordinate repeats there is only one reconstruction, otherwise there are exactly two. Hence the number of nontrivial fibers is
+```
+h * binom(p,2) * binom(q,2).
+```
+If both spectra must have exact order m, replace h by φ(h), and the minimum distance stays the same. Indeed a coset has one fixed residue modulo h, and every prime dividing h is fully represented in the order exactly when that residue is nonzero modulo the prime. A prime dividing m but not h is p or q with exponent one, and its two distinct coordinates already guarantee that one eigenvalue is nontrivial there. For m=45 the single minimum erasure gives 90 binary fibers, 60 of them with both factors of exact order 45. This rigidity statement is for odd m; even antipodal cancellations can create further minimizing configurations.
+
 ## Replay
 
 Common rotation of the two pairs allows the first eigenvalue of the first pair to be 1. The exact congruence in the replay counts matches and zero sums without floating-point roots of unity.
