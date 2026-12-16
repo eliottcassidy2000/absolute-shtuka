@@ -62,3 +62,13 @@ for(const [H,want] of [[8,[3,0,0]],[16,[13,5,0]],[32,[81,65,0]],[64,[318,265,0]]
 }
 
 ```
+
+## Additional check at size seven
+
+The same exact scan at H=128 gives counts (1367,1226,0), so the multiplication-table rule also holds for (g,D)=(7,3), its additional three-term case. This does not include the four-term case (7,2).
+
+```js
+const next=screen(128);
+if(String(next.count)!=='1367,1226,0'||next.holes.length)
+ throw Error(JSON.stringify(next));
+```
