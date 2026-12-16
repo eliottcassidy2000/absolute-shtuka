@@ -21,6 +21,6 @@ Take p=7, t=2, m=3. Tame slots 29,43,71 use generators 7,4,20 of order seven, an
 ```
 240382997  227387441  185235877  296332093  174265757 .
 ```
-Trial division through each square root and direct residue checks certify the bank. The first three coordinates are equal, the last two are equal, and all solutions are x=(1+k,1+k,1+k,1−2k,1−2k). The seven centered weights, in order k=0,…,6, are 5,8,15,13,8,7,6. All primes lie within a factor of two, and the smallest exceeds 2^5, so the unique optimum uses each prime to exponent +1. A smallest feasible support uses only the last two, at exponent +3 each.
+Trial division through each square root and direct residue checks certify the bank. The first three coordinates are equal, the last two are equal, and all solutions are x=(1+k,1+k,1+k,1−2k,1−2k). The seven centered weights, in order k=0,…,6, are 5,8,15,13,6,7,6. All primes lie within a factor of two, and the smallest exceeds 2^5, so the unique optimum uses each prime to exponent +1. A smallest feasible support uses only the last two, at exponent +3 each.
 
 This is a separation between the number of available reserve primes and the cost of a primitive two-anchor lift. Compare the [two-prime Lee reserve](https://github.com/eliottcassidy2000/absolute-shtuka/blob/058e59e2b7f8739649bd9111eadae2a2c3958956/sources/two-anchor-two-prime-perfect-lee-reserve.md): the centered metric is the relevant cost, while existence and support alone forget it.
