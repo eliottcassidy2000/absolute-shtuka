@@ -1,0 +1,28 @@
+# Quadratic mixed-rank tomography is spread recognition
+
+This extends the [line-query and two-plane result](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b84e3ffd70a755bdff5304752d0c64db22740dd6/notes/frobenius-mixed-rank-line-query-exact-reconstruction-budget.md) from the marked scalar-graph family to **arbitrary** quadratic conjugate charts. It also separates exhaustive discovery from a shortest positive certificate.
+
+Let K/k be quadratic, q=|k|, and let A and B=σA be K-subspaces of V_K. Set I=A∩B and H=A+B; both descend. For a rational test space Y use the undivided mixed-rank defect
+
+    Δ(Y)=dim(Y_K∩H)−dim[(Y_K∩A)+(Y_K∩B)].
+
+The positive rational lines are exactly the lines in H outside I. A rational line in A is also in B, so these statements follow immediately. Unless A=B, the positive lines span H (add a vector outside I to any vector in I), and their complement inside H recovers I. If A=B the defect is identically zero and does not recover the coincident chart. When I and H are fixed, the defect on arbitrary Y reduces exactly to the defect on the image of Y_K∩H in H/I: both terms lose the same common intersection with I.
+
+## Classification of the plane oracle
+
+After this quotient A and B are complementary. The descended space W has k-dimension 2r, where r=dim_K A. Pick α∈K\k. Let J act by α on A and σ(α) on B. It commutes with coefficient Frobenius and defines a k-linear operator on W with irreducible quadratic minimal polynomial. Thus W becomes a K-vector space of dimension r. A rational two-plane has defect zero exactly when it is a K-line for that structure. Indeed a rational two-plane can meet A in at most a K-line (otherwise it would equal a two-plane in A and also in B). If the meeting is nonzero, its conjugate meets B in the opposite line, and the plane splits and is J-stable. The converse follows from the two distinct eigenvalues.
+
+For r≥2 the spread of all K-lines determines the unordered pair {A,B}. One elementary proof is the pointwise spread stabilizer: a k-linear operator preserving each K-line is a K-scalar. Relative to a K-basis, the coordinate lines make it act by k-linear maps g_i:K→K. Diagonals force all g_i equal, and the line K(e₁+αe₂) forces the common map to commute with α, hence with K. Thus any other J with the same spread gives the same scalar algebra, and its two embeddings into K give only the inherent swap of A,B. For r=1, the defect only knows the dimension of the projected query in W (it is 1 for a line and 0 for zero or W); **even all query dimensions combined** are blind to the pair. There are q(q−1)/2 actual unordered pairs there, so this is a genuine ambiguity when q>2.
+
+## Sharp number of positive planes certifying a known candidate
+
+Here a positive certificate lists rational planes on which the defect vanishes, chosen using the proposed pair. This is not a minimax strategy for finding an unknown pair. Work modulo the now-known I,H, with r≥2.
+
+* For q>2 the sharp count is **r+2**. Query the r coordinate K-lines, the full diagonal K(e₁+…+e_r), and the twisted line K(e₁+αe₂). Every consistent comparison operator becomes blockwise, all blocks are equal by the full diagonal, and the twist makes them scalar. This forces the same unordered pair.
+* For q=2 the sharp count is **r+1**. The r coordinate lines and the full diagonal suffice: M₂(F₂) has exactly one embedded F₄ as a subalgebra, since there are only two roots of the irreducible quadratic in GL₂(F₂) and they generate the same subgroup. The full diagonal aligns the choice on every block.
+
+For the lower bounds, if the queried K-lines do not span W over K, flip the embedding on an unqueried K-basis coordinate in a complementary summand, leaving the span unchanged. This changes the global unordered pair for any nonempty proper span. With no queried planes, multiple pairs already exist when r≥2. If the lines span, pick r independent ones as axes. At q=2 the r axes alone cannot prevent flipping the embedding on just one axis. At q>2, even one extra line cannot suffice. Write its coordinate coefficients a_i. Choose a different embedded K in M₂(k), acting by a k-linear map g with the same irreducible quadratic as J but not in the original scalar algebra. It exists because there are q(q−1)/2 embedded quadratic subfields, by conjugating the scalar algebra and dividing |GL₂(k)| by its normalizer 2(q²−1). On every nonzero coordinate of the extra line act by a_i g a_i⁻¹; use any conjugate of g on its zero coordinates. This preserves all axes and the extra line, yet changes the pair. If there is no extra line, one can also change the embedding on one axis directly. This proves the claimed sharp positive-certificate counts.
+
+Thus for genuine quadratic descent the marked plane test sees a Desarguesian spread, not a list of anonymous rank defects. A single plane answers a named query, the whole spread reconstructs the chart pair (with the rank-one exception), and a much smaller list certifies a proposed pair. These are three different costs at one prime.
+
+Archive connections: [matrix/tournament path-count profiles](https://github.com/eliottcassidy2000/math/commit/6d65d97821f7ddb5db7af8a7a290b295cbd0e5bd) suggest separating named local views from aggregate counts; [the 65 orientation split](https://github.com/eliottcassidy2000/math/commit/098fffc807ebc2d7f8c5d31e499bd79d9bbebfb7) suggests testing whether the same projected shape actually identifies the second orientation; [the small-prime CRT readout](https://github.com/eliottcassidy2000/math/commit/b4eabcb81636b4a3ef35f1556ec076a2a61be1b1) distinguishes a sparse certificate at a known state from discovering that state.
