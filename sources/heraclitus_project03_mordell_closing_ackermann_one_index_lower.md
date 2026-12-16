@@ -31,3 +31,7 @@ Starting at the eight-iterate index-three bound gives J(D)≤A₄^[4]. By the st
 ## What this reads, and what it does not
 
 This edge locates genuine structure in the released source: nested iteration is a numerical resource comparison, while the geometric pipeline only consumes order predicates witnessed by sufficiently large functions. A changed resource envelope leaves the named curves, degree predicate and frame construction intact. In particular this edge does not build a global space, a Frobenius transport, an absolute-shtuka definition, or a new proof of the deep inputs to the closing theorem. Natural next check: transport just this arithmetic substitution into the readable Lean theorem and audit which downstream named projections require explicitly updating their numerical statements.
+
+## Subsequent same-thread sharpening
+
+[The exact envelope proof](https://github.com/eliottcassidy2000/abstract-structures/blob/5879638fe9216b3c1b7bac4806320e641855d13e/concepts/guarded-computation/project03-exact-ackermann-index-and-shift.md) uses the intermediate comparison J(G)(b) ≤ B(B(793+b)) above, rather than immediately paying a uniform number of iterates. It proves that +2 suffices and is necessary at b=0, and that these three levels are minimal among fixed-shift Ackermann envelopes. The +3 proof here remains a sufficient source crosswalk, not an optimality claim.
