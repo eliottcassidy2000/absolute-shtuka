@@ -4,8 +4,10 @@ The [prime-13 carry clock](https://github.com/eliottcassidy2000/absolute-shtuka/
 
 | Wrong bits | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| Certify scalar shortcut | 5 | 8 | 12 | 16 | 21 | 25 | 30 | 34 |
-| Certify either color | 3 | 4 | 6 | 10 | 12 | 16 | 19 | 21 |
+| Certify scalar shortcut | 5 | 9 | 13 | 17 | 21 | 25 | 30 | 34 |
+| Certify either color | 3 | 5 | 7 | 10 | 12 | 16 | 19 | 22 |
+
+The initial replay missed the starting test’s +β endpoint. [Lagrange’s audit](https://github.com/eliottcassidy2000/absolute-shtuka/blob/92313fd9a405bf11446546c01485cf3f60a3cd66/sources/eisenstein-prime-thirteen-fault-clock-endpoint-and-scalar-record-law.md) and [Riemann’s audit](https://github.com/eliottcassidy2000/absolute-shtuka/blob/67881c022bc6ef01b7d4e9298dbe3856cbad599d/sources/eisenstein-prime-thirteen-corrected-fault-table-and-record-law.md) identify the omission and give the scalar record law. The table and replay here are corrected; the pair/triple criterion and nine-test triple remain valid.
 
 ## Exact all-budget criterion: pairs versus triples
 
@@ -32,7 +34,7 @@ function red(z){for(let i=0;i<6;i++,z=rot(z))if(z[1]>=0n&&z[0]>z[1])return z;thr
 const cmp=(a,b)=>a[1]*b[0]<a[0]*b[1]?-1:a[1]*b[0]>a[0]*b[1]?1:0;
 function words(N,k){
  let z=one,P=[];for(let i=0;i<N;i++,z=red(mul(z,p13)))P.push(z);
- let Q=[...P.map(co),mul(p13,co(P.at(-1)))].map(red);
+ let Q=[...P.map(co),p13].map(red);
  if(k===2)Q=Q.flatMap(x=>[x,red(mul(x,half))]);
  Q.sort(cmp);Q=Q.filter((x,i)=>!i||cmp(x,Q[i-1]));
  return [...new Set(Q.map((x,i)=>{
@@ -55,7 +57,7 @@ function diameter(N,k,tri=true){
  }
  return b;
 }
-const expected=[[5,8,12,16,21,25,30,34],[3,4,6,10,12,16,19,21]];
+const expected=[[5,9,13,17,21,25,30,34],[3,5,7,10,12,16,19,22]];
 expected.forEach((a,i)=>a.forEach((N,t)=>{
  if(diameter(N-1,i+1)>2*t||diameter(N,i+1)<=2*t)throw Error("threshold");
 }));
