@@ -14,19 +14,19 @@ $$
 \log R_N=\frac{s}{N+A}-\frac{K s^{4/3}}{N^{7/3}}+o(N^{-7/3}).
 $$
 
-For an explicit fixed polynomial, put $\alpha=\sqrt{3\sqrt2-4}$ and $U=4+3\sqrt2$. From $F_0(y)=2+8y^2-y^4=(U-y^2)(y^2+\alpha^2)$ form
+For an explicit fixed **real algebraic** polynomial, put $\alpha=\sqrt{3\sqrt2-4}$ and $U=4+3\sqrt2$. From $F_0(y)=2-8y^2-y^4=(U+y^2)(\alpha^2-y^2)$ form
 $$
-F_1(y)=(U-y^2)(y+i\alpha)(1+i\alpha y).
+F_1(y)=(U+y^2)(y+\alpha)(1-\alpha y).
 $$
-Normalize $F_1$ as above. This replaces the single factor $y-i\alpha$ by its reversed conjugate and leaves the boundary modulus unchanged before normalization. There are exactly two boundary maximizers, $y=\pm1$, because
+Normalize $F_1$ as above. Up to an overall sign this replaces the single factor $y-\alpha$ by its reversed conjugate and leaves the boundary modulus unchanged before normalization. There are exactly two boundary maximizers, $y=\pm i$, because
 $$
-|F_0(e^{i\theta})|^2=81-8(1-\cos(2\theta))^2.
+|F_0(e^{i\theta})|^2=81-8(1+\cos(2\theta))^2.
 $$
-Thus $c=16/81$. At ±1 the summands of $F_1$ do not align: its constant coefficient is imaginary and its linear coefficient is positive real. So the normalized M is strictly below 1. For $F_0$ the angular derivative of the radial slope is zero at ±1 by the even/reflection symmetries. For $F_1$, its radial slope differs from that of $F_0$ by the negative Poisson kernel
+Thus $c=16/81$. At ±i the summands of $F_1$ do not align: its constant term is positive real and the contribution of its positive linear coefficient is imaginary. So the normalized M is strictly below 1. For $F_0$ the angular derivative of the radial slope is zero at ±i by reflection about those angles. For $F_1$, its radial slope differs from that of $F_0$ by the negative Poisson kernel
 $$
--\frac{1-\alpha^2}{1+\alpha^2-2\alpha\sin\theta}.
+-\frac{1-\alpha^2}{1+\alpha^2-2\alpha\cos\theta}.
 $$
-This follows by differentiating the logarithm of $(1+i\alpha y)/(y-i\alpha)$ in the radial direction. Hence the new slopes A agree at ±1 and the linear coefficients have opposite signs with magnitude $2\alpha(1-\alpha^2)/(1+\alpha^2)^2>0$. In fact $A=2-(1-\alpha^2)/(1+\alpha^2)$, as the two boundary logarithmic derivatives of $F_0$ equal 2.
+This follows by differentiating the logarithm of $(1-\alpha y)/(y-\alpha)$ in the radial direction. Hence the new slopes A agree at ±i and the linear coefficients have opposite signs with magnitude $2\alpha(1-\alpha^2)/(1+\alpha^2)^2>0$. In fact $A=2-(1-\alpha^2)/(1+\alpha^2)$, as the two boundary logarithmic derivatives of $F_0$ equal 2.
 
 ## Why the continuous drift comes before any phase-grid cost
 
@@ -40,6 +40,6 @@ Every root has log-modulus at least $u_N$, by the maximum-modulus envelope. Conv
 $$
 Nw+\log(F(y_0e^w)/F(y_0))=i\phi_N,\qquad |\phi_N|\le\pi,
 $$
-choosing $\exp(i\phi_N)=(y_0^N F(y_0))^{-1}$. The same disk contraction as in the second-term argument gives $w=i\phi_N/(N+a_N)+O(N^{-3})$. The first term is purely imaginary, so a root has log-modulus $u_N+O(N^{-3})$. The uniform bound follows because F is bounded away from zero near the limiting maximizing set. This grid cost is smaller than the fractional term. The construction uses algebraic complex coefficients; no fixed real-integer example with this tilt is asserted.
+choosing $\exp(i\phi_N)=(y_0^N F(y_0))^{-1}$. The same disk contraction as in the second-term argument gives $w=i\phi_N/(N+a_N)+O(N^{-3})$. The first term is purely imaginary, so a root has log-modulus $u_N+O(N^{-3})$. The uniform bound follows because F is bounded away from zero near the limiting maximizing set. This grid cost is smaller than the fractional term. The construction uses real algebraic coefficients; no fixed integer example with this tilt is asserted.
 
 Archive draws: the [radial Hermitian layer](https://github.com/eliottcassidy2000/math/commit/07a1c40f0169234a97903675e691e020a08da728) suggests retaining the radial germ after reading angular values; the [signed pencil](https://github.com/eliottcassidy2000/math/commit/1aeb87fe0beebf0d38eadd24acd4e34aed16014f) suggests testing a transformation invisible to the chosen observable, here reversal of one factor. The [March staircase phase compression](https://github.com/eliottcassidy2000/math/commit/834df1effe025ada8468e214b50c1be2386ae2af) motivates keeping the phase mark until after recentering. None of their claims is a substitute for the quartic expansion.
