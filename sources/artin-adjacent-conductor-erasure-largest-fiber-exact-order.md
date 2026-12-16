@@ -10,7 +10,7 @@ In the exact-order-\(m\) sector, the same formula holds at positive rank except 
 \[
  C(S)-\binom{S+K/p-1}{K/p-1}.
 \]
-At rank zero the exact-order sector is empty. Example: order 16, erase conductors 2 and 4, rank 8. The largest fiber has ten members, seven of exact order 16. Erase 4 and 8 instead: the largest fiber has nine members, and a fiber of that size can consist entirely of exact-order factors.
+At rank zero the exact-order sector is empty. Example: order 16, erase conductors 2 and 4, rank 8. The largest fiber has ten members, seven of exact order 16. Erase 4 and 8 instead: the largest fiber has one hundred members, and a fiber of that size can consist entirely of exact-order factors.
 
 ## Proof
 
