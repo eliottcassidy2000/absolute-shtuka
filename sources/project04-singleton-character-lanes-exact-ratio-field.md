@@ -38,3 +38,10 @@ In both examples d=3, t=2, j=1, l=2, A=x²−1 and B=x²−4. Mark the roots of 
 - With C=(x−3)(x−4), U still recovers x², R=r₁³ recovers C, and x=(x²+12−C)/7. Then r₁ recovers y, and the ratios give the full field.
 
 Thus even full support in three one-dimensional character lanes and identical numerical budgets do not by themselves certify the rational base. The extra invariant is an actual equal-residue rational comparison, not another local rank count. These are characteristic-zero marked geometric models, not a new absolute shtuka, mixed-characteristic transport, or an arithmetic height bound.
+
+
+## Sharp exceptional-index spectrum for the mask {0,1,d−1}
+
+For this mask one can classify every possible index as the cover varies, not just the generic case. The factor degrees are t, (d−2)t, t, and the two ratios satisfy r₁r_(d−1)=C/A. This rational function of x has degree t, since the monic factors are coprime. The character gcd is one. Therefore [K:F]=[k(x):B0] divides t by the tower law.
+
+Conversely take any e|t and put z=x^e. Choose squarefree disjoint branch factors A_*,B_*,C_* in z of degrees t/e,(d−2)t/e,t/e, with all roots nonzero, such that the two ratios at the outer cover recover k(z,y); existence follows from the generic result above, which only needs the indicated polynomials. When t/e=1, the degree-one comparison C_*/A_* already gives z directly. Substitute z=x^e in every factor. The polynomials in x remain squarefree and pairwise disjoint in characteristic zero. Use the singleton lane mark on the resulting degree-dt cover at a sufficiently large chosen degree; its two ratios are exactly the outer ones and generate k(z,y). The substitution has degree e on the cyclic cover, since x↦ζx for ζ^e=1 fixes z and y and x is a root of T^e−z. Thus the possible indices are **exactly the positive divisors of t**. In particular full character rank can coexist with an arbitrarily large, entirely different missing extension over the rational base.
