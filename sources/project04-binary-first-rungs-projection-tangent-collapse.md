@@ -78,3 +78,19 @@ The finite degree windows for any candidate are consequently
 \end{array}
 \]
 The affine upper bound before parity is 66, and its lower bound before parity is \(59-3=56\). The projective bounds are \(53-3\) and 60. The numbers describe mandatory support sizes, not existence at any of them.
+
+## Walsh bound on the actual logarithmic support
+
+Expand the logarithmic support into geometric points, retaining the common binary label \(x\) on each Frobenius orbit, and include infinity if it is a pole. Let \(m_x\) be the number of geometric pole slots carrying \(x\in\mathbf F_2^4\setminus0\); hence \(\sum_x m_x=E\). For a nonzero binary projection \(b\), put \(w_b=\sum_{b\cdot x=1}m_x\). It is the number of simple poles of its nonzero logarithmic differential, and is even because all residues are 1 and their sum is zero. Writing the common scalar differential in the projective coefficient frame as a meromorphic section of \(\Omega^1\otimes\mathcal O(-D)\), its common zero divisor has degree \(E-D-2\). The projected logarithmic differential has precisely \(w_b-2\) zeros counting order, hence \(w_b\ge E-D\). Inactive marked points where \(b\cdot x=0\) add at least \(2\deg f\) beyond this common-zero floor.
+
+Put \(g=E-D\) and \(e_b=(w_b-g)/2\). Since \(\sum_b w_b=8E\), their sum is \(e=(8E-15g)/2\). Binary Fourier inversion, with every direction labeled, gives
+\[
+m_x=\frac{g-2e+4\sum_{b\cdot x=1}e_b}{8}.
+\]
+This cuts out the top two projective support sizes and the top affine size.
+
+* **Projective 28, \(E=60\).** Here \(g=32,e=0\), so every \(m_x=4\). All marked factors of degree at least four are active, and at least six of the 15 distinct projective places must have degree at least five. This is impossible.
+* **Projective 28, \(E=58\).** Now \(g=30,e=7\), and every \(m_x\le5\) by the formula and integrality. If any selected place is inactive, its addition to the seven corresponding \(e_b\)'s consumes at least seven units. Thus there is exactly one such place, rational, and the full \(e_b\)-ledger is the indicator of its seven-row hyperplane. Inversion then gives \(m_x=2\) for that direction and 4 elsewhere, again impossible. Otherwise all 15 selected places are active and have degrees at most five, so they are exactly the 15 places of degree at most five and have total degree 53. Extra pole places would have degree at least six, and cannot raise 53 to 58.
+* **Affine 31, \(E=65\).** Here \(g=34,e=5\), so an inactive mark cannot fit (it needs seven units even at a rational place). Inversion gives every \(m_x\le5\); but there are only 14 finite places of degrees through five. Hence all fifteen finite targets cannot be active as required.
+
+Therefore the actual pole-degree windows tighten to **50,52,54,56** in the projective degree-28 case, and **57,59,61,63** in the affine degree-31 case. This argument uses the true length-\(E\) residue code, not just the degree sum of the input factors.
