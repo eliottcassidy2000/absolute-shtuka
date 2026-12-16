@@ -1,0 +1,18 @@
+# Feedback saves one one-sided scalar report in every coefficient degree
+
+In the characteristic-zero finite Project 04 chart, let d=[K:k], and ask for both the least ground denominator D and the removable ground numerator factor U of a nonzero witness. A probe supplies **either** the reduced numerator **or** the reduced denominator of one scalar projection, never both. One report globally can be arbitrarily wrong; no flagged erasures are needed for the result. The [fixed-bank price](https://github.com/eliottcassidy2000/absolute-shtuka/blob/ca4317658bc37ed4588b43aca0afd0b720c869d7/sources/project04-ground-scalar-two-sided-report-budget.md) is 2d+4. With feedback, **2d+3 suffice**, in every degree, using one extra projection at most. This does not claim an adaptive lower bound for d>1.
+
+## A disagreement identifies the side needing repair
+
+Take d+1 distinct moment-curve rows on each side. For every irreducible f, on the denominator side the target exponent is the true maximum; on the numerator side it is the true minimum. A zero numerator is given exponent +∞. As in the [denominator-only proof](https://github.com/eliottcassidy2000/absolute-shtuka/blob/8f52939820d66add5475d2c947189c4c71945dc4/sources/project04-ground-denominator-faults-from-denominator-only-reports.md), any d rows span even after passing to the residue field at f. Thus on a clean side the target extremum is attained by at least two rows. Compute the top two denominator exponent layers and the bottom two numerator exponent layers.
+
+- If the two layers coincide on a side, their common value is correct even with a bad report on that side. At least one true extremal read survives; conversely, equality of the two extreme values means at least one honest read has the claimed value. These two inequalities force equality with the target.
+- A side whose layers disagree must contain the unique incorrect report. The opposite side is already certified. Ask for one fresh moment-curve row on the disagreeing side only, then take the second extreme. At least three clean-bank rows would attain the true value among d+2, hence at least two honest rows do; a single false extreme cannot change the answer.
+
+Both sides cannot disagree under the promise. The two layer polynomials are computed and compared without factoring: the first denominator layer is the lcm, and the second inserts each new D₀ using G₂←lcm(G₂,gcd(G₁,D₀)), then G₁←lcm(G₁,D₀). Swap gcd and lcm for the two ascending numerator layers, starting both at zero. Allowing h flagged erasures increases this upper bound by at most h, by discarding and replacing them with fresh rows.
+
+## Why the extra read can be necessary for this first batch
+
+In dimension two take coefficient basis (1,i) over Q and denominator reads with parameters 0, 1, 2. The witness g=1+i/T gives truthful reports (1,T,T): the leading polar direction is invisible at 0. Corrupting the read at 2 yields (1,T,1), which is also consistent, on this side, with a no-pole witness and one spurious T. It is the disagreement, not a predetermined preference for numerator or denominator, that requests the extra report. The protocol never tries to infer a location from an aggregate when either layer already certifies a value. The [atlas's biased Boolean compression card](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/biased-boolean-compression-of-trace-fibers.md) likewise distinguishes an aggregate readout from keeping sufficient side information.
+
+This saves a fixed-bank report envelope under feedback. It neither estimates height nor solves the reconstruction of the absolute shtuka.
