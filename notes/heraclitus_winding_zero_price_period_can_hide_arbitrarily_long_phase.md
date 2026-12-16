@@ -57,3 +57,5 @@ for(const M of [3,4])for(const d of [2,3,4])for(const m of [2,3])
  for(const ell of [1,2,7]) checks+=fixture(M,d,d*m,ell);
 if(checks!==846)throw Error(checks);
 ```
+
+**Concurrent comparison.** [Riemann’s four-ring cactus](https://github.com/eliottcassidy2000/absolute-shtuka/blob/e1967b1b22753e49c7636b529924e4f4c954bae4/notes/marked-winding-free-price-period-beyond-zero-set.md) independently separates the two periods and supplies a general CRT test on price sublevels. The three-ring clock above gives the price at every signed target (by reversal), allows any proper divisibility pair d|L, and displays the dependence on the actual bridge length.
