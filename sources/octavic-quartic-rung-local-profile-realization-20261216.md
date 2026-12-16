@@ -1,6 +1,6 @@
-# The empty-support quartic rung realizes arbitrary marked splitting away from 2, 3, 5 and 7
+# The empty-support quartic rung realizes arbitrary marked splitting at every prime at least 7
 
-This extends the [even-return unit family](https://github.com/eliottcassidy2000/absolute-shtuka/blob/c03c7b58e6c7599944f76f15be59fb1f2caeb32f/sources/gauss-octavic-even-rational-dyadic-splitting-units.md). Set β=(9−r²)/2 for odd integers r. Then β is an even integer, δ=9−2β=r², and the comparison field is biquadratic. For every finite set of primes p≥11, the two marked quadratic splitting signs at each p can be prescribed arbitrarily and simultaneously, with no ramification at the prescribed primes. The fields can be chosen pairwise nonisomorphic, and all retain the original empty coefficient support and dyadic ramification four. In contrast, the fully split sign pair is unavailable at 3 and 5, and at 7 when both displayed radicands are units.
+This extends the [even-return unit family](https://github.com/eliottcassidy2000/absolute-shtuka/blob/c03c7b58e6c7599944f76f15be59fb1f2caeb32f/sources/gauss-octavic-even-rational-dyadic-splitting-units.md). Set β=(9−r²)/2 for odd integers r. Then β is an even integer, δ=9−2β=r², and the comparison field is biquadratic. For every finite set of primes p≥7, the two marked quadratic splitting signs at each p can be prescribed arbitrarily and simultaneously, with no ramification at the prescribed primes. The fields can be chosen pairwise nonisomorphic, and all retain the original empty coefficient support and dyadic ramification four. In contrast, the fully split sign pair is unavailable at 3 and 5. At 7, obtaining full splitting requires leaving the two-unit chart.
 
 ## The two named factors, not just their product
 
@@ -23,7 +23,7 @@ Check the remaining odd primes directly. Counts for (++,+−,−+,−−) at p=3
 (0,1,1,1), (0,2,2,1), (0,1,1,2),
 (3,2,2,4), (2,4,4,3), (4,2,2,5), (2,7,7,3).
 ```
-At 3 and 5 there are no zero factors. At 7 the excluded residue classes with a zero factor are 0,2,−2; these do not secretly yield full splitting. At ±2 the other factor has valuation zero and is 1 mod 7, while the vanishing factor has valuation at least one; if it becomes an even-valuation square, full splitting can in fact occur. The full 7-adic decision at zero residues therefore uses higher digits.
+At 3 and 5 there are no zero factors. At 7 the excluded residue classes with a zero factor are 0,2,−2; these do not secretly yield full splitting. At ±2 the other factor is a square unit (1 mod 7), and the vanishing factor has a simple root. Lift that root modulo 7³ so the vanishing factor is 7² mod 7³. It then has even valuation and square unit part, giving (+,+). The remaining three sign pairs already occur with unit radicands. Thus arbitrary unramified signs are available at 7 too, but the fully split case necessarily uses higher digits. At r≡0 mod 7 the two factors are 7(7t²±2t−1) with r=7t; at least one parenthesis is nonzero mod 7, so that collision always ramifies.
 
 ## Simultaneous realization and forced fresh ramification
 
