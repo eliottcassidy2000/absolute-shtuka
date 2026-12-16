@@ -2,7 +2,7 @@
 
 The [fixed-polar-mark height theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/ead855aca94c956e8435a0ea954fb3af546fdcc8/sources/project04-joint-trace-height-complete-grassmannian-and-fault-law.md) explicitly leaves numerator factors created by the chosen rows out of scope. In one ground variable they can be screened before choosing any row. Instead of listing bad numerator factors (which would depend on those rows), exclude the whole curve of primitive numerator directions.
 
-**Result.** Work over Q in a marked coefficient basis of dimension d, with one ground variable T. Write a nonzero vector of coefficient functions as (U/D)B(T), where U,D∈Q[T] are coprime and the coordinate polynomials of B have gcd 1. Put n=max_i deg B_i. For 2≤r<d, r independent integral trace rows, each of height
+**Direct-plane bound (strengthened below by a flag).** Work over Q in a marked coefficient basis of dimension d, with one ground variable T. Write a nonzero vector of coefficient functions as (U/D)B(T), where U,D∈Q[T] are coprime and the coordinate polynomials of B have gcd 1. Put n=max_i deg B_i. For 2≤r<d, r independent integral trace rows, each of height
 ```
 O_(d,r)((1+n)^((d−r)/(r(r−1))))
 ```
@@ -26,3 +26,17 @@ If N positions allow t wrong trace reports and h erasures, choose the clean plan
 
 - In d=3, r=2 and B=(1,T,T²), selecting rows (1,0,−1),(0,1,−1) fails: B(1) is their common normal and the projections 1−T² and T−T² share T−1. Multiplying by any U/D shows why arbitrary independent rows may miss a pole or create a numerator factor. Rows (1,0,0),(0,0,1) avoid the curve and recover both parts.
 - The number of true poles can grow without changing this cost. For constant primitive B any one coordinate that is nonzero already sees every relevant valuation, irrespective of the denominator degree. Thus an argument that charges each genuine pole separately loses real information when the numerator directions are geometrically linked.
+
+## Stronger bound from a flag of projection centers
+
+Ramanujan independently identified the projective curve screen; [Nemenyi's fixed-mark flag proof](https://github.com/eliottcassidy2000/absolute-shtuka/blob/e9f9f5bc038f6dc621e25e8b0fc00540c94d5c8a/sources/project04-elementary-flag-joint-trace-height-all-ranks.md) gives the extra step for the variable-mark setting. Use codimension-one avoidance repeatedly, rather than count all r-planes at once. In ambient coefficient dimension j choose one short-basis normal of height R outside the current image curve. There are ≫R^j candidates from the rank-one case of the two-shape count and O(ΔR²) bad ones, where Δ=max(1,deg C). Thus R=O_j(Δ^(1/(j−2))) suffices. The new projection has row height O_j(Δ^(1/((j−1)(j−2)))). A linear projection from a point outside a projective curve is defined everywhere on the curve and cannot increase its degree. In particular there is no new common numerator factor at any stage.
+
+Compose the integer matrices from j=d down to j=r+1. Their heights multiply up to a dimension constant. The exponents telescope:
+```
+sum_{j=r+1}^d 1/((j−1)(j−2)) = 1/(r−1) − 1/(d−1).
+```
+So the stronger clean upper bound is **O_(d,r)(Δ^((d−r)/((r−1)(d−1))))**. In degree five with two rows this is O(Δ^(3/4)), not O(Δ^(3/2)). The signed-valuation and faulty-report conclusions apply unchanged. A finite union of curves uses their summed degree, with singleton components counted with degree one.
+
+More generally, if the projective image closure of a primitive multivariate numerator vector has dimension at most m and total degree Δ, the same flag argument works for r>m. Replace the O(ΔR²) count at dimension j by O(ΔR^(m+1)). The height exponent becomes the sum of 1/((j−1)(j−m−1)) over j=r+1,…,d. For a primitive vector, reducing at the generic point of any ground prime divisor leaves some component nonzero (otherwise the divisor would divide the entire vector). That residue direction is in the image closure. The avoidance test thus preserves the signed valuation on every divisor, even if the multivariate primitive vector has a nonempty common zero locus of codimension at least two. This is a conditional bound on image dimension and degree; no bound for arbitrary chart complexity is asserted.
+
+The same fixed-CRT **plane** condition can be included in the stronger bound by replacing the original image by the finite union of its inverse transforms before constructing the flag. At the end take the saturation of the composed row lattice. It still has r independent short vectors, so a genuine basis is short by the standard largest-successive-minimum basis bound; passing from the original rows to this basis does not change the common-vanishing condition over Q. Reduce that saturated basis and apply the appropriate fixed unimodular transport. This only changes the constant.
