@@ -1,0 +1,7 @@
+# The balanced dyadic gate retains a principal-unit digit
+
+[Proof and exact RAM-4 example in math/main](https://github.com/eliottcassidy2000/math/blob/22bc1c77360f96fa14bda40038e729f7c5efd011/research/octavic-balanced-dyadic-principal-unit-gate.md). This is a local proof-layer extension of the released common-exponent comparison, not a localization of the full construction or a Lean replay.
+
+When the valuation gate forces v(W)=e/2, the reciprocal powers X^4 and Y^4 first differ from 1 at valuation e=v(2). Dividing the differences by 2 reveals inverse residue labels: 2/W² and W²/2. An Nth power of residue 1 can first differ from 1 at valuation exactly e only if 2^v2(N) divides e. Pair coefficient ratios integral at this first mark must therefore either absorb the corresponding digit or pay the stronger ramification cost. At W=√2 in the previous e=4 example, the nearest rational coefficient ratio is −5 with depth 11; the sixteenth-power relation requires depth at least 12 and fails for every rational unit ratio.
+
+The same reciprocal-pair implication also works in the mixed-exponent wrapper: the pair's quotient is a power of the gcd of its two named exponents. In the balanced chart, replace the common s by v2 of that gcd for that pair separately. In particular the explicit ramification-four example is still excluded if both first-pair exponents are multiples of sixteen and the first coefficient ratio is rational. This does not imply anything when only one exponent is a high power of two or when arbitrary ramified coefficient ratios are permitted.
