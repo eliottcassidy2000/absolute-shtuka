@@ -37,4 +37,4 @@ For the upper construction with J, start from R_m−R_(m/∏_{p∈J}p). This has
 ```
 V₂+V₃+V₆,   V₁+2V₃,   2V₁+3V₂ .
 ```
-The only retained divisor reads are trace at 1 and rank, both equal across the triple (respectively 2 and 5). This triple appears earlier than the first permutation triple at rank 6.
+The only retained divisor reads are trace at 1 and rank, both equal across the triple (respectively −1 and 5). This triple appears earlier than the first permutation triple at rank 6.
