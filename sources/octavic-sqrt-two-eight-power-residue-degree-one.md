@@ -1,0 +1,7 @@
+# The sqrt(2) example already fails the eighth-power test in residue degree one
+
+Use the [balanced principal-unit calculation](https://github.com/eliottcassidy2000/math/blob/22bc1c77360f96fa14bda40038e729f7c5efd011/research/octavic-balanced-dyadic-principal-unit-gate.md) with W=√2 and X+X^(-1)=W−2. In a dyadic field K containing this chart with e=4 and residue field F2, there is no rational unit r with X^4/r an eighth power. This applies in particular to the degree-four field Q2(W,X): the return equation makes v(X−1)=e/4, and the field has degree at most four, so e=4 and the residue degree is one.
+
+Write U_i=1+𝔪^i. Three squarings take U_2 into U_12: the valuations are at least 4,8,12 by v(z(2+z))≥min(2v(z),e+v(z)). Since X−1 is a uniformizer and the residue field is F2, U_1/U_2 is represented by 1 and X. Every unit is principal, so every eighth power is congruent to 1 or X^8 modulo 𝔪^12. Consequently X^4/r an eighth power would force X^4 or X^(-4) to agree with r modulo 𝔪^12. The earlier exact calculation gives max over rational units r of v(X^4−r)=11 (from v(X^4+5)=11 and the rational valuations being multiples of four). Inversion gives the same maximum for X^(-4). Both residue branches are excluded.
+
+The argument uses the actual first unit digit, not just its valuation. In larger unramified extensions there are more representatives for U_1/U_2, so this proof does not decide their eighth-power test, nor does it exclude ramified coefficient ratios.
