@@ -22,7 +22,7 @@ The splitting gap obeys a−b≤g+1. In fact the trace-zero summand of π_*O_X i
 
 If algebraic generation holds with A≥1, then D≥−g. Advancing by two degrees adds 2(g−1)≥g to D. If A=D=0, one more degree suffices. Thus full generation starts at most two degrees after algebraic generation, uniformly in the marked divisor. Both thresholds persist thereafter.
 
-The lag of two is sharp in **every genus**: put H=π*O(1) and take a pole divisor B of x^(g−2), hence B∼(g−2)H (for genus two the mark is constant). At m=1 the two degrees are (1,−g); at m=2 the second degree is −1; at m=3 it is g−2. For genus two one can also use B=2H to get a nonconstant mark and the same lag between degrees 2 and 4.
+The lag of two is sharp in **every genus**: put H=π*O(1) and take a pole divisor B of x^(g−2), hence B∼(g−2)H (for genus two the mark is constant). At m=1 the two degrees are (1,−g); at m=2 the second degree is −1; at m=3 it is g−2. For genus two one can also use B=H to get a nonconstant mark and the same lag between degrees 2 and 4.
 
 ## Same pole degree, different readout: an explicit genus-two pair
 
