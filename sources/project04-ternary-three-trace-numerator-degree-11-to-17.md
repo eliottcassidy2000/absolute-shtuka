@@ -35,3 +35,16 @@ for(let i=0;i<F.length;i++){
 }
 
 ```
+
+## Degree-16 witness and the rational filling-curve bridge
+
+Keeping the same factors, replace the coefficient vectors and marked directions in the verifier by:
+```js
+const V=[[1,0,2,2,2,0,1,0,2,1,0,1,0,1,0,1],[1,1,0,2,0,0,1,2,2,2,2,2,2,0,2,1,1],[0,1,1,2,0,1,0,0,2,2,0,0,1,1,1,2,1]];
+const A=[[1,1,0],[1,2,0],[1,0,0],[1,2,1],[0,0,1],[1,2,2],[0,1,2],[1,1,1],[1,0,1],[1,0,2],[0,1,0],[1,1,2],[0,1,1]];
+```
+Set the maximum-degree check to 16. Thus the ternary bracket narrows to **11–16**.
+
+The primitive tuple defines a morphism from P¹ to the coefficient projective plane by homogenizing at its maximal degree. A projective direction defeats its perpendicular bank exactly when that direction has a **finite closed preimage**. Thus the obstruction asks for a rational plane-filling curve in the precise sense that all F₃-directions occur, with an extra condition at the omitted parameter ∞. This is different from the unrestricted plane-filling problem for curves that may have positive genus; see [Homma and Kim on smooth plane-filling curves](https://arxiv.org/abs/0903.1918).
+
+The new map is birational onto its image. In fact the normalization of a nonconstant image of P¹ over F₃ is P¹ by Lüroth's theorem. For a projective filling image curve of degree E, at least twelve directions must have preimages at distinct finite closed points of its normalization (only the one direction at ∞ might be missed). Their cheapest degrees add to 27. Intersect the image with the thirteen F₃-lines and pull the intersections back to the normalization. Each selected preimage is counted on four lines, so 13E ≥ 4·27 and E≥9. Since the degree of the map times E is 16, the map is birational. This identifies the degree-16 upper example as a rational plane curve itself, not a multiple cover of a cheaper one; the argument does not prove degree 16 minimal.
