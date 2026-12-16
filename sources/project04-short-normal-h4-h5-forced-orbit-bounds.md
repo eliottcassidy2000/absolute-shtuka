@@ -22,3 +22,22 @@ for(const [h,d,M,N,U] of [[4,160,289,13093,2371],[5,320,577,52105,11152]]){
  if(h===4&&!peel(R,150)[0])throw Error('lower bound');
 }
 ```
+
+## Height-five lower bound: 301
+
+For height five, simultaneous rich-line peeling rules out degree **300**. In the last round a product of distinct forced lines would have degree greater than the remaining budget. The height-five bracket is therefore **301–320**. At input degree 301 the same test strips 144 lines, leaving residual degree 157, so this criterion alone does not decide 301.
+
+```js
+const R5=config(5);
+function peelOrbits(d){
+ const live=new Uint8Array(R5.P.length).fill(1);let drop=0;
+ for(;;){
+  const force=R5.F.filter(f=>f.reduce((n,i)=>n+live[i],0)>d);
+  if(!force.length)return [drop,d];
+  for(const f of force)for(const i of f)live[i]=0;
+  drop+=force.length;d-=force.length;
+  if(d<0)return [drop,d];
+ }
+}
+if(String(peelOrbits(300))!=="504,-204"||String(peelOrbits(301))!=="144,157")throw Error("height-five peeling");
+```
