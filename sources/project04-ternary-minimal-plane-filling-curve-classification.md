@@ -110,3 +110,7 @@ if(JSON.stringify(p)!=='{"n":36,"out":[[12,12,2],[24,24,1]]}'||
 JSON.stringify(a)!=='{"n":72,"out":[[6,12,2],[6,12,2],[6,24,1],[6,24,1],[6,24,1],[6,24,1],[6,24,1],[12,24,1],[18,24,1]]}')throw Error(JSON.stringify({p,a}));
 console.log({p,a});
 ```
+
+## Independent affine cross-check
+
+I extended the four-sector CRT enumeration to cap 12 independently of the Frobenius dual. It leaves 3,486,912 ordered pairs, 3,487,029 choices of the two marked sector triples and 123,120 short CRT representatives before the final direction checks. After deduplicating ordered tuples it gives 3,888 successful tuples. Row reduction recovers exactly the **same 72 spans**, not just the same count. Each occurs 54 times: the lowest monic basis element is unique, the middle monic element has three choices after adding a lower row, and the top has two leading scalars and nine lower-span shifts. The positive results include the two original degree-12 constructions linked above.
