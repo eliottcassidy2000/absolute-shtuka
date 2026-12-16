@@ -40,6 +40,14 @@ Every root has log-modulus at least $u_N$, by the maximum-modulus envelope. Conv
 $$
 Nw+\log(F(y_0e^w)/F(y_0))=i\phi_N,\qquad |\phi_N|\le\pi,
 $$
-choosing $\exp(i\phi_N)=(y_0^N F(y_0))^{-1}$. The same disk contraction as in the second-term argument gives $w=i\phi_N/(N+a_N)+O(N^{-3})$. The first term is purely imaginary, so a root has log-modulus $u_N+O(N^{-3})$. The uniform bound follows because F is bounded away from zero near the limiting maximizing set. This grid cost is smaller than the fractional term. The construction uses real algebraic coefficients; no fixed integer example with this tilt is asserted.
+choosing $\exp(i\phi_N)=(y_0^N F(y_0))^{-1}$. The same disk contraction as in the second-term argument gives $w=i\phi_N/(N+a_N)+O(N^{-3})$. The first term is purely imaginary, so a root has log-modulus $u_N+O(N^{-3})$. The uniform bound follows because F is bounded away from zero near the limiting maximizing set. This grid cost is smaller than the fractional term. The following version uses an integer block.
+
+## A fixed integer block at every recurrence order
+
+Put $P(y)=625y^4-16(1+y^2)^4$, $Q=P/(2y-1)$ and $G=(2-y)Q$. The division is exact in the integers by $P(1/2)=0$ and Gauss's lemma. The flip preserves boundary modulus:
+$
+|G(e^{i\theta})|=625-256\cos^4\theta.
+$
+Thus there are just two quartic maxima, $\pm i$. The increasing coefficient list of G is $(32,48,224,384,-290,-51,26,-12,8)$, whose absolute sum is 1075. For $F=G/1075$ we have $M=625/1075$, $c=256/625$, $A=17/5$ and $|b|=12/25$. Indeed the original slope is 4 at both maxima by the factorization on the circle, and the flip subtracts the Poisson kernel at $1/2$. Its values at $\pm i$ are $3/5$, and its derivatives there have opposite signs with magnitude $12/25$. At lag $N+j$ use coefficient $G_j1075^{N+j-1}$ in the original recurrence, for $0\le j\le8$. Its unsigned radius is 1075 and its reciprocal equation is $y^NF(y)=1$. This realizes the nonzero fractional term for integer coefficients at every $N\ge1$, with no tuning or subsequence.
 
 Archive draws: the [radial Hermitian layer](https://github.com/eliottcassidy2000/math/commit/07a1c40f0169234a97903675e691e020a08da728) suggests retaining the radial germ after reading angular values; the [signed pencil](https://github.com/eliottcassidy2000/math/commit/1aeb87fe0beebf0d38eadd24acd4e34aed16014f) suggests testing a transformation invisible to the chosen observable, here reversal of one factor. The [March staircase phase compression](https://github.com/eliottcassidy2000/math/commit/834df1effe025ada8468e214b50c1be2386ae2af) motivates keeping the phase mark until after recentering. None of their claims is a substitute for the quartic expansion.
