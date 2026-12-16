@@ -36,3 +36,17 @@ V^{[2^{d-2}]}\cdot W^{[2^{d-1-j}]}=0,\quad 0\le j\le d-2.
 Take one square root. It follows that the primitive Moore dual of \(W\) is \(V^{[2^{d-3}]}\). The needed rank of the Moore rows of \(W\) follows as in rank four: if their rank drops, their constant binary span has dimension below \(d-1\); the original relations then put \(V\) in that fixed proper annihilator, contradicting the full direction ledger. The reverse condition is therefore a **Frobenius power of height \(d-3\)**, not uniformly a square in all ranks. It reduces to the exact square condition when \(d=4\).
 
 This is all in the denominator-one marked coefficient chart. It does not say the displayed degree rungs are impossible in ranks five and six; it says all candidates there must pass explicit dual and Frobenius-power tests before any residue census.
+
+## The dual power yields a weighted packet of short constraints
+
+The reverse relation does more than cut the dual degree. Put \(Q=2^{d-3}\). For every \(j=0,\ldots,d-2\), split \(W^{[2^j]}\) by exponents modulo \(Q\):
+\[
+W^{[2^j]}=\sum_{i=0}^{Q-1}T^i A_{j,i}^{[Q]},\qquad
+\deg A_{j,i}\le\left\lfloor\frac{2^j\deg W-i}{Q}\right\rfloor.
+\]
+Keep only nonzero rows. Since \(V^{[Q]}\) annihilates the left side, it follows by independence of the \(T^i\) over \(\mathbf F_2(T^Q)\) that **every \(A_{j,i}\) annihilates \(V\)**. Any independent \(d-1\) of these rows give primitive complementary minors proportional to \(V\); the sum of their degrees therefore cannot be smaller than \(D\). This is a weighted independence test on one marked packet, not a separate dimension count for each stripe.
+
+* At **rank five, degree 82**, \(Q=4,\deg W\le41\). The four first-stripe rows have degrees at most \(10,10,9,9\). The two next-stripe rows have degrees at most \(20,20\). These six rows together have rank at most three: any four cost at most \(20+20+10+10=60\). If the first stripe alone has rank at least two, the packet through \(W\) still has rank at most three. Otherwise a basis of four can retain two rows in that first stripe, with total cost at most \(10+10+20+41=81\), impossible. In the exceptional rank-one first stripe, \(W\) is projectively a fourth power and its primitive fourth root has degree at most ten. Rank zero would mean \(W=0\).
+* At **rank six, degree 205**, \(Q=8,\deg W\le103\). The first three stripes consist of at most eight degree-12 rows, four degree-25 rows and two degree-51 rows. Together they have rank at most four: even the five largest degrees sum to at most \(2\cdot51+3\cdot25=177\). More strongly, if the first stripe has rank at least two and the first two stripes have joint rank at least three, the packet through \(W\) cannot reach rank five. Extend two first-stripe rows to three within the first two stripes, then to five in the packet, costing at most \(2\cdot12+25+51+103=203\).
+
+These rank exclusions leave genuine exceptional branches. They do not decide the first live degrees, but make the next search a test of short polynomial stripes with forced rank defects, rather than a scan of unconstrained degree-41 or degree-103 vectors.
