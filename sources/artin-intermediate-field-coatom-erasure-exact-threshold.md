@@ -43,3 +43,18 @@ For two axes the normalized rank (rank/m) therefore has the explicit choices:
 - Two full odd-prime axes p<q: 1−1/q, with opposite orientations. The opposite-sign sum is pB_p−qB_q, while the same-sign cost is 2(1−1/p)(1−1/q).
 
 For m=30 and K=Q(√5), the 2-leg and 5-leg are symmetric, and the 3-leg is skew. First ambiguity is rank 12, but first ambiguity that changes two prime directions is rank 15, using 2 and 5. This exact mixed-axis statement is over K with order dividing m.
+
+## Exact order: the minimum of single-axis prices is always sharp
+
+Let p^a be the top power of p dividing m and D_p=[K(ζ_(p^a)):K]. A prime is called binary here if h_p=p−1 (including p=2). The exact-order first ambiguity rank is the minimum of the following prices over erased primes:
+```
+nonbinary p:   m h_p/p,
+binary p:      m(1−1/p) + D_p.
+```
+This includes the previously proved [one-binary-prime and separated-price criterion](https://github.com/eliottcassidy2000/absolute-shtuka/blob/ed9d34ae71bdb0bd54eb43625b7bf88306ab68c6/sources/artin-intermediate-field-coatom-exact-order-padding-criterion.md). The mixed-axis law above lets us remove the restriction on how many cheap binary primes are present.
+
+A nonbinary single direction has at least two nonzero packets, already of exact order. On a binary axis the two ordinary packets include one whose labels are all divisible by p. Both can be restored using one common K-orbit of a primitive p^a root, of size D_p. This cost is necessary for that direction: any common padding that gives the deficient factor full p-exponent includes a single eigenvalue whose order contains p^a, and its whole K-conjugacy orbit has at least D_p elements.
+
+For a lower bound, any collision using a nonbinary prime is already priced by that prime's unpadded single-axis lower bound. Suppose all active primes are binary. If at least two are active, let p<q be two of them. The single-axis candidate at the smallest active prime is below m, since the complementary part contains a larger prime, and D_p≤φ(p^a). If any active coefficient has magnitude two or more, conditional convexity costs at least m, too high. Thus only unit orientations need be considered in a potentially improving mixed trade.
+
+Two same-oriented active primes p<q have conditional rank lower bound 2m(1−1/p)(1−1/q). This is at least the padded p-price, since m/p^a≥q and 1−2/q≥1/q for q≥3. In particular any trade involving at least three binary primes contains such a pair. The only unreduced case is exactly two binary primes with opposite orientations. There the signed multiplicity is, up to global sign, pB_p−qB_q, with B_p testing the zero CRT residue. Its first unpadded rank is m(1−1/q); one sign is supported solely on the q-zero slice and therefore *must* gain a common primitive q^v_q(m)-order eigenvalue orbit. This costs at least D_q, so the mixed trade cannot beat the padded q-candidate. A trade in a single binary direction has the same deficiency regardless of its coefficient magnitude. These exhaust the possibilities.
