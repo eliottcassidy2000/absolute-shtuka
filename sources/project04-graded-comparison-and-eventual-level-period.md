@@ -1,5 +1,7 @@
 # Project 04: the actual comparison maps and an eventual level law
 
+> **Source follow-up:** the general graded argument below allows a gcd rail. The actual Project 04 valuation spaces have gcd 1 and a uniform conductor bound once a uniform witness is supplied. See the [sharper pinned derivation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/59e8924b75d4e88e28bd13b51243f8694f6cecce/sources/project04-period-one-and-exact-polynomial-conductor.md).
+
 This continues the [scalar versus integral overlap note](https://github.com/eliottcassidy2000/math/blob/518d89e168e2a5f23cfd79a508b6709c07166547/research/project04-overlap-ledger-exponent-index-and-future-compression.md). It follows the pinned theorem below the scalar handoff, rather than postulating an integral registry.
 
 ## What changes when the chart changes
