@@ -1,0 +1,17 @@
+# Switching Smith minors compress to one scalar per size when the residue field is large enough
+
+For s named integral rational tubes over a DVR with finite residue field of size q, **if s<q**, each exact j-minor rise vector of any matrix of entry degree at most D is the rise vector of one primitive polynomial of degree at most jD. Thus the independent scalar exact-degree tests from the [unit-padding theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/4f9fba7872d0756d5ee4d05e02fdc6eb73332410/sources/project04-exact-clustered-smith-padding-over-fraction-field.md) become necessary as well as sufficient for the unrestricted matrix problem. The smallest field size for this universal compression is sharp: it may fail already at s=q and j=1.
+
+## A common linear combination of all minors
+
+At a fixed size, take all j-minors and divide them by the **common** power of the uniformizer giving their generic minimum. The normalized polynomials have integral coefficients. For each tube divide all the substituted polynomials by its common minimum power before reducing there. The residue coefficient vectors are not all zero. Hence the set of binary or finite-field linear combinations that cancel the needed first term is a proper linear subspace of the coefficient space for that tube. The generic minimum gives one more proper subspace. Enlarge each to a hyperplane. At most q proper hyperplanes do not cover a finite-field vector space: for dimension at least two they all contain zero and each has q^(b−1) vectors in dimension b, so their union is at most 1+q(q^(b−1)−1)<q^b. Dimension one is immediate. Since s+1≤q, choose a residue coefficient vector outside all of them and lift its entries to the DVR. That combination has the prescribed minimum both generically and on every tube, and its degree remains at most jD. It need not be an actual minor.
+
+Only the number of distinct proper hyperplanes in such a cover matters. The same argument works on any finite list of integral tubes over extensions of the base: the relevant vanishing subspace is still over the base residue field. After unramified enlargement to a residue field of size bigger than s, the compression always works over the enlarged base, with the same degree.
+
+## Sharp at q tubes
+
+Choose all q rational centers (pi^c a), with a running over residue representatives, c≥1, and depths strictly larger than c. Over those tubes the full-rank linear-entry matrix (operatorname{diag}(T,pi^c)) has exact first-minor rise c at every tube: at each nonzero residue the first diagonal entry is already of valuation c, and the other entry supplies that value at the zero residue. Its generic minimum is zero.
+
+No primitive scalar polynomial of degree at most one realizes these rises. A constant cannot give a positive normalized rise. A linear root giving rise at least c at every tube must lie in the common depth-c disk, and so lies in one of its q residue children. On that child’s named tube its rise exceeds c. A nonintegral linear root contributes zero everywhere. Thus the same exact profile cannot be compressed. This sharpens the [switching-minor example](https://github.com/eliottcassidy2000/absolute-shtuka/blob/3cee640d2fcd145614d5e9e4758b5a28bd7b07f1/sources/project04-conductor-max-spanning-forest-and-switching-minor.md): the positive-offset constant and the generic observation together generate the sharp extra hyperplane.
+
+This is local and does not preserve preassigned generic Smith exponents in the converse construction or assert a global descent theorem.
