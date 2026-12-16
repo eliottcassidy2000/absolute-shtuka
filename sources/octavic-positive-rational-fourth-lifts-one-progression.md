@@ -1,0 +1,5 @@
+# All outer positive rational fourth lifts have fixed support seven
+
+[Proof on math/main](https://github.com/eliottcassidy2000/math/blob/ff43e5b6b417c9028b499cc4b30800a2ac41c366/research/octavic-rational-positive-fourth-lifts-fixed-seven-support.md). For beta>9/2 rational and even at 2, the global simultaneous fourth-power lift with rational dyadic-unit ratios is equivalent to Hadamard's double Pell equations over Q, not just implied by them. The complete family is beta=(X(T+2nG)+6)/4 for n in Z, on Cremona 448b4 with T=(26,112) and G=(5,7). No real or dyadic subfilter of the progression is needed. Every member uses the same coefficient vector (1,1,−7,−7) in the normalized frame; prime seven is necessary. The reduced address denominators are odd squares supported on primes split in Q(sqrt(14)); those primes do not have to enter the coefficient support.
+
+Examples: beta=8, 632/121, 536/25. This is a global exponent-four statement over the named fields, not a result in the released N>=7 branch.
