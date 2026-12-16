@@ -1,8 +1,8 @@
 # A marked clock loses saturation first by a full slit
 
-**PROVED** for the complete label comparison graph under arbitrary edge deletions. Not a global shtuka construction.
+**PROVED** sharp cross-seam erasure law for the complete label comparison graph, with a separate connectivity clause for arbitrary erasures. Not a global shtuka construction.
 
-In the [marked winding model](https://github.com/eliottcassidy2000/absolute-shtuka/blob/02a310bf9ae65e05bbde5322dc894d24ccd97099/notes/marked-winding-saturation-versus-quadratic-repair-length.md), first allow every permissible comparison: the M≥3 label classes V_i have n_i>0 vertices; each is a clique (step 0), and cyclically adjacent classes have a complete bipartite seam (steps ±1). Delete arbitrary edges, however selected. Write L=min_i n_i n_(i+1). The three certificates are a monotone unit cycle (one vertex per class), a simple unit cycle (vertices may repeat a *label*), and generation of the target lattice by named rows.
+In the [marked winding model](https://github.com/eliottcassidy2000/absolute-shtuka/blob/02a310bf9ae65e05bbde5322dc894d24ccd97099/notes/marked-winding-saturation-versus-quadratic-repair-length.md), first allow every permissible comparison: the M≥3 label classes V_i have n_i>0 vertices; each is a clique (step 0), and cyclically adjacent classes have a complete bipartite seam (steps ±1). For the first theorem, delete only cross-seam edges; the cliques are retained. Write L=min_i n_i n_(i+1). The three certificates are a monotone unit cycle (one vertex per class), a simple unit cycle (vertices may repeat a *label*), and generation of the target lattice by named rows.
 
 1. Fewer than L deletions preserve a monotone unit cycle, so preserve a basis of named rows and saturation.
 2. At exactly L deletions, the only way to lose a monotone unit cycle is either to empty a minimum seam, or to split one class V_j into two nonempty sides and delete all left incidences of one side and all right incidences of the other. The two incident seams in the split case must both have size L.
@@ -14,10 +14,16 @@ All within-class edges survive at equality. For a split, enter V_j through a ver
 
 **Exact number of destructive optimum banks.** Let J be the set of minimum seams. The count for lattice failure is |J|. The count for failure of the monotone carrier is |J| plus the sum of (2^(n_j)−2) over centers j whose two adjacent seams lie in J. All endpoints/labels are named. For equal class size q these are M and M(2^q−1).
 
+## Arbitrary erasures: connectivity must be paid for
+
+If within-class edges may also be destroyed, the first threshold for losing a named-row basis or lattice saturation is min(L,δ), where δ=min_i(n_(i−1)+n_i+n_(i+1)−1) is the minimum vertex degree. Monotone and simple winding-cycle thresholds still equal L; every budget-L obstruction to a simple unit cycle is a full slit, because a budget-L obstruction to a monotone cycle cannot spend any of its deletions inside a class. The lattice threshold may be lower: for equal q≥3, a vertex can be isolated for 3q−1 deletions, less than q².
+
+Here is the needed connectivity argument. A cut consisting of whole classes costs at least 2L. A minimum vertex cut in edge-count sense whose selected side partially occupies a class, with vertices of both sides outside that class, cannot be optimal: with all other choices fixed its edge count as a function of the occupancy x is strictly concave, with quadratic term −x². One endpoint x=0 or x=n_i strictly improves it and both are proper cuts. In the remaining partial case one side is contained in a single class, and a side of k vertices there has cut k(d_i+1−k), where d_i is that class's common degree. This is at least d_i, strictly for k>1 in the allowed range since d_i≥n_i+1. So at any minimum connectivity threshold ≤L, a minimum cut isolates a minimum-degree vertex. A surviving connected graph with a simple unit cycle has a named basis. Thus the minimum failure banks are precisely full slits if L<δ, minimum-degree isolations if δ<L, and either kind if L=δ.
+
 This is an edge-erasure analogue of the distinction between a missing mark and a physical itinerary. The [circulation–Steiner formula](https://github.com/eliottcassidy2000/absolute-shtuka/blob/fb70d7aa2d2a9329ca4d8aac0c3104056eb47e44/notes/unit-clock-repair-circulation-and-steiner-cost.md) prices arbitrary sparse graphs; here near the complete graph, an entire additional edge of length is forced by a split, not a long Bézout word. Erasing more edges is outside the equality classification.
 
 ## Standalone replay
-The loop checks 5,907 deletion subsets at or below the sharp threshold on four small size vectors. It enumerates monotone cycles and independently searches simple cycles in the surviving graph. All within-class edges are retained by the replay; the proof handles their deletion too.
+The loop checks 5,907 deletion subsets at or below the sharp threshold on four small size vectors. It enumerates monotone cycles and independently searches simple cycles in the surviving graph. All within-class edges are retained by the replay; the connectivity clause handles their deletion separately.
 ```js
 function run(s){
  const M=s.length,C=s.flatMap((n,i)=>Array(n).fill(i)), N=C.length;
