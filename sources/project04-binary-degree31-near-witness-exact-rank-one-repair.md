@@ -6,7 +6,7 @@ The [degree-31 near-witness](https://github.com/eliottcassidy2000/absolute-shtuk
 
 Let P be the published tuple and v₀=13 its missing direction. The projection modulo u is unchanged by a rank-one correction. If u=v₀ its projected coordinates have gcd 1 (the original missing-direction certificate), so a repair cannot hit u. Otherwise their gcd is the original irreducible fᵤ. Any nontrivial content of P+ug divides fᵤ and equals it up to normalization. Dividing it out makes the projected coordinates primitive, hence then makes u impossible. Therefore every successful rank-one correction is already primitive and must retain the direction at fᵤ.
 
-Every other direction comes in a pair {v,v⊕u} projecting to the same point. The irreducibles supporting that projected point are the factors of the gcd of the two independent projected linear forms annihilating it, divided by fᵤ. The division is important: the u-fiber is not an extra affine point in each quotient fiber. For the pair containing v₀, there is just one available irreducible except for u=4 and 9. In those two directions every one of the seven pairs has exactly two available irreducibles. The factor tables are obtained by explicit polynomial gcds; all quotients in the missing-fiber test are squarefree, so there is no hidden higher-order contribution at fᵤ.
+Every other direction comes in a pair {v,v⊕u} projecting to the same point. The irreducibles supporting that projected point are the factors of the gcd of the two independent projected linear forms annihilating it, divided by fᵤ. The division is important: the u-fiber is not an extra affine point in each quotient fiber. For the pair containing v₀, there is just one available irreducible except for u=4 and 9. In those two directions every one of the seven pairs has exactly two available irreducibles. The factor tables are obtained by explicit polynomial gcds; the quotient in the missing-fiber test is never divisible by fᵤ, so it contributes no extra candidate.
 
 Thus a full correction must bijectively assign the two available factors to the two directions in each pair. There are exactly 2^7 assignments to test per u. Each factor gives a unique residue for g: read a form killing u but not the requested v to recover the nonzero scale c, and solve P+ug=cv by coordinates. CRT gives the unique least-degree representative modulo the product of the fourteen factors. If it cancels the u-residue at fᵤ, adding the whole product is the cheapest escape (and succeeds because that product is a unit there). This checks all repairs, not just modifications of one displayed coordinate.
 
@@ -64,6 +64,15 @@ for(const u of [4,9]){
  out.push({u,best,max,w,hist});
 }
 if(out.map(x=>x.best).join()!=="51,50")throw Error("sharp degree");
-if(opts.filter(x=>x.newF.length).map(x=>x.u).join()!=="4,9")throw Error("quotient fiber");
+const possible=[];
+for(const u of W){
+ const L=W.filter(q=>!(pc(q&u)&1)),fU=L.map(q=>rd(B,q)).reduce(gd);
+ if(fU!==F[u-1])throw Error("zero fiber");
+ if(u===v0)continue;
+ const G=L.filter(q=>!(pc(q&v0)&1)).map(q=>rd(B,q)).reduce(gd),R=div(G,fU),F0=factors(R);
+ if(F0.includes(fU))throw Error("zero-fiber overlap");
+ if(F0.length>=2)possible.push(u);
+}
+if(possible.join()!=="4,9")throw Error("quotient fiber");
 console.log(out);
 ```
