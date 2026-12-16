@@ -31,6 +31,6 @@ With no bad prime, only ±1 is possible. If D≥3, only +1 has the required anch
 
 ## A concrete split between height and determinant
 
-At D=25, N=5 choose τ=26 mod 125. It carries (x=50) to (x=175) mod (5^5) with good local reduction, since the corresponding t-values −2 and −7/6 have ratio 7/12≡26 mod 125. Yet there is no globally good transport fixing 0 and 25. With one allowed prime, q=7 first works at exponent 4, q=101 works at exponent 1, and q=251 never works (its residue is 1).
+At D=25, N=5 choose τ=26 mod 125. It carries (x=50) to x=1925 mod 5^5 with good local reduction: the map 26x/(x+1) gives 1300/51, and 51·1925≡1300 mod 3125. Yet there is no globally good transport fixing 0 and 25. With one allowed prime, q=7 first works at exponent 4, q=101 works at exponent 1, and q=251 never works (its residue is 1).
 
 For the two-prime reserve {2,3}, determinant 24 is least and is attained by (a,c,d)=(-1,-1,24). Across *all* reserve sets no determinant below 24 can work: c≠0, so |a|+d≥|a−d|≥25 and |a|d≥|a|+d−1. But the same reserve has optimal height 16, attained by (-16,-1,9) with determinant 144; below 16, no admissible pair of coprime signed 2,3-smooth numbers can differ by 25. With {2,3,7,11}, height 14 is possible at (-11,-1,14), with determinant 154; 13 would need a factor 13 in (|a|,d). A shorter frame can pay more at the finite places, even though all local readings at the marked prime are identical.
