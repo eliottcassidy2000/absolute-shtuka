@@ -23,7 +23,7 @@ For i>0 the square is 1 mod 3; hence 3 does not divide r and q=3^{j/2} is the **
  \log q \ge C(1+\log27)\quad\Longrightarrow\quad |r/q-\theta|> q^{-3/2},
  \qquad C=2^{(5^{8^{98}}+2)^{16000}} .
 \]
-In the original natural-number powers the exponent 98 is 24(t+1)^2+2 and the base 8 is 2d+4. The two extra binary-form variables do not change the input norm 9.
+In the original natural-number powers the exponent 98 is 24(t+1)^2+2 and the base 8 is 2d+4. The two extra linear factors in the binary form do not change the input norm 9.
 
 When j>=96, the previous upper-rung quadratic fence implies j>=4i+2 if i>=24; for the remaining even i<=22 this inequality holds anyway. Therefore
 \[
