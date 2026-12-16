@@ -1,0 +1,13 @@
+# Exact equality sets for the octavic reciprocal height comparison
+
+For nonzero algebraic W, define X+X⁻¹=2/W−2, Y+Y⁻¹=W−2, P=[X²:X⁻²:−2Y²/W²:−2Y⁻²/W²]. In the [sharp height comparison](https://github.com/eliottcassidy2000/absolute-shtuka/blob/062ad70fc4d6459066c708ab4d98b343a280b7c7/sources/octavic-reciprocal-chart-sharp-height-distortion-20261216.md), the lower equality holds **exactly** when both conditions hold:
+* Every complex conjugate of W is real and belongs to [√2,R], where R=(1+2^(1/4))/(1−1/√2).
+* At every place above 2, v(W)≥v(2)/2 (equivalently W²/2 is integral at that place).
+
+Upper equality holds **only** for W=−1. These classify extremizers of a comparison for the simultaneous tuple; neither assertion supplies a generic bound on W or an absolute shtuka.
+
+For the proof, scale P by W² and divide its local maximum by max(1,|W|²), as in the comparison. At finite places the local ratio is max(|W|²,|2|)/max(1,|W|²). At a dyadic place it reaches its lower bound |2| exactly when |W|²≤|2|; at odd places the ratio is always one. At infinity the lower bound 1 is possible only if |W|≥√2 (the Y term is at least 2), and then it requires M(X)=1 and √2 M(Y)≤|W|, where M(Z)=max(|Z|,|Z|⁻¹). The first condition makes 2/W−2 real in [−2,2], so W is positive real in this range of moduli. For √2≤W≤4 the second condition is automatic because Y has unit modulus. For W>4, monotonicity of q+1/q at q≥1 converts it to W−2≤W/√2+√2/W, whose positive cutoff is R. Equality of the global sum requires each local contribution to be extremal independently, since all the weights are positive.
+
+For the upper side, the two archimedean envelopes in the comparison are strictly increasing before radius 1 and strictly decreasing after normalization past radius 1. At radius 1 the larger envelope is the X term, strictly maximized at W=−1 by the equality case of |1−2W|≤1+2|W|. At finite places W=−1 gives ratio 1 everywhere.
+
+The extremal sets have different shapes. For odd positive n, W=2(n+1)/n gives infinitely many exact lower extremizers of unbounded address height. For even n, W=−1+1/n gives arbitrarily close upper near-extremizers of unbounded height: every finite ratio is 1 and the archimedean ratio tends to the maximum. Thus neither sharp comparison by itself bounds address height. The original [nine-address ledger](https://github.com/eliottcassidy2000/absolute-shtuka/blob/8ab0e45563b2b35441ca8d59555a89eb226549ce/sources/octavic-degenerate-exact-nine-address-height-ledger-20261216.md) supplies a different ingredient, a finite exceptional-address list.
