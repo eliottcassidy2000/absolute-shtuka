@@ -12,7 +12,7 @@ A line containing more than d uncovered points must divide any degree-d equation
 | 2 | 49 | 349 | 23 | 24 |
 | 3 | 145 | 3217 | 74 | 75 |
 
-At H=3, the degree-75 coefficient space splits into four sign-character blocks of sizes 741, 741, 741, 703. Evaluation has full rank modulo 65521 in all four. At degree 76 the four full block ranks are 780, 741, 741, 741, and at degree 77 they are 780, 780, 780, 741, exhausting all monomials at each degree. In degree 78 the all-even monomials have count binom(41,2)=820, but the sign quotient of S_3 has only 817 points. The upper bound is therefore over Q by linear algebra, not an inference from a modular nullspace. This extra replay is optional because it is much slower than forcing lines alone.
+At H=3, the degree-75 coefficient space splits into four sign-character blocks of sizes 741, 741, 741, 703. Evaluation has full rank modulo 65521 in all four. At degree 76 the four full block ranks are 780, 741, 741, 741, and at degree 77 they are 780, 780, 780, 741, exhausting all monomials at each degree. In degree 78 the all-even monomials have count binom(41,2)=820, but the sign quotient of S_3 has only 817 points. The upper bound is therefore over Q by linear algebra, not an inference from a modular nullspace. More strongly, even-and-permutation-invariant forms alone give a three-dimensional rational space: there are 147 symmetric degree-39 monomial sums in the squared coordinates, 144 signed-permutation orbits of normals, and evaluation modulo 65521 has full row rank 144. This extra replay is optional because it is much slower than forcing lines alone.
 
 ## The minimum sextic space
 
@@ -88,6 +88,16 @@ console.log(D.coeff,expected);
 // if(hilbert(3,76).map(x=>x[3]).join()!=='780,741,741,741')throw Error('degree 76');
 // if(hilbert(3,77).map(x=>x[3]).join()!=='780,780,780,741')throw Error('degree 77');
 if(uniq(C[2].P.map(v=>v.map(Math.abs))).length!==817)throw Error('height-three sign quotient');
+function invariant78(){
+ const P=uniq(C[2].P.map(v=>v.map(x=>x*x).sort((a,b)=>a-b))), M=[];
+ for(let a=0;a<=39;a++)for(let b=a;b<=39-a;b++){const c=39-a-b;if(c>=b)M.push([a,b,c]);}
+ const A=P.map(v=>Int32Array.from(M.map(w=>{
+  const W=uniq(w.flatMap((x,i)=>w.flatMap((y,j)=>i===j?[]:[[x,y,w[3-i-j]]])));
+  return W.reduce((s,g)=>m(s+g.reduce((a,e,i)=>a*pow(v[i],e)%p,1),0);
+ })));
+ if(P.length!==144||M.length!==147||rk(A,M.length)!==144)throw Error('symmetric rank');
+}
+invariant78();
 const rich=C[1].F.filter(f=>f.length===24);
 if(rich.length!==12 || new Set(rich.flat()).size!==222)throw Error('rich lines');
 ```
