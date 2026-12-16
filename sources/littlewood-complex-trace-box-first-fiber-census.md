@@ -69,3 +69,53 @@ census(12,[[2,[0,1,2]],[3,[1]]],1,{3:4});
 census(24,[[2,[0,2]],[3,[1]]],4,{2:6,3:4});
 census(30,[[2,[1]],[3,[1]],[5,[1]]],4,{2:30});
 ```
+
+## Exact order at the same first rank
+
+Requiring order exactly m means that for every ambient prime p, some exponent in the spectrum is nonzero modulo p. A full repetition in an axis of reduced height zero always supplies this. For other axes, the reduced supports decide:
+
+* A complete axis of positive height keeps only φ(p^h) spike addresses.
+* An axis where a spectrum sees both endpoints keeps pairs with at least one endpoint prime to p. For ordinary pairs with g>0 this replaces p^g by φ(p^g) in C_p. With g=0, subtract binom(p^(h−1),2) from C_p. A special dyadic pair keeps all J choices if t=1, and J/2 if t>1.
+* On a varying spike axis (s=1, or the odd axis in the s=2 special case), if g>0 keep φ(p^g) classes of the original size. If g=0 keep its single class with size reduced to φ(p^h). A resulting singleton no longer counts as ambiguous.
+
+These rules are independent under CRT. In the order-24 example, **the six binary fibers shrink to three, and the four triples each shrink to a pair**. The exact-order census is therefore seven binary fibers at rank 4, with no triples. Among all boxes the only case with no pair left at the first rank is s=1 on the 2-axis with H_2={1}. Its original clique has two spikes and only one is prime to 2. One common primitive eigenvalue raises the rank by one and restores exact order, so this surcharge is sharp.
+
+Exact-order replay (same cyclotomic computations, now also requiring the exponent gcd with m to be 1):
+
+```js
+function census(m, H, R, want, exact=false){
+ const gcd=(a,b)=>b?gcd(b,a%b):a;
+ function ord(n,p){let j=0;while(n%p===0){n/=p;j++}return j}
+ const D=Array.from({length:m},(_,i)=>i+1).filter(i=>m%i===0), phi={};
+ for(const d of D){
+  let a=Array(d+1).fill(0);a[0]=-1;a[d]=1;
+  for(const e of D.filter(e=>e<d&&d%e===0)){
+   const b=phi[e],q=Array(a.length-b.length+1).fill(0);
+   for(let i=q.length-1;i>=0;i--){q[i]=a[i+b.length-1];for(let j=0;j<b.length;j++)a[i+j]-=q[i]*b[j]}
+   if(a.some(Boolean))throw Error("not exact");a=q;
+  }phi[d]=a;
+ }
+ const V=Array.from({length:m},(_,x)=>D.filter(d=>!H.every(([p,S])=>S.includes(ord(d,p)))).flatMap(d=>{
+  const b=phi[d],a=Array(Math.max(x%d+1,b.length-1)).fill(0);a[x%d]=1;
+  for(let i=a.length-1;i>=b.length-1;i--){let z=a[i];for(let j=0;j<b.length;j++)a[i-b.length+1+j]-=z*b[j]}
+  return a.slice(0,b.length-1);
+ }));
+ for(let r=1;r<=R;r++){
+  const A=new Map(),v=Array(V[0].length).fill(0);
+  function dfs(x,k,g){
+   if(!k){if(exact&&g!==1)return;const s=v.join();A.set(s,1+(A.get(s)??0));return}
+   for(let j=x;j<m;j++){for(let i=0;i<v.length;i++)v[i]+=V[j][i];dfs(j,k-1,gcd(g,j));for(let i=0;i<v.length;i++)v[i]-=V[j][i]}
+  }
+  dfs(0,r,m);const sizes={};for(const n of A.values())if(n>1)sizes[n]=(sizes[n]??0)+1;
+  if(JSON.stringify(sizes)!==JSON.stringify(r===R?want:{}))throw Error(JSON.stringify({m,r,sizes,want}));
+ }
+}
+
+census(12,[[2,[2]],[3,[1]]],2,{2:3},true);
+census(18,[[2,[1]],[3,[2]]],2,{2:6},true);
+census(12,[[2,[0,2]],[3,[0,1]]],1,{2:2},true);
+census(12,[[2,[0,1,2]],[3,[1]]],1,{2:2},true);
+census(24,[[2,[0,2]],[3,[1]]],4,{2:7},true);
+census(30,[[2,[1]],[3,[1]],[5,[1]]],4,{2:30},true);
+
+```
