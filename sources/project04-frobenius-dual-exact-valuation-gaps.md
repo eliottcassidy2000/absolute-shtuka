@@ -37,6 +37,8 @@ Distinct leading degrees bound those cofactors by 8·8+4·7+2·6+5=109. At every
 
 There is also a useful restriction without the degree-eight hypothesis. A septic is present, so the degree-≤9 constraint space has binary dimension at most three. If the four C_j had function-field rank three, they would span this entire space. At least one of C₂,C₃ would then be nonzero, and has degree ≤8. Its T multiple belongs to the same degree-≤9 space and is binary-independent of it, but function-field dependent with it. That is incompatible with function-field rank three of a space of binary dimension three. Hence the four *deepest splits alone* have function-field rank at most **two**, even though the full seven-row bank including shallower splits has rank three.
 
+For the surviving B=163 stock, the deepest rank is **exactly two**, and C₃=0. Indeed deg W≤34, so all C_j have degree ≤8; a septic makes the degree-≤8 constraint space at most two-dimensional over F₂. If the C_j had function-field rank one, write them as polynomial multiples of one primitive tuple H. Then W is a scalar polynomial times H^[4], so primitivity forces W=H^[4] and deg H≤8. The same universal cofactor estimate would again give deg P≤75. Thus the constraint space has two independent directions over the function field. A nonzero member of degree ≤7 and its T multiple would instead span the whole two-dimensional space over F₂ but give function-field rank one. Hence every nonzero deepest split has degree exactly eight, and the degree cap ≤7 for C₃ forces C₃=0.
+
 ## Exact audit
 
 The following computes each product explicitly over F₂ and checks 33,864 valuation identities.
