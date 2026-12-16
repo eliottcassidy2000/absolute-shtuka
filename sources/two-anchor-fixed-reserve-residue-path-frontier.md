@@ -26,6 +26,6 @@ Take D=N=11, κ=2 and Q={2,3}. The unrestricted continued-fraction list has only
 (27,432)   (16,-1,27)
 (144,144)  (144,13,1)
 ```
-Here even the same-sign frame is essential. Its replacement in the unrestricted dominance proof has |a|=142 and d=1, with determinant 142: the prime 71 is forbidden, so that argument cannot discard the reserve optimum. With Q={2,5} the complete frontier has just (16,80), at (a,c,d)=(5,−1,16).
+Here even the same-sign frame is essential. Its replacement in the unrestricted dominance proof has a=−1 and d=142, with determinant 142: the prime 71 is forbidden, so that argument cannot discard the reserve optimum. With Q={2,5} the complete frontier has just (16,80), at (a,c,d)=(5,−1,16).
 
 The residue algorithm was independently compared against literal coprime smooth numerator/denominator enumeration through height 750 in 270 instances with 3≤D≤31, N∈{1,D}, κ∈{1,2,3}, and reserves drawn from {2,3,5}. The [bounded-lift card](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/bounded-integer-lift-of-residue-paths.md) supplies the analogous distinction between a residue path and its integer cost. Here coprimality is a separation of prime supports, so the two paths can be minimized independently only *after* that separation. These algorithms glue two fixed rational anchors and their finite mark, not general shtuka data.
