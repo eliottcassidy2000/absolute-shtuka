@@ -1,0 +1,27 @@
+# Project 04: one mixed multiplication rank recovers the degree hidden by a marked pencil
+
+In the [released Project 04 ratio-field gate](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-04/src/P/M28560.lean#L97-L137) and its [marked geometric model](https://github.com/eliottcassidy2000/absolute-shtuka/blob/4699fa2d2e60db2248b17452243694008639f610/sources/project04-pluricanonical-pole-divisor-exact-model.md), put V=H⁰(L) for L=mK−B on a smooth projective genus-g curve over an algebraically closed field of characteristic zero. The [Hilbert-series example](https://github.com/eliottcassidy2000/absolute-shtuka/blob/835edde6a468c0a5dcbabc806dbdf129b0a555da/sources/project04-marked-curve-exact-first-denominator-records-and-hilbert-blindness.md) hides a one-level delay. This companion example instead makes the hidden extension degree arbitrarily different even with all pure-product ranks of the initial observer fixed.
+
+## The diagnostic is one rectangular matrix
+
+Remove the fixed divisor of V, leaving a globally generated bundle A with h=h⁰(A)=h⁰(L). For h≥2 choose a two-dimensional subspace U of V whose sections, after removing the fixed divisor, have no common zero. This is possible: start with any nonzero section and avoid its finitely many moving zero hyperplanes for the second. Let ρ be the rank of the *marked* multiplication
+```
+U ⊗ H⁰(K) → H⁰(L+K).
+```
+The two-section evaluation sequence on A has kernel A⁻¹, because the two sections generate A everywhere and determinants identify the kernel. After tensoring by K and taking global sections, the matrix kernel is H⁰(K−A). Reattaching the fixed divisor does not change the rank. Thus Riemann–Roch gives
+```
+ρ = g+1+deg(A)−h.
+```
+If V is a complete pencil (h=2), its ratio is the map to the projective line with degree deg A. Hence the exact hidden field index is **ρ−g+1**, without an asymptotic rank test. The one-degree step is frame-compatible: the degree-m and degree-one frame factors multiply to the degree-(m+1) factor. For h>2 the same rank recovers the moving degree; to get the field index one also divides by the degree of the normalized image with its hyperplane bundle (equivalently the degree of the reduced image in projective space).
+
+## Same Hilbert series and pencil algebra, arbitrarily different field degrees
+
+Take any hyperelliptic X of genus g≥3 over this field, and write H for its degree-two pencil and K=(g−1)H. Let D consist of g−1 points over distinct unramified base points. Set L₁=H+D. This is nonspecial: sections of K−H=(g−2)H are pullbacks of polynomials of degree ≤g−2, by the hyperelliptic splitting f_*O_X=O⊕O(−g−1); none vanish at all g−1 images of D. Thus h⁰(L₁)=2 by Riemann–Roch. The inclusion of the two sections of H accounts for the whole space, D is fixed, and the hidden index is 2.
+
+Take L₂ to be a general degree-(g+1) bundle. Riemann–Roch again gives two sections: the special locus is translated from the effective degree-(g−3) locus. A basepoint P would give h⁰(L₂−P)≥2, which at degree g forces a nonzero section of K−L₂+P of degree g−2. Such L₂ lie in the image of the choices of P and that effective divisor, of dimension at most g−1, strictly less than the dimension g of Pic^(g+1). Thus the general pencil is basepoint-free, with hidden index g+1.
+
+In fact these are the only indices at that residual degree for complete pencils on X. If the pencil ratio belongs to the hyperelliptic subfield, its moving line bundle is a multiple of H, and completeness with two sections forces that multiple to be one. Otherwise, because the hyperelliptic extension has degree two, the two ratios together generate the entire field. Their product map is birational onto a curve in P¹×P¹ with projection degrees 2 and e (the pencil index). Its arithmetic genus (2−1)(e−1), by adjunction, bounds g above, so e≥g+1. The residual degree bounds e above by g+1.
+
+Realize L_i as m₀K−B_i using a large common m₀: the complementary bundles are [very ample](https://stacks.math.columbia.edu/tag/0H2V), so take one section giving B_i and a second not vanishing at any point of B_i. Their quotient has exactly that pole divisor. Both earlier grades vanish, because L_i−K has degree 3−g and in genus three is nontrivial by nonspeciality; further subtractions have negative degree. At m₀ both dimensions are two, and all later dimensions coincide by Riemann–Roch since their residual degrees are greater than 2g−2. Their first full field occurs at m₀+1 since that residual degree 3g−1 is very ample.
+
+The two marked modules therefore even have the same abstract free graded module over the [same fixed canonical two-section pencil](https://github.com/eliottcassidy2000/absolute-shtuka/blob/118a91267c72ce2e73f010c20c97c09cca143668/sources/project04-marked-canonical-pencil-two-degree-specialization.md). The pure product algebra of the first two-dimensional space is a polynomial algebra on two generators in each case: any homogeneous dependence would make its nonconstant ratio algebraic over k. Their ratio embeddings differ, and the single mixed matrix above has ranks g+1 and 2g. Thus linear dimensions and pure multiplication in the first read are not enough, but multiplying by the *whole* unmarked canonical space repairs this blindness for pencils. This is a curve-model computation, not a global Frobenius registration or a new Lean build.
