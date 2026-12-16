@@ -1,0 +1,23 @@
+# Prime-power Frobenius: exact support costs across three sectors
+
+Let m=p^J. Prescribe a nonempty exact set E of discrepant divisor-exponent reads j, 0<=j<J; keep rank trusted. The same support costs differently in the permutation, rational, and complex sectors, including under an exact-order promise.
+
+* **Permutation:** split E into maximal consecutive runs [a_i,b_i]. The first possible common rank is Σ_i p^(b_i+1). Exact order on both sides costs p^J more.
+* **Rational:** the [positive cyclotomic recursion](https://github.com/eliottcassidy2000/absolute-shtuka/blob/3940a562494d3cadd0e5670009d31be0fc2618a0/sources/artin-rational-prime-power-exact-disagreement-support.md) gives rank phi(p^(1+max E)). Exact order costs phi(p^J) more.
+* **Complex**, reporting whole Galois orbits: write S={J-j:j in E} for the discrepant conductor levels, k=min S, and h=#{levels a>k with a not in S}. The first possible common rank is **p^h**. Exact order costs **one additional eigenvalue only when p=2 and k=1**, and otherwise costs nothing.
+
+Adding a common trivial summand extends each threshold to any larger rank. This concerns exact prescribed disagreement support, not the arbitrary-erasure minimum obtained by discarding some allowed levels. It complements the [complex arbitrary-noise result](https://github.com/eliottcassidy2000/absolute-shtuka/blob/8c2f4cf78a09dfd6aadd77ec16a5579335f7b3ee/sources/artin-complex-all-orders-arbitrary-orbit-noise-exact.md) and [rational chain results](https://github.com/eliottcassidy2000/absolute-shtuka/blob/d89de2c39f4f663a202c66b090b0ee7ca73a10ee/sources/artin-rational-prime-chain-erasure-exact-rank.md).
+
+## Permutation: every separated run pays for its return
+
+In signed cycle masses, the first difference of the trace word is supported on each run plus its retained return read. The last nonzero disparity in a run forces a nonzero mass at b_i+1 divisible by p^(b_i+1). The masses in that run plus return sum to zero, so total absolute mass is at least twice that. Different runs give disjoint expanded intervals, so the costs add. Set the trace difference to the constant p^(b_i+1) throughout each run to attain the bound by two jumps. Exact order requires a common p^J cycle whether or not the signed top coefficient differs, giving the surcharge.
+
+## Complex: push integer mass through the residue tree
+
+Index eigenvalues by Z/p^JZ. Let f be the signed difference of their multiplicities; its total mass is zero. At each level a of the residue tree keep the partial sums in the classes modulo p^a. In one parent class modulo p^(a-1), its p child masses are equal **if and only if** that parent's contribution lies in the kernel of the primitive conductor-p^a report. Indeed the primitive cyclotomic polynomial is 1+X^(p^(a-1))+...+X^((p-1)p^(a-1)); multiplying it by a polynomial of degree below p^(a-1) expresses precisely equality of the child coefficients in each parent. Thus keeping the level-a report equal means equality in *every* parent; requiring different reports means at least one parent is nonconstant.
+
+All masses at levels below k are zero, by induction from total mass zero and equal splitting. At level k there are nonzero positive and negative child sums. Work upwards from the leaves for their divisibility: at each retained level above k all children have equal masses, so one factor p is imposed on each parent sum; at a discrepant level merely summing children preserves the already accumulated divisibility. Thus each nonzero level-k sum has size at least p^h; this forces common rank at least p^h.
+
+For attainment choose two different children of the same parent at level k and assign masses +p^h,-p^h. At each later retained level split every mass equally among all p children; at every requested discrepant level put an entire nonzero mass into just one child of its own parent. The prescribed trace pattern then holds exactly at all levels. Signs occupy disjoint branches, so no rank is lost to cancellation. For exact order, if k>=2 choose the parent residue prime to p; if k=1 and p is odd start in two nonzero residues. Every leaf in either spectrum then has full order. When k=1,p=2, equality in the rank bound exhausts the positive mass in one parity row and the negative in the other, leaving one operator short of exact order. A single common odd eigenvalue repairs this, and the lower bound shows it is necessary.
+
+For example m=16 and exact divisor-read support E={0,2}, the permutation rank is 2+8=10, the rational rank is phi(8)=4, and the complex rank is 2. Exact order changes these to 26,12,2 respectively. The same list of observed disagreements is therefore not a shared rank budget across fields.
