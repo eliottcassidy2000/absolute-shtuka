@@ -36,3 +36,30 @@ For a residue degree \(m\), the additional jet orders of these seven projections
 7+2\sum_{j\ge1}(2^{\max(0,3-jm)}-1).
 \]
 For linear, quadratic, and higher factors the cost is at least 15, 9, and 7 respectively, before multiplying by residue degree. If the common parity is even the floor increases by another seven orders. These are finite exact incidence constraints on any proposed parametrization at the two first rungs, not new exclusions of those rungs.
+
+## Exact logarithmic reconstruction of the single-Frobenius branch
+
+Write \(V'=\alpha V+\beta V^{[2]}\). If \(\beta=0\), the primitive polynomial vector is an entrywise square: its component ratios have zero derivative, and primitive representatives are unique. That cannot occur at either first rung with all 15 directions, since halving the degree contradicts the elementary marked-degree bound. Thus \(\beta\ne0\).
+
+For every nonzero binary linear functional \(b\), write \(P_b=b\cdot V\) and \(\omega_b=\beta P_b\,dT\). Choosing any independent contraction \(a\), the differential identity above is
+\[
+\omega_b=d\log\!\left(\frac{P_a}{P_a+P_b}\right).
+\]
+None of these forms are identically zero, since independence of the coordinate polynomials implies \(P_b\ne0\). They are consequently logarithmic differentials with at most simple poles, whose geometric residues are all in \(\mathbf F_2\).
+
+Consider the finite places where at least one coordinate form of this vector has a pole; call that set \(R\). The primitive vector \(V\) has some unit coordinate at each such place, so the nonzero residue vector \(x_f\) of \((\omega_{e_i})_i\) is the binary direction of \(V\bmod f\). In particular pole places of the common vector can occur **only at actual rational-direction preimages**. The vector is determined by these marked finite residues alone: on \(\mathbf P^1\) there are no nonzero holomorphic differentials, and the residue at infinity is forced by the finite ones. Therefore
+\[
+(\omega_{e_i})_i=\sum_{f\in R} x_f\,\frac{df}{f},\qquad
+V=\operatorname{primitive}\!\left(\sum_{f\in R}x_f\, f'(T)\!\prod_{g\in R,\ g\ne f}g(T)\right).
+\]
+The residue at infinity is \(\sum_{f\in R}(\deg f\bmod2)x_f\) (minus equals plus in characteristic two). This reconstruction does not depend on choosing new coordinates at each pole; the unit normalization in the proof serves only to identify the marked residue.
+
+Conversely, for any such finite ledger the vector of rational logarithmic coefficients \(L=\sum x_f f'/f\) has \(L'=L^{[2]}\) in characteristic two: \(f''=0\) and \(x_f^{[2]}=x_f\). If its primitive vector represents a nonconstant direction, it is in the single-Frobenius tangent branch. A ledger can be tested at the remaining directions whether or not they belong to \(R\).
+
+The common polynomial factor of the raw numerator in this reconstruction is a **square**. No \(f\in R\) divides it, because the associated residue vector is nonzero. At a finite place outside \(R\), a logarithmic differential without a pole has even valuation: discard the square power of the local parameter, then differentiate a unit series, whose first contributing exponent is odd in characteristic two. Thus the minimum of its nonzero coordinate orders is even, proving the square assertion. The corresponding homogeneous parity identity is
+\[
+D \equiv \sum_{f\text{ a pole of the vector differential}}\deg f \pmod 2,
+\]
+including infinity. This follows by applying the local assertion in the infinity parameter: if there is a pole the raw numerator has maximum degree \(\deg S_R-1\); if it is regular the difference from \(\deg S_R-2\) is even, where \(S_R=\prod_{f\in R} f\).
+
+Finally, at a nonrational-direction place choose a unit reference coordinate. Its associated form has no pole, so each unit-normalized ratio has even zero order whenever it vanishes there. Thus the squarefree part of every projection is supported on a subledger of rational-direction places, with residues dictated by the same vector of logarithmic differentials. The result replaces a large polynomial search by selecting and labeling actual pole places, then taking a common square cancellation. It does not claim the remaining finite searches are complete.
