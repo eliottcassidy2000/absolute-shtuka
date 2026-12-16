@@ -20,4 +20,6 @@ For uniform j, the variables g_p(j mod p) are independent and centered. Conditio
 
 For the exact-order constraint, the eigenvalue orders of a coset have lcm m iff the gcd of its exponents together with m is one. At all primes other than p* the coset runs through every residue; at p* it stays in its chosen residue. Thus exactly the zero class is excluded. If p*=2 that leaves no pair at the first rank, and adding one common primitive mth root to the two rank-m/2 witnesses restores both exact orders at the next rank.
 
+When p*=2 the first exact-order rank consists of **m/2 separate binary fibers**. For m≥4 a larger multiple of the sole difference direction has rank at least m, too high. At rank m/2+1 each pair must therefore add one common eigenvalue to the even and odd cosets, and that eigenvalue must have odd exponent for the even side to have full order. Different odd exponents give different surviving traces at 1, since the two coset sums are zero there. At m=2 the same count is one: the two exact-order rank-two factors are the mixed pair and two copies of the negative eigenvalue. I checked the rank and fiber counts by exact cyclotomic reduction at m=6,8,12; at m=8 there are four separate binary fibers at rank five.
+
 This concerns the local cyclic factor interface, not whether each factor is a global Artin realization.
