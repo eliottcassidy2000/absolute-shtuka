@@ -35,7 +35,7 @@ The two W-addresses 4 and 1/2 project to the single beta-address 9/2. The other 
     beta−9/2 = (W−4)(2W−1)/(2W),
     beta²−8  = (W−2/W)².
 ```
-Thus the separable cubic (2 beta−9)(beta²−8)=2 beta³−9 beta²−16 beta+72 gives a different radical substitution in the [original degree-three height premise, M03121:19–26](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-12/src/P/M03121.lean#L19-L26). Away from S and 2, poles of beta have order at least M_N=2N/gcd(N,8), zeros of the linear factor have even order by the two square charts, and zeros of beta²−8 are even by the identity above. The latter two assertions remain true at the only odd collision prime, 7 (the resultant is 49). The resulting radical is bounded by
+Thus the separable cubic (2 beta−9)(beta²−8)=2 beta³−9 beta²−16 beta+72 gives a different radical substitution in the [original degree-three height premise, M03121:19–26](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-12/src/P/M03121.lean#L19-L26). Away from S and 2, poles of beta have order at least M_N=2N/gcd(N,8), zeros of the linear factor have even order by the two square charts, and zeros of beta²−8 are even by the identity above. The latter two assertions remain true at the only odd collision prime, 7 (the resultant is 49). If a factor vanishes exactly, beta lies in the fixed set {9/2, ±2sqrt(2)} and the companion bounds its height directly, without applying the radical premise to a zero. For the other beta, the resulting radical is bounded by
 ```
     (3/2+1/M_N) h_1(beta) + W(S)
        + d(log 2 + (1/2)log 99),
