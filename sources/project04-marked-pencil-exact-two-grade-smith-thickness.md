@@ -25,3 +25,13 @@ The middle line has H⁰=R·1: on any fiber a nonconstant section would be a fun
 Tensor the restriction sequence by the relative canonical line. Now H¹(ω_X(P₀))=0 on both fibers and over R, and H⁰(ω_X(P₀)) has basis ω,xω; the canonical subspace already has the full fiber dimension. In the trivialization ω/x, evaluations are a,a², generating precisely (a). Consequently H¹(L_4)=R/(a) and H⁰ over R is the free rank-one kernel. Both Smith exponents equal e without a ramified base change or a new differential frame.
 
 Over R/(7^k), the cokernel of the marked section reduction map in either grade is the 7^k-torsion of its H¹. As an R-module it is R/(7^min(e,k)). In every other grade the earlier two-degree gate gives no torsion defect. Hence special-fiber ranks, generic ranks and both pencil-generator profiles can all agree for two choices of e while their comparisons disagree at finite integral precision. This is the marked pole analogue of remembering degeneration thickness rather than just its support; it is not a uniform arithmetic height estimate or an absolute shtuka.
+
+## The overlap also retains a projective direction
+
+The two torsion groups are linked by multiplication by the same canonical pencil (s,t)=(ω,xω). In the evaluation diagrams above, these maps multiply the restriction value at P_a by 1 and a, respectively, after using 1/x and ω/x as frames. Hence on R/(a) torsion, s is the identity and t is zero. They do not act like two independently chosen elementary divisors.
+
+More generally let u be any element of 7R and replace the fixed positive point by P_u=(u,y_u), the moving point by P_(u+a), and the fixed negative pole by the conjugate of P_u. Take the same mark 4∞ and use the same pencil (ω,xω). The previous pole function works with x−u−a and x−u in its denominators, and the proof uses x−u as the local equation. Thickness is again a=7^e in both grades, but now the pencil maps on torsion are (1,u+a)=(1,u) modulo a. With s,t treated as fixed degree-one polynomial variables, the entire graded boundary-torsion module is a shift to start in grade 3 of
+```
+(R/(a))[s,t]/(t−u s,s²).
+```
+Thus every u modulo 7^e with u≡0 modulo 7 gives the **same** special pencil, the same generic and special section dimensions and identical Smith exponents, while the marked pencil reads u modulo 7^e exactly. Changing u within 7R cannot be absorbed by changing generators of the two cyclic torsion groups while fixing the names s and t: their projective ratio is invariant. The relative pole mark records position as well as thickness without choosing a new frame at each level.
