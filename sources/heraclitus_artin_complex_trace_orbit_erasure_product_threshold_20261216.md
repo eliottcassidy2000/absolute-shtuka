@@ -23,3 +23,14 @@ If the missing traces are exactly the j with gcd(j,m)=d<m, put q=m/d. The formul
 The pinned original [inertia trace M43301:161–166](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M43301.lean#L161-L166) and [finite-order determinant M41335:32–43](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M41335.lean#L32-L43) are the source inputs. The box theorem is an independent finite reconstruction assertion at that interface, not a claim that the Lean source proves it or that the local spectra arise globally.
 
 For the [multiprime rational example](https://github.com/eliottcassidy2000/absolute-shtuka/blob/ff38fd35d137db90e63c00e08a8fb99400137f89/sources/artin-multiprime-rectangular-trace-erasure-product-law.md), take m=180 and erase all trace exponents in the gcd classes 6,12,18,36. The allowed conductor-exponent sets for 2,3,5 are respectively {0,1},{0,1},{1}. Only the 5-axis is incomplete, while the 2- and 3-axes have repetitions 2 and 3. The exact complex ambiguity rank is **6**, compared with rational rank 24 and permutation rank 30.
+
+## Exact noise budget at prime-power order
+
+Let m=p^e, e≥1, and let rank r≥1 be trusted. Keep all named traces (one per exponent modulo m), rather than one per orbit. The minimum number of differing power traces among distinct complex local factors of rank r is
+```
+a = max(1, e−floor(log_p r));
+distance = φ(p^a).
+```
+For the lower bound, let p^b be the largest conductor of a nonzero difference trace. The integer eigenvalue-multiplicity difference repeats p^(e−b) times. The rank trace vanishes on this difference, so the shorter repeated vector has sum zero and at least one positive and one negative entry. Thus r≥p^(e−b), giving b≥a. The entire cyclotomic orbit of the nonzero trace differs, so the Hamming distance is at least φ(p^b)≥φ(p^a). For attainment use the signed two-spike pattern of exact conductor p^a, repeated p^(e−a) times, and pad both factors by common trivial summands to rank r.
+
+Consequently t independent wrong complex trace reports and u identified erasures can always be corrected exactly when 2t+u<φ(p^a). Equality already permits ambiguity, by dividing one minimum-distance pair's difference positions between the erased sites and the two sets of wrong reports. For m=27 the minimum distances are 18 at ranks 1–2, 6 at ranks 3–8, and 2 at all ranks ≥9. This prices the full named complex-trace channel, not the one-per-orbit channel or the rational-chain measurement model.
