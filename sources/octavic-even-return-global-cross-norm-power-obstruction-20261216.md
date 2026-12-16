@@ -1,0 +1,13 @@
+# The cross-pair norm obstructs full rational-unit power lifts
+
+This complements the [local fourth-power veto](https://github.com/eliottcassidy2000/absolute-shtuka/blob/6916271fbf0949111bb62cf7d7568f86ebaec9fe/sources/octavic-even-return-cross-pair-fourth-power-veto.md) and [global even-return family](https://github.com/eliottcassidy2000/absolute-shtuka/blob/c03c7b58e6c7599944f76f15be59fb1f2caeb32f/sources/gauss-octavic-even-rational-dyadic-splitting-units.md). It is a global, rational-coefficient obstruction on the named comparison field, not a claim about adjoining more roots or using ramified coefficients.
+
+Let beta be an even integer with |beta|≥4, K=Q(W), W+2/W=beta, and F=K(X,Y) the marked field. In particular K is real quadratic (its dyadic completion is ramified and W²−beta W+2 is irreducible). Let m=[F:K], which is 2 or 4 by the global classification. The signed cross ratio of the two reciprocal pairs is
+`R=−2Y²/(W²X²)`.
+Suppose C∈Q* is a 2-adic unit and R/C is an Nth power in F. If 4m divides N, this is impossible. Thus in the quartic (V4) family every simultaneous eighth-power lift with rational dyadic-unit ratios is impossible, and in the dihedral octavic family every simultaneous sixteenth-power lift of that kind is impossible. A reciprocal-pair test alone need not see this.
+
+**Proof.** The sign-changing subgroup over K sends X and Y to their inverses, simultaneously if m=2 and independently if m=4. Therefore `Norm_F/K(R)= (−2/W²)^m`. Taking the norm of a putative power and using 4m|N shows that `(−2/(C W²))^m=z^(4m)` for some z∈K*. As K is real, `−2/(C W²)=±z⁴`. Set q=±2/C using the sign for which q>0. Then `(W z²)²=q`. The rational number q has odd 2-adic valuation, so kappa=W z² cannot be rational. Its nontrivial K-conjugate is −kappa, whence its norm is −q<0. But `Norm_K/Q(W z²)=2·Norm_K/Q(z)²>0` since W has norm 2. Contradiction.
+
+For comparison, if only 2m|N, the same argument gives kappa=Wz with kappa²=q, but its norm can now be negative. This yields a necessary condition K=Q(sqrt(q)) without yet giving a contradiction. In particular if the rational coefficient support is empty (C=±1), already at this weaker power K must be Q(sqrt2), i.e. beta²−8=2b² for an integer b. This is an exact Pell restriction on the return address, not sufficiency for a lift.
+
+At beta=12 or beta=20, the individual reciprocal ratios can have deep dyadic power lifts, as in the local comparisons. The global norm uses one cross-pair comparison instead of treating the reciprocal pairs independently. It is lost if one retains the two pair height maxima without their joint projective frame.
