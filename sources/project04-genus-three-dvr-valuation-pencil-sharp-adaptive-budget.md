@@ -1,6 +1,6 @@
 # Sharp pencil budgets for genus-three Picard directions at DVR precision
 
-Let R be a complete DVR with finite residue field of order Q, and let X/R be a smooth proper geometrically connected genus-three curve. Write V=H⁰(X,ω). Take the contact thickness N as known. Let m>0 be the number of residue directions outside the geometric canonical image and assume the image has at least one rational residue direction. A probe is an R-pencil in V that is geometrically basepoint-free on the special fiber. It reports the **length of the cokernel of its two marked torsion actions**, i.e. the minimum of the two valuations, truncated at N. This label is not the quotient-generator torsion length unless separately identified. The target is the projective direction modulo π^N off the blind locus, or the one whole blind class on it.
+Let R be a complete DVR with finite residue field of order Q, and let X/R be a smooth proper geometrically connected genus-three curve. Write V=H⁰(X,ω). Take the contact thickness N as known. Let m>0 be the number of residue directions outside the geometric canonical image and assume the image has at least one rational residue direction. A probe is an R-pencil in V that is geometrically basepoint-free on the special fiber. It reports the **length of the cokernel of its two marked torsion actions**, i.e. the minimum of the two valuations, truncated at N. The basepoint-free pencil sequence tensored by ω²L identifies the intermediate quotient of sections with the kernel of H¹(L) → H¹(ωL)². On the two cyclic torsion actions this kernel has the stated length, so it is also the intermediate quotient-generator torsion length. The target is the projective direction modulo π^N off the blind locus, or the one whole blind class on it.
 
 | Contact | Optimal fixed bank | Optimal adaptive bank (worst case) |
 |---|---:|---:|
@@ -65,3 +65,5 @@ const z=new Set;for(let a=0;a<13;a++)for(let b=0;b<13;b++)if((a**4+b**4+1)%13===
 if(z.size!==32||Array.from({length:13},(_,a)=>a).some(a=>(a**4+1)%13===0))throw Error('quartic');
 
 ```
+
+Independent convergence: [the thick-pencil calculation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/4ee088095fa5bfdf1b384e5d1777a9fba9f54582/sources/project04-genus3-thick-pencil-probe-exact-budgets.md) gives the same budgets by reading the intermediate quotient. The extra finite-residue-field step here is realization by a numerator and denominator with disjoint support on the original curve, with no unramified extension.
