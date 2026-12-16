@@ -4,7 +4,7 @@ Keep [Euclid's coefficient-four chart](https://github.com/eliottcassidy2000/abso
 ```
 2h(U) − log 2 ≤ h(P) ≤ 2h(U) + log(2(1+2/√3)^2).
 ```
-The lower constant is globally sharp at U=−1/2. The upper archimedean factor is exactly 2(1+2/√3)² ≈9.28547; the global inequality is not asserted sharp. In particular there is no need to go back through W and pay the two log 2 change-of-chart penalty before using the [sharp comparison in W](https://github.com/eliottcassidy2000/absolute-shtuka/blob/062ad70fc4d6459066c708ab4d98b343a280b7c7/sources/octavic-reciprocal-chart-sharp-height-distortion-20261216.md). The proof is a direct height estimate, not an absolute height bound on the generic address, a new Lean build, or a construction of the absolute shtuka.
+The lower constant is attained at U=−1/2. The upper factor 2(1+2/√3)² ≈9.28547 is a sharp global supremum, not attained. In particular there is no need to go back through W and pay the two log 2 change-of-chart penalty before using the [sharp comparison in W](https://github.com/eliottcassidy2000/absolute-shtuka/blob/062ad70fc4d6459066c708ab4d98b343a280b7c7/sources/octavic-reciprocal-chart-sharp-height-distortion-20261216.md). The proof is a direct height estimate, not an absolute height bound on the generic address, a new Lean build, or a construction of the absolute shtuka.
 
 ## Use the original scale that matches U
 
@@ -36,3 +36,9 @@ rad_F ≤ (1+2/M) h₁(U) + W(S)
 The common-exponent coefficient on W(S) after applying the released height premise and transferring to P remains 2/γ≤36/7. What improves is the explicit additive term: replace ½ log 14 by ½ log(49/(4√3)) in the radical, and replace log[4(7+4√3)] by log[2(1+2/√3)²] in the tuple transfer. The original coefficient premise A(3,4,d,8) is retained.
 
 This uses the same common-exponent input and the dyadic gate as the cited box-four proof. The tuple and joint factor estimates themselves are uniform in U whenever the displayed chart is defined. They can also be plugged into a mixed-exponent argument when the two slow divisors have the same rate, without identifying the four marked exponent slots.
+
+## Sharpness, including the finite places
+
+Both upper constants above are globally sharp as suprema, though unattained. To see this choose U in Q(i) with rational real and imaginary parts having odd common denominator, approaching the chosen point on the unit circle. Both archimedean embeddings give the same ratio. All finite tuple ratios equal one (odd places automatically, dyadic places because U is integral), and the joint slow-divisor ratio is also one at every finite place: away from 2 both linear leading coefficients are units, and at 2 the argument U is integral. Thus the global normalized differences approach their respective exact archimedean maxima.
+
+In the tuple comparison, equality would force every archimedean conjugate onto the unit circle at the same real part sqrt(3)/2−1/6, so every conjugate of U+U⁻¹ would equal sqrt(3)−1/3. This is impossible for that nonrational algebraic number. The boundary reduction is strict off the boundary for the maximizing Y root, by the maximum principle and the fact that neither the inner nor the outer normalized quadratic has a constant root. In the slow-divisor comparison equality would force the two conjugate addresses defined by 24U²+U+24=0, because Re(U)=−1/48 on the boundary. This polynomial is irreducible over Q and has dyadic root valuations +3 and −3. At the latter place the factor |4U+3| is smaller than |U|, so the finite ratio is strictly below one. Hence the sharp slow-divisor bound is unattained as well.
