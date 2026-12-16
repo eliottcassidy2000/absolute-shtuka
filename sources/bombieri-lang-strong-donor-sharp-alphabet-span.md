@@ -1,0 +1,9 @@
+# Sharp alphabet threshold for nonconstant strong donor tournaments
+
+The [binary rigidity proof](https://github.com/eliottcassidy2000/absolute-shtuka/blob/c29bfcba07378ae1fb7fc3b9e837896b708f8f46/sources/bombieri-lang-strong-binary-donor-tournament-rigidity.md) has an exact alphabet boundary. Let B≥3 and let every arc of a strongly connected full tournament on at least four vertices carry an integer ε in an interval of span L (largest minus smallest). Put z_j=B(z_i+ε) on its arrows. If L≤B, every rational solution is constant and all labels are equal. At L=B+1, every such tournament admits a nonconstant solution with labels in [0,B+1].
+
+Translate the scalar chart to make the minimum allowed label 0: if the old minimum was m, use z′=z+Bm/(B−1) and ε′=ε−m. A return around any directed cycle confines each scalar to [−BL/(B−1),0]. Any transitive face forces (B−1)z_i integral, and all z_i have the same fractional part by the arrow equation. Write z_i=x+k_i for a fixed vertex value x and integers k_i. Each arrow entering j gives k_j≡(B−1)x (mod B). Every vertex has an incoming arrow, so all scalar differences are multiples of B. This stronger conclusion uses the incoming comparisons, which the previous binary proof did not exploit.
+
+For L≤B the interval has width at most B²/(B−1)<2B, so there are at most two values. If two occur they are x and x+B for the lower value x. Write q=−(B−1)x/B. A low-to-high arrow must have label q+1; a high-to-low arrow must have q−B. Strong connectivity requires both directions between the classes. The labels then require q≥B and q+1≤L, impossible for L≤B.
+
+For span B+1, choose x=−B²/(B−1) and assign x or x+B to vertices with both classes represented. The four ordered incidence labels for low→low, low→high, high→low, high→high are B, B+1, 0, 1. No arc reversal is needed. This is sharp in the affine chart; the larger labels need not pass the original small Lean coefficient budget.
