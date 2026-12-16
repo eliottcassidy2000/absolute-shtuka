@@ -26,6 +26,6 @@ On the least positive representative the cycle cost in units of M is 2(b−2)x�
 
     2+M[(b−2)(b−1)−1].
 
-Dividing by N²/M and letting b grow gives 1/4. For every fixed M this proves equality of the leading worst-case constant in the limsup for saturated cacti. More generally the asymptotic applies along these examples when b→∞. This does not prove the sharp constant for arbitrary graphs where winding-generating cycles can share long paths.
+Dividing by N²/M and letting b grow gives 1/4. For every fixed M this gives the limit for the worst case on exactly N vertices, not only a limsup: choose the largest admissible odd b with M(2b−2)≤N (the deficit is less than 4M), and pad by zero-step pendant vertices. They do not change the shortest winding walk, since each excursion to them can be deleted. Thus the worst cost is N²/(4M)+O(N) as N/M grows, with an absolute constant in the additive error. This does not prove the sharp constant for arbitrary graphs where winding-generating cycles can share long paths.
 
 The near-equal oscillator phases are deceptive here: the winding difference is only two, but the unit Bèzout relation still requires a coefficient nearly half a full ring winding. A lattice-index check or a list of local clock periods cannot see that traversal bill.
