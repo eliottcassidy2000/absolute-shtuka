@@ -1,0 +1,30 @@
+# Project 04: exact mixed-prime menus become weighted rectangle covers
+
+In the [single integral frame result](https://github.com/eliottcassidy2000/absolute-shtuka/blob/0206f7c2f818e4493d2a6bebc53948d135f0de9f/sources/project04-one-integral-fiber-fixed-divisor-digit-density.md), each prime sees the support of a nonzero normalized digit polynomial. CRT finds one frame after the input is known. To choose a universal *preset menu*, the small-prime supports must be retained as a product rather than compressed to their densities. This gives a literal rectangle obstruction of the same type studied in the [Erdős 600 cap-two discussion](https://github.com/eliottcassidy2000/math/blob/5bd86e15b2708b90420480b957a0866379d519ac/research/ramanujan-erdos600-three-link-union-gap-and-exact-exterior-hole-flow.md), but not a reduction of the open Erdős problem.
+
+## Exact translation
+
+At a prime p, write the input polynomial in the binomial basis and divide its coefficients by their prime-specific common p-power. Assume their first nonzero reduction is supported on indices <= B_p (a local degree cap, allowed to vary with p). Let p^k_p > B_p. The optimal-valuation addresses are the support of a nonzero digit polynomial on Z/p^k_p. Conversely the supports at finitely many different primes can be prescribed independently: choose the local nonzero coefficient profiles by CRT, then multiply the resulting binomial polynomial by a common factorial to give integral ordinary coefficients. The factorial affects the fixed divisor but not the normalized support.
+
+For a set of small charts, take their Cartesian product of address spaces. A preset bank gives an integer weight w(a) on that product: the number of integer addresses projecting to a. If the other primes are large, write D=sum of their B_p and L=D+1. The exact optimum is the minimum total integer weight satisfying
+
+    sum of w(a) over each product of allowed nonzero supports >= L.
+
+Necessity: among at most D surviving entries from a small-prime support product, assign each to a large prime of remaining capacity B_p and choose its normalized polynomial to vanish on the assigned residues. Use CRT on coefficients to combine this with the given small supports. Sufficiency: realize the optimal list of small-chart labels by CRT on the *addresses*, and add distinct residues on each large prime (assuming each such prime is at least the constructed menu size). Then it can erase at most B_p entries. This makes the loss budget exact for the stated large-prime regime. An address repeated only modulo the small charts may still have a distinct large-prime label.
+
+## Exact family for one exceptional prime
+
+Let M=p^k and B_p=M-2. The digit code is precisely the hyperplane sum f=0 over F_p: every allowed monomial is missing at least one full degree p-1, so it sums to zero, and dimension is M-1. Nonzero supports all contain a pair, and every pair is itself a support (values 1,-1). Thus the menu needs w_i+w_j>=L for each distinct pair. Its exact cost is
+
+    L even: M*L/2;
+    L odd:  M*floor(L/2)+M-1.
+
+With odd L one address gets floor(L/2), the rest ceil(L/2). For the lower bound, if the smallest weight a is below ceil(L/2), the others must be at least L-a; the total is minimized at the largest such a. The uniform half load is optimal if L is even. This is where the [marked K4 cut code](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/farey-fano-batch-xor-and-marked-k4-cut-code.md) suggests retaining the *named* pair, not just its aggregate parity.
+
+More generally let k>=2 and B_p=M-1-s with 2<=s<p. The omitted top s digit monomials give the s independent moment equations sum_a f(a)*a_0^j=0 for 0<=j<s, where a_0 is the lowest base-p digit. Orthogonality follows by summing over higher digits, reducing to the univariate degree bound on a_0; dimension proves that these equations suffice. Minimal supports are either two positions in one a_0 bucket, or one in each of s+1 distinct buckets, by Vandermonde independence and the unique relation on s+1 columns. For L>=2 the exact optimum is p times the preceding pair formula with M replaced by H=p^(k-1). Necessity holds separately in each bucket, and the construction satisfies the cross-bucket inequalities because (s+1)*floor(L/2)>=L for L>=2. At L=1 every bucket can omit at most one position and at most s buckets may have an omission, so the exact cost is M-s.
+
+## Two small charts: a rectangle floor, not two independent pair budgets
+
+With two single-parity-check charts, every 2-by-2 named rectangle must have sum at least L. At L=1 the optimum is exactly the number of cells minus the largest C4-free bipartite edge set of that board (use omitted positions as edges). This is an exact extremal graph problem even though the arithmetic at both primes is linear.
+
+For the actual distinct primes p=2,3, take sizes 4,3 and caps 2,1. The exact menu size is 3L plus corrections (0,2,1,2) according to L mod 4. For every pair of columns the row-sums on those two columns must pass the four-address pair law. Summing over the three column pairs gives the lower bound 3L when L is even and 3L+2 when L is odd. For L=2 mod 4 equality at 3L would make every 2-by-2 sum equal to L (sum all constraints). Comparing column pairs with one common column forces each pair of rows to have constant sum L/2 in each column; comparing row pairs then forces every entry to be L/4, impossible. For constructions start at L=0,1,2,3, then add one everywhere per extra four units. At L=1 omit three different two-element column pairs on the first three rows and one singleton on the fourth: seven omitted positions, no missing rectangle. At L=2 omit two positions in the first row and the complementary column in the remaining three: no rectangle has three omissions. At L=3 omit just one position. These give sizes 0,5,7,11. In the preceding fixed-divisor application these are universal preset thresholds for the specified cap profiles, not bounds on the full source's integral height.
