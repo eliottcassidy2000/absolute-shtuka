@@ -1,0 +1,9 @@
+# Stable automorphisms of the dyadic quadratic truncations
+
+The [object metagraph](https://github.com/eliottcassidy2000/absolute-shtuka/blob/bff68f621919bd585e66cbbd1eed0dd1ab0b8b6d/sources/project03-dyadic-quadratic-truncation-entire-metagraph.md) forgets which isomorphisms lift. Write R_m(u)=(Z/2^m)[t]/(t²−u) for the six ramified quadratic charts. At every m≥2 the image of Aut(R_(m+2)(u)) in Aut(R_m(u)) consists exactly of the identity and conjugation t↦−t. The optimal uniform lag is one when u is odd and two when u is even.
+
+Indeed an automorphism is t↦a+bt with b odd, 2ab≡0 and a²+ub²≡u modulo 2^m. At m≥2 these are precisely a≡0 modulo 2^(m−1) and b²≡1 modulo 2^(m−v₂(u)). All such maps are invertible. At m=2 the group has four elements. For m≥3 and odd u there are eight elements: two choices of a and four roots of unity b. For even u the counts are eight at m=3 and sixteen at every m≥4, because lifting b from modulus 2^(m−1) gives two choices for each of the four roots (at m=3 there are only two roots modulo four). At m=1 the automorphism group is trivial.
+
+For k≥3 the roots of b²=1 modulo 2^k are precisely b≡±1 modulo 2^(k−1), by factoring (b−1)(b+1) and noting one factor has valuation one. For u odd, reduction from level m+1 has k=m+1 so only ±1 remain at depth m; a reduces to zero there. For even u, reduction from m+2 gives k=m+1 with the same conclusion. At one-step reduction in the even case with m≥3 the image still has four elements (all b≡±1 modulo 2^(m−1), a=0), so the two-step global bound is sharp. At m=2 the one-step image already has size two, in either parity.
+
+This distinguishes object recovery from arrow recovery: even after all object buckets have separated modulo 16, most automorphisms of the truncated tables remain spurious. Their survival across two more levels detects exactly the true local symmetry. This is a local comparison result, not a global cohomology or Frobenius construction.
