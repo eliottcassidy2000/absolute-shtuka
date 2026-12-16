@@ -48,3 +48,11 @@ for(let i=0;i<F.length;i++){
  for(let d=2n;2*deg(d)<=deg(f);d++)if(!rem(f,d))throw Error("reducible");
 }
 ```
+
+## Improved explicit upper bound: degree 39
+
+The same finite residue construction yields a primitive numerator of degree 39. Replace just the direction and coordinate lines in the verifier immediately above by:
+```js
+const directions=[9,2,14,10,4,13,3,7,8,5,1,12,6,11,15], V=[524204252787,831672145552,638944225514,726255229447].map(BigInt);
+```
+Also replace the expected degree by 39; the factors are unchanged. The resulting **30–39** bracket is for the same binary four-coordinate problem.
