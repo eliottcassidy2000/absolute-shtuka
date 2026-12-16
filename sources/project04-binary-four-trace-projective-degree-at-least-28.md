@@ -74,3 +74,14 @@ if(r.n!==11811||r.lt!==11635||r.max!==14)throw Error("projective census");
 console.log(r);
 
 ```
+
+## A projective degree-36 witness
+
+The projective bracket is at most **28–36**, separately from the affine bracket. Prescribe the fourteen cheapest *finite* factors, with the last normal left for infinity; solve the binary linear equations and retain a primitive solution whose top coefficient vector is the last direction. The following masks do so:
+```
+coordinate polynomials: 65069005531, 99012858750, 89814740332, 38192059584
+finite factors:          2,3,7,11,13,19,25,31,37,41,47,55,59,61
+finite normal masks:     1,7,9,11,12,2,3,10,15,8,5,13,14,4
+infinity normal mask:    6
+```
+The degrees are \(35,36,36,35\) and the affine gcd is 1. At any named finite factor, the four residues consist of one common nonzero value exactly in the active positions of the displayed normal, and zero in the remaining positions. All fifteen targets are distinct, including the one at infinity. This last direction is missing on the finite chart of this particular witness; thus it is not an affine degree-36 witness.
