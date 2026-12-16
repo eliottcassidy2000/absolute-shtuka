@@ -1,0 +1,37 @@
+# The shared octavic order has an exact dyadic overlap and conductor
+
+Combine Poincaré's [common integral order for the two companions](https://github.com/eliottcassidy2000/absolute-shtuka/blob/0968ef3ce0839dda9548ea847d223c5ca333ce70/sources/octavic-one-marked-quartic-order-two-operators.md) with the [conductor away from two](https://github.com/eliottcassidy2000/absolute-shtuka/blob/bee856376eb2fde113a542fade8069790f547f78/sources/octavic-companion-conductor-selects-colliding-sheets.md). On this order no inversion of 2 is needed. The extra factor at 2 occurs in exactly one marked direction.
+
+Let R=Z[β], k=β−3, and use the common order A with basis 1,z,s,zs, satisfying
+```
+z²=2s−1,   s²=(2−β)s+k.
+K=T−(β−4)=z(s+k),
+```
+where T is the sign-normalized height coordinate. B=R[K] is the height order inside it. Direct expansion gives
+```
+K²=(β−3)(β−6)+βs,
+sK=−K+2kz.
+```
+Use the common basis (1,K,s,z), since K=zs+kz has coefficient one on zs. Subtract the first constant from K² and subtract [(β−3)(β−6)−β]K from K³. The new B basis is
+```
+1, K, βs, 2βk z.
+```
+Consequently the **complete overlap, including at 2**, is
+```
+A/B ≅ R/(β) ⊕ R/(2β(β−3)).
+```
+At an integer address β, over Z₂ and away from rational degeneracies β=0 or 3, the finite elementary lengths are v₂(β) and 1+v₂(β)+v₂(β−3). This is relative to the shared order A, not its normalization or the original signed monogenic order.
+
+## Its conductor over the universal base
+
+The exact conductor is
+```
+(B:A) = β(2k, s+k) A.
+```
+Indeed, the B test for an even element u+vs is v∈βR, and for an odd one z(u+vs) is u−kv∈2βkR. Tests by the parity-homogeneous basis 1,s,z,zs separate the even and odd parts without dividing by 2.
+
+For an even conductor element, the tests by 1 and s force both coefficients into βR. Write it as β(u+vs). The z-test requires u−kv∈2kR. For the zs-test, after substituting u=kv, the obstruction vanishes mod 2k because (s+k) has norm −2k. Equivalently, the conditions say u+vs belongs to the ideal (2k,s+k) of the quadratic s-algebra.
+
+For an odd conductor element z(u+vs), the tests by z and zs force both coefficients of (2s−1)(u+vs) to be multiples of β. The norm of 2s−1 is 9−2β, hence multiplication by it is injective modulo β over R: its determinant reduces to 9, a nonzero divisor in R/(β)=Z. This forces u and v to be divisible by β. The odd tests then reduce to the preceding condition. Over Z₂ at an integral address, 9−2β is always a unit, so the argument survives direct base change there; at odd bad specializations, one must check this step separately.
+
+For even β, k is a 2-adic unit. The conductor then distinguishes just the sheet s≡1 mod 2 above the scalar factor β. In fact s²=(2−β)s+k reduces mod 2 to s²=1, so this is a **nonreduced quadratic sheet**, not an extra split sheet. The module formulation keeps the exact additional dyadic length even when its residual geometric points coincide. This is finite integral gluing in one family; it gives no comparison transport across different primes.
