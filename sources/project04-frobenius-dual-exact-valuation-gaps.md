@@ -27,6 +27,16 @@ Moreover, at every marked factor f_n the *first* jet subspace has dimension four
 
 The archive analogy is the [seven-sheet cyclotomic deck computation](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/fano-flip-optimum-recovers-lines-and-six-spheres.md): reduce a marked invariant without erasing the fine filtration. The identity here concerns valuations on a finite coefficient chart, not global descent.
 
+## A degree-82 witness cannot use a marked degree-eight factor
+
+Let C be the binary vector space of five-coordinate tuples Z of degree ≤9 satisfying all 31 relations f_n | n·Z. The preceding rank argument shows every nonzero Z has five linearly independent coordinates over F₂. For any marked n, the linear map Z↦(n·Z)/f_n is therefore injective. In particular the analogous space of degree ≤L has dimension at most L+1−deg f_n.
+
+For degree 82 the total marked degree B is ≤163. If some marked factor has degree eight, then B=163 (the cheapest stock ends at seven); the same cofactor bound gives deg W≤floor((1219−7·163−10)/2)=34. All four coefficient splits C_j of W then have degree ≤8, and injecting into the quotient associated with the degree-eight factor shows they lie in a binary vector space of dimension at most one. Consequently W=h(T) C₀^[4] for one nonzero tuple C₀ of degree ≤8. Primitivity of W forces h=1 and C₀ primitive. The four existing orthogonality identities W²·P=0 and W·P^[2^i]=0 for i=0,1,2 now imply that P is the primitive cofactor of C₀,C₀^[2],C₀^[4],C₀^[8]. They are independent by the constant-rank-five result and the Moore criterion.
+
+Distinct leading degrees bound those cofactors by 8·8+4·7+2·6+5=109. At every irreducible of degree m the space of combinations of C₀ divisible by f^j has dimension ≥5−jm even if the place was not marked. The exact gcd formula above therefore gives a common factor budget of at least 34: two linear places each contribute 7+3+1=11, the quadratic contributes 2·3=6, and two cubics contribute 2·3=6. Thus deg P≤109−34=75, contradicting the degree floor 82. The surviving marked inventories for degree 82 are the cheapest stock of total 162, or total 163 obtained by replacing one sextic by a septic; the degree-eight replacement is impossible. This is still not a complete exclusion.
+
+There is also a useful restriction without the degree-eight hypothesis. A septic is present, so the degree-≤9 constraint space has binary dimension at most three. If the four C_j had function-field rank three, they would span this entire space. At least one of C₂,C₃ would then be nonzero, and has degree ≤8. Its T multiple belongs to the same degree-≤9 space and is binary-independent of it, but function-field dependent with it. That is incompatible with function-field rank three of a space of binary dimension three. Hence the four *deepest splits alone* have function-field rank at most **two**, even though the full seven-row bank including shallower splits has rank three.
+
 ## Exact audit
 
 The following computes each product explicitly over F₂ and checks 33,864 valuation identities.
