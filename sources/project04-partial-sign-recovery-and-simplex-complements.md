@@ -15,7 +15,7 @@ For q≥3 and r=3 the sharp numerator size is
 e+3,       0 ≤ e ≤ 2^(q−1)−3
 e+4,       2^(q−1)−2 ≤ e ≤ 2^q−5.
 ```
-Larger e is impossible even with every nonzero character. Indeed any two labels lie on a projective line, which here has three nonzero points, so N≥e+3. Equality requires avoiding full lines. The largest line-free set has size 2^(q−1): for a in the set, its translate by a is disjoint from it, and an affine hyperplane not containing zero attains the bound. Below the breakpoint choose a subset of that affine hyperplane. Above it, any N=e+4 labels work because a line can contain at most three. In particular at rank four with five erasures, nine terms protect degree eight, whereas eleven are needed to protect the whole degree-sixteen field.
+Larger e is impossible even with every nonzero character. Indeed any two labels lie on a projective line, which here has three nonzero points, so N≥e+3. Equality requires avoiding full lines. The largest line-free set has size 2^(q−1): for a in the set, its translate by a is disjoint from it, and an affine hyperplane not containing zero attains the bound. Below the breakpoint choose a subset of that affine hyperplane. Above it, any N=e+4 labels work because a line can contain at most three. In particular at rank four with four erasures, seven terms protect degree eight, whereas eleven are needed to protect the whole degree-sixteen field.
 
 For recovery of degree at least 4 (r=2), every such U contains one nonzero label, so the sharp budget is e+2 whenever feasible.
 
