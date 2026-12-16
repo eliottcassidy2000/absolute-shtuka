@@ -1,0 +1,28 @@
+# The erased-prime threshold over every intermediate field
+
+Let m be the cyclic order bound and K a characteristic-zero number field, embedded in C. Require the local characteristic polynomial to be defined over K. Read one representative of every rational Galois orbit of power traces except the coatom orbits of conductors p in a nonempty set S of prime divisors of m. Retain rank. Write
+```
+H = Gal(Q(ζ_m)/(K ∩ Q(ζ_m))),
+h_p = |image(H → (Z/pZ)^×)|.
+```
+Then the first ambiguous rank is **min_(p∈S) m h_p/p**. The minimizing prime P is unique. There is exactly one first collision fiber, of cardinality **1+(P−1)/h_P**.
+
+This interpolates the [rational and complex coatom laws](https://github.com/eliottcassidy2000/absolute-shtuka/blob/3a19a06c63fef2e0903bb7d44ee455a9a5efd100/sources/artin-rational-coatom-erasure-rigidity-and-prime-pair-collisions.md) without assuming H splits as a product over primes. It is about coefficients of a local cyclic characteristic polynomial, not the existence of a global Artin representation.
+
+## Proof
+
+The nonnegative integer multiplicities of ζ_m^j are H-invariant exactly when the characteristic polynomial is defined over K. In comparing two such polynomials, let z(j) be the integral difference of multiplicities. The Fourier support lies in the erased coatom orbits; all other orbit conjugates vanish if their named representative vanishes. Fourier inversion writes the difference uniquely as
+```
+z(j) = Σ_(p∈S) f_p(j mod p)
+```
+with each f_p of mean zero. The functions are integer valued: varying only the p-residue shows their within-axis differences are integral, so their common fractions have denominators dividing p. The sum is integral, and distinct prime denominators force all fractions to vanish. Each f_p is invariant under the image H_p, by uniqueness of the centered decomposition and the H-invariance of z. This last step involves no product assumption on H.
+
+If f_p is nonzero, its positive and negative masses are at least h_p. The orbit {0} is a singleton and every nonzero orbit has h_p labels; at least one sign is supported on a nonzero orbit, and the two sign masses coincide. Independent CRT coordinates and conditional convexity imply m E|z|/2 ≥ m h_p/p for each active axis. Because h_p divides p−1, no ratios h_p/p for distinct primes agree. At the minimal rank only the minimizing axis P can be active.
+
+Its minimal signed differences have positive and negative mass h_P. Each sign consists of one full nonzero orbit with multiplicity one, or h_P copies of the singleton 0. There is no common padding at the first rank. These 1+(P−1)/h_P packets, extended constantly over all eigenvalue indices in their residue classes modulo P, give the whole first fiber. Their differences vanish on every retained orbit and each packet individually defines a K-polynomial.
+
+## Comparisons at order 30
+
+Erase the conductors 2, 3 and 5. Over Q the first rank is 15 and the fiber is binary. Over Q(√5), the image sizes at 2,3,5 are 1,2,2, so conductor 5 governs rank 12 and a three-way fiber. Over Q(ζ_30) or C the first rank is 6 with a five-way fiber. Thus a partial coefficient field can switch the first failing prime before reaching the fully split case.
+
+At the unrestricted first rank the exact-order filter is simple: if P occurs to exponent one in m, discard the all-zero packet; if P has exponent at least two, even the zero packet includes labels of valuation exactly one but none of valuation zero, so discard it there as well. Nonzero packets have eigenvalues of order carrying the full P-power, and the other prime powers are always present in the constant lifts over the residue classes. Hence there are (P−1)/h_P exact-order candidates at that rank. If this leaves only one, the exact-order threshold is higher and is not priced by this result.
