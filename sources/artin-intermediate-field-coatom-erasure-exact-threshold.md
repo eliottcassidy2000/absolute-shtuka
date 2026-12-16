@@ -26,3 +26,20 @@ Its minimal signed differences have positive and negative mass h_P. Each sign co
 Erase the conductors 2, 3 and 5. Over Q the first rank is 15 and the fiber is binary. Over Q(√5), the image sizes at 2,3,5 are 1,2,2, so conductor 5 governs rank 12 and a three-way fiber. Over Q(ζ_30) or C the first rank is 6 with a five-way fiber. Thus a partial coefficient field can switch the first failing prime before reaching the fully split case.
 
 At the unrestricted first rank the exact-order filter is simple: if P occurs to exponent one in m, discard the all-zero packet; if P has exponent at least two, even the zero packet includes labels of valuation exactly one but none of valuation zero, so discard it there as well. Nonzero packets have eigenvalues of order carrying the full P-power, and the other prime powers are always present in the constant lifts over the residue classes. Hence there are (P−1)/h_P exact-order candidates at that rank. If this leaves only one, the exact-order threshold is higher and is not priced by this result.
+
+## Exact mixed-axis price, including correlated coefficient fields
+
+For a specified set of active erased primes, the first possible rank is m/2 times the smallest expected absolute sum of the following independent centered variables, choosing the signs on the skew axes:
+- A prime p with h_p<p−1, or p=2, uses +1 and −1 with probability h_p/p each, and 0 otherwise.
+- An odd prime p with h_p=p−1 uses either orientation of pB_p−1, where B_p is Bernoulli with mean 1/p.
+
+For the first collision involving *at least* k active primes, minimize over k-element sets: conditioning on fewer than all active axes can only reduce expected absolute value, and every proposed k-axis distribution is realized by an H-invariant integral difference. In particular no higher-coordinate Galois coupling is needed for this coatom model.
+
+**Proof of the axis reduction.** A proper image has at least two nonzero label orbits of size h_p. Give them opposite signs to realize the symmetric law. At p=2 use the two labels. Every nontrivial integral mean-zero axis function has positive and negative expected mass at least h_p/p. For 0≤t≤1 its upper positive-part expectation E[(X−t)_+] is at least (1−t)E[X_+], since positive values are integers. For t≥1 the corresponding expectation of the proposed symmetric law is zero. Apply the same test to −X for negative thresholds; equal means give the convex-order comparison. A full odd-prime image has only two label orbits, so its functions are integer multiples of the skew law and cannot improve on magnitude one in their chosen orientation. Conditioning on the other axes applies each convex-order reduction to the absolute-value cost.
+
+For two axes the normalized rank (rank/m) therefore has the explicit choices:
+- Two symmetric axes, costs u=h_p/p and v=h_q/q: u+v−2uv.
+- One symmetric and one full odd-prime axis q: 1−1/q. A variable supported in [−1,1] cannot change the sign of the skew variable in the conditional absolute-value calculation.
+- Two full odd-prime axes p<q: 1−1/q, with opposite orientations. The opposite-sign sum is pB_p−qB_q, while the same-sign cost is 2(1−1/p)(1−1/q).
+
+For m=30 and K=Q(√5), the 2-leg and 5-leg are symmetric, and the 3-leg is skew. First ambiguity is rank 12, but first ambiguity that changes two prime directions is rank 15, using 2 and 5. This exact mixed-axis statement is over K with order dividing m.
