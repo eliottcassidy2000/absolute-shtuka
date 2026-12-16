@@ -24,6 +24,6 @@ Promise an index in a prescribed set I of proper divisors of d, all greater than
 ```
                   Σ(h_i−1) ≥ d/e₁+d/e₂.
 ```
-Then any two distinct-index candidates must disagree in more than e_0+2t_0 coordinates. This is a sufficient bound, not an optimal schedule classification. For example if d=60 and the index is promised to be at least 5, then the smallest two possibilities are 5 and 6. To correct one wrong report among four distinct points, four length-12 jets suffice: two surviving jets have excess thickness 22, matching 60/5+60/6. The unrestricted four-probe volume bound needs at least 123 by the mixed-jet rule. The gain is in base thickness, not necessarily scalar bit complexity.
+Then any two distinct-index candidates must disagree in more than e_0+2t_0 coordinates. This is a sufficient bound, not an optimal schedule classification. For example if d=60 and the index is promised to be at least 5, then the smallest two possibilities are 5 and 6. To correct one wrong report among four distinct points, four length-12 jets suffice: two surviving jets have excess thickness 22, matching 60/5+60/6. The unrestricted four-probe volume bound needs at least 120 (four length-30 jets) by the mixed-jet rule. The gain is in base thickness, not necessarily scalar bit complexity.
 
 The proof concerns separable scalar jet comparison in characteristic zero, not a global comparison over Spec Z.
