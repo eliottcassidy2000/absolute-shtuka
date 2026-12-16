@@ -1,6 +1,6 @@
 # Exact first plane-curve degrees for short trace normals
 
-In coefficient dimension three over Q, take all pairs of independent integral trace rows of coordinate height at most H, and let S_H be their projective common kernels. This is the finite obstruction configuration underlying [Euler's sharp smooth-curve height bound](https://github.com/eliottcassidy2000/absolute-shtuka/blob/2cbed7650f4fbaf8888a92a481fe58d2161d8c24/sources/project04-cubic-single-smooth-curve-sharp-height.md) and the [fixed-anchor degree screen](https://github.com/eliottcassidy2000/absolute-shtuka/blob/09182267ac882c33939916017ef2e9a097a9cf37/sources/project04-fixed-cubic-anchor-exact-degree-obstruction.md). The least degree of any nonzero rational plane equation containing S_H is **6 at H=1** and **24 at H=2**. The respective spaces at those degrees have dimensions 4 and 3. At H=3 the least degree is **at least 77**: rich lines alone give 75, and full-rank degree-75 and degree-76 modular certificates give the next exclusions. This uses both moving rows; it neither proves a minimum for a single rational parametrized curve nor claims that an arbitrary normal curve arises from a one-variable Project 04 input.
+In coefficient dimension three over Q, take all pairs of independent integral trace rows of coordinate height at most H, and let S_H be their projective common kernels. This is the finite obstruction configuration underlying [Euler's sharp smooth-curve height bound](https://github.com/eliottcassidy2000/absolute-shtuka/blob/2cbed7650f4fbaf8888a92a481fe58d2161d8c24/sources/project04-cubic-single-smooth-curve-sharp-height.md) and the [fixed-anchor degree screen](https://github.com/eliottcassidy2000/absolute-shtuka/blob/09182267ac882c33939916017ef2e9a097a9cf37/sources/project04-fixed-cubic-anchor-exact-degree-obstruction.md). The least degree of any nonzero rational plane equation containing S_H is **6 at H=1** and **24 at H=2**. The respective spaces at those degrees have dimensions 4 and 3. At H=3 the least degree is **exactly 78**: evaluation is injective at degree 77, while 820 all-even degree-78 monomials satisfy only 817 unsigned evaluation conditions. This uses both moving rows; it neither proves a minimum for a single rational parametrized curve nor claims that an arbitrary normal curve arises from a one-variable Project 04 input.
 
 ## Forced-line peeling
 
@@ -12,7 +12,7 @@ A line containing more than d uncovered points must divide any degree-d equation
 | 2 | 49 | 349 | 23 | 24 |
 | 3 | 145 | 3217 | 74 | 75 |
 
-At H=3, the degree-75 coefficient space splits into four sign-character blocks of sizes 741, 741, 741, 703. Evaluation has full rank modulo 65521 in all four. At degree 76 the four full block ranks are 780, 741, 741, 741. This extra replay is optional because it is much slower than forcing lines alone.
+At H=3, the degree-75 coefficient space splits into four sign-character blocks of sizes 741, 741, 741, 703. Evaluation has full rank modulo 65521 in all four. At degree 76 the four full block ranks are 780, 741, 741, 741, and at degree 77 they are 780, 780, 780, 741, exhausting all monomials at each degree. In degree 78 the all-even monomials have count binom(41,2)=820, but the sign quotient of S_3 has only 817 points. The upper bound is therefore over Q by linear algebra, not an inference from a modular nullspace. This extra replay is optional because it is much slower than forcing lines alone.
 
 ## The minimum sextic space
 
@@ -86,6 +86,8 @@ console.log(D.coeff,expected);
 // Optional H=3 degree-75 certificate (also uses exact modular arithmetic).
 // if(hilbert(3,75).map(x=>x[3]).join()!=='741,741,741,703')throw Error('degree 75');
 // if(hilbert(3,76).map(x=>x[3]).join()!=='780,741,741,741')throw Error('degree 76');
+// if(hilbert(3,77).map(x=>x[3]).join()!=='780,780,780,741')throw Error('degree 77');
+if(uniq(C[2].P.map(v=>v.map(Math.abs))).length!==817)throw Error('height-three sign quotient');
 const rich=C[1].F.filter(f=>f.length===24);
 if(rich.length!==12 || new Set(rich.flat()).size!==222)throw Error('rich lines');
 ```
