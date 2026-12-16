@@ -42,3 +42,13 @@ P = (1, x_1,…,x_(k−1), T^h, T^h y_1,…,T^h y_(m−1), 0,…,0).
 Project onto the coordinates after the initial block of size k. At f=T the signed loss is exactly h. The displayed nonzero coordinates, with columns P and the derivatives in the x, T and y variables, give a minor ±h·T^(mh−1). The projective rank is q, and the primitive coordinate 1 prevents any original common factor. This attains the inequality for every h≥1 in characteristic zero. At q=k and h=1, the minor is a nonzero constant although the specified bank misses T. In the special full-image example P=(1,X,Y), one Jacobian minor is also constant, but q=2>k=1 for two rows, so every independent two-row bank succeeds.
 
 This is a coefficient-chart theorem in characteristic zero. It does not bound the frame height or supply global arithmetic descent.
+
+## Matching height exponent when q>k
+
+For every fixed d, r and projective rank q>k, the worst-case exponent in primitive coordinate degree B is exactly 1/r−1/d. The upper bound follows from the fixed minor since its number of factors is O_d(B). For the lower bound one can realize the usual short normal family in tuples of **exactly** projective rank q, with no denominator and without increasing its degree order.
+
+For row height H, take all primitive short normal directions of height O_(d,r)(H^(r/(d−r))). As in the all-rank joint-trace lower bound, their number s is O_(d,r)(H^(rd/(d−r))) and every r-row bank of that height annihilates one of them. Prescribe these vectors as the values a_i at distinct rational t_i. With one extra rational t₀, coordinate-wise Hermite interpolation gives a vector A(T) of degree at most s+1 with A(t_i)=a_i, A(t₀)=e_1 and A′(t₀)=e_2. Let F(T)=∏(T−t_i), and set
+```
+P(T,Y) = A(T) + F(T)/F(t₀) · Σ_{j=1}^{q−1} Y_j e_(j+2).
+```
+At (t₀,0), the direction derivatives are the independent classes of e₂,…,e_(q+1) modulo e₁. Thus the projective rank is exactly q, since there are only q variables. The vector is primitive: a common factor must divide its first coordinate A₁(T), which is nonzero, and therefore be univariate; from the coefficient of Y₁ in P₃ that factor must divide F. At every factor T−t_i, the prescribed vector is nonzero. Hence no common factor exists. Every short r-row bank misses a divisor T−t_i because it annihilates the corresponding a_i. The primitive coordinate total degree is at most s+1. Taking H on the scale B^(1/r−1/d) proves the matching lower exponent within each exact projective rank q>k. It does not settle the degree dependence for q≤k.
