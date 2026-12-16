@@ -1,0 +1,23 @@
+# Jamison closes the one-digit adaptive canonical-pencil budget
+
+Fix a smooth proper genus-g curve over a complete DVR with residue field F_q, g≥3. A primitive Picard direction is known modulo π^j, j≥1, with residue off the geometric canonical image. Exactly one more digit is unknown. A valid pencil is geometrically basepoint-free on the closed fiber and reports valuation truncated at j+1. In this model the exact worst-case adaptive budget is
+```
+q² − 1 + (g−3)(q−1)       for q>2g−2.
+```
+In particular genus four over F_13 needs **180**, closing the [175–180 bracket](https://github.com/eliottcassidy2000/absolute-shtuka/blob/138e0817d47c1f4d7f16cec85cebd43492927e22/sources/project04-genus-four-one-new-digit-branch-capacity.md). This is a single unknown digit, not a lower bound multiplied by the thickness, a fixed-bank result, or a global comparison.
+
+## Exact lower bound: the negative transcript is an affine cover
+
+Choose any affine normalization for the known primitive direction. Its possible next digits form A^(g−1)(F_q). A pencil not annihilating the known parent has constant report; otherwise its nonconstant test is precisely membership in an affine codimension-two flat. Independence holds because the two independent residue forms lie in the kernel of the normalized direction. Thus allow even the larger menu of all affine codimension-two flats.
+
+Follow a deterministic strategy by saying **no** whenever that leaves any possible point. A forced yes adds no information: every remaining point lies in its flat. When the strategy determines the digit, the no-flats alone have covered every point but the survivor, while all have avoided that survivor. Translate the survivor to the origin. [Jamison's affine coset covering theorem](https://doi.org/10.1016/0097-3165(77)90001-2) gives exactly q^d−1+(n−d)(q−1) affine flats of codimension d as the minimum possible cover of all nonzero points avoiding the origin, for n coordinates. Here n=g−1 and d=2. The theorem concerns a cover, not disjointness and not an average over decision branches. Its use closes just the worst-case all-negative path.
+
+## Matching geometric strategy: two coordinates, then single-coordinate tests with an anchor
+
+Let V denote the canonical section space over the residue field and let W=ker(α₀). Since α₀ is off the geometric canonical image, no point of the curve is a common zero of W. Pick s≠0 in W and p∈W outside the at most 2g−2 proper forbidden F_q-subspaces that impose a common zero with s; these are proper even when the zeros are not rational, since W has no geometric base point. Then span(s,p) is a valid independent pencil. Extend s,p to a basis of W with v_i. By replacing each v_i with v_i+c_i p one may ensure that span(s,v_i+c_i p) is also basepoint-free: for each zero of s there is at most one forbidden c_i∈F_q and there are at most 2g−2 such zeros. This preserves a basis of W.
+
+These forms give independent coordinates on the next digit after choosing an affine reference lift. The right-hand sides of each pair of affine equations can be chosen freely: for the two section lifts first normalize their reference evaluations to zero by subtracting a multiple of a section on which the reference direction is 1 (the multiple vanishes at residue); then add an appropriate multiple of π^j of that same section. This changes the next-digit equations and leaves the residue pencil intact.
+
+Test the ordered pair of coordinates for (s,p) by at most q²−1 equality queries, using the inferred last answer if needed. Once the s coordinate is known, for each remaining basis vector use the pencil anchored by s to test a single coordinate, at cost at most q−1. This achieves the Jamison bound with valid pencils only.
+
+The [marked pencil cover atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/61f689a64628bab6228706ff455bf1d10250432e/abstract-concepts/project04-adaptive-canonical-pencil-cover-versus-recovery.md) used an analogous negative path with projective hyperplane queries. Here the digit is affine and the queries have codimension two, so the hyperplane polynomial count must be replaced rather than reused. The [finite-coherence atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/residue-tree-precision/shared-fine-label-for-dense-branches.md) likewise insists on one common label space when counting competing probes. The [September Gilbreath carrier](https://github.com/eliottcassidy2000/math/blob/a002004e161acf040918b01521e92b00f5f93efb/05-knowledge/results/forest_20260926_gilbreath.md#2-every-binary-edge-trace-is-realizable) distinguishes a complete trace from a successful arithmetic lift; neither model is a theorem about the other's inputs.
