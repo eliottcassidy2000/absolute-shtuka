@@ -33,4 +33,17 @@ For an attainable target g≤a, take c=max(0,g−b) gains in all-singleton group
 
 For example, at p=5 eight charts each missing just one color cannot gain even one from only three links. Four links suffice. This is a genuine higher-order constraint, not a failure of local two-chart alignment.
 
-The result is exact for a single prime phase model with freely chosen label sets and links. A composite cyclic clock introduces multiple simultaneous phase partitions and shared physical masks, and the arithmetic problem of obtaining height-bounded calibration data is separate.
+The result is exact for a single prime phase model with freely chosen label sets and links. For partial visibility with calibrations at different precisions, multiple phase partitions still have to be handled jointly. There is, however, a full-visibility composite extension. Arithmetic height bounds remain separate.
+
+## Composite extension when every chart and link sees full order
+
+Let the original phase clock have any order d, and let p₀ be its least prime divisor. Every chart and every chosen link is now at full order. For fixed chart sizes n_i≤d and freely placed links, the exact optimal *distance* is
+
+    max over partitions Π with (#charts − #parts) ≤ E
+        Σ_(C in Π) floor((p₀−1)·Σ_(i in C)n_i/p₀).
+
+For the upper bound use a sheet displacement of order p₀ and some globally consistent color in each component. Among that component's N reports the most frequent residue mod p₀ has size at least ceil(N/p₀), giving the stated upper bound independently of the physical label choices.
+
+For the lower bound, put each component on a path and this time concatenate **present labels**: use runs of lengths n_i on the original repeating d-clock, not separately on the prime quotients. In a contiguous interval with N reports, the best agreement under a displacement of order q|d prime is exactly ceil(N/q). Thus every constant-color interval in a soft assignment pays at least floor((q−1)N/q); together with transition costs this is at least floor((q−1)ΣN/q) over the whole path. Constant phase attains it. The same physical labels balance every q, and the bound is monotone in q, so p₀ gives the minimum for this one design. Prime-order displacements suffice by raising the displacement and candidate relative scales to the same power: no matched report or link can become mismatched by this operation. The same construction attains the hard optimum. Subtract the unlinked baseline and the weights for the partition are exactly (-n_i mod p₀), reducing further to the single-prime formula above.
+
+Thus an odd composite clock pays the same calibrated fault tax as its smallest prime quotient in this full-visibility free-link setting. No arbitrarily chosen prime-specific masks or congruence signs are glued together in the proof.
