@@ -54,3 +54,9 @@ The factors β, z and 2s+β−2 are all dyadic units. On the odd-s branch, K=z(s
 2 O_unram × 2^(1+v₂(β−3)) O_ram.
 ```
 This also explains why an equal-length aggregate at some addresses cannot replace the named unramified/ramified comparison.
+
+The odd specialization also has a split height-order profile, not just a product conductor. Modulo two, P_K reduces to K²(K+1)². The two factors are relatively prime, so Hensel factorization gives the two corresponding idempotents in the height order itself. Each branch is a quadratic order over Z₂, necessarily of the form Z₂+2^j O_branch: quotienting by the copy of Z₂ makes an index lattice in a free rank-one module, and its conductor is 2^j O_branch. Thus for m=v₂(β−3) the height order in the maximal product is exactly
+```
+(Z₂+2 O_unram) × (Z₂+2^(m+1) O_ram).
+```
+In particular the two Smith lengths relative to the maximal order are 1 and m+1, with the first on the unramified branch. Compare [Riemann's quadratic conductor quotient for even addresses](https://github.com/eliottcassidy2000/absolute-shtuka/blob/967cc5b518ceb348fcaf1929b0abdeca84522d62/sources/riemann-octavic-dyadic-height-order-quadratic-conductor.md), where the two losses are instead equal and the maximal order is totally ramified.
