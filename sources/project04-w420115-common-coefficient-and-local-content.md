@@ -1,0 +1,15 @@
+# Project 04: the one marked coefficient in w420115
+
+[Original Lean, M95360 lines 183–230](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-04/src/P/M95360.lean#L183-L230). Scope: the final coefficient-read and determinant transport, not an unconditional proof of the theorem's imported hypotheses.
+
+* Lines 187–191 build dual derivation families downstairs and upstairs on the same marked transcendence basis; uniqueness gives compatibility with j.
+* Lines 192–198 obtain an exponent m and the upstairs witness using the assumed result w641148, bound the Jacobian determinant when derivations preserve the valuation ring, and clear the upstairs multiplier to a nonzero polynomial P over the lower coefficient field.
+* At lines 199–200 one nonzero coefficient P_α of this one P is chosen before quantifying over the lower valuation ring O. It cannot silently be changed when O changes in the cited conclusion. Lines 203–206 use a separate value-surjective branch.
+* In the other branch O is equipped with an upstairs Gauss lift U and coefficient test cf. At lines 207–214, integral generators and the dual family show the downstairs derivations preserve O, and transporting the marked basis gives det(D′j(u))=j(det(Du)). Thus the determinant scalar in the upper frame really is pulled from the lower frame.
+* Lines 215–224 use the upper witness and determinant. If x satisfies the upstairs height bound, C(x/det(Du)^m)P passes the Gauss-ring test. Its α coefficient must be in O. In multiplicative notation this is |x|_O·|P_α|_O ≤ |det(Du)|_O^m. The last lines apply this to 1 and each marked height coordinate and take the finite maximum.
+
+## Exact optional refinement at a fixed place
+
+The same cf call applies simultaneously to every coefficient, so locally the full coefficient-content norm C_O(P)=max_β |P_β|_O replaces |P_α|_O in that inequality. No second monomial choice or other upstairs frame is needed. In additive DVR notation the exact set of allowed lower scalars a in the Gauss-ring test for aP is I_O(P)^{-1}, where the fractional ideal I_O(P)=(coefficients of P) has valuation min_β v_O(P_β). This is an equality by the Gauss norm, not merely a necessary test. The vector of named coefficients determines that ideal and also permits the source's fixed global scalar read.
+
+There need not be any coefficient that reads the local content simultaneously at different primes. For P=2+3X the content is the unit ideal at both 2 and 3, but the winning coefficient is 3 at 2 and 2 at 3. A linear functional using both named coefficients gives 3−2=1 here, but replacing P by a polynomial realizing that scalar in the source's upper evaluation identity requires a new proof. Thus the local strengthening cannot be inserted as a stronger single-scalar global result without producing an appropriate common polynomial/mark. This is the same structural distinction as the marked parity tree: advance a certificate only at a scale where the extra datum has actually been computed, rather than allowing an independent new mark at each chart.
