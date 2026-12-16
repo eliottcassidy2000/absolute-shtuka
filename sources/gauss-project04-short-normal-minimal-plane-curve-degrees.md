@@ -1,6 +1,6 @@
 # Exact first plane-curve degrees for short trace normals
 
-In coefficient dimension three over Q, take all pairs of independent integral trace rows of coordinate height at most H, and let S_H be their projective common kernels. This is the finite obstruction configuration underlying [Euler's sharp smooth-curve height bound](https://github.com/eliottcassidy2000/absolute-shtuka/blob/2cbed7650f4fbaf8888a92a481fe58d2161d8c24/sources/project04-cubic-single-smooth-curve-sharp-height.md) and the [fixed-anchor degree screen](https://github.com/eliottcassidy2000/absolute-shtuka/blob/09182267ac882c33939916017ef2e9a097a9cf37/sources/project04-fixed-cubic-anchor-exact-degree-obstruction.md). The least degree of any nonzero rational plane equation containing S_H is **6 at H=1** and **24 at H=2**. The respective spaces at those degrees have dimensions 4 and 3. At H=3 the least degree is **at least 76**: rich lines alone give 75, and a full-rank degree-75 modular certificate gives the next exclusion. This uses both moving rows; it neither proves a minimum for a single rational parametrized curve nor claims that an arbitrary normal curve arises from a one-variable Project 04 input.
+In coefficient dimension three over Q, take all pairs of independent integral trace rows of coordinate height at most H, and let S_H be their projective common kernels. This is the finite obstruction configuration underlying [Euler's sharp smooth-curve height bound](https://github.com/eliottcassidy2000/absolute-shtuka/blob/2cbed7650f4fbaf8888a92a481fe58d2161d8c24/sources/project04-cubic-single-smooth-curve-sharp-height.md) and the [fixed-anchor degree screen](https://github.com/eliottcassidy2000/absolute-shtuka/blob/09182267ac882c33939916017ef2e9a097a9cf37/sources/project04-fixed-cubic-anchor-exact-degree-obstruction.md). The least degree of any nonzero rational plane equation containing S_H is **6 at H=1** and **24 at H=2**. The respective spaces at those degrees have dimensions 4 and 3. At H=3 the least degree is **at least 77**: rich lines alone give 75, and full-rank degree-75 and degree-76 modular certificates give the next exclusions. This uses both moving rows; it neither proves a minimum for a single rational parametrized curve nor claims that an arbitrary normal curve arises from a one-variable Project 04 input.
 
 ## Forced-line peeling
 
@@ -12,7 +12,7 @@ A line containing more than d uncovered points must divide any degree-d equation
 | 2 | 49 | 349 | 23 | 24 |
 | 3 | 145 | 3217 | 74 | 75 |
 
-At H=3, the degree-75 coefficient space splits into four sign-character blocks of sizes 741, 741, 741, 703. Evaluation has full rank modulo 65521 in all four. This extra replay is optional because it is much slower than forcing lines alone.
+At H=3, the degree-75 coefficient space splits into four sign-character blocks of sizes 741, 741, 741, 703. Evaluation has full rank modulo 65521 in all four. At degree 76 the four full block ranks are 780, 741, 741, 741. This extra replay is optional because it is much slower than forcing lines alone.
 
 ## The minimum sextic space
 
@@ -28,7 +28,7 @@ One generator has the shape
 ```
 xy(x²−y²)(x²−4y²)(4x²−y²) · R(x²,y²,z²),
 ```
-where R is homogeneous of degree eight. Solving exactly in the displayed 45 coefficients gives a one-dimensional kernel for R from the 58 orbit representatives at which the visible factors do not already vanish. The replay reconstructs its primitive integer coefficients by fraction-free elimination; then evaluates the result on every actual normal over the integers. The other two generators are its cyclic rotations and are independent by sign parity. To prove completeness at degrees 6 and 24, a rank calculation modulo the prime 65521 gives ranks 24 and 322 in the full spaces (dimensions 28 and 325). The sign characters split the ranks into separate square-coordinate tables. Reduction cannot increase rational nullity restrictions: a minor nonzero modulo the prime is also nonzero over Q. The constructed rational bases attain the resulting upper bounds on dimension. No smoothness, geometric irreducibility, or rational parametrizability is asserted for the degree-24 system.
+where R is homogeneous of degree eight. Solving exactly in the displayed 45 coefficients gives a one-dimensional kernel for R from the 58 orbit representatives at which the visible factors do not already vanish. The replay reconstructs its primitive integer coefficients by fraction-free elimination; then evaluates the result on every actual normal over the integers. The other two generators are its cyclic rotations and are independent by sign parity. To prove completeness at degrees 6 and 24, a rank calculation modulo the prime 65521 gives ranks 24 and 322 in the full spaces (dimensions 28 and 325). The sign characters split the ranks into separate square-coordinate tables. Reduction cannot increase rational nullity restrictions: a minor nonzero modulo the prime is also nonzero over Q. The constructed rational bases attain the resulting upper bounds on dimension. An integral member of this system is smooth at each of the 222 named normals on the twelve 24-point lines: again Bézout forces simple intersections. The remaining 127 normals need not be smooth by this test. No global smoothness, geometric irreducibility, or rational parametrizability is asserted for the degree-24 system.
 
 This is a trace geometry test in a fixed coefficient frame. It does not reconstruct a global signed clearing theory from the [published Lean inputs](https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html).
 
@@ -85,4 +85,7 @@ if(C[0].P.some(v=>F0(v)||F1(v)||F1([v[1],v[2],v[0]])||F1([v[2],v[0],v[1]])))thro
 console.log(D.coeff,expected);
 // Optional H=3 degree-75 certificate (also uses exact modular arithmetic).
 // if(hilbert(3,75).map(x=>x[3]).join()!=='741,741,741,703')throw Error('degree 75');
+// if(hilbert(3,76).map(x=>x[3]).join()!=='780,741,741,741')throw Error('degree 76');
+const rich=C[1].F.filter(f=>f.length===24);
+if(rich.length!==12 || new Set(rich.flat()).size!==222)throw Error('rich lines');
 ```
