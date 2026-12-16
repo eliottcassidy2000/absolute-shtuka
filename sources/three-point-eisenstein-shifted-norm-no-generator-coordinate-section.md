@@ -1,0 +1,21 @@
+# The fixed-determinant norm obstruction survives both generator coordinates
+
+The [one-variable rational-section obstruction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/d4e7ee688287c130251f526cfe0641d47d1f89b4/sources/three-point-eisenstein-shifted-norm-no-rational-section.md) left open using both coordinates of the Eisenstein generator. In the determinant-N index-two kernel chart, **even both coordinates together with the square-root modulus do not give a rational section in any fixed positive shell**. This rules out a finite menu of rational formulas giving uniformly O(N)-height integral matrices at every depth on a full parity rail. It does not rule out irregular integral witnesses or search algorithms.
+
+## Two generator coordinates
+
+Write K=Q(ω), Δ=A+Bω and N=A²−AB+B². Over K change independent coordinates to u=A+Bω and v=A+Bω²; conjugation swaps u,v, and N=uv. For each positive rational constant s and either sign, suv±6 is irreducible in K[u,v]. As a polynomial linear in v over K[u], it has unit constant term and is primitive. Its principal prime is fixed by conjugation, so the order of any rational norm F·conj(F) there is even. The order of suv±6 in itself is one. This proves the obstruction with A,B as arguments, and actually does not require s to be an Eisenstein norm in this two-coordinate field.
+
+## Also allowing the square-root modulus
+
+On a fixed parity rail write N=cX² as in the one-variable note. The combined function field is K(u,X), with conjugation taking u to cX²/u and fixing X. Let s be a positive Eisenstein norm as required for an integral multiplier shell. The two polynomials csX²±6 are irreducible in K[X] by the 2-adic argument in the one-variable note. They stay prime in the Laurent ring K[X,X⁻¹,u,u⁻¹]. The ring is stable under conjugation, and each of those primes is fixed. Thus their valuations still obstruct a rational norm. This proves the combined statement, in spite of the genuinely extra angle coordinate.
+
+These are different function fields: an identity after restricting to a square-root-modulus parameter line need not extend to the two-coordinate plane. In particular the result here does not rule out the separately known **zero-shell repair by changing determinant to 2N**.
+
+## Why specialization to actual depths does not evade a finite menu
+
+Hold the 349-depth fixed and use a fixed parity of the 7-depth; the other rail works identically. Up to fixed nonzero multipliers, the sequence (u,X) is (π^(2k),7^k), where π=2−ω and Norm(π)=7. Distinct monomials u^a X^b evaluate to distinct exponential bases π^(2a)7^b: the valuations at π and its conjugate recover (2a+b,b), hence (a,b). A polynomial or Laurent polynomial vanishing eventually along this sequence must therefore be zero, by the Vandermonde determinant on consecutive k. Conjugate coordinates are already expressible in (u,X), so this considers every allowed input.
+
+Suppose finitely many rational expressions for a matrix, with entries in the rational coordinate field, give a valid integral matrix of height ≤C N for every large k by choosing an expression at each depth. The [shifted-norm reduction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/a6a2b597e1724256d00466d0629035e96773e9c2/sources/three-point-eisenstein-two-sided-shifted-norm-shell-test.md) is rational in the matrix and the generator (it changes to the Δ-basis and forms W=θu₀+α there). By the [matrix-coordinate bound](https://github.com/eliottcassidy2000/absolute-shtuka/blob/2051044ff3e117a78a3f6591a8078897657af90c/sources/three-point-eisenstein-two-sided-inert-prime-shell-grid.md), the shell s=Norm(γ) is at most 49C². It is a positive integer whenever the matrix is valid: at s=0 its shifted norm would be ±6, neither of which is an integral Eisenstein norm. For every matrix expression, every such shell and each sign, take the numerator of Norm(W)−csX²∓6 after clearing denominators. Each numerator is nonzero by the invariant-prime argument. Their finite product vanishes at every large k, since some expression is defined and valid there. This contradicts the Vandermonde test.
+
+The conclusion concerns what a fixed rational formula can express, not whether a uniform height bound with nonrational or depth-dependent constructions is true. Nor does it construct or obstruct global absolute-shtuka descent.
