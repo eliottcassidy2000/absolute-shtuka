@@ -94,3 +94,62 @@ This cuts out the top two projective support sizes and the top affine size.
 * **Affine 31, \(E=65\).** Here \(g=34,e=5\), so an inactive mark cannot fit (it needs seven units even at a rational place). Inversion gives every \(m_x\le5\); but there are only 14 finite places of degrees through five. Hence all fifteen finite targets cannot be active as required.
 
 Therefore the actual pole-degree windows tighten to **50,52,54,56** in the projective degree-28 case, and **57,59,61,63** in the affine degree-31 case. This argument uses the true length-\(E\) residue code, not just the degree sum of the input factors.
+
+## Projective support degree 56 is also impossible
+
+Write \(z\) for the sum of degrees of the selected inactive marks. At \(E=56,D=28\), the deficiency sum is \(e=14\), so \(z\le2\). If \(z=2\), the mandatory extra \(e_b\)'s at the inactive marks consume all 14 units: each inactive \(x\) of degree \(j\) contributes \(j\) on its seven orthogonal rows. The weighted inversion gives \(m_x\le4\) at every active direction (each unit of inactive degree adds at most \(4/2=2\) to any one multiplicity). This contradicts the degree-five active marks. If \(z=1\), inversion gives a maximum multiplicity of \(2+\lfloor7/2\rfloor=5\). All 15 selected places therefore have degree at most five, and are exactly the cheapest ledger of degree 53. Its active part has degree 52; the missing four degrees cannot be supplied by any other active place, since all unused places have degree at least six.
+
+If \(z=0\) all selected places are active. There are exactly 15 active places: the cheapest 16 would have degree at least 59. Thus each \(m_x\) is the degree of a different irreducible (counting the linear possibility at infinity). Enumerate the six possible multiplicity histograms with total degree 56. The Walsh formula becomes \(m_x=\frac12\sum_{b\cdot x=1}e_b\), where \(\sum e_b=14\). The second moment gives
+\[
+\sum_b e_b^2=\sum_x m_x^2-196.
+\]
+To verify, expand the squares of the binary linear code's weights; any nonzero point is included in eight rows and any distinct pair in four, so \(\sum_b w_b^2=4E^2+4\sum_x m_x^2\); substitute \(w_b=28+2e_b\). For each histogram, keep only integer partitions of 14 with the required square sum and assign their positive parts to distinct row directions. Normalize a newly independent row direction to the next basis vector, keeping all dependent choices. No assignment produces any of the six allowed histograms.
+
+The replay below checks the last finite step. It uses only dimension-four binary symmetries, not a list of candidate irreducible polynomials.
+
+```js
+
+const P=Array.from({length:15},(_,i)=>i+1),pc=x=>x.toString(2).replace(/0/g,"").length&1;
+const avail=[0,3,1,2,3,6,9,18,30],weights=[];
+function led(d,n,s,A){
+ if(d===9){if(!n&&!s)weights.push(A.slice());return;}
+ for(let i=0;i<=Math.min(n,avail[d],Math.floor(s/d));i++){
+  let N=n-i,L=s-d*i;if(L<N*(d+1)||L>N*8)continue;
+  A[d]=i;led(d+1,N,L,A);
+ }
+}
+led(1,15,56,[]);
+const partitions=[];
+function part(t,m,A){
+ if(!t){partitions.push(A.slice());return;}
+ for(let h=Math.min(t,m);h>=1;h--){A.push(h);part(t-h,h,A);A.pop();}
+}
+part(14,14,[]);
+if(weights.length!==6)throw Error("histograms");
+for(const w of weights){
+ const q=w.reduce((a,x,i)=>a+x*i*i,0)-196;
+ for(const e of partitions.filter(A=>A.reduce((a,x)=>a+x*x,0)===q)){
+  const J=[];
+  function go(k,span,used){
+   if(k===e.length){
+    const H=Array(9).fill(0);
+    for(const x of P){
+     const m=J.reduce((a,r,j)=>a+(pc(r&x)?e[j]:0),0)/2;
+     if(!Number.isInteger(m)||m<1||m>8)return;
+     H[m]++;
+    }
+    if(H.slice(1).join()===w.slice(1).join())throw Error("surviving assignment");
+    return;
+   }
+   for(let x=1;x<=Math.min(15,span);x++)if(!(used>>x&1)){
+    J.push(x);go(k+1,x===span?2*span:span,used|1<<x);J.pop();
+   }
+  }
+  go(0,1,0);
+ }
+}
+console.log({histograms:weights.length,survivors:0});
+
+```
+
+Thus any projective degree-28 witness must have logarithmic support degree **50, 52, or 54**. Also, in each of these three remaining cases the active places together with one chosen place for every inactive target form exactly fifteen places: the total degree is at most (54+3=57), below the cheapest 16-place degree 59. In particular there are no repeated target directions among active places, and every such place of degree (m) sets its target multiplicity exactly to (m).
