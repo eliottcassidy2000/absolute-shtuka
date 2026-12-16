@@ -1,0 +1,5 @@
+# One field for the entire rational fourth-lift progression
+
+[Full proof on math/main](https://github.com/eliottcassidy2000/math/blob/47033791845356c9ea8f48f8463d2b1f645de6c7/research/octavic-rational-fourth-lifts-single-marked-field.md). In the positive rational progression the signed radicand −7(b²+1)/2+2sqrt(14)a has the fixed squareclass of −7+2sqrt(14) in K=Q(sqrt(14)). The K-conjugate rescaling keeps the second signed radical in the same marked frame. Thus every address has the field of beta=8, literally in a fixed algebraic closure with coherent root choices.
+
+The proof uses the elliptic curve 32a²=7b⁴+18b²+7, based at (1,1). The radicand has divisor twice a difference of K-points; Weil reciprocity makes its evaluation a squareclass homomorphism on rational points. The lift of 2 times Cremona's rank-one generator contributes a square, and the torsion contributes only the negative class −7, absent on the positive branch. This is stronger than fixed discriminant and independent of bounded orbit searches. It is a fixed-field comparison at exponent four, not an absolute shtuka or a result at the released exponents.
