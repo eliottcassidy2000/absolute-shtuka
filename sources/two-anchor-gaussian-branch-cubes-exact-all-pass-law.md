@@ -1,0 +1,23 @@
+# Gaussian branch cubes have a factorial simultaneous-height law
+
+The [1105 branch square](https://github.com/eliottcassidy2000/absolute-shtuka/blob/e3e00c0b53baeb00ebaac2bfecd2080726837b30/sources/gaussian-1105-four-branch-fourth-order-height-law.md) has four common-frame heights whose median tests all pass with probability 1/12, not 1/16. This extends to an arbitrary number of available split places. With t independently switchable split places in addition to 5, all 2^t branches fall below their median on precisely **1/(2(t+1)!)** of synchronized rungs in limiting density. The same is true on any fixed arithmetic progression of rungs.
+
+## Exact common frames and Haar coordinates
+
+Keep anchors 0 and 5 and the root U≡1 mod 5 of U²=−4. For each of t other distinct split odd primes choose either Gaussian prime, specifying the local branch through i=−U/2. At each precision take the product Δ of the named Gaussian prime powers. Rotate each split prime by a unit so that it is 1 mod 2; conjugation preserves this property. Then Δ=A+iB has even B. With common sign chosen to make B/2 positive, (a,d,c)=(A,B/2,(A−B/2)/5) is a primitive frame of exact minimum height max(|A|,|B|/2). The norm proof is the same as for 1105: good reduction selects just one prime per split pair, and a competitor of smaller height could only have cofactor norm 1, 2, or 4; norm two has the wrong parity and norm four never improves the height. Thus all these are common frames, not individual height estimates glued by assumption.
+
+The normalized branch angles on the circle of circumference π are x+Σ_i ε_i y_i, ε_i=±1. Along any linear rung sequence with positive integer slopes on every prime factor, (x,y₁,…,y_t) is asymptotically Haar by Gaussian prime valuations, as in the [separate Fermat-tower law](https://github.com/eliottcassidy2000/absolute-shtuka/blob/4f6cced3499e14b8f45736aeef24592b728ea30c/sources/two-anchor-gaussian-height-joint-law-split-fermat-primes.md). After normalizing the circle to circumference one, the invertible-over-Q linear transformation to base angle a=x−Σ_i y_i and increments h_i=2y_i pushes Haar to Haar, even though it is a finite covering, not a bijection. The branch angles are exactly a+Σ_{i∈J}h_i over all subsets J. In particular any three distinct vertices are independent: three distinct Boolean vertices cannot be collinear, so the associated three affine coordinate rows have rank three.
+
+## An exact small-interval cube integral
+
+For any interval I on the circle of length λ≤1/2, all 2^t points lie in I with probability
+```
+2^t λ^(t+1)/(t+1)! .
+```
+Lift each vertex to the unique real representative in I. If all vertices lie there, every edge in direction i has the same actual signed increment, because the edge differences belong to (−λ,λ) up to a null boundary and are all the same mod 1. Thus the lift really is one affine cube in the interval; the short interval forbids wrap aliases. Conversely for fixed signed increments with Σ_i |h_i|≤λ, the permitted base positions form an interval of length λ−Σ_i |h_i|. Integrating over the 2^t orthants gives the formula by the simplex integral. This is the cube correlation of the interval indicator (its Gowers U^t power); unlike a product of marginals it retains the shared increments.
+
+The normalized Gaussian height cap h∈[1/2,1/√2] gives such an interval of length λ=(2/π)arcsin h. At the median h=1/√2, λ=1/2, yielding the stated factorial law. For example 5·13·17·29=32,045 has eight common branches, with first-rung minimum heights 173,157,131,179,109,89,163,83 in order (+++),(++−),(+−+),(+−−),(−++),(−+−),(−−+),(−−−), using the switched factors 3±2i,1±4i,5±2i. All eight pass the median on exactly **1/48** of rungs, versus 1/256 under full independence.
+
+## The archive dictionary at 1105
+
+The [archived coloring-cover construction](https://github.com/eliottcassidy2000/math/blob/4a9b9ce6252490b9aea2369e4dc850cbf20e4918/05-knowledge/results/global_winding_rigidity_and_1105_finite_color_covers_20261209.md) uses four primitive Pythagorean displacements of hypotenuse 1105. These are exactly the squares of the four Gaussian representatives underlying the first-rung branch frames: (A+iB)^2 gives the signed legs (A²−B²,2AB). For (|A|,|B|)=(33,4),(31,12),(9,32),(23,24) this gives the unordered leg pairs (264,1073),(744,817),(576,943),(47,1104). The arithmetic labels thus genuinely match across the two constructions. The coloring quotients and the height probabilities do not: the former retain allowed directions mod a prime, while the latter retain coupled angles of higher Gaussian powers. Neither proves a Euclidean coloring bound or unrestricted shtuka gluing.
