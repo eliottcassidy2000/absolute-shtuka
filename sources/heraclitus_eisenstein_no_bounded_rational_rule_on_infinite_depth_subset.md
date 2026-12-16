@@ -1,0 +1,35 @@
+# A bounded rational matrix rule works at only finitely many depths
+
+The [one-variable section obstruction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/d4e7ee688287c130251f526cfe0641d47d1f89b4/sources/three-point-eisenstein-shifted-norm-no-rational-section.md) and [the generator-coordinate extension](https://github.com/eliottcassidy2000/absolute-shtuka/blob/a0c8a99c521176bc2918dc7f987590cd2827f126/sources/three-point-eisenstein-shifted-norm-no-generator-coordinate-section.md) rule out a fixed rational menu covering a full rail in the determinant-N index-two kernel model. Here the torus argument strengthens this to **finitely many successes on the entire two-dimensional grid**, even if a rule may read the two marked split-prime generators separately, their conjugates, and both square-root moduli after splitting parities. It could still have occasional isolated successes. This is not an obstruction to rounding, factoring, or arbitrary integral witnesses.
+
+Let F=Q(ω), π₁=2−ω, π₂=20+3ω, p₁=7, p₂=349, and Δ=π₁^n π₂^m. N=Norm(Δ). Fix the parities εᵢ of the two depths Dᵢ; write Dᵢ=2kᵢ+εᵢ. The allowed independent real inputs are both rational coordinates of each factor πᵢ^{Dᵢ}, together with Xᵢ=pᵢ^{kᵢ}. A matrix formula has entries rational over Q in those inputs, with denominators nonzero where it is used. Finite menus may include different expressions on different parities.
+
+**Theorem.** For any fixed finite menu and any C>0, there are only finitely many nonnegative depth pairs for which some formula returns an integral matrix with the specified two-sided index-two marks, determinant magnitude N, and max-entry height at most C N.
+
+## Reduce to a finite collection of torus hypersurfaces
+
+By the [shifted-norm identity](https://github.com/eliottcassidy2000/absolute-shtuka/blob/a6a2b597e1724256d00466d0629035e96773e9c2/sources/three-point-eisenstein-two-sided-shifted-norm-shell-test.md), such a matrix supplies W and an integral multiplier γ with
+```
+Norm(W) = N·s ± 6,   s = Norm(γ).
+```
+W is a rational expression in the input data and matrix: one changes from the multiplication-by-Δ frame, then applies the displayed linear combination in the shifted-norm identity. The [matrix-coordinate bound](https://github.com/eliottcassidy2000/absolute-shtuka/blob/2051044ff3e117a78a3f6591a8078897657af90c/sources/three-point-eisenstein-two-sided-inert-prime-shell-grid.md) gives 0<s≤49C². The zero shell cannot occur: neither −6 nor +6 is an integral Eisenstein norm, the latter because 2 is inert and has odd valuation in 6. Thus we may fix one expression, one positive integral Eisenstein norm s, and one sign.
+
+Over F use torus coordinates Uᵢ=πᵢ^{Dᵢ} and Xᵢ=pᵢ^{kᵢ}, so bar(Uᵢ)=pᵢ^{εᵢ}Xᵢ²/Uᵢ. In the rational function field the involution fixes Xᵢ and conjugates coefficients; the original two real coordinates are the corresponding linear combinations of Uᵢ and bar(Uᵢ). The specialization points are a translate of the image of the homomorphism
+```
+(k₁,k₂) ↦ (π₁^(2k₁), p₁^k₁, π₂^(2k₂), p₂^k₂)
+```
+from Z² to a four-dimensional algebraic torus, restricted to the nonnegative quadrant. Clearing the norm equation's denominators gives a Laurent polynomial on that torus. Its equation is necessary at every valid depth and equivalent to the norm identity wherever the formula and its conjugate are defined.
+
+## Laurent's theorem forces a ray if there are infinitely many successes
+
+Use [Laurent, Équations diophantiennes exponentielles (1984), Théorème 2](https://doi.org/10.1007/BF01388597), in its finitely generated torus form: the intersection of a closed subvariety with a finitely generated subgroup is a finite union of cosets of subgroups. Translate the equation by the fixed parity point and pull those cosets back to Z². If infinitely many nonnegative points in the zero set have nonzero denominators, one coset contains infinitely many such points. It has a nonnegative nonzero period vector v in its subgroup: for rank one, otherwise the line meets the nonnegative quadrant only finitely; for rank two, some positive multiple of a coordinate vector is a period. Start at a nonsingular input point in this coset. The entire ray k+jv, j≥0, remains in the numerator's zero set.
+
+On that ray keep exactly those i for which vᵢ>0. These indices are called active; the others furnish constants. The evaluated monomials in the active Uᵢ and Xᵢ have pairwise distinct exponential bases. Indeed at the two prime ideals over pᵢ the valuations of the exponential base of Uᵢ^{aᵢ}Xᵢ^{bᵢ} are vᵢ(2aᵢ+bᵢ) and vᵢbᵢ, respectively. The other rational prime contributes nothing to these valuations. Thus collisions determine all aᵢ,bᵢ. Vandermonde on consecutive j now implies that the ray is Zariski dense in the torus obtained by freezing exactly the inactive coordinates. The denominator does not vanish identically there (it is nonzero at the ray start), so the norm identity must hold in that torus's rational function field.
+
+## The divisor obstruction remains after freezing either prime
+
+In this smaller function field, N=cY² for Y the product of the active Xᵢ. The constant c is the product of the inactive moduli and the active parity constants; in particular c is odd. The monomial Y can be made one of the Laurent coordinates by an integral invertible change of basis (replace, for example, one active X by their product). Conjugation fixes Y. Since s is a positive Eisenstein norm, v₂(cs) is even. Both csY²+6 and csY²−6 are irreducible over F: a negative rational square in F has the form −3 times a rational square, which would require 2/(cs) to be a rational square for the plus sign; a positive rational square in F is a rational square, which would require 6/(cs) to be a rational square for the minus sign. Both contradict odd 2-adic valuation. The irreducible factors remain prime after adjoining the other active Laurent coordinates. The Laurent ring is stable under conjugation and the corresponding prime is fixed, so a rational norm has even valuation there. The displayed shifted norm has valuation one. This contradicts the ray identity and proves the theorem.
+
+For shorter input lists, this applies in particular to the two coordinates of the *combined* Δ and its square-root modulus, since those are rational functions of the permitted separate inputs on each parity class. The step using Laurent is qualitative and does not give a computable final successful depth. Explicit integer exponents n,m as additional arguments, root extractions beyond the specified square-root moduli, and depth-dependent menus are not asserted to be covered. Changing the determinant to 2N likewise changes the problem: the already-known zero-shell repair does not meet the hypotheses.
+
+**Continuity with the earlier Skolem pass.** A Vandermonde test on a fixed rail detects a global rational identity only along that rail. The extra ingredient here is the coset conclusion, which says any infinite set of mixed-depth hits forces a rail in the cleared equation. It closes a gap that a census of individual square grids or of finitely many inert-prime obstructions cannot address.
