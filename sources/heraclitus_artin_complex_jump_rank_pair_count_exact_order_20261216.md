@@ -30,3 +30,5 @@ order   rank   unrestricted pairs   both exact order
  30       4           60                   60
 ```
 For example at order 30, rank two, the active axes {2,3} contribute 12 ordinary and 4 binary-sum exact pairs, {2,5} contribute 20 and 12, and {3,5} contribute 30 ordinary; the sum is 78. At order 6, rank two, the three standard binary fibers remain binary, while the exceptional triple loses its one factor of order three and contributes just one pair. This comparison concerns local spectra and named Galois-orbit reads only.
+
+The parallel [fiber census and local unit filter](https://github.com/eliottcassidy2000/absolute-shtuka/blob/d3987fd944a4b86331e4fe36e3d9d5408d217f23/sources/artin-complex-all-ranks-arbitrary-orbit-noise-exact-distance.md#exact-order-filter-and-order-30-census) independently gives the same rank-two counts. Our pair-count replay also checks the adjacent jumps and makes the all-rank distance consequence explicit.
