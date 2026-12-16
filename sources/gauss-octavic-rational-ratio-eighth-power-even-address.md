@@ -35,3 +35,14 @@ while(a.length>4){
 }
 if(a.join(',')!=='-20,-32,-46,-18')throw Error(a);
 ```
+
+## The simultaneous four-coordinate gate fails even on the passing pairwise branch
+
+Let J=(X²,X⁻²,−2Y²/W²,−2Y⁻²/W²). If a single projective normalization makes J a rational-unit coefficient tuple times coordinatewise eighth powers, then every ratio J_i/J_j must be an eighth power up to a rational dyadic unit. The pairwise exclusion above already forbids β outside 4 mod 8 in the minimal completion. In the remaining class pick the β=4 reference sheet W₀ nearest W, and the corresponding primitive eighth roots X₀,Y₀ with the chosen signs. The matching estimate above gives v(W−W₀)≥8, v(X/X₀−1)≥6, v(Y/Y₀−1)≥6, with the exact β=4 case immediate. Thus
+```
+Z=J₁/J₃=−(W²/2)(X/Y)²,
+Z/Z₀∈U₁₀,   Z₀=−(W₀²/2)(X₀/Y₀)²=±(3±2√2).
+```
+Indeed W/W₀∈U₆ and squaring maps U₆ into U₁₀. Therefore Z has best rational-unit contact **exactly 6**: take the matching ±3, and other rational offsets have valuations divisible by four and cannot cancel the leading 2√2 term. For any proposed rational unit c and eighth root z of Z/c, reduction forces z into U₁, including after any unramified extension. Then z⁸∈U₈, a contradiction. There is no simultaneous four-coordinate rational-unit eighth-power presentation for any even rational β in the minimal marked completion. On the pairwise-passing β≡4 mod8 branch the cross obstruction survives every unramified extension. There is no claim for arbitrary algebraic-unit coefficients or increased ramification.
+
+This separates the individual pair tests from the joint projective test. It complements [Kaczynski's sharp pairwise tower](https://github.com/eliottcassidy2000/math/blob/25c0a1b8b13f4f1fe85ebd271b00245086e7b250/research/octavic-even-address-sharp-rational-pair-power-depth.md) and does not depend on the higher-power part of that tower.
