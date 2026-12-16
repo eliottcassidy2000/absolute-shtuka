@@ -1,0 +1,31 @@
+# The sharp full hidden-index budget in positive characteristic
+
+Let k be algebraically closed of characteristic p>0. Consider monic pencil characteristic polynomials P(t,Y)=Q(t,Y)^e of Y-degree and total degree d≥2, with Q irreducible and separable over k(t). The target is the full hidden index e, not just its p-part. Observe the whole polynomial at distinct finite base points a_i, to respective positive lengths h_i. Put H=Σ h_i and let R be the product of the **prime-to-p** prime divisors of d (R=1 if d is a p-power). Then the uniform criterion is exact:
+
+* H<d cannot suffice.
+* H>d always suffices.
+* At H=d, the full index is determined **if and only if R divides every h_i**.
+
+For example in characteristic two and degree six, lengths (3,3) always work, while (2,4) can fail. The wild prime two does not have to divide the lengths. In characteristic three and degree 27 any bank of total length 27 works, even all ordinary fibers. This is over algebraically closed constants in the separable geometric pencil sector. It neither identifies inseparability with multiplicity nor asserts any cross-characteristic conservation.
+
+## Separate the wild part before the tame boundary
+
+At H≥d the [characteristic-p primary threshold](https://github.com/eliottcassidy2000/absolute-shtuka/blob/812cc5e91e0f722f0d4a6a18d10346807885e2ab/sources/project04-positive-characteristic-hidden-index-frobenius-jet-budget.md) determines a=v_p(e): at any known stage p^b, the effective lengths sum to at least d/p^b. Fix two compatible polynomials with common L=p^a. Deflate by Frobenius, writing P_j=F_j^L. Effective lengths are h'_i=ceil(h_i/L), and F_j have total and Y-degree D=d/L. If Σ h'_i>D, all coefficients are determined. Otherwise Σ h'_i=D, every h_i is divisible by L, and the difference F_1−F_0 is a scalar multiple of Δ'=∏(t−a_i)^h'_i, since all positive-Y coefficients have degree less than D.
+
+At this boundary the deflated polynomials share a **nonzero** Y-derivative: their exponents are prime to p and their underlying factors separable. If the indices differ, the underlying irreducible factors are coprime. If both exponents were at least two, their derivatives would contain those underlying factors to exponents one less, of **combined** degree at least D. This is impossible for a nonzero derivative of degree at most D−1. Thus an ambiguity would be between an irreducible polynomial and a proper power; let q divide that proper exponent. This q is prime to p. If R divides all original lengths, q divides all h'_i, so Δ' is a q-th power in k[t]. The irreducible polynomial would then be a sum of two q-th powers, one involving Y with positive degree and the other independent of it. Factoring over k(t) contradicts irreducibility. This isolates precisely where the derivative proof in the [characteristic-zero mixed budget](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b6b15ac01dae43a45b3e1344bf30a2f94525766a/sources/project04-pencil-fiber-power-test-sharp-linear-budget.md) needs repair.
+
+## Sharpness with separable irreducible observers, even when p divides d/q
+
+At H=d suppose q≠p is a prime divisor of d missing from some length. Put s=d/q, Δ=∏(t−a_i)^h_i, and E=k(t,S), S^q=Δ. The valuation at the indicated a_i makes E/k(t) degree q. We construct monic G(Y) of Y-degree and total degree s such that G is separable irreducible over k(t), and G−S is separable irreducible over E. Then G^q and G^q−Δ give identical jets and hidden indices q and 1. Indeed adjoining a root of G−S also adjoins S=G(Y), so its degree over k(t) is sq. For the q-fold power the extra degree-q separable extension of the observer field may be realized by a q-th root of an element of simple pole order at a place. The monic equations give the usual basepoint-free plane series on their normalizations (and its pullback for the q-fold power).
+
+Choose a finite t_0 away from the roots of Δ and a point of E above it. Write g(t)=S(t_0)+c(t−t_0), choosing a nonzero slope c unequal to S'(t_0). Write t_1 for the simple zero of g; t_1≠t_0. Choose G as follows:
+
+1. If p does not divide s, take G=Y^s+g(t). The place t_1 and the chosen place over t_0 give the two Eisenstein tests (the linear case needs none). Both equations are separable.
+2. If p divides s and s≥3, take G=Y^s+(t−t_0)(t−t_1)Y+g(t). The same two places give Eisenstein; the Y-derivative is now the nonzero linear coefficient. The total degree remains s.
+3. The missing corner is s=2 in characteristic two. Take G=Y²+(t−t_0)Y+g(t). G−S is still Eisenstein. For G, divide the variable by t−t_0 to obtain the Artin–Schreier equation Z²+Z=g/(t−t_0)². Remove its double pole by adding the Artin–Schreier coboundary of sqrt(S(t_0))/(t−t_0). The remaining coefficient of the simple pole is c+sqrt(S(t_0)), nonzero after avoiding one additional slope. A function with a simple pole cannot be an Artin–Schreier coboundary: any pole of W²+W has even order. Thus G is irreducible, and both equations are separable.
+
+For H<d and d with a tame prime divisor, append fresh ordinary finite fibers until volume d; the augmented list has a thickness-one entry, so the same counterexample works on the original smaller bank. If d is a p-power, the sharp first primary-stage counterexamples already apply at H<d, including the irreducible separable observer realization over algebraically closed k.
+
+## Archive connections and limits
+
+The [ramified-Frobenius atlas](https://github.com/eliottcassidy2000/abstract-structures/tree/main/concepts/ramified-frobenius) suggests retaining the precision before comparing slopes. [March Eisenstein norm](https://github.com/eliottcassidy2000/math/commit/daf91982c6a53a98305031ff2bdcb019f1bc2e0b) motivates independent valuation tests upstairs and downstairs; [Artin–Schreier routing](https://github.com/eliottcassidy2000/math/commit/0ed0e3aa3ab29200c1ec9fffd4ab79a1dbe6357c) motivates subtracting a coboundary before reading an odd pole; the [inseparable Singer insertion check](https://github.com/eliottcassidy2000/math/commit/40b43c7bbafcb858f54c6b85ea9d33a8da8a6b84) warns that simply reusing the characteristic-zero witness can introduce a purely inseparable observer. The proof makes the observer separable by construction. It is not a specialization theorem or a global shtuka comparison.
