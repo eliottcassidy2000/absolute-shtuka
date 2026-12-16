@@ -16,6 +16,10 @@ The [sharp full-index criterion](https://github.com/eliottcassidy2000/absolute-s
 
 Choose exactly k retained positions. A bad readout on a larger agreeing set already gives one on a k-subset by discarding data. Conversely, two candidates agreeing on a k-subset and its truncated jets can be made to match one report by erasing and splitting possible disagreements on the other N−k positions. The adversary need not spend partial-truncation digits at any of those other positions. This proves that minimizing the raw cost over bad k-subsets is the physical failure threshold.
 
+## Frobenius rounding can reverse cap sorting without exhausting a jet
+
+In characteristic two with d=64 and W=8 already certified, use two raw lengths (15,42) and caps {1,5}, with no whole-report losses. Their effective lengths are (2,6), totaling D=8. With bigger cap attached to the bigger jet, two lost digits at length 42 bring it to 40, reducing its effective length to five and making the bank ambiguous. With caps assigned in the opposite order, the smallest retained raw lengths are (10,41), whose effective lengths remain (2,6); even exhausting both caps does not damage the read. No permitted truncation exhausts a jet in either assignment. The [nonexhausting raw sorting rule](https://github.com/eliottcassidy2000/absolute-shtuka/blob/9c512e69efbdf621481460e3272b248adffee497/sources/project04-heterogeneous-jet-caps-sorting-and-dominance-width.md) applies before deflation. Here the phase of the next ceiling jump, not the nominal length ranking, decides which cap is most dangerous.
+
 ## Dynamic program with interval minima
 
 For each cardinality and total effective length s up to D keep two costs: unrestricted A(s), and B(s) requiring at least one selected effective length nonzero mod R. Minimize raw truncation cost in both. The point transition b=u_i is free, and if u_i is nonzero mod R it may take an unrestricted state into B.
@@ -95,6 +99,7 @@ for(let i=0;i<5000;i++){
 }
 if(solve([10,10,10,10],[1,1,1,1],2,3,9,1)!==2)throw Error("wild");
 if(solve([19],[18],1,3,9,1)!==1)throw Error("ceiling");
+if(solve([15,42],[1,5],2,8,8,1)!==2 || solve([15,42],[5,1],2,8,8,1)!==Infinity)throw Error("sorting reversal");
 if(solve([43,46,52,64],[6,12,24,48],2,64,1,1)!==35)throw Error("heterogeneous");
 ```
 
