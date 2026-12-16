@@ -35,3 +35,7 @@ if(W.filter(Boolean).length!==118||V.filter(Boolean).length!==119||
 ```
 
 This is a third-prime extension of the [marked scalar donor lattice](https://github.com/eliottcassidy2000/abstract-structures/blob/1ed21009360ff09adbe4bf5434a2d2f90ec8f4ab/concepts/shared-height/seven-349-common-donor-eisenstein-height.md), not a result about the pinned affine witness, Lean donor gate, or absolute descent.
+
+## Reading either color is also a balanced clock
+
+The [half-turn theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/a744f7a6982ef16c20f38b38c7ef346b85e8c26a/sources/bombieri-lang-eisenstein-half-turn-two-colour-phase-cover.md) puts the two comparison arcs at opposite points of the common angle circle. Their union therefore descends to one interval on the circle of circumference π/6. Its normalized width is 2β and the norm-13 prime step in this smaller circle is also 2β. Consequently the combined nonneutral word is itself balanced: every T consecutive depths give floor(2Tβ) or ceil(2Tβ) nonneutral results, not just a sum of two separate errors. Its gaps are 2 or 3. Three tests are optimal for a guaranteed nonneutral result, and the optimal uniform-phase mean is 3−6β≈1.6102. The same valuation proof gives uniqueness of the unit 13 direction for this combined interval as well: allowing a unit-circle rotation by π/6 changes only the root of unity in the signed valuation argument.
