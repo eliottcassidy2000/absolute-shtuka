@@ -1,0 +1,13 @@
+# One extra cycle gives an exact winding repair algorithm on sparse graphs
+
+The [prescribed-index bouquet](https://github.com/eliottcassidy2000/math/blob/dd9cfd10e09dba0467d83c08d8a10381d05c6db8/research/joint-winding-prescribed-index-and-inverse-phase.md) gives one free integer phase. That same reduction works in any connected graph of cycle rank d+1 whose d-clock winding matrix has full rank. The exact physical optimum, even with positive edge prices and overlapping cycles, needs at most **three times the number of nonconstant edge-flow coordinates** candidate phases.
+
+Choose an oriented fundamental cycle basis, so integral circulations have integral basis coordinates. Solve the integer winding equation for the desired target using Smith form. If soluble, all solutions are f(k)=f₀+k h on the actual edges, k∈Z, where h generates the integral winding-zero kernel (a primitive generator in cycle coordinates). In particular the phase step is not chosen independently on different edges.
+
+For every nonconstant edge with a zero at real κ=−f₀(e)/h(e), test floor(κ) and ceil(κ) if κ is nonintegral. If κ is integral, test κ−1,κ,κ+1. This yields **at most 3E'** candidates, where E' is the number of nonconstant edge-flow coordinates. No enumeration in the size of the phase interval is needed.
+
+Indeed [the circulation-plus-connection formula](https://github.com/eliottcassidy2000/absolute-shtuka/blob/fb70d7aa2d2a9329ca4d8aac0c3104056eb47e44/notes/unit-clock-repair-circulation-and-steiner-cost.md) prices a phase at
+```
+Σ_e price(e) |f₀(e)+k h(e)| + 2 × minimum connector price for its support.
+```
+On each open interval between consecutive zero locations, all edge signs are constant and so is the support. Hence the entire objective is affine there, and is minimized on its integer points at an end integer. The first and last unbounded intervals cause no exception: the flow cost tends to infinity because h≠0 and prices are positive. At an integral zero one must check the point separately because the connector term can change; its nearest neighbors witness the adjoining open-interval optima. For a bouquet with no connector cost the first term is convex and a weighted median of the breakpoints suffices, rounded to the two adjacent integers. The general graph assertion prices the connector exactly, but does not claim a polynomial-time Steiner solver. This is a finite marked comparison result, not global gluing.
