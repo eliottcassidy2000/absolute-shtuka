@@ -32,3 +32,27 @@ Now use s+1 parity rows and N+1 columns.
 **Former N odd and too large.** The new length n=N+1 is even. In a nonzero affine hyperplane, choose a two-dimensional direction U and work with its four-point cosets. If 4 divides n, take n/4 cosets whose quotient points affinely span the quotient; take a quotient affine basis first. If n is 2 mod 4, reserve one affine 4-space containing those directions, use the same six-point seed inside it, then take (n−6)/4 complete cosets outside the reserve, again starting with a quotient affine basis. The quotient has affine dimension s−2, and outside the two-dimensional image of the reserve it still affinely spans. Both cases have at least s−1 complete cosets to choose: n≥5Q−2 and s≥7, with room to spare at s=7 as well. A hyperplane not containing U bisects every complete coset. A hyperplane containing U but not disjoint from the ambient affine hyperplane is detected on the quotient, so it misses at least one complete selected coset. This proves the required no-duplication condition and realizes n.
 
 The geometric character-bank condition is the same as in the binary one-error result: in the product sign model we may take these labels in the translated degree-three coset. The result requires independent known-base sign lanes and does not identify a rational base missed by the read.
+
+## The remaining sign ranks
+
+The same boxed budget rule in the opening also works for s=4,5,6. Ranks 1 and 2 cannot reach distance four, even with all labels. For ranks 3 through 25 the exact budgets are
+```
+8, 10, 12, 12, 14, 15, 16, 16, 18, 20, 20, 22, 22, 24, 24, 26, 26, 28, 28, 30, 31, 32, 32
+```
+
+At s=4 the only first candidate is N=8 and the full affine hyperplane works. At s=5,6 the odd first candidates cannot work by the cap theorem: at s=5 all odd candidates are larger than 5Q; at s=6 only 19 is below 5Q=20, lies above the k≥5 limit 18, and deletes just one point from the five-circuit lift. The even first candidates use exactly the preceding affine-hyperplane proof. The six-point deletion seed fits with the required disjoint cosets in both dimensions; if N=L/2+2 the same two-omission argument applies.
+
+When the even first candidate is L−2, the five-circuit lift in one extra check dimension still works. For s=5 its fiber size is Q'=4 and the resulting least outside count is at least three; it is even by XOR zero and thus at least four. At s=6 the bound is already at least four. When the odd first candidate is excluded, the quotient-basis construction for the next even length works without changes except at (new check rank, new length)=(6,12),(6,14),(7,22). For those three cases use the explicit syndrome sets below. All are in a nonzero affine hyperplane (hence sum-free), have XOR zero, and every linear hyperplane misses at least four points. This proves the claimed minima, not just existence in large ranks.
+
+```js
+const examples=[[6,12,[32,33,35,36,38,41,48,49,54,56,59,61],4],[6,14,[36,39,40,42,45,47,50,51,52,54,57,58,61,62],4],[7,22,[64,67,68,70,71,72,74,75,76,78,83,85,88,90,96,98,103,108,114,118,123,127],6]];
+function pc(x){let n=0;while(x){n++;x&=x-1;}return n;}
+for(const [s,n,S,wanted] of examples){
+ const L=1<<(s-1);
+ if(S.length!==n||new Set(S).size!==n||S.some(x=>x<L||x>=2*L))throw Error("columns");
+ if(S.reduce((x,u)=>x^u,0))throw Error("xor");
+ let d=n;
+ for(let a=1;a<2*L;a++)d=Math.min(d,S.filter(x=>pc(a&x)%2).length);
+ if(d!==wanted||d<4)throw Error("dual support");
+}
+```
