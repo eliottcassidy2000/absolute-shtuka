@@ -15,7 +15,6 @@ In the projected plane use the three-row determinant of point, square and deriva
 S+w_x>2D-1\quad\text{(projective)},\qquad
 S+w_x>2D-2\quad\text{(affine)}.
 \]
-One can improve the projective case by a unit with the constant basis freedom: row reduction gives **distinct top degrees** for these three projected coordinates, equivalently at least two orders at infinity when the determinant is viewed homogeneously. However that infinity order cannot be added to the named count if infinity is one of the selected places. For the projective claim above use only the displayed projective inequality.
 
 At projective degree 28, \(S\ge53\), and every chosen \(w_x\ge3\) gives \(S+w_x\ge56>55\). There can be at most four places of degrees 1 and 2, so at least 11 target centers pass. At affine degree 31, \(S\ge58\), and \(w_x\ge3\) gives \(61>60\); at least 12 centers pass. Each of these sets spans \(\mathbf F_2^4\), since a proper binary hyperplane has only seven directions. For constant projection from \(x\), vanishing of its determinant is exactly
 \[
@@ -63,3 +62,19 @@ D \equiv \sum_{f\text{ a pole of the vector differential}}\deg f \pmod 2,
 including infinity. This follows by applying the local assertion in the infinity parameter: if there is a pole the raw numerator has maximum degree \(\deg S_R-1\); if it is regular the difference from \(\deg S_R-2\) is even, where \(S_R=\prod_{f\in R} f\).
 
 Finally, at a nonrational-direction place choose a unit reference coordinate. Its associated form has no pole, so each unit-normalized ratio has even zero order whenever it vanishes there. Thus the squarefree part of every projection is supported on a subledger of rational-direction places, with residues dictated by the same vector of logarithmic differentials. The result replaces a large polynomial search by selecting and labeling actual pole places, then taking a common square cancellation. It does not claim the remaining finite searches are complete.
+
+## How small the logarithmic support must be at the first rungs
+
+Let \(E\) be the sum of degrees of all logarithmic pole places, including infinity. Every such place makes seven projection sections vanish; its contribution is at least \(7\deg f\). The degree budget \(15D\) therefore gives \(E\le\lfloor15D/7\rfloor\), and the homogeneous parity rule gives \(E\equiv D\bmod2\).
+
+For projective degree 28 choose 15 marked places. For affine degree 31 add infinity as a **sixteenth place**, whether or not it duplicates one target direction: its projective direction is still binary. The cheapest respective place ledgers have total degrees 53 and 59 and use all three rational places and the one quadratic place. Their minimum weighted projection bills are \(7\cdot53+3\cdot8+4=399\) and \(7\cdot59+3\cdot8+4=441\). Omitting any cheap linear or quadratic place can only increase those floors: the degree-six-or-higher replacement costs at least 42, more than the order cost of a deleted linear or quadratic. If a selected place is not a logarithmic pole, all seven relevant orders are even and the bill increases by at least another seven times its degree. Thus the total degree of selected non-pole places is at most three in either chart. In particular all selected factors of degree at least four must be logarithmic poles.
+
+The finite degree windows for any candidate are consequently
+\[
+\begin{array}{c|c|c}
+\text{rung}&\text{selected places}&E\\ \hline
+\text{projective }28&15&50,52,54,56,58,60\\
+\text{affine }31&15\text{ finite plus infinity}&57,59,61,63,65 .
+\end{array}
+\]
+The affine upper bound before parity is 66, and its lower bound before parity is \(59-3=56\). The projective bounds are \(53-3\) and 60. The numbers describe mandatory support sizes, not existence at any of them.
