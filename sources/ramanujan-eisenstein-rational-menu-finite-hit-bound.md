@@ -1,0 +1,19 @@
+# A rational formula can succeed only finitely often on a fixed Eisenstein rail
+
+The [rational-section and finite-menu obstruction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/a0c8a99c521176bc2918dc7f987590cd2827f126/sources/three-point-eisenstein-shifted-norm-no-generator-coordinate-section.md) uses a consecutive-depth Vandermonde argument to show that no finite menu can cover the entire fixed-determinant index-two parity rail at height O(N). In fact **any such menu succeeds at only finitely many depths on any fixed-other-depth rail**, with an explicit cardinality bound uniform in that fixed depth. It therefore cannot cover even an infinite sparse subset of such a rail. This does not rule out irregular integer constructions.
+
+## A sparse zero bound
+
+Let f(k)=Σ c_i λ_i^k have r distinct bases in K=Q(ω), all units at a chosen split rational prime ℓ>r+1. Suppose no ratio of distinct bases is a root of unity. Then f has at most (ℓ−1)(r−1) nonnegative integer zeros. This follows from the classical p-adic interpolation method for linear recurrences (cf. [J. Bell, A generalised Skolem–Mahler–Lech theorem](https://academic.oup.com/jlms/article/78/1/267/818976)); here is the cardinality calculation.
+
+Embed at a place over ℓ, so the completion is Q_ℓ, and on one residue progression k=j+(ℓ−1)z put η_i=log(λ_i^(ℓ−1)). Then v_ℓ(η_i)≥1 and the η_i are distinct. Define D_n=Σ c_i λ_i^j η_i^n. The interpolating power series is Σ(D_n/n!)z^n. Vandermonde gives at least one nonzero D_j with j<r (discard zero coefficients). The D_n satisfy the linear recurrence attached to ∏(T−η_i); the coefficient of lag h is divisible by ℓ^h. Put d=min_{0≤j<r}v_ℓ(D_j), with valuation +∞ at zero. Induction using the recurrence gives
+```
+v_ℓ(D_n) ≥ d + max(0,n−r+1).
+```
+For n≥r we have n−r+1−v_ℓ(n!)>0, since v_ℓ(n!)≤ n/(ℓ−1) and ℓ−1>r. In the first r coefficients at least one valuation is at most d. Thus the last coefficient of maximal ℓ-adic norm has index at most r−1. Strassmann bounds the number of zeros on Z_ℓ by r−1. Summing over residue progressions proves the claimed bound. In particular it is uniform in the coefficients as long as the specialized polynomial is not zero.
+
+## Application to the marked height chart
+
+For each rational expression, permitted shell s≤49C² and determinant sign, use the nonzero numerator of Norm(W)−csX²∓6 in the earlier note. It has some finite support size r. After restriction to the fixed-parity 7-depth progression while holding the 349-depth arbitrary but fixed, each monomial u^a X^b evaluates to a nonzero constant times λ^k, with λ=π^(2a)7^b and π=2−ω. Distinct (a,b) give a ratio with a nonzero valuation at π or its conjugate, hence not a root of unity. The same argument uses the marked prime over 349 on the other rail. Every monomial's multiplying constant is nonzero, so the support count does not change as the *fixed* other depth varies within its parity class. Choose any split ℓ>r+1 different from 7,349. Every successful marked matrix forces a zero of at least one such numerator. Summing (ℓ−1)(r−1) for these finitely many polynomials gives a uniform bound on the number of covered positions of any rail, and an O(L) count of covered points in an L×L depth square (split into parity classes). No height search is required for this counting bound, which depends on the menu and C. It is not an effective bound on how far out the last hit occurs.
+
+The [older three-height distinction](https://github.com/eliottcassidy2000/abstract-structures/blob/1850b18f18c5f22a023d99d59512fd38980b10b1/concepts/shared-height/seven-clock-integral-rational-and-literal-source-height-scales.md) likewise keeps its linear forms and named rail fixed, but uses height inequalities, not a sparse recurrence. The new result is a rational-formula obstruction in the same fixed determinant chart; it neither eliminates depth-dependent algorithms nor relates the fixed-index chart to a general absolute shtuka.
