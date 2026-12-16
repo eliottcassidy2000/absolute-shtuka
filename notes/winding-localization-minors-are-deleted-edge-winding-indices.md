@@ -1,0 +1,12 @@
+# Winding localization minors are indices of physical deleted-edge graphs
+
+In the [multi-phase determinant bound](https://github.com/eliottcassidy2000/absolute-shtuka/blob/c2d35574f399c5926417a0d1b942fcc9851015bc/notes/multiple-winding-phases-determinant-edge-flow-localization.md), let the connected physical graph have cycle rank d+r and winding image of index g in Z^d. For any set J of r edges let H_J be the restriction to those rows of an integral winding-zero basis. Then:
+
+* If deletion of J disconnects the graph, det H_J=0.
+* Otherwise the remaining graph has cycle rank exactly d. If its winding image has full rank, then |det H_J| is its winding index **divided by g**; if not, det H_J=0.
+
+In particular the maximum localization window satisfies Δ ≤ d^(d/2) floor(N/M)^d / g. There is no factor depending on the number r of free phases in this bound. This is for the marked d-clock model with all clocks of size M and steps of magnitude at most one.
+
+**Proof.** If deletion disconnects, sum the zero-divergence equations over one component; this gives a nonzero signed cut functional, supported entirely on J, vanishing on the restriction of every circulation. If deletion leaves the graph connected, choose a spanning tree of the remaining edges. In the resulting fundamental cycle coordinates, every edge in J is a chord; its named flow is exactly its chord coordinate. Thus the stacked matrix of winding and these read rows has determinant equal in magnitude to the d-by-d winding matrix for the fundamental cycles in the surviving graph. The stacked-minor identity from the linked note divides by g to give |det H_J|. The column cycles are simple and have length at most N; hence each winding coordinate has magnitude at most floor(N/M), and Hadamard gives the displayed bound.
+
+This also yields a direct construction of the candidate phases: choose a connected surviving d-cycle graph, name the missing edge flows in the allowed window, and subtract their fundamental windings from the target. The surviving cycle system has a unique rational solution if its determinant is nonzero; integrality is checked in those same named cycle coordinates. This does not remove the need to price physical connectors or prove any cross-prime statement.
