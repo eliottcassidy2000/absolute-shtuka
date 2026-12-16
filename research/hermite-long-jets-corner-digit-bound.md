@@ -1,0 +1,11 @@
+# A digit-by-digit bound for long Hermite jet corners
+
+The [sharp k=f theorem](https://github.com/eliottcassidy2000/math/blob/38028de4435396e2ec40e7d821f98c1992ab89a3/research/hermite-full-bank-sharp-cutoff-residue-charge.md) applies up to r≤p. Here is a stronger sufficient cutoff than the [general deep-corner bound](https://github.com/eliottcassidy2000/absolute-shtuka/blob/59e0a8ef2590e8e25a3540c496c2175e978051cd/research/hermite-full-bank-deep-corner-smith-law.md) at arbitrary r. Set H=floor(log_p(rq−1)), and let a=r−t for the t-th determinantal divisor of a character block. Then the corner's binomial valuation c_t is bounded by
+```
+c_t ≤ Σ_(h=1)^H min(a mod p^h, t mod p^h).
+```
+In particular k≥floor(r/2)H is sufficient for the complete corner Smith formula, replacing a quadratic cutoff in r by a linear one. The sharper digit sum vanishes at every scale at which either rectangle side is divisible by p^h. This is not asserted to be the sharp universal depth for r>p.
+
+**Proof.** The corner's falling-factorial Vandermonde gives c_t as the valuation of the product of (n+Qi−j)/(i+j+1), 0≤i<t, 0≤j<a; Q=q−1 is a unit. Indeed the row-factorial ratio contributes ∏_(i<t) i!/(a+i)!, and every omitted Vandermonde factor Q is a unit. All arguments are positive and ≤rq−1. Counting multiples of p^h gives the valuation as a sum of differences between two congruence counts in this same t×a rectangle. For a fixed modulus m=p^h, both congruences have unit coefficient in each variable. Strip complete m-wide rows and columns: each contributes exactly the same count on the two sides. The leftover rectangle has dimensions t mod m, a mod m. Each row has at most one solution to each congruence, and so does each column. Hence their counts differ by at most the smaller residual side, proving the claim. The ordinary deep-corner comparison now applies because any alternative minor pays at least one more unit of separation exponent. This leaves room for a finer charge argument that compares specific missing rows at r>p; the rectangle estimate does not assume such a charge.
+
+The counting step is the same sort of shared-residue subtraction as the named CRT wheel margins, but now compares numerator and denominator of the actual Hermite minor. It is not an analytic prime-count estimate or a source identification.
