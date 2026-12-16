@@ -41,3 +41,16 @@ For even β, k is a 2-adic unit. The conductor then distinguishes just the sheet
 For nonzero even β, [Riemann's maximal-basis calculation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/e77cf14ec191839d6c7d40791948bd40acd2df7e/sources/riemann-octavic-dyadic-maximal-basis-and-height-order-smith.md) puts the shared order one index-2 step below the maximal order O and gives two equal length-(v₂(β)+1) slots for O/B. Relative to the shared order the two slots above instead have lengths v₂(β), v₂(β)+1. Their total lengths differ by exactly one, as expected.
 
 The full conductor into the maximal order in this even case is exactly **2^(v₂(β)+1) O**, not just an ideal bounded between two rational powers of 2. Here is a quick trace-dual check. The monogenic height order B, with separable polynomial P(T), has trace dual B^∨=P′(T)⁻¹B. Hence (B:O)=P′(T) O^∨: dualize xO⊂B, then use that O^∨ is an O-ideal and 1 belongs to B. The trace pairing also gives length(B^∨/O^∨)=length(O/B). Multiplying by P′(T) identifies B^∨/O^∨ with B/(B:O). Therefore the length of O/(B:O) is twice the length of O/B, or 4(v₂(β)+1). The even-address field is totally ramified of degree four with residue degree one, so this is exactly the valuation exponent of 2^(v₂(β)+1)O. This conclusion is about the finite conductor, not about extending the missing local Frobenius structure across primes.
+
+## Odd-address dyadic normalization: the two branches have different conductors
+
+For odd integral β≠3 use [Poincaré's maximal local decomposition](https://github.com/eliottcassidy2000/absolute-shtuka/blob/main/sources/octavic-odd-beta-dyadic-maximal-common-order.md): the odd-s branch is unramified quadratic and the even-s branch is ramified quadratic, of different exponent two in its normalized valuation. Put c=(β−3)(β−6). The height generator K satisfies
+```
+P_K(K)=(K²−c)²+β(β−2)(K²−c)−β²k=0,
+P′_K(K)=2β K(2s+β−2).
+```
+The factors β, z and 2s+β−2 are all dyadic units. On the odd-s branch, K=z(s+k) is a unit, so the trace-dual conductor formula gives **2 O_unram**. On the even-s branch, the norm of s+k is −2k and the other branch is a unit, so v₂(s+k)=1+v₂(k). In normalized ramified valuation, P′ has valuation 2(2+v₂(k)); subtract the different exponent two to give **2^(1+v₂(β−3)) O_ram**. Thus the exact conductor in the maximal product is
+```
+2 O_unram × 2^(1+v₂(β−3)) O_ram.
+```
+This also explains why an equal-length aggregate at some addresses cannot replace the named unramified/ramified comparison.
