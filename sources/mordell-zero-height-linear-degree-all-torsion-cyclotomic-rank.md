@@ -10,7 +10,7 @@ Pr[B_m(z)=r] ≤ 10/(m+1).
 ```
 Indeed the first min(f,m) powers are independent over Q. Conditioning on all other bits gives probability at most 2^(−min(f,m)). A second bound takes the residue classes 1,…,f modulo n, whose powers are again independent over Q. Each class supplies at least q=⌊m/n⌋ independent bits, giving independent binomial counts. After conditioning on every other bit, a specified value pins each of these counts individually. Thus the probability is at most (q+1)^(−f/2) by the central-binomial bound. This also works when the target is outside Q(z), in which case the conditioned probability is zero.
 
-If m+1≤2^f, the first bound is already ≤1/(m+1). Otherwise m≥2^f and the second is at most (n/m)^(f/2). For f=2,4,6,8,10 the maximum possible n is 6,12,18,30,22 respectively. These finite lists follow by checking n≤2f², which itself follows from multiplying φ(p^a)^2/p^a≥1 for odd p and ≥1/2 for p=2. On these five f values, (m+1)(n/m)^(f/2) decreases for m≥2^f; evaluating at 2^f gives respectively ≤7.5, 9.5625, 1.446, 0.048, 0.00001. For f≥12 use 2f²/2^f≤1/8 (true at 12, decreasing thereafter) to get (m+1)(n/m)^(f/2)≤(1+2^(−f))2^(−f/2)<1. The claimed universal constant follows. Only elementary cyclotomic dimension and a finite totient check are used.
+If m+1≤2^f, the first bound is already ≤1/(m+1). Otherwise m≥2^f and the second is at most (n/m)^(f/2). For f=2,4,6,8,10 the maximum possible n is 6,12,18,30,22 respectively. These finite lists follow by checking n≤2f², which itself follows from multiplying φ(p^a)^2/p^a≥1 for odd p and ≥1/2 for p=2. On these five f values, (m+1)(n/m)^(f/2) decreases for m≥2^f; evaluating at 2^f gives respectively ≤7.5, 9.5625, 1.45, 0.049, 0.00001. For f≥12 use 2f²/2^f≤1/8 (true at 12, decreasing thereafter) to get (m+1)(n/m)^(f/2)≤(1+2^(−f))2^(−f/2)<1. The claimed universal constant follows. Only elementary cyclotomic dimension and a finite totient check are used.
 
 ## Three disjoint coefficient blocks
 
@@ -23,6 +23,8 @@ J uniform in {m+2B+1,…,m+2B+3U+1}.
 If U=0, omit the last block. Blocks are disjoint and all choices independent. For a nontorsion record, condition on everything except J: at most one J fails. For a nontrivial cyclotomic record of order ≥3, condition off the binary block and apply its collision bound. At ±1, the K block evaluates to the signed counter (±1)^m K, so each forbidden value eliminates at most one of its B+1 choices, after conditioning on the other blocks. The sum of failure probabilities is at most
 `U/(3U+1)+10V/(30V+1)+W/(3W+1)<1`.
 Thus the degree bound is 3U+30V+6W+1, and every nonconstant coefficient has logarithmic height zero. If all records are at b=1, forbidding V consecutive possible coefficient sums forces degree at least V in the binary model. Linear dependence cannot generally be replaced by sublinear dependence.
+
+If the interface only requires total nonnegative integer loss ≤A, and if loss is bounded by a sum of known weights on the forbidden evaluation events, the same expectation argument applies to weighted totals U,V,W. For example, use m=floor(30V/(A+1)), B=floor(3W/(A+1)), and monomial block length floor(3U/(A+1))+1 (omit empty families as above); the expected charge is <A+1. This does not treat higher-jet cancellation as determined by the evaluation alone: the weights must be valid upper bounds, or a separate exact local jet test is needed.
 
 ## Source interface
 
