@@ -5,6 +5,7 @@ Start with the pinned [valuation-to-pole-divisor identification](https://github.
 Let the ground field be algebraically closed of characteristic zero, g≥2, and fix pole degree b≥2g. Write a=2g−2.
 
 - On **each** smooth proper curve of genus g, the earliest possible nonzero marked space, as the degree-b pole divisor varies, is ceil(b/a). The latest onset is exactly **ceil((b+g)/a)**. These endpoints are at most one degree apart.
+- The intermediate test, algebraicity over the marked ratio field, has uniform onset exactly **ceil((b+g+1)/a)** on each curve. Its earliest possible onset across marks on that curve is ceil((b+gonality(X))/a).
 - Uniformly across all genus-g curves and those marks, the exact onset for generation of the function field by marked ratios is **ceil((b+2g+1)/a)**. This worst-case onset is realized on every smooth hyperelliptic curve over the algebraically closed field.
 
 ## Sharpness uses actual pole divisors, not formal divisor classes
@@ -12,6 +13,8 @@ Let the ground field be algebraically closed of characteristic zero, g≥2, and 
 By [Riemann–Roch](https://stacks.math.columbia.edu/tag/0BS6), negative degree excludes sections and degree at least g guarantees them. Every degree-b line bundle is basepoint-free when b≥2g (apply Riemann–Roch before and after removing one point). Choose a nonzero section, with divisor B, and a second section avoiding its finite support; their ratio has **exact** polar divisor B. Consequently every line-bundle class of degree b may be used for the marked test with a single named function.
 
 At m=ceil(b/a), choose mK−B effective of the required degree. At m=ceil((b+g)/a)−1, choose it non-effective. This is automatic in negative degree; otherwise the degree d is at most g−1, and the Abel image of Sym^d X has dimension at most d in the g-dimensional Pic^d X, so its complement is nonempty. A nonzero ordinary canonical section transports marked sections forward by multiplication. Thus failure at the preceding degree excludes all earlier ones.
+
+For the intermediate test at least two independent sections are necessary and sufficient: a nonconstant ratio generates a subfield of transcendence degree one, and conversely zero or one section supplies no nonconstant ratios. Degree at least g+1 gives two sections by Riemann–Roch. A generic degree ≤g line bundle has at most one: for degrees below g use the Abel-image argument; at degree g apply it to K−L of degree g−2 and then use Riemann–Roch. The least degree of any line bundle with two sections is the gonality, by taking their ratio and removing its base divisor. The pole-class realization and multiplication argument above therefore prove both algebraicity bounds.
 
 Degree at least 2g+1 gives very ampleness by the same Riemann–Roch argument after removing length-two subschemes, so its ratios generate the field. For sharpness at the preceding degree m, put r=ma−b≤2g. On a hyperelliptic curve with a single chosen Weierstrass point at infinity, choose B in the class mK−r∞. If r<0 there are no sections. Otherwise all sections of r∞ are polynomials in the degree-two coordinate x: on an odd-degree model the other generator y first has pole order 2g+1. Thus their ratios miss the hyperelliptic sheet. Propagation by a nonzero canonical section also preserves ratio generation; failing here fails at every earlier degree.
 
