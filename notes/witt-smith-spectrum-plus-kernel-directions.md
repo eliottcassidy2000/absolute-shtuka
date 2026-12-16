@@ -1,0 +1,11 @@
+# Add at most r named directions to turn the Witt Smith histogram into a kernel certificate
+
+The [complete projective histogram](https://github.com/eliottcassidy2000/math/blob/55a1ad987700c50e504de584f75afec7667d1e95/research/witt-full-projective-bank-smith-distance-spectrum.md) gives the Smith exponents a_i∈[0,L] of a map M on W_L(F_q), but not the actual kernel. One can certify a proposed **whole named kernel** by retaining only one primitive direction for each positive exponent.
+
+Take a proposed Smith frame v_i. For each a_i>0 verify v_p(Mv_i)≥a_i. This is exactly the projective valuation read of the named line, including the case a_i=L. Require that the marked primitive directions for these positive exponents be independent after reduction. An explicit inverse basis or a first-digit full-rank test certifies this last condition; no other projective valuations are needed once the histogram is fixed. Then the kernel is precisely
+```
+Σ_(a_i>0) R p^(L−a_i) v_i.
+```
+Indeed the candidate sum is contained in the kernel by the reads. The independence mod p extends its named directions to a basis over the local ring (complete the residual basis and lift), making the sum direct with cardinality q^(Σ a_i). Smith gives this same cardinality for the actual kernel. Inclusion plus equality of cardinalities proves equality. An actual Smith frame always supplies such a certificate, so the method is complete for proposed kernels. It does not reconstruct these directions from an unlabelled histogram.
+
+For the type with one exponent L and all others zero, an unmarked invertible change of the source basis moves the free kernel direction while preserving every histogram. The distinction is whether the right directions have been transported, not the depth of the histogram. The certificate is analogous to the [binary spread positive-bank test](https://github.com/eliottcassidy2000/absolute-shtuka/blob/5b4d0802dac9d46296311cc11f433ab5156612f9/notes/quadratic-mixed-rank-spread-and-sharp-positive-certificate.md): test a proposed marked object, not discover it from scratch. Same-prime only.
