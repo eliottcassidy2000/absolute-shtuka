@@ -1,0 +1,14 @@
+# Exact error-and-erasure threshold for one rational Frobenius prime chain
+
+Fix (m=p^J M), (p\nmid M), and a divisor (d\mid M). Observe all rational Frobenius divisor traces, with rank always known and all corruptions confined to the named chain (dp^0,\ldots,dp^J). Allow (e) erroneous integer reports and (u) marked erasures. Set (s=2e+u), (R=\operatorname{rad}(M/d)), and (C=d\varphi(R)2^{\omega(R)}). For representations whose order **divides** m, the exact first ambiguous rank is the minimum of the following available entries:
+```
+closed one-read competitor: C(p−1),                  if s≥1 and J≥1;
+top-run competitor:         (C/2) p^max(0,J+1−s),   if s≥1 and d<M.
+```
+If neither entry is available there is no ambiguity at any rank under this fault model. A conflict at the first rank persists at every larger rank by adding common trivial summands. No exact-order condition on the two representations is imposed.
+
+**Proof.** On the surviving chain coordinates, two ideal words can produce the same corrupted word with e mistakes each precisely when they differ in at most 2e places. Necessity follows from the triangle inequality; for sufficiency assign the disagreeing positions in two groups of size at most e, using one word in the first group and the other word in the second. Deleting at most u positions first means the total distance may be at most 2e+u. Outside the named chain and at the trusted rank the ideal words must agree.
+
+Thus minimize the [prime-chain erasure threshold](https://github.com/eliottcassidy2000/absolute-shtuka/blob/d89de2c39f4f663a202c66b090b0ee7ca73a10ee/sources/artin-rational-prime-chain-erasure-exact-rank.md) over erased sets of size up to s, interpreting them as potential discrepancy supports. Every closed run beginning at a has cost (C\varphi(p^{a+1})\ge C(p-1)); erasing only the first trace realizes equality when J≥1. A terminal run costs ((C/2)p^a). The earliest possible start is (max(0,J+1-s)); erasing that suffix realizes the cost, provided the top is not itself the trusted rank. If d=M, the top is precisely the rank and no terminal competitor is allowed. The constructions from the cited theorem give distinct rational factors with discrepancies only in the chosen run, so the same split-of-errors argument is also an explicit worst case.
+
+For m=12, p=2 and d=1, one missing read gives threshold 8; two erased reads or one wrong report give threshold 4, attained by (2V_1+2V_2) versus (V_3+V_6). Three erased reads (or one wrong report and one marked erasure) lower it to 2. In contrast, when the chain ends at the trusted rank, more corruptions cannot lower its first ambiguity below the single bottom-read witness. This is a statement about finite local rational factors and their report budgets, not reconstruction of nonrational Artin characters or a global holomorphy assertion.
