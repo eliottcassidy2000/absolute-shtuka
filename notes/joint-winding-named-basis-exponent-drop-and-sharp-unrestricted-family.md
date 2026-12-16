@@ -21,3 +21,12 @@ a e_1 + b e_2,   (a+2)e_1,   e_2+b e_3, …, e_(d−1)+b e_d,   e_d.
 For d=2 the middle chain is empty. Pad the final ring as above and put a comparable to b. Windings generate Z^d by the downstream unimodular chain and gcd(a,a+2)=1. If x,y are the first two net ring counts in a winding-e_1 walk, then a x+(a+2)y=1. Hence x≡(a+1)/2 mod (a+2), giving |x|≥(a+1)/2. The e_2 contribution b x propagates through the chain, forcing final net count (−b)^(d−1)x. Its ring alone costs Ω_d(Mb^(d+1)), with N=Θ_d(Mb). Root concatenation achieves that order by choosing x=(a+1)/2 and the unique y and downstream counts. The circulation argument is exact because each ring meets the others at only one vertex, so every integer circulation is constant on each ring. For d=1 use the first two scalar rings of odd windings a,a+2, in which the same forced |x| costs order Ma².
 
 The general upper bound O_d(NB^d) follows from the published determinant quotient argument: take d independent fundamental circuits, reach the target in their finite lattice quotient in at most |det|−1 signed moves, and use adjugate bounds for the residual correction. The extra power is a genuine cost of working without a named basis, not a cost of connecting components or a consequence of nonsaturation.
+
+
+## Exact coefficient count in this bouquet
+
+Write a=2k−1, so x=k and y=1−k minimize |x| and |y| simultaneously. Indeed all solutions are obtained by adding t(a+2) to x and subtracting ta from y; for every nonzero integer t, both absolute values strictly increase. If L_0,L_1 are the two upstream lengths and L_j is the downstream length at coordinate j (2≤j≤d), the exact optimal walk length is
+```
+k L_0 + (k−1) L_1 + k sum_(j=2)^d b^(j−1) L_j.
+```
+In particular, the minimum number of independent cycles needed to realize the larger exponent is d+1, since a saturated graph of cycle rank d has unimodular fundamental windings and therefore a named basis. An [independent parallel proof](https://github.com/eliottcassidy2000/absolute-shtuka/blob/1f7d5f7c2f093c220a9d64ac20334cdd6a3b8c42/notes/joint-winding-basis-versus-saturation-sharp-exponents.md) gives the same exponent break with the scalar obstruction placed after quotienting by the first d−1 rings; here it is applied first and propagated down a triangular chain.
