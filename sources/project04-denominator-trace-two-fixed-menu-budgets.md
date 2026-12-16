@@ -33,3 +33,13 @@ Necessity is the one-pole collision just given. For sufficiency over an actual r
 Over \(\mathbf F_q\) the minimum length is precisely the shortest length of a linear \(q\)-ary code of dimension \(d\) and minimum distance \(2t+h+1\), allowing repeated probe rows. For \(N=d+2t+h\le q+1\), evaluating polynomials of degree below \(d\) on distinct projective line points (the value at infinity is the top coefficient) meets the Singleton bound. Beyond that range the problem is no longer the adaptive Bose–Burton question: it is the fixed linear-code length problem. For example, \(d=3\) and one wrong response over \(\mathbf F_2\) require **six** rows: the putative length-five distance-three code violates the ordinary disjoint radius-one ball bound \(8(1+5)>2^5\); the six nonzero binary rows other than one named line have minimum distance three. Thus the abstract three-dimensional ternary/Boolean perspective becomes six physical reads here, not five.
 
 These conclusions recover the exact denominator in an already marked coefficient frame. They do not bound its arithmetic height, construct an absolute shtuka, or identify a Frobenius comparison.
+
+## All binary rank-three fault budgets
+
+For a degree-three coefficient extension of \(\mathbf F_2\), put \(\Delta=2t+h+1\). The exact length in the joint fixed-menu problem is
+\[
+\Delta+\lceil\Delta/2\rceil+\lceil\Delta/4\rceil.
+\]
+To see the lower bound without a coding-table lookup, choose a binary codeword of the minimum weight \(D\ge\Delta\), and puncture on its support. The kernel is precisely its span: any other nonzero word supported there would have both smaller support or a smaller nonzero sum with it. Thus dimension drops by exactly one. In each nonzero coset modulo that span choose the representative with at most \(\lfloor D/2\rfloor\) ones on the punctured support. Its residual weight is at least \(\lceil D/2\rceil\). Repeat to obtain the three terms of the lower bound.
+
+For the upper bound use \(\lfloor\Delta/4\rfloor\) copies of the seven nonzero binary coefficient rows, which contribute distance four each. For remainders \(0,1,2,3\) append respectively no row, the three identity rows, the four rows \(100,010,001,111\), or any six of the nonzero rows. These contribute distances \(0,1,2,3\) and lengths \(0,3,4,6\). Hence the exact fault cost is read from a seven-row repeating block with a named terminal deletion, rather than inferred from the adaptive projective-line count.
