@@ -2,7 +2,7 @@
 
 For a nonzero even integer β, write b=v₂(β), and use the signed quartic
 [
-Q_eta(Z)=Z^4+(2β-2)Z^2+9-2β.
+`Qβ(Z) = Z⁴ + (2β−2)Z² + 9−2β`.
 ]
 For a root z let K=ℚ₂(z); it is totally ramified of degree four by the [shifted Newton polygon and maximal basis](https://github.com/eliottcassidy2000/absolute-shtuka/blob/e77cf14ec191839d6c7d40791948bd40acd2df7e/sources/riemann-octavic-dyadic-maximal-basis-and-height-order-smith.md). The [height conductor calculation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/967cc5b518ceb348fcaf1929b0abdeca84522d62/sources/riemann-octavic-dyadic-height-order-quadratic-conductor.md) identifies a finite quadratic shadow given by q(T)=T²+βT−18. Does this particular quadratic lift into K?
 
@@ -22,7 +22,7 @@ If b=1, β=2u with u odd. Write √D=2ri with r²=2−u² and r≡1 mod 4, possi
 
 If b≥2, take c²=δ with c≡β−3 mod 16. In fact (β−3)²−δ=β(β−4) is divisible by 32, and Hensel about β−3 gives such a c. Then
 [
-((z+c/z)/2)^2=(1-β+c)/2equiv -1pmod 8.
+`((z+c/z)/2)² = (1−β+c)/2 ≡ −1 (mod 8)`.
 ]
 The field therefore contains i. It also contains √D: D has squareclass 2 for b=2, and −2 for b≥3, by dividing by 8 and reducing mod 8. Hence K=ℚ₂(i,√2)=ℚ₂(ζ₈).
 
@@ -32,7 +32,7 @@ The discriminant β²+72 of q has squareclasses 3, 6, 2 in the three rows above.
 
 For b≥3 there is also an exact comparison to the marked height generator x. In the maximal basis 1,t,e₂=t²/2,e₃=t³/4 with t=z+1, the earlier height identities give
 [
-q(x)/(2β)=e₃-e₂+(β/2-1)t-3.
+`q(x)/(2β) = e₃−e₂+(β/2−1)t−3`.
 ]
 All nonscalar terms have positive valuation, so v₂(q(x))=b+1. Moreover v₂(x)=1/2 from its explicit basis formula (the term −3e₂ uniquely attains it), hence v₂(q'(x))=3/2. Strong Hensel therefore gives a unique root α in the ball v₂(α−x)>3/2, and v₂(α−x)=b−1/2 by expanding the quadratic about x. The other root is at distance of valuation 3/2, since the difference of the roots has that valuation. This compares an actual quadratic subfield with the chosen height generator, with the exact valuation, rather than inferring a lift merely from the finite quotient.
 
