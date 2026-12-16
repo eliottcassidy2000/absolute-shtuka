@@ -20,8 +20,8 @@ function bounds(H){
          Math.min(...triples.map(g=>g.filter(t=>t.filter(x=>x>0).length>=2).length)),
          Math.min(...triples.flat().map(t=>sum(t)-Math.max(...t))),sum(cap.flat())];
 }
-const expected={29:[0,2,0,1080],30:[1,3,0,1112],59:[1,4,1,4288],60:[17,4,9,4408]};
+const expected={"29":[0,3,0,1080],"30":[1,3,0,1112],"59":[1,3,0,4344],"60":[17,4,9,4408]};
 for(const [H,exp] of Object.entries(expected)){
  const a=bounds(+H);console.log(H,a);
- if(a[0]!==exp[0] || (+H===30&&a[1]!==3) || (+H===60&&a.join()!==exp.join()))throw Error("replay mismatch");
+ if(a.join()!==exp.join())throw Error("replay mismatch");
 }
