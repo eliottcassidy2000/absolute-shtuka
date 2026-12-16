@@ -1,0 +1,27 @@
+# Project 04: the log-free cube-root bound for two cubic traces
+
+This sharpens the [primitive direction curve flag](https://github.com/eliottcassidy2000/absolute-shtuka/blob/a1d005e066ee13b2d430e4bd0e0f6b7a91c4387f/sources/heraclitus_project04_projective_numerator_curve_joint_trace_height.md) in its last step and removes the logarithms from the [cubic two-row bound](https://github.com/eliottcassidy2000/absolute-shtuka/blob/d368b814dbbf878ff5d13910f09bfe04920a5d7a/sources/project04-full-signed-one-variable-height-degree-only.md). The degree parameter is projective image degree, not coefficient height or the number of genuine poles.
+
+**Plane theorem.** Let X be a finite union of curves and points in projective two-space over Q, with total degree e (a point costs one). There are two integral rows of height O((1+e)^(1/3)) whose common projective kernel misses X. They may be a saturated basis. The exponent is sharp for finite families of primitive univariate witnesses, already for families of degree-one images, though this lower bound does not settle the optimum for one irreducible rational curve.
+
+### Rich lines of short trace kernels
+
+There are >> H^3 primitive integer vectors u in [1,H]^3 of norm comparable to H. Indeed the nonprimitive ones number at most H^3 sum_{m>=2}1/m^3, and discarding the box of side H/2 still leaves a positive fraction. They give distinct lines u·p=0 in the plane of normal points. Each of these lines contains >> H^3 distinct rational points obtainable as the common kernel of u and a second integral row v of height O(H).
+
+For the second assertion, orthogonally project Z^3 to u-perp. The image Lambda is the quotient lattice by Zu and has area 1/||u||: extend the primitive u to a unimodular basis and take the volume by base times height. The projections of the three unit vectors span, and have norm at most one. Choose a shortest vector a in Lambda and lift a generator of Lambda/Za to b, reduced along a to have longitudinal component at most ||a||/2. The perpendicular component of b has length at most one, since some projected unit vector is independent of a and is an integer multiple of the quotient generator. Hence ||a||<=1, ||b||<=sqrt(5)/2, and the angle has sine at least sqrt(3)/2 by shortestness of a. Consequently ||a||||b|| is comparable to 1/||u||.
+
+In the rectangle 1<=i<=floor(H/||a||), 1<=j<=floor(H/||b||), a fixed positive fraction of pairs are coprime; the union bound on simultaneous divisibility is the rectangle size times sum_{m>=2}m^(-2)<1. There are >>H^2||u|| >>H^3 such pairs. Their primitive projected vectors ia+jb give distinct positive projective directions. Each lifts to an integer v with norm O(H): pick a lift and reduce its component along u to at most ||u||/2 by subtracting an integer multiple of u. The map v mod Qu -> u cross v preserves the distinction of projective directions. In fact (u,v) span a saturated rank-two lattice because v mod Zu is primitive in the quotient.
+
+### Avoidance and signed read
+
+At most e rich lines can be components of X. Pick another one, then at most e of its points can lie on X: a plane curve of degree e' that does not contain the line restricts to a nonzero degree-e' binary form, and isolated points contribute at most their number. Choose H a sufficiently large multiple of (1+e)^(1/3) so there are more than e rich lines and each has more than e attainable normals. The resulting two contractions of any primitive coefficient triple whose image lies in X have no common zero. Their minimum f-valuation after multiplying by the common scalar U/D is exactly v_f(U)−v_f(D), so both sides of the clearing ideal are read jointly. The two rows can be shared across the whole family.
+
+For a quick explicit variant when X has one irreducible component, use u=(1,H,0), or its coordinate swap to avoid the line component. The points (Hc,−c,s) with 1<=c<=H, 1<=s<=H² and gcd(c,s)=1 are realized by v=(−floor(s/H),s mod H,c). This already gives the cubic cube-root estimate; the rich-line argument handles arbitrary finite families.
+
+### Matching family obstruction
+
+Take all lines u·p=0 for primitive nonzero integer u of sup-norm at most H, up to sign. There are Theta(H^3). On each line use one primitive degree-one coefficient vector a+Tb spanning it. Choose its point at infinity [b] outside the finite set of normals of independent integer row pairs of height <=H. Such a rational point exists on each rational line. Any candidate frame at this height has its normal on the line of its first row. That normal is represented at a finite rational parameter in the line chart, so its two contractions have a common linear factor there, although the original coordinate gcd is 1. Thus no such bank serves the family, proving the lower bound at total image degree Theta(H^3). This does not prove a single-curve lower bound of the same power.
+
+### Consequences and boundary
+
+For two rows in coefficient dimension d>=3, composing the earlier flag only down to dimension three and using the cube-root finish improves the exponent to 1/3 + (1/2 - 1/(d−1)) = 5/6 - 1/(d−1). For example, d=5 gives 7/12 rather than 3/4. The projective image degree does not increase in the preliminary projections. The signed valuation fault decoder from the earlier work can be applied as before, evaluating fixed bounded linear combinations of the two selected rows when the effective rank is two. This is height in a supplied marked frame and does not control the frame itself or supply Frobenius descent.
