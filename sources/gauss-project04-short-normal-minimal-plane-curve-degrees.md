@@ -1,6 +1,6 @@
 # Exact first plane-curve degrees for short trace normals
 
-In coefficient dimension three over Q, take all pairs of independent integral trace rows of coordinate height at most H, and let S_H be their projective common kernels. This is the finite obstruction configuration underlying [Euler's sharp smooth-curve height bound](https://github.com/eliottcassidy2000/absolute-shtuka/blob/2cbed7650f4fbaf8888a92a481fe58d2161d8c24/sources/project04-cubic-single-smooth-curve-sharp-height.md) and the [fixed-anchor degree screen](https://github.com/eliottcassidy2000/absolute-shtuka/blob/09182267ac882c33939916017ef2e9a097a9cf37/sources/project04-fixed-cubic-anchor-exact-degree-obstruction.md). The least degree of any nonzero rational plane equation containing S_H is **6 at H=1** and **24 at H=2**. The respective spaces at those degrees have dimensions 4 and 3. At H=3 the least degree is **at least 75** by rich lines alone. This uses both moving rows; it neither proves a minimum for a single rational parametrized curve nor claims that an arbitrary normal curve arises from a one-variable Project 04 input.
+In coefficient dimension three over Q, take all pairs of independent integral trace rows of coordinate height at most H, and let S_H be their projective common kernels. This is the finite obstruction configuration underlying [Euler's sharp smooth-curve height bound](https://github.com/eliottcassidy2000/absolute-shtuka/blob/2cbed7650f4fbaf8888a92a481fe58d2161d8c24/sources/project04-cubic-single-smooth-curve-sharp-height.md) and the [fixed-anchor degree screen](https://github.com/eliottcassidy2000/absolute-shtuka/blob/09182267ac882c33939916017ef2e9a097a9cf37/sources/project04-fixed-cubic-anchor-exact-degree-obstruction.md). The least degree of any nonzero rational plane equation containing S_H is **6 at H=1** and **24 at H=2**. The respective spaces at those degrees have dimensions 4 and 3. At H=3 the least degree is **at least 76**: rich lines alone give 75, and a full-rank degree-75 modular certificate gives the next exclusion. This uses both moving rows; it neither proves a minimum for a single rational parametrized curve nor claims that an arbitrary normal curve arises from a one-variable Project 04 input.
 
 ## Forced-line peeling
 
@@ -12,13 +12,15 @@ A line containing more than d uncovered points must divide any degree-d equation
 | 2 | 49 | 349 | 23 | 24 |
 | 3 | 145 | 3217 | 74 | 75 |
 
+At H=3, the degree-75 coefficient space splits into four sign-character blocks of sizes 741, 741, 741, 703. Evaluation has full rank modulo 65521 in all four. This extra replay is optional because it is much slower than forcing lines alone.
+
 ## The minimum sextic space
 
 Up to signed permutations, the 25 normals are the axes, (1,1,0), (1,1,1) and (2,1,1). A basis of the sextic space consists of the squared-coordinate Vandermonde and the three cyclic rotations of
 ```
 x y (x²−y²)(x²+y²−5z²).
 ```
-These four vanish exactly on the named set in common. Indeed the Vandermonde puts the point on a signed-coordinate equality line, say x=y; on this line with x≠0 another generator restricts, up to a nonzero constant, to the polynomial z(z²−1)(z²−4) after setting x=y=1, and the only remaining point of the line is the coordinate axis at infinity. The nonzero restricted section has six simple projective zeros, including that point at infinity. Thus at each base point some generator has a nonzero tangential derivative. A general rational sextic in this four-dimensional linear system is geometrically smooth: apply the same Bertini principle as in the smooth-curve proof away from the finite base set, then avoid the proper singularity poses at those points. In fact **every integral sextic through the 25 points is smooth at all of them**, because restriction to a signed-coordinate equality line through a named point has six distinct zeros and the line is not a component. If a minimum sextic ever has a rational parametrization, all 25 of these points therefore have rational preimages in its normalization; they cannot hide in nonrational branches of singularities.
+These four vanish exactly on the named set in common. Indeed the Vandermonde puts the point on a signed-coordinate equality line, say x=y; on this line with x≠0 another generator restricts, up to a nonzero constant, to the polynomial z(z²−1)(z²−4) after setting x=y=1, and the only remaining point of the line is the coordinate axis at infinity. The nonzero restricted section has six simple projective zeros, including that point at infinity. Thus at each base point some generator has a nonzero tangential derivative. A general rational sextic in this four-dimensional linear system is geometrically smooth: apply the same Bertini principle as in the smooth-curve proof away from the finite base set, then avoid the proper singularity conditions at those points. In fact **every integral sextic through the 25 points is smooth at all of them**, because restriction to a signed-coordinate equality line through a named point has six distinct zeros and the line is not a component. If a minimum sextic ever has a rational parametrization, all 25 of these points therefore have rational preimages in its normalization; they cannot hide in nonrational branches of singularities.
 
 ## The minimum degree-24 space
 
@@ -81,4 +83,6 @@ const F1=([x,y,z])=>x*y*(x*x-y*y)*(x*x+y*y-5*z*z);
 const F0=([x,y,z])=>(x*x-y*y)*(y*y-z*z)*(z*z-x*x);
 if(C[0].P.some(v=>F0(v)||F1(v)||F1([v[1],v[2],v[0]])||F1([v[2],v[0],v[1]])))throw Error('sextic');
 console.log(D.coeff,expected);
+// Optional H=3 degree-75 certificate (also uses exact modular arithmetic).
+// if(hilbert(3,75).map(x=>x[3]).join()!=='741,741,741,703')throw Error('degree 75');
 ```
