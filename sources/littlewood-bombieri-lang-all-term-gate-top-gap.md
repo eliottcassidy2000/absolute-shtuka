@@ -1,6 +1,6 @@
 # The coefficient-gate roof gap survives arbitrarily many carry terms
 
-Let M=2^g−1, g≥3. In the [original Lean coefficient gate](https://github.com/eliottcassidy2000/absolute-shtuka/blob/aad2d29cbf91748cfe57c672b9c5a9ed99c0ae80/sources/bombieri-lang-lean-single-carry-exact-multiplication-table.md), each nonzero admissible algebraic coefficient has an integer annihilator of coefficient mass at most M+1. For X=t, Y=Ct^D, C a positive integer and 1≤D≤g, the **two largest admitted C are M² and M(M−1)**. The M−1 consecutive integers strictly between them never pass, even when arbitrarily many marked terms are allowed. At size 3 this protects the full gap 43–48 even at D=1. This is not a classification below M(M−1), nor a recovery of the global shtuka.
+Let M=2^g−1, g≥2. In the [original Lean coefficient gate](https://github.com/eliottcassidy2000/absolute-shtuka/blob/aad2d29cbf91748cfe57c672b9c5a9ed99c0ae80/sources/bombieri-lang-lean-single-carry-exact-multiplication-table.md), each nonzero admissible algebraic coefficient has an integer annihilator of coefficient mass at most M+1. For X=t, Y=Ct^D, C a positive integer and 1≤D≤g, the **two largest admitted C are M² and M(M−1)**. The M−1 consecutive integers strictly between them never pass, even when arbitrarily many marked terms are allowed. At size 3 this protects the full gap 43–48 even at D=1. This is not a classification below M(M−1), nor a recovery of the global shtuka.
 
 ## Root and norm constraints
 
@@ -27,8 +27,9 @@ The two endpoints are attained by Y/M−MX^D and Y/M−(M−1)X^D. For any marke
 ## Arithmetic replay
 
 ```js
-for(let g=3;g<=18;g++){
+for(let g=2;g<=18;g++){
  const M=(1n<<BigInt(g))-1n, L=M*(M-1n)+1n;
- if((M-1n)**2n<=M || (M-2n)**2n<=M || 2n*(L-1n)<=M*M) throw Error("norm/residual");
+ const b=M*(M-1n), a=(M-1n)*b-1n;
+ if((M-1n)**2n<=M || a*a<=M*b*b || 2n*a<=M*b || 2n*(L-1n)<=M*M) throw Error("norm/residual");
 }
 ```
