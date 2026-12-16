@@ -18,7 +18,7 @@ Proof: use the three independent normalized ratios \(X^4\), \(K/X^4\), \(Y^4\), 
 
 ## Fixed negative-seven coefficients and the halving sign
 
-For \(c=(1,1,-7,-7)\) at good \(p\ne7\), exponent four reduces to exactly one check: **\(14\) must be a fourth power in the marked residue field**. For exponent eight the tests are \(a\) even, \((2/\bar u)^4\in(k_F^\times)^8\), and \(14\in(k_F^\times)^8\). The source's exceptional gap of eight is exactly \(a=2\) here, and which coordinates carry it is not symmetric: relative to the maximal multiplicative valuation, coordinates \(0,2,3\) have gap eight and coordinate \(1\) has gap zero. This agrees with the source’s one-mark exclusion only on the correct marked entries; it is not enough to inspect the multiset.
+For \(c=(1,1,-7,-7)\) at good \(p\ne7\), exponent four reduces to exactly one check: **\(14\) must be a fourth power in the marked residue field**. For exponent eight the tests are \(a\) even, \((2/\bar u)^4\in(k_F^\times)^8\), and \(14\in(k_F^\times)^8\). The source's exceptional gap of eight is exactly \(a=2\) here, and which coordinates carry it is not symmetric: relative to the maximal multiplicative valuation, coordinate \(1\) has gap eight and coordinates \(0,2,3\) have gap zero. This agrees with the source’s one-mark exclusion only on the correct marked entries; it is not enough to inspect the multiset.
 
 There is a direct relation to [the fixed-field elliptic halving obstruction](https://github.com/eliottcassidy2000/math/commit/d22b9626). Let \(r^2=14\) and use the matched labels \(\alpha=-7+2r\), \(\gamma=4+r\) from that proof. Then
 \[
