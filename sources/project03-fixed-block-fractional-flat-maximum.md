@@ -26,7 +26,7 @@ Thus $c=16/81$. At ±i the summands of $F_1$ do not align: its constant term is 
 $$
 -\frac{1-\alpha^2}{1+\alpha^2-2\alpha\cos\theta}.
 $$
-This follows by differentiating the logarithm of $(1-\alpha y)/(y-\alpha)$ in the radial direction. Hence the new slopes A agree at ±i and the linear coefficients have opposite signs with magnitude $2\alpha(1-\alpha^2)/(1+\alpha^2)^2>0$. In fact $A=2-(1-\alpha^2)/(1+\alpha^2)$, as the two boundary logarithmic derivatives of $F_0$ equal 2.
+This follows by differentiating the logarithm of $(1-\alpha y)/(y-\alpha)$ in the radial direction. Hence the new slopes A agree at ±i and the linear coefficients have opposite signs with magnitude $2\alpha(1-\alpha^2)/(1+\alpha^2)^2>0$. In fact $A=4/3-(1-\alpha^2)/(1+\alpha^2)$: the two boundary logarithmic derivatives of $F_0$ are $12/9=4/3$.
 
 ## Why the continuous drift comes before any phase-grid cost
 
