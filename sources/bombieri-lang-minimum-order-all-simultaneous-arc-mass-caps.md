@@ -4,7 +4,7 @@ In the simple strong period-two affine model, the [least order for simultaneous 
 
 ## Forced shape and the one free right vertex
 
-Meet failure needs two negative carry weights (B\operatorname{outdeg}-\operatorname{indeg}). At order B+4 they are on the same shore of size three; the other shore has B+1 vertices. Opposite-shore negatives would need at least 2(B+1) vertices; a two-vertex negative shore would have only two outgoing arcs and could not reach its opposite shore. Each negative n₁,n₂ has exactly one outgoing arc and all B+1 possible incoming arcs, so has weight −1. Let p be the third small-shore vertex, with outdegree o and indegree i. Then o≥B−1, i≥1, and its weight P=Bo−i is at least 2. Each right weight is at least 2B−3≥3.
+Meet failure needs two negative carry weights (B·outdegree − indegree). At order B+4 they are on the same shore of size three; the other shore has B+1 vertices. Opposite-shore negatives would need at least 2(B+1) vertices; a two-vertex negative shore would have only two outgoing arcs and could not reach its opposite shore. Each negative n₁,n₂ has exactly one outgoing arc and all B+1 possible incoming arcs, so has weight −1. Let p be the third small-shore vertex, with outdegree o and indegree i. Then o≥B−1, i≥1, and its weight P=Bo−i is at least 2. Each right weight is at least 2B−3≥3.
 
 Call a right vertex free when it has no arc in either direction with p. A free vertex must be one of the two small negative vertices' targets. There cannot be two free vertices, nor can both negatives point only to the same free vertex: in either case the negatives cannot reach p. Thus a free right vertex is unique when present and has weight 2B−1.
 
@@ -23,6 +23,15 @@ Write the phase digits with the small shore first. For (0,1) put (M_0=2(B+1)+i),
 **Phase (1,0).** Complement every carry and replace every label x by B−x; this exchanges the phases and turns a low cap into a high threshold in the (0,1) chart. At a high threshold join failure again forces the two difference supports to be the two negatives. The join has no right, so the only candidate high thresholds are M₀−1 and T. At T two distinct right extensions of {p,n₁,n₂} are both admitted but their meet is not, so both closures fail. At M₀−1 the only rejected support is {n₁,n₂}. Its meet failure requires an admitted right extension omitting p, precisely the free right vertex; the other extension adds p. Complementing gives the second row.
 
 **Other phases.** Equal digits 0 or 1 give global implications along every arc (all forward or all backward), hence only the two constant carries on a strong board. Any outgoing phase digit at least 2 forces that shore’s carries zero. If this happens on the negative shore, meet cannot fail. If it happens on the right, at most one remaining carry has positive mass, so the cap is closed under join: the union of two accepted sets can add only nonpositive weights to the one already containing that positive carry, or to either if neither contains it. This rules out simultaneous failure.
+
+## Number of minimum-order boards
+
+There are exactly **9B+2** unlabeled minimum-order boards with two negative vertices, and hence with simultaneous failure in the reversed phase. To see this, classify the outgoing targets of the two negative vertices. They either coincide or are distinct. At each right vertex record the two adjacency bits (p sends, p receives). Every nontarget right vertex must have the first bit 1. At least one target must have the second bit 1 so that the negatives reach p; this is also sufficient for strong connectivity. As the nontargets are otherwise interchangeable, only the number with the second bit 1 matters.
+
+* Coincident targets: two bit patterns at the target, and B+1 possible counts among the other B vertices, giving 2(B+1).
+* Distinct targets: the two target bit patterns are an unordered pair chosen from four types, with at least one receiving bit 1. There are 10−3=7 such multisets and B possible counts among the other B−1 vertices, giving 7B.
+
+A free right vertex occurs exactly when there are distinct targets, one of type (0,0), and the other of type (0,1) or (1,1). This gives 2B boards; precisely those have two different caps in the reversed phase. In the forward phase, the extra inequality P≥2B−2 removes only one of the 2B boards: when B=3, the second target is (0,1), and both nontargets send into p. Thus **2B−[B=3]** boards break both closures in the forward phase. The smallest forward cap B²+B+1 is attained on **B−[B=3]** boards: choose the second target (0,1), and vary how many nontargets send into p subject to the same inequality. The unique arc-minimal board is the case where none does.
 
 ## Optimizing the cap
 
