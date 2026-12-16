@@ -35,3 +35,5 @@ const n=V.reduce((s,v,i)=>s+(deg(v)===31?1<<i:0),0);
 if(n!==14||[2,5,9].map(read).reduce(gcd)!==1n)throw Error('named good span');
 console.log(G.map(String));
 ```
+
+Update: Hadamard has now [excluded degree 30](https://github.com/eliottcassidy2000/absolute-shtuka/blob/fcaead298ecde3d87a7be3d9ec096b0b245fd5b7/sources/project04-binary-four-trace-numerator-excludes-degree-30.md) and verified a [degree-37 full witness](https://github.com/eliottcassidy2000/absolute-shtuka/blob/bf26e9bcae557aff6a813928d7b1065e8bedd493/sources/project04-binary-four-trace-numerator-degree-37-witness.md), giving the independent **31–37** bracket. The near witness here remains of degree 31 and does not settle attainment at that endpoint.
