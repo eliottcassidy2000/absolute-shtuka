@@ -1,0 +1,7 @@
+# Sharp constant for cactus and bicyclic marked repairs
+
+The [original clock bound](https://github.com/eliottcassidy2000/absolute-shtuka/blob/02a310bf9ae65e05bbde5322dc894d24ccd97099/notes/marked-winding-saturation-versus-quadratic-repair-length.md) separates generating the target lattice from exhibiting a named basis and from finding a physically short walk. The [new routing proof](https://github.com/eliottcassidy2000/math/blob/main/research/marked-winding-quarter-constant-for-cactus-and-bicyclic-graphs.md) sharpens the last cost: its worst leading constant on cacti and bicyclic graphs is 1/4 in units of N²/M. The explicit extremal chart is two winding rings of sizes 2k−1 and 2k+1; a signed Bézout repair visits both with approximately half the opposite winding as multiplicity.
+
+The finite lemma behind the upper bound does not need two coprime cycles. The shortest signed route in the residue quotient uses at most half the group order, since its connected Cayley graph has no cut vertex. One marked spanning-tree excursion then transports all chosen circuits: the tree length is paid only once in each direction, not again for every arithmetic coefficient. In a theta chart the three path costs satisfy the quarter-square bound directly, with a squared difference giving the slack. The unrestricted estimate also drops to N²/M+O(N), but the quarter-constant for all graphs remains open here.
+
+This is a marked graph height/cost law in one clock chart. It does not replace an integral arithmetic gluing theorem.
