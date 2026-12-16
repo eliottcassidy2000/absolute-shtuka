@@ -36,3 +36,38 @@ console.log('degree 12; all 13 directions; primitive; 3 directions from rational
 ```
 
 This is a finite signed-trace obstruction in the coefficient chart, not Frobenius descent.
+
+
+## The bracket is closed, and the two minimal curves are inequivalent
+
+[Euclid's degree-11 exclusion](https://github.com/eliottcassidy2000/absolute-shtuka/blob/ed5622f11939757b91cedf956e61d38bfb7be097/sources/project04-ternary-three-trace-excludes-degree-11.md) and the degree-12 witnesses give the **exact threshold 12**. The exclusion enumerates the two smaller monic coordinates, splits the twelve nonvertical directions into four three-mark sectors, and uses two sectors to force each candidate third polynomial by CRT before the final sector checks. I checked the argument and inputs; I did not independently rerun the full C++ exclusion.
+
+Compare the tuple above with [Euclid's minimal degree-12 tuple](https://github.com/eliottcassidy2000/absolute-shtuka/blob/ba0161fa668e3761375bb7b8f1d8296ee70460f2/sources/project04-ternary-three-trace-numerator-exact-degree-12.md). The two minimal examples are **not projectively equivalent over F₃**. Both maps are birational by the same normalization-degree argument. Both send the four rational normalization points to three distinct directions, so the simple point-count invariant cannot distinguish them. Instead measure the order with which the parameter map meets its image point: the minimum order among all linear forms vanishing there. At finite parameters use any two independent perpendicular forms; equivalently take the gcd of all four projective perpendicular reads. At infinity the same order is the common homogeneous power of the local parameter, read after reversal.
+
+In the order T=0,1,2,∞, the multiplicities are **(1,1,1,1)** for the tuple above and **(1,2,2,1)** for Euclid's. In particular one map is immersive at every rational parameter, while the other has two rational points where its differential vanishes. A projective equivalence of the image curves would lift to an automorphism of their F₃-normalizations, permuting the four rational points and preserving those contact orders. The distinct multisets therefore rule out equivalence. This proves at least two projective types at the exact minimum, not a complete classification.
+
+The following independent add-on replays the contact invariant. Append to the first verifier, which supplies V, mod, trim, and div.
+```js
+function orders(P){
+ const dirs=[];for(let a=0;a<3;a++)for(let b=0;b<3;b++)for(let c=0;c<3;c++){
+  const x=[a,b,c];if(x.find(Boolean)===1)dirs.push(x);
+ }
+ const read=x=>trim(Array.from({length:13},(_,i)=>mod(P.reduce((s,v,j)=>s+(v[i]??0)*x[j],0))));
+ const dot=(x,y)=>x.reduce((s,v,j)=>s+v*y[j],0)%3;
+ const multiplicity=(p,t)=>{
+  if(t===3)return p.length?12-(p.length-1):Infinity;
+  const u=[mod(-t),1];let n=0;
+  for(let q=p;q.length;){const [a,b]=div(q,u);if(b.length)return n;q=a;n++;}
+  return Infinity;
+ };
+ return [0,1,2,3].map(t=>{
+  const y=P.map(p=>t===3?p[12]??0:p.reduceRight((s,v)=>mod(s*t+v),0));
+  if(!y.some(Boolean))throw Error('base point');
+  return Math.min(...dirs.filter(x=>dot(x,y)===0).map(x=>multiplicity(read(x),t)));
+ });
+}
+function decode(n){const a=[];for(;n;n=Math.floor(n/3))a.push(n%3);return a;}
+const E=[6591,197052,1094863].map(decode);
+if(orders(V).join()!=='1,1,1,1'||orders(E).join()!=='1,2,2,1')throw Error('rational contact invariant');
+console.log(orders(V),orders(E));
+```
