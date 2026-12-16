@@ -6,7 +6,7 @@ Let D=p^k, N=p^e dividing D, p odd, and prescribe 1+Dκ modulo DN with κ a unit
 
 1. The low part has exactly D/N points, one per d in (0,D) with d≡r mod N. The pair is (max(d,D−d), d(D−d)). Sort by increasing height.
 2. Starting with determinant s(D−s), scan packet indices j=2,…,s. Set n to the least absolute residue of jr modulo N. Discard unless gcd(n,j)=1, p∤n, and jn≤s. The candidate point is (jD−n, n(jD−n)). Keep it only if it strictly improves the best determinant so far.
-3. At most 2 floor(log₂ s) points are appended. For D=N=625 and r=272 (κ=372 mod 625), the four pairs are (353,96016), (1169,94689), (14369,86214), (67499,67499).
+3. At most 2 floor(log₂ s) points are appended. For D=N=625 and r=272 (κ=517 mod 625), the four pairs are (353,96016), (1169,94689), (14369,86214), (67499,67499).
 
 ## Proof
 
@@ -18,4 +18,4 @@ Let n=min(d,jD−d). To be on the frontier for j≥2 requires n(jD−n)<s(D−s)
 
 To bound their number, split retained packets by the sign of the least residue. For two packet indices i<j of the same sign, i n_j−j n_i is divisible by N and cannot vanish: the fractions n_i/i and n_j/j are reduced. Both products are positive and i n_j≤j n_j≤s<N. Consequently j n_i≥N, and i n_i≤s gives j/i≥N/s>2. Each sign therefore has at most floor(log₂ s) packet indices (they start at 2 and stop at s).
 
-**Replay.** Exhaustively compared the rule with direct primitive-matrix enumeration for 578 marked (D,N,r) triples, p≤31, N≤125, D≤150. The D=N=625 example additionally illustrates three genuinely distinct higher packets (j=2,23,108). This is the fixed two-anchor, unit-mark sector, not unrestricted gluing.
+**Replay.** Exhaustively compared the rule with direct primitive-matrix enumeration for 578 marked (D,N,r) triples, p≤31, N≤125, D≤150. The D=N=625 example additionally illustrates three genuinely distinct higher packets (j=2,23,108). For the special case N=D, see also the [continued-fraction candidate filter](https://github.com/eliottcassidy2000/absolute-shtuka/blob/391f97d3c05fd509b21344751f62b8df3652b4cb/sources/two-anchor-multiplier-frontier-continued-fractions.md). This is the fixed two-anchor, unit-mark sector, not unrestricted gluing.
