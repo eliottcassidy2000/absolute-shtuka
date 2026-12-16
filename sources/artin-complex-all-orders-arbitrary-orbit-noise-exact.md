@@ -26,3 +26,31 @@ The zero-axis case is one nonzero coefficient. This proves the inequality using 
 A rank-R collision difference u has at most 2R nonzero coordinates. The inequality gives the stated lower bound. Select the t axes with largest a. On each selected C_(p^a) put the signed difference of the spikes at 0 and p^(a−1). Its transform is nonzero exactly at the primitive conductor p^a. On other axes use one spike, whose transform is nonzero at every conductor. Their tensor product has exactly 2^t signed unit entries, balanced between + and −; it hence realizes two rank-2^(t−1) multisets. Common padding makes rank R. Their orbit disagreement set has exactly the predicted size. The usual Hamming argument divides the surviving disagreements between the two explanations after marked erasures, proving the noise threshold.
 
 At m=30 the minimum distances at ranks 1,2,3,4 are 4,2,2,1. At m=12 they are 2,1,1,1. As with the local [coatom geometry](https://github.com/eliottcassidy2000/absolute-shtuka/blob/6686c6353f5da5ba58ceb73c624079c099f9fdfa/sources/artin-complex-coatom-erasure-collision-and-mixed-axis-ranks.md), Galois orbit slots, not individual complex conjugate evaluations, are the unit of measurement. No restriction to rational/Artin-realizable spectra and no global descent claim is made.
+
+## Exactly k disagreements at order 30
+
+For k=1,...,7 the complete minimum-rank list over C is **4, 2, 2, 1, 2, 1, 1**. The general theorem supplies the exact-one lower bound and a four-versus-four tensor witness. For every other k, the following exact rank-one and rank-two census suffices. It forms reports in the independent tensor product of the prime cyclotomic bases; the prime basis representatives are powers up through p−2, with the remaining power equal to minus their sum. No floating equality is used. Notably an exact distance of 3 costs rank 2 over C, where it costs rank 6 over Q in the linked profile.
+
+```js
+const primes=[2,3,5],m=30;
+const pp=(a,p)=>Array.from({length:p-1},(_,i)=>a===p-1?-1:Number(i===a));
+const basis=Array.from({length:m},(_,a)=>Array.from({length:7},(_,k)=>{
+ let z=[1];for(let j=0;j<3;j++)if((k+1)>>j&1)z=z.flatMap(x=>pp(a%primes[j],primes[j]).map(y=>x*y));return z;}));
+const seen=Array(8).fill(null);
+for(let R=1;R<=2;R++){
+ const ids=Array.from({length:7},()=>new Map()),words=[],labels=[];
+ function walk(x){
+ if(x.length<R){for(let a=x.at(-1)??0;a<m;a++)walk([...x,a]);return}
+ labels.push(x);words.push(ids.map((map,k)=>{
+  const coeff=basis[0][k].map((_,l)=>x.reduce((s,a)=>s+basis[a][k][l],0)).join();
+  if(!map.has(coeff))map.set(coeff,map.size); return map.get(coeff);
+ }));
+ }
+ walk([]);
+ for(let i=0;i<words.length;i++)for(let j=i+1;j<words.length;j++){
+  let d=0;for(let k=0;k<7;k++)d+=(words[i][k]!==words[j][k]);if(!seen[d])seen[d]=[R,labels[i],labels[j]];
+ }
+}
+if(seen.slice(2).map(x=>x?.[0]).join()!=="2,2,1,2,1,1"||seen[1])throw Error(JSON.stringify(seen));
+console.log(seen);
+```
