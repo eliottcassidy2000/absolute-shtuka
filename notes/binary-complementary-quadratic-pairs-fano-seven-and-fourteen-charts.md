@@ -1,0 +1,23 @@
+# The binary mutually complementary quadratic-pair bank is a Fano plane
+
+Combine the [eight-letter spread dictionary](https://github.com/eliottcassidy2000/math/blob/bf970ee76a324dfb4a52d92470efa47b3873ee2d/research/binary-frobenius-spreads-eight-point-incidence-dictionary.md) with the [two-pair fully complementary gate](https://github.com/eliottcassidy2000/absolute-shtuka/blob/15f566c493ba767bb6eb71ea59b686f55767d20a/notes/two-quadratic-pairs-central-operator-and-small-field-veto.md). This is a same-prime finite chart statement over F₄/F₂.
+
+**Theorem.** At most seven conjugate pairs of complementary nonrational planes in F₄⁴ can be chosen so that all their charts are pairwise complementary, across pairs as well as within them. A maximum bank corresponds exactly to the seven Fano triples on seven of the eight support letters, with one global letter omitted. There are **240 labeled maximum banks**, in two orbits of size 120 under GL₄(F₂). Their **14 charts** cover every nonrational point in PG(3,4) and form a maximal partial spread: not even one additional F₄-line can be added.
+
+## Complete complementarity is single-letter intersection
+
+A quadratic pair is represented by a fixed-point-free matrix J of order three acting on the rational rank-four carrier. Under [GL₄(F₂)≅A₈](https://www.math.uwaterloo.ca/~cgodsil/pdfs/fgeom.pdf#page=49), the two choices J,J² correspond to the two 3-cycles on its support triple. For two pairs J,J' all cross chart intersections vanish iff both J⁻¹J' and J⁻¹(J')² are fixed-point-free. Indeed over F₄ the kernel of J−J' is J-invariant: if Jx=J'x, their common quadratic equation gives J²x=(J')²x, so Jx also lies in the kernel. Therefore any nonzero kernel contains a common eigenvector for the same eigenvalue. The other product makes the eigenvalues reversed. Conversely any shared eigenline gives a kernel immediately.
+
+If the triples are disjoint, the products are double 3-cycles and have fixed vectors (the fixed-point-free order-three class is precisely the single 3-cycles). If they share one letter, both products are 5-cycles, and any order-five matrix on F₂⁴ is fixed-point-free because the fourth cyclotomic degree of order five over F₂ is four (the order of 2 mod 5 is four). If they share two letters, one orientation gives a nonidentity element of order two, which has fixed vectors in characteristic two. Equal triples repeat a pair. Hence complete complementarity is exactly intersection in one support letter.
+
+## The Fano maximum, and why it leaves no extra line
+
+Let m distinct triples on eight letters intersect pairwise in exactly one. If they all share a point, the other pairs are disjoint and m≤3. Otherwise no letter can occur more than three times: take a triple not containing the letter, and its three positions must meet the incident triples on disjoint petals. Writing d_x for the letter degrees gives
+
+    binom(m,2)=Σ_x binom(d_x,2) ≤ Σ_x d_x = 3m.
+
+So m≤7. At equality the degrees are all 0 or 3, using exactly seven letters. Every pair of the used letters lies in at most one triple, and 7·3=21 pair slots equals binom(7,2), giving the Fano system. There are 7!/168=30 Fano systems on seven named points, and eight omitted-letter choices. The Fano automorphism group GL₃(F₂) acts by even permutations of its seven points (a binary transvection swaps two pairs and such transvections generate), so its stabilizer has the full order 168 in A₈. Thus the 240 labeled banks split into two A₈-orbits of 120.
+
+Each chart has five projective points, none rational over F₂: a rational point in a chart would also belong to its conjugate. The fourteen disjoint charts exhaust the 85−15=70 nonrational points. The 15 uncovered points are exactly PG(3,2). Any F₄-line has at most three rational points (if it has two, it is defined over F₂, with exactly three). Hence no line can use just the uncovered points, proving maximality. This gives a literal Fano constraint on the comparative rank geometry; it does not identify the 56 spreads with the 56 six-vertex tournament types or with the 56 cyclic integral escapes.
+
+Archive draws: the [square-sum Fano circuit signatures](https://github.com/eliottcassidy2000/math/tree/5c7c02f80604e60d0145f623c6cc757cc2cddd8a/05-knowledge/results/square_sum_25_32_fano_cut_bridge_20261130) motivated treating the seven choices as a whole incidence system; [Golay affine centroid orbits](https://github.com/eliottcassidy2000/math/commit/c275ecc75826257b8c213ef6e4a1d746eff3e265) motivated distinguishing the marked support from a count; the [Bott clock](https://github.com/eliottcassidy2000/math/commit/8ee13e71f68aed5d2cf78c50dd4e42897061bfed) motivated using exact finite order to decide whether a comparison retains a fixed direction.
