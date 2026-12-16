@@ -1,0 +1,14 @@
+# The complex prime-power fold has an exact weighted-median overlap rule
+
+The [monotone and disjoint prime-power fold](https://github.com/eliottcassidy2000/math/blob/ff46af60b0b1481491c76d165464318cdde8a193/research/artin-complex-frobenius-monotone-prime-power-grid.md) uses two scalar costs when frequency layers nest or separate. For genuinely **crossing** layers there is an exact integral replacement: retain the lower trace sum and all top-row differences, then price their common residue by an integral median. This is a local reformulation, not a closed threshold for every grid.
+
+Write m=q^a M with q prime to M, and index the q rows above a residue r mod q^(a−1) by (y_0,\ldots,y_{q-1}\in\mathbb Z^M). Let A be the M-frequency mask in the top q-layer, B the remaining lower grid. Set (z_0=0), (z_j=y_j-y_0), and (s=\sum_j y_j). Every (z_j(r,\cdot)) is an integer vector supported in A on the Fourier side, and (s) is an integer vector supported in B. Conversely the original rows are recovered from precisely these data if and only if
+```
+s(r,x) ≡ sum_j z_j(r,x) mod q   for all r,x;
+y_j(r,x) = (s(r,x)−sum_k z_k(r,x))/q + z_j(r,x).
+```
+The sufficiency uses both pieces: row sums give the lower-frequency part, while (qy_j-s=qz_j-\sum_k z_k) has M-frequency support in A for every r. The top q-Fourier rows are linear combinations of these zero-sum corrections, so no forbidden frequency reappears. Necessity follows by subtraction, as in the original fold.
+
+At any one (r,x), writing (b=\sum_j z_j) and (u=(s-b)/q), the exact contribution to the integer ℓ¹ norm is (sum_j|u+z_j|). Thus with row differences prescribed but s not yet fixed, the target lower sum at that entry is a median of the translated lattice points (b-qz_j), subject to the congruence (s\equiv b\bmod q) and to the full lower Fourier constraints. Equivalently the cost is (q^{-1}\sum_j |s-(b-qz_j)|). The sum over entries is the complete cost: minimize it over the admissible named data, excluding all-zero data, and halve when the rank is trusted. No complex rounding or absolute values of Fourier coefficients are used.
+
+There is an exact decomposition of the compatibility check. Reduce each integer polynomial in the M-coordinate modulo q. Since q is prime to M, the cyclotomic factors of (X^M-1) remain pairwise coprime there. In every factor not in A, the congruence requires the corresponding read of s to vanish. In a factor of A that also occurs in the union of the lower layers, the residue of s must match the sum of differences. Those are the only possible nonzero residue channels. For disjoint masks it recovers q-divisibility of s; for crossing masks it identifies the precise overlap datum, while the median formula keeps the cost of all integral representatives. This is a finite reconstruction principle for local cyclic factors, not a global Artin or shtuka assertion.
