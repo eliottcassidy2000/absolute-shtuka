@@ -44,3 +44,60 @@ The constant binary span of the four entries of \(Z\) has dimension four by the 
 ## Degree 31: a next determinant filter
 
 If the corresponding determinant is **nonzero** at degree at most 31, its degree is at most 240 and its mandatory finite divisor has degree at least \(4\deg S+2a\). Thus both ground-linear places must be among the selected marks, and \(\deg S\) is 58 or 59. The determinant is globally a square by differentiating it (only the first row can contribute, and its derivative already occurs as the last row). Hence after dividing by \(S^4T^2(T+1)^2\), the remaining factor is a square of degree at most four; when \(\deg S=59\) it is constant. If the determinant instead vanishes, the first dual reduction still gives degree at most 18. These alternatives are a reproducible filter, not an exclusion of degree 31.
+
+## Independent exact exclusion at degree 30
+
+The double-dual replay checks **200,787** four-dimensional subspaces of `F₂[T]≤7`. Of these, 164,146 give a primitive dual of degree at most 30, and none attains more than **14** of the 15 directions. This is an independent exclusion of degree 30, with no enumeration of irreducible assignments. The prior degree-37 numerator still gives the upper bound, so the **31–37** bracket from the [CRT method](https://github.com/eliottcassidy2000/absolute-shtuka/blob/fcaead298ecde3d87a7be3d9ec096b0b245fd5b7/sources/project04-binary-four-trace-numerator-excludes-degree-30.md) is unchanged.
+
+A direction whose (j)-th bit is 1 occurs at a finite closed point exactly when the gcd of the three polynomials `V_i + x_i V_j` for (i
+e j) has positive degree. At a root of that gcd, primitivity excludes simultaneous zero coordinates. The enumeration uses the unique reduced row-echelon basis of each subspace, the binary Moore complementary minors, and exactly this gcd test.
+
+```js
+
+const dg=x=>x===0n?-1:(x>=4294967296n?63-Math.clz32(Number(x>>32n)):31-Math.clz32(Number(x)));
+function rem(a,b){const d=dg(b);for(let j;(j=dg(a)-d)>=0;)a^=b<<BigInt(j);return a;}
+function div(a,b){const d=dg(b);let q=0n;for(let j;(j=dg(a)-d)>=0;){a^=b<<BigInt(j);q|=1n<<BigInt(j);}if(a)throw Error("not divisor");return q;}
+function gcd(a,b){while(b)[a,b]=[b,rem(a,b)];return a;}
+function mul(a,b){let c=0n;for(let j=0;b;b>>=1n,j++)if(b&1n)c^=a<<BigInt(j);return c;}
+const f2=Array.from({length:256},(_,a)=>{let b=0n;for(let j=0;j<8;j++)if(a>>j&1)b|=1n<<BigInt(j*2);return b;});
+const f4=Array.from({length:256},(_,a)=>{let b=0n;for(let j=0;j<8;j++)if(a>>j&1)b|=1n<<BigInt(j*4);return b;});
+const tab=Array.from({length:256},(_,a)=>Array.from({length:256},(_,b)=>mul(f2[a],BigInt(b))));
+const C=[[1,2,3],[0,2,3],[0,1,3],[0,1,2]];
+function du(A){return C.map(([i,j,k])=>
+ mul(tab[A[j]][A[i]]^tab[A[i]][A[j]],f4[A[k]])^
+ mul(tab[A[k]][A[i]]^tab[A[i]][A[k]],f4[A[j]])^
+ mul(tab[A[k]][A[j]]^tab[A[j]][A[k]],f4[A[i]]));}
+const dirs=Array.from({length:15},(_,i)=>i+1);
+const rows=dirs.map(h=>{let j=0;while(!(h>>j&1))j++;return [j, ...Array.from({length:4},(_,i)=>i).filter(i=>i!==j).map(i=>[i,!!(h>>i&1)])];});
+function targets(P){
+ let hits=0, miss=[];
+ for(let k=0;k<15;k++){
+  const [j,...X]=rows[k];let g=0n;
+  for(const [i,t] of X){g=gcd(g,P[i]^(t?P[j]:0n));if(g===1n)break;}
+  if(dg(g)>0)hits++;else miss.push(k+1);
+ }
+ return [hits,miss];
+}
+function solve(D=30){
+ const A=new Uint8Array(4), S={},W={};let max=0,n=0,lt=0;
+ for(let a=0;a<8;a++)for(let b=a+1;b<8;b++)for(let c=b+1;c<8;c++)for(let d=c+1;d<8;d++){
+ const p=[a,b,c,d],F=[];
+ for(let i=0;i<4;i++){A[i]=1<<p[i];for(let j=p[i]+1;j<8;j++)if(!p.includes(j))F.push([i,1<<j]);}
+ function go(l){
+ if(l<F.length){go(l+1);const [i,b]=F[l];A[i]^=b;go(l+1);A[i]^=b;return;}
+ n++;
+ let P=du(A),g=P.reduce(gcd);
+ if(!g)throw Error("rank");if(g!==1n)P=P.map(x=>div(x,g));let m=Math.max(...P.map(dg));
+ if(m>D)return;lt++;
+ const [h,miss]=targets(P);S[m]=(S[m]??0)+1;
+ if(h>max){max=h;W[h]=[Array.from(A),P.map(String),miss];}
+ }
+ go(0);
+ }
+ return {D,n,lt,max,S,W};
+}
+
+const ans=solve(30);
+if(ans.n!==200787||ans.lt!==164146||ans.max!==14)throw Error("dual census");
+console.log(ans);
+```
