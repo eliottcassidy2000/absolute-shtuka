@@ -8,7 +8,7 @@ The largest ordinary ambiguity fiber has size
 ```
  binom(q+p−1,p−1)^(J−r)  *  binom(q+p,p−1)^r .
 ```
-For exact order m the same maximum applies if h≥2. If h=1, subtract one precisely when L divides N, as in the coatom law. At order dividing 18 with only conductor 9 erased, rank 10 has largest fiber size 54: the three row budgets are 1,2,2 and the same maximum is attained with exact order 18. This is a local spectral count.
+For exact order m the same maximum applies if h≥2. If h=1, subtract one precisely when L divides N, as in the coatom law. At order dividing 18 with only conductor 9 erased, rank 10 has largest fiber size 108: the three row budgets are 1,2,2 and the same maximum is attained with exact order 18. This is a local spectral count.
 
 ## Canonical invariant and individual fiber size
 
