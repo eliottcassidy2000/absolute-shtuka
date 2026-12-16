@@ -48,3 +48,14 @@ Set the maximum-degree check to 16. Thus the ternary bracket narrows to **11–1
 The primitive tuple defines a morphism from P¹ to the coefficient projective plane by homogenizing at its maximal degree. A projective direction defeats its perpendicular bank exactly when that direction has a **finite closed preimage**. Thus the obstruction asks for a rational plane-filling curve in the precise sense that all F₃-directions occur, with an extra condition at the omitted parameter ∞. This is different from the unrestricted plane-filling problem for curves that may have positive genus; see [Homma and Kim on smooth plane-filling curves](https://arxiv.org/abs/0903.1918).
 
 The new map is birational onto its image. In fact the normalization of a nonconstant image of P¹ over F₃ is P¹ by Lüroth's theorem. For a projective filling image curve of degree E, at least twelve directions must have preimages at distinct finite closed points of its normalization (only the one direction at ∞ might be missed). Their cheapest degrees add to 27. Intersect the image with the thirteen F₃-lines and pull the intersections back to the normalization. Each selected preimage is counted on four lines, so 13E ≥ 4·27 and E≥9. Since the degree of the map times E is 16, the map is birational. This identifies the degree-16 upper example as a rational plane curve itself, not a multiple cover of a cheaper one; the argument does not prove degree 16 minimal.
+
+## The two degree-16 witnesses are inequivalent curves
+
+Compare the degree-16 tuple above with the [independent degree-16 witness](https://github.com/eliottcassidy2000/absolute-shtuka/blob/f02cc92c152d83d4f6f858d453d6ce1140e78048/sources/project04-ternary-three-trace-numerator-degree-16-witness.md). Both are birational by the same degree argument, so any projective equivalence of their images over F₃ acts by a Möbius transformation on the normalization and permutes its four F₃-points.
+
+Evaluating at 0,1,2,∞ gives the following normalized images:
+```
+this note:  110,100,120,011
+other note: 011,110,100,112
+```
+The first quadruple contains a collinear triple (the first three lie on the line with third coordinate zero); the second contains none. The two images are therefore not projectively equivalent over F₃. This comparison uses only the four rational points of the normalization, not the entire affine residue ledger. It gives at least two geometric types at degree 16, not a full orbit classification.
