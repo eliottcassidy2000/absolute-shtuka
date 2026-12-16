@@ -12,7 +12,7 @@ For C_(p^a), let v=min(a,valuation_p(c)) where v=a for c=0, and b=valuation_p(e+
 
     v+1 ≤ j ≤ min(a,v+b).
 
-Every one of the a levels has to be covered at least f+1 times. Each factor contributes at most b coverings, so the sum of b is at least a(f+1). Equality in volume holds exactly when each e+1 is a power of p, every nonempty interval uses its whole length budget b (no clipping at a), and each level is covered exactly f+1 times. These conditions also suffice, since every nontrivial character of the prime-power group has one of those orders.
+Every one of the a levels has to be covered at least f+1 times. Each factor contributes at most b coverings, so the sum of b is at least a(f+1). Equality in volume holds exactly when each e+1 is a power of p, every factor uses its whole length budget b (no clipping at a, and an empty interval only when b=0), and each level is covered exactly f+1 times. These conditions also suffice, since every nontrivial character of the prime-power group has one of those orders.
 
 For general m, apply the same reasoning to the pure p-power characters of C_m for each p^a‖m. Each yields the corresponding p-adic divisibility of the total volume. Full-cycle factors prove sharpness. Merely covering the pure levels need not suffice when m has multiple primes: in C6 the common step 1 with exponent bounds 1 and 2 kills characters of orders 2 and 3 separately, but not order 6. Their volume is 6 and the sum never reaches residues 4 or 5. The full Fourier criterion, with every character order included, still applies.
 
