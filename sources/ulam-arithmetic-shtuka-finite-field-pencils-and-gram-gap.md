@@ -22,3 +22,18 @@ The bound is sharp as an unrestricted covariance approximation (clip the one neg
 ## Cost of an exact finite linear pencil
 
 Independently of the analytic filtrations, suppose a marked q+1-direction pencil is represented over F_p by r-dimensional subspaces in dimension 2r, with any two complementary. Counting nonzero vectors gives (q+1)(p^r−1)≤p^(2r)−1, or q≤p^r. Conversely view F_(p^r)² as a 2r-dimensional F_p-space: its p^r+1 extension-field lines are pairwise complementary as base subspaces. Hence the exact minimum r is ceil(log_p q). This is a resource bound on that finite incidence model, not a claim that every measurable finite-fiber realization must preserve the incidence pointwise or that a Gaussian construction follows from these pencils. It isolates the common midpoint geometry behind the nonclassical pair laws.
+
+## Higher rank and the exact entrywise covariance gap
+
+Take d≥2 disjoint q-ary coordinates and identify their product with F_q^d. Use all n=(q^d−1)/(q−1) directions of nonzero linear forms, each partitioning into q fibers. Write Y_i for the resulting filtrations, Z for the full discrete-metric filtration, and M=Z/d. Any two distinct directions are independent linear forms, so an ambient permutation carries the two partitions to the first two coordinate partitions. The two-coordinate argument, stabilized to the ambient product, gives covariance zero between any two Y_i. More generally for any direct sum of complementary spaces of linear forms, the induced coset partitions transport to disjoint coordinate blocks, so their filtration product is exactly the full one on the span. No conclusion for intersecting incomparable spaces is needed here.
+
+The entropy pairing on the chain of a single partition and the full discrete metric gives <Y_i,M>=(log q)/d, and Var(M)=(log q)/d. In log-q units, the normalized Gram is identity on the complement of the pencil sum, with remaining block
+```
+[ 1              sqrt(n)/d ]
+[ sqrt(n)/d      1/d       ].
+```
+Thus the operator-norm loss is at least log(q) times the negative-eigenvalue magnitude of this block. There is also a sharp, stronger-than-dimension-counting interpretation if errors are measured entrywise rather than spectrally. Allow changes to the variances, and ask for the least maximum absolute entry change to obtain any positive semidefinite matrix. In log-q units the exact answer is
+```
+ε* = (n−d)/(d(d+3n)).
+```
+To prove necessity, average any proposed PSD matrix over permutations of the n directions. The mean remains PSD and stays within the same error ε, so restrict to the two-dimensional span of the sum and M. Its first diagonal is at most 1+nε, its second at most 1/d+ε, and the absolute off-diagonal is at least sqrt(n)(1/d−ε) when ε≤1/d. Nonnegative determinant implies (1+nε)(1/d+ε)≥n(1/d−ε)²; the quadratic terms cancel and give the bound. Sufficiency sets all the indicated entries to those extremal values: increase every entry in the pencil block and the variance of M by ε*, and decrease every pencil–M covariance by ε*. On the orthogonal complement the eigenvalue remains 1; the two-dimensional block has determinant zero and positive trace. This is a sharp matrix-level approximation result, not a feasibility assertion for any further arithmetic, filtration, or marginal constraints.
