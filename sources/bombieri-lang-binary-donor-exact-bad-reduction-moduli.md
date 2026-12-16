@@ -1,9 +1,9 @@
 # Exact exceptional moduli for binary donor gluing
 
 The [binary rational classification](https://github.com/eliottcassidy2000/absolute-shtuka/blob/5fabb1abaeeeac7e23dcfac12ef21d860115b3df/sources/bombieri-lang-binary-donor-pure-endpoint-classification.md) has a finite-characteristic counterpart. Let B≥3 and let n≥4, with an equation z_v=B(z_u+ε_uv) on each tournament arrow and ε_uv in {0,1}. Work modulo q≥2 with gcd(q,B(B−1))=1. A rationally inconsistent chart can become consistent modulo q **only if q divides at least one of**
-[
- B+1,qquad B^2+1,qquad B^2+B+1.
-]
+
+$ B+1,\qquad B^2+1,\qquad B^2+B+1. $
+
 Conversely every such modulus is realized by a rationally inconsistent chart on four vertices. Thus this is a sharp bad-reduction menu, not just a polynomial upper bound for the exceptional primes. The exclusion of primes dividing B(B−1) is essential to the statement.
 
 ## Four vertices suffice
