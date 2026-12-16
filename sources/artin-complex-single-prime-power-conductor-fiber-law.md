@@ -30,6 +30,16 @@ Here is the fully general residual test, including the case of no positive minim
 
 For the h=1 maximum with zero remainder, ordinary maximal fibers have z=0 and lose that one candidate. Spending at least one packet on a residual reduces the binomial by at least one already, so cannot improve it. A nonzero remainder may instead be placed on a primitive label.
 
+## Intermediate coefficient fields: weighted row compositions
+
+Combine this with the [intermediate-field coatom model](https://github.com/eliottcassidy2000/absolute-shtuka/blob/777d3e47b61f87ec87ddc514de754e1496b9ff0f/sources/artin-intermediate-field-coatom-erasure-exact-threshold.md). Let H be the image of the Galois group over the coefficient field in (Z/m)^×. For a fixed H-invariant residual and row-budget profile, choose one representative j of each H-orbit on rows modulo J. Its stabilizer permutes the p child residues j+tJ modulo p^h. If their orbit sizes are b₁,…,b_k, the individual fiber-size factor for that row orbit is
+```
+ [u^s_j] product_i (1−u^(b_i))^(-1).
+```
+Multiply over representative rows, not over every row. The global rank budget weights s_j by the size of its row orbit and by L. Indeed minima and residuals are equivariant, and an invariant minimum is constant on each stabilizer orbit. Every choice for a representative extends uniquely to its translates. Conversely an invariant residual and compatible row minima produce an H-invariant spectrum. Galois links between distinct CRT axes require no independence assumption: they enter through the actual group acting on a lift stack and its children. This supplies the exact individual fiber count; unlike the complex case, balancing ordinary row totals need not maximize the coefficient.
+
+For example, at m=18 with conductor 9 lost and the zero residual, the rational H has a singleton row 0 and one orbit of rows {1,2}. The child weights in row 0 are 1 and 2; in a representative unit row there is just one weight 3. At rank 10 the row budget equation is s₀+2s₁=5, so s₁=0 and the zero-residual fiber has just three rational factors, versus up to 108 complex factors with the same erased orbit. The two displayed counts compare the rational zero-residual maximum and the complex maximum, not an assertion about all rational residual profiles.
+
 ## Exact finite replay
 
 ```js
