@@ -5,9 +5,9 @@
 ## Exact exponent at the characteristic-root interface
 
 Let f be any nonzero rational polynomial of degree at most N. A ratio of two of its nonzero roots may be a root of unity. The least uniform positive L killing every such ratio is 1 for N≤1; for N≥2 it is
-[
+$
 D_N=\prod_{p\le N+1} p^{\max\{k\ge 1:p^{k-1}(p-1)\le N\}},
-]
+$
 with the product over primes. Equivalently this is the least common multiple of the m with Euler totient at most N. For N=1 only the root-ratio version is 1; a rational field also contains −1. At N=1 through 12 the exact list is `1, 12, 12, 120, 120, 2520, 2520, 5040, 5040, 55440, 55440, 720720`.
 
 ### Upper bound: a finite affine orbit
@@ -31,3 +31,34 @@ For every q≥3 with φ(q)≤N, let ζ be a primitive q-th root and use the moni
 3. The new parameter is monotone for divisibility in N (so the shift branch [M55575:24–36](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-03/src/P/M55575.lean#L24-L36) still has the needed shape). If employed in the recurrence reduction it must be passed through the house and threshold expressions together, as in [M28172:40–84](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-03/src/P/M28172.lean#L40-L84). The result is the exact uniform exponent to make this regrouping nondegenerate, **not** a claim that actual zero sets attain it as their minimal period, not a new proof of the Diophantine estimate, and not an absolute-shtuka reconstruction.
 
 Independent affine-orbit replay checked [[2,2],[4,8],[8,96],[16,896],[32,7680],[64,63488],[3,6],[9,54],[27,486],[5,20],[25,500],[7,42],[49,2058],[11,110]] (modulus and tested generators). For each cyclic multiplier all translations were tried; at dyadic noncyclic multipliers a generator h≡1 mod 4 and −1 were each lifted with every translation, and every single orbit or pair of orbits with two distinct residues mod p was checked against the subgroup size. The analytic proof above is uniform.
+
+```js
+function test(p,k){
+ let q=p**k,count=0;const u=Array.from({length:q},(_,i)=>i).filter(i=>i%p);
+ const H=new Map(u.map(h=>{let n=1,x=h;while(x!==1){x=x*h%q;n++}return [h,n]}));
+ function run(h,t,v,w,Hsize){
+  let ids=new Int16Array(q).fill(-1),sizes=[],res=[];
+  for(let x=0;x<q;x++)if(ids[x]<0){
+   let Q=[x],mask=0;ids[x]=sizes.length;
+   for(let i=0;i<Q.length;i++){
+    let y=Q[i];mask|=1<<(y%p);
+    let moves=[(h*y+t)%q];if(v!==null)moves.push((v*y+w)%q);
+    for(let a of moves)if(ids[a]<0){ids[a]=ids[x];Q.push(a)}
+   }
+   sizes.push(Q.length);res.push(mask);
+  }
+  let distinct=m=>m&(m-1);
+  for(let i=0;i<sizes.length;i++){
+   if(distinct(res[i])&&sizes[i]<Hsize)throw Error([q,h,t,v,w,i]);
+   for(let j=0;j<i;j++)if(distinct(res[i]|res[j])&&sizes[i]+sizes[j]<Hsize)
+    throw Error([q,h,t,v,w,i,j]);
+  }
+  count++;
+ }
+ for(let [h,l] of H)for(let t=0;t<q;t++)run(h,t,null,0,l);
+ if(p===2&&k>=3)for(let [h,l] of H)if(h%4===1&&l>1)
+  for(let t=0;t<q;t++)for(let w=0;w<q;w++)run(h,t,q-1,w,2*l);
+ return [q,count];
+}
+console.log([[2,1],[2,2],[2,3],[2,4],[2,5],[2,6],[3,1],[3,2],[3,3],[5,1],[5,2],[7,1],[7,2],[11,1]].map(v=>test(...v)));
+```
