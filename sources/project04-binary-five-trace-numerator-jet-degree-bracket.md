@@ -44,3 +44,7 @@ function floor(d){
 if(String([2,3,4,5,6,7,8].map(floor))!=="2,9,29,81,204,488,1142")throw Error("floors");
 
 ```
+
+## Stronger lower bound
+
+Ramanujan's independent [two-slice Walsh argument](https://github.com/eliottcassidy2000/absolute-shtuka/blob/6ecc1df7d632a789a00909ac6332c4e6868807ba/sources/project04-binary-five-trace-numerator-degree-82-to-127.md) excludes degree 81, raising the combined bracket to **82–127**. The 81 here is the lower bound from the reusable higher-jet count alone; the two proofs are separate. The degree-127 tuples in the two notes are independent witnesses.
