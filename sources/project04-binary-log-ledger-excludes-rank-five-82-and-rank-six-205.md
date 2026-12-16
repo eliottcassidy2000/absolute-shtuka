@@ -28,7 +28,7 @@ For \(d=6\), the cheapest 64 slots comprise all places of degrees at most seven 
 \[
 (3,1,2,3,6,9,18,22)
 \]
-and total degree 409. The weighted prices in degrees 1 through 5 are \(83,78,99,132,155\), and \(31m\) thereafter; the first two prices reverse, but both degrees are fully included in the minimum census. The minimum bill is
+and total degree 409. The weighted prices in degrees 1 through 5 are \(83,78,111,132,155\), and \(31m\) thereafter; the first two prices reverse, but both degrees are fully included in the minimum census. The minimum bill is
 \[
 31\cdot409+3\cdot52+1\cdot32+2\cdot18+3\cdot8=12927.
 \]
