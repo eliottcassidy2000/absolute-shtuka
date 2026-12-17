@@ -1,0 +1,13 @@
+# One wrong bit at 2^k q needs exactly half the full-palette height
+
+Let N=2^k q, k≥2, q an odd prime. As in the [level-12 frontier](https://github.com/eliottcassidy2000/abstract-structures/blob/b676580b078da5b59cc9459237c17e38e0f1a086/research/project03-projective-height-distance-frontier-mod12.md), one designated projective ray is read by distinct affine gate masks at divisors. A gate has coefficient height min max(|u|,|v|) over its primitive integer representations. Then the exact coefficient cutoff for fixed distance three (one wrong bit) is **2^(k−2) q**, half of the maximum-distance cutoff **2^(k−1) q**. This statement minimizes height, not the number of reads at that height.
+
+## The parent must be readable
+
+In the CRT chart take two sibling leaves in the binary tree over the **same** q-direction. Only four physical gates distinguish them: their two pure dyadic leaves and the two mixed full-level singleton cells. All ancestors of either leaf are common, and a different q-direction misses both. Therefore at least one of the two singleton cells must be available. A cell in this pair has an annihilator of height ≤H only if the common parent at level 2^(k−1)q does, by reduction. Conversely a primitive row reading that parent keeps its primitivity when lifted as an integer pair to level N (the set of prime factors is unchanged), and its kernel gives one of the two children. Thus reading at least one child in every sister pair is equivalent to reading **every parent**, and the [composite palette height law](https://github.com/eliottcassidy2000/absolute-shtuka/blob/2d43a5886cff3fd768685b7af35588e08b0095c0/sources/project03-affine-mark-height-all-composite-moduli.md) gives the exact bound H≥2^(k−2)q.
+
+## Every other pair is already safe at that height
+
+Set H=2^(k−2)q and use all masks of height ≤H. All pure gates are present: the full dyadic height is 2^(k−1), and at q it is floor(sqrt(q)). All mixed proper ancestors at level 2^(k−1)q are present by the cutoff, and hence so are their reductions. For a binary sister pair over one column, the two pure leaves plus one child cell give distance ≥3. For two non-sister binary leaves over one column, their pure leaves and their distinct binary parents give ≥4. For one row over distinct q-directions, the two pure q-gates and the two mixed parent cells give ≥4. When both coordinates differ, the pure leaves alone give ≥4. This proves sufficiency. The larger height for distance four follows from the sister comparison again: now every one of the four gates is forced, so every full-level cell must be readable.
+
+For N=12 one obtains heights 3 and 6, but the argument also gives 5 and 10 at N=20, and 10 and 20 at N=40. No statement concerns the unknown actual Lean ray.
