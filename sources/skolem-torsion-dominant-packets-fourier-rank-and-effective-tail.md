@@ -1,0 +1,25 @@
+# Torsion packets: a finite phase gate for the Skolem comparison
+
+This extends the [singleton dominant-degree source gate](https://github.com/eliottcassidy2000/absolute-shtuka/blob/91204c7eda34d0d4ea45f8aaf0a454cda17488ae/sources/skolem-original-integer-root-content-and-dominant-degree-gap.md) only in a case where several maximal-modulus terms have known root-of-unity ratios. It is a mathematical reduction to that gate, not a Lean rebuild, a replacement for the general cancellation branch, or a reconstruction of the absolute-shtuka definition. Root-of-unity splitting itself is classical; see [On the p-adic Skolem Problem](https://drops.dagstuhl.de/storage/00lipics/lipics-vol364-stacs2026/html/LIPIcs.STACS.2026.8/LIPIcs.STACS.2026.8.html). The additional quantitative check below uses the full rank of the coefficient packet rather than a single scalar trace.
+
+Group an exponential polynomial by absolute modulus at the selected embedding. In any group whose bases have pairwise root-of-unity ratios, choose a representative λ. Write the bases as λζ^f, where ζ has order L and the s distinct exponents f lie in Z/L. For residue j, the group contributes λ^n Q_j(n), where
+```
+Q_j(X) = Σ_f ζ^(fj) P_f(X).
+```
+On that residue this is literally one exponential base. Test Q_j≡0 exactly, not a numerical smallness condition. If the highest group disappears, try the next group. If every modulus group is of this form, take the least common multiple of the periods; each residue is identically zero or has a unique highest surviving term. The singleton bounds then give an effective last exceptional index for every nonzero residue, after computing heights and the modulus gaps in the regrouped list. The phase substitution is integral if the original coefficients are integral: roots of unity are units and the new coefficient house is at most the sum of the constituent houses. Transcendental phases or equal moduli with non-torsion ratios are not covered by this reduction.
+
+## Exact phase mask without evaluating the polynomial in n
+
+Define F_d(Z)=Σ_f [X^d]P_f(X) Z^f. The roots of gcd(Z^L−1,F_0,F_1,...) over the coefficient field are exactly the erased phases ζ^j, counted once because Z^L−1 is squarefree. Thus this calculation identifies complete polynomial cancellation, not just vanishing of the leading degree. The common-zero branch still requires the separate integer-root check at each live phase.
+
+## How many phases must stay live?
+
+Let r be the rank of the coefficient matrix with one row per degree and one column per base. If b phases are live, then **s b ≥ L r**. For r=1 this is the cyclic [Donoho–Stark support product bound](https://tomasz.przebinda.com/Matusian_Ozaydin_Przebinda_DonohoStark_Finite_Abelian_2004.pdf); for a packet, all r independent coefficient rows must pass through the same Fourier submatrix.
+
+Proof: view the degree rows as vectors supported on S, with transforms supported on the union B of live phases. Their span has dimension r. The operator P_B F P_S, using unitary discrete Fourier transform F, has singular value 1 on this r-dimensional span: on it, neither projection loses anything. Its squared Hilbert–Schmidt norm is exactly s b/L because each Fourier matrix entry has modulus 1/√L. Hence r≤s b/L. It follows, for example, that a full-rank s-base packet cannot disappear on even one phase. This is sharp whenever the relative phase support is a subgroup of size s: take r independent rows that are characters on that subgroup on different character classes. Their Fourier supports are r disjoint dual cosets, each of size L/s. The rows can be assigned distinct polynomial degrees.
+
+### Example
+
+With bases 4, 4i, −4, −4i and coefficient rows (1,1,1,1) and (1,−1,1,−1) at degrees 0 and 1, respectively, precisely residues 0 and 2 mod 4 survive; the rank is two and the bound is attained. Add a smaller term 3^n. On odd residues the sequence is now just 3^n. On even residues the larger base reduces to a single polynomial times 4^n (constant 4 on residue 0 and 4n on residue 2). This illustrates why an apparently multi-dominant case may dispatch to the singleton source inequality once the exact residue is retained.
+
+Archive comparisons: [odd-Lucas digit quantization](https://github.com/eliottcassidy2000/math/blob/a7548afc89a63f3f8d6c2f9918b8e499f3c267b4/research/gilbreath-prime-radix-lucas-cyclic-cover-quantization.md) separates literal Fourier zero sets from rounding bounds; [the mod-4 Mondrian projection](https://github.com/eliottcassidy2000/math/blob/58e0ed23550d98ae4a0331270537fa30ad297eca/research/ramanujan-mondrian-24-mod4-certification-by-lift-depth.md) distinguishes reading a phase from restricting the admissible worlds; [the six-read shell comparison](https://github.com/eliottcassidy2000/math/blob/c9bb41338cead1a10a6227bf48ca47086ed3366f/research/krawtchouk-six-fixed-complement-pair-one-error-shell-reads.md) gives a concrete sign-phase example where conditioning on the reflected address changes which rows can cancel.
