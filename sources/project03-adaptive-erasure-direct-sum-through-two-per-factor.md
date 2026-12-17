@@ -1,0 +1,17 @@
+# Exact adaptive direct sum through 2r−1 erased CRT gate reads
+
+The [three-erasure CRT theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/24269c476df009462d740c3cf09706cd23e50a64/sources/project03-adaptive-three-erasure-direct-sum-all-crt-trees.md) extends with the **number of prime factors**. Let N=prod p_i^(k_i) have r distinct primes. Use the full gate bank, keep one designated ray, and do not reread a mask. Then with e flagged erasures, for every 0<=e<=2r−1 the exact adaptive worst-case budget is
+
+    Q+e,  where Q = sum_i [p_i+(k_i−1)(p_i−1)].
+
+For example three distinct prime factors permit four and five erasures at exactly one additional read per erasure. Modulo 30 the clean budget is 10, so the four- and five-erasure budgets are 14 and 15. This does not settle all erasure levels below the full-bank distance for r>=3, nor any unflagged lies.
+
+**Strategy.** Maintain a product of candidate regions, with each coordinate the union of active children of a current tree node. As soon as a single child remains, descend for free. A useful query tests membership in one active child C of any unfinished coordinate. Multiply its pure gate by one ancestor cylinder of the resolved leaf in each already completed coordinate, optionally using the root. These are distinct physical gates with the same truth value on the current candidates. Use any unused version of any active child, until all coordinates complete.
+
+A truthful answer removes at least one candidate child (yes keeps precisely the queried child). Charge the answer to that coordinate's clean budget, at most number of children minus one at each visited node. An erased answer consumes a read but does not change candidates. Crucially a previously answered, non-erased gate cannot block availability: it is constant on the remaining candidate set, whereas each proposed variant is nonconstant.
+
+**Why no deadlock.** Suppose u>=1 coordinates are unfinished, and let J be the resolved set. There are at least two active children in each of the u unfinished coordinates, and each child has K=prod_{i in J}(k_i+1) equivalent variants. They are distinct across children and across unfinished coordinates, since in the full product their unique non-root factor among unfinished coordinates is the tested one. If no query is available, all those 2uK masks were erased. But K>=2^(r−u), and u·2^(r−u)>=r for 1<=u<=r. Thus deadlock requires at least 2r erasures. No such state is possible in the theorem.
+
+The lower bound erases the first e queries, then runs the [Cartesian adversary](https://github.com/eliottcassidy2000/absolute-shtuka/blob/24269c476df009462d740c3cf09706cd23e50a64/sources/project03-adaptive-three-erasure-direct-sum-all-crt-trees.md) for the clean budget. Every nonconstant mixed gate can be answered by excluding a whole child in just one chosen coordinate, so at least Q truthful reads are needed even when all masks are still available. This gives equality with the strategy.
+
+The proof also works for a product of nontrivial finite rooted trees with fixed per-level branching numbers, replacing each summand in Q by the sum of branching-minus-one along a leaf. The number 2r is the first possible deadlock for this specific strategy: if the adversary erases two different root-child probes in each coordinate and honestly rules out the other root children, none of the coordinates has yet supplied a resolved leaf. General mixed gates can ask different questions once such a state is reached; we do not claim an impossibility for them at that threshold.
