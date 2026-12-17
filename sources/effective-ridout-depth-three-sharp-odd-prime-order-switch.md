@@ -56,3 +56,18 @@ for V,E,single in cases:
 ```
 
 The count concerns the released auxiliary-form dimension gate. It provides neither the comparison between places nor a global shtuka construction.
+
+
+## The exact 5-versus-7 line and its delayed rounding class
+
+The same proof works for the tail of primes starting at 5. Define E_5(ν)=⌊94ν/35⌋+δ_5, where δ_5=1 on residues {0,3,6,9,19,22,25} mod 35 and δ_5=2 elsewhere. Add residue 28 to the δ_5=1 list **only at ν≥378**. Then the ratios over all primes ≥5 increase strictly for e≥E_5(ν) (the inequality again holds for all integer bases q≥p+2, p≥5). For 2ν≤e<E_5(ν), already the pair 5,7 reverses. This is stronger than the [eventual pairwise rounding](https://github.com/eliottcassidy2000/absolute-shtuka/blob/6b8d7d872b0e83b9240eb706b77c165afeff8c61/sources/effective-ridout-exact-eventual-three-five-seven-switches.md): it covers every cutoff, orders the whole prime tail, and locates the delayed rounding exactly. For instance the line is at e=923 for ν=343 but e=1016 for ν=378; the latter has shifted down one degree from the naive continuation of the earlier class.
+
+For the proof reuse the code above with the following case list and change the upper and lower base substitutions to (5+z,7+z+w) and (5,7). All 35 moving cases have precisely the same coefficient counts as before, positive above and negative below. The ten fixed cutoffs likewise have 232 positive and 8 negative respectively.
+
+```python
+early = {0,3,6,9,19,22,25}
+cases = [(35*y+r, 94*y+(94*r)//35+(1 if r%35 in early else 2),False)
+         for r in range(1,36) if r!=28]
+cases += [(378+35*y,1016+94*y,False)]
+cases += [(28+35*j,77+94*j,True) for j in range(10)]
+```
