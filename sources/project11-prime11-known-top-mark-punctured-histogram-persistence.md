@@ -66,3 +66,19 @@ console.log(o);
 ## Crosswalk
 
 The [noisy-trace atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/exact-vs-noisy-traces/README.md) keeps the mark on the physical source of faults. The [earlier unnamed Rule 90 autocorrelation](https://github.com/eliottcassidy2000/math/blob/cd556f9c2dbfefb3c3477b119f13e0ade3841c25/research/rule90-carousel-arc-noise-and-golay-unnamed-autocorrelation.md) distinguishes unlabeled outputs from unlabeled faults; the [temporal Pascal repair](https://github.com/eliottcassidy2000/math/blob/23be2e19bade5399a0aaef37378010524bacd598/research/gilbreath_exact_temporal_pascal_twist_decoder_20261214.md) fixes a shared error parameter before minimizing; the [erasure seam cycle test](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/exact-vs-noisy-traces/erasure-seam-cycle-threshold.md) warns that a fixed probe budget is weaker than equality of the legal banks. The earlier [23 partial-persistence census](https://github.com/eliottcassidy2000/math/blob/a343f6ea5c10bffff8d8986e04e1d80d8ff5a5fe/research/project11-prime23-histogram-fault-fixed-site-versus-fixed-value.md) is the direct larger-field predecessor; the new feature here is retaining the exact top mark and taking both prime-11 minimum orbits.
+
+## Parallel census and an unknown-model obstruction after pair-sum compression
+
+[Shannon's parallel full-pair result](https://github.com/eliottcassidy2000/absolute-shtuka/blob/5742d0a4de5a0eaf2e04cb1ae67a3f77ebfe8ac9/sources/project11-prime11-punctured-histograms-known-top-mark-site-vs-value.md) obtained the same five-versus-two bank split. His [pair-sum extension](https://github.com/eliottcassidy2000/absolute-shtuka/blob/611ebe9a3d504a97385b052b9ef806c4cc3e0e88/sources/project11-prime11-edge-sum-compression-reverses-persistence.md) separates the two known-model costs. The new result here is that **if the exact mark is known but the persistence type is hidden, pair sums cannot recover the chart with any bank, even adaptive**. For a packet budget the corresponding exact cost is **five fixed or three adaptive**. For the spare flag one query still suffices and its displacement must be 3.
+
+The two permanently confusable charts are both all-single, t=8, with origins 8 and 2, and hence both at budget 10 and g=1. For the first chart persist at site 7, replacing it by 3,10,1,8,1 at displacements 1,…,5. For the other persist at value 10, overwriting sites 5,2,4,4,4 respectively. The two observed multisets of sums mod 11 agree in all five cases:
+
+```
+1: 0,3,3,6,6,8,9,10,10
+2: 0,1,3,4,6,7,8,9,10
+3: 0,0,1,4,5,7,7,7,8
+4: 2,3,3,3,4,5,6,9,9
+5: 1,1,2,5,6,8,9,10,10
+```
+
+A repetition or an adaptive choice cannot split two hypotheses with a shared reply at every displacement under the same persistent parameters. The exhaustive test gives exactly one ordered site-vs-value parameter pair with all five overlaps (site chart first). To check the budget and spare minimax, use the replay above restricted to the known-mark case, replacing the pair code `p*Math.min(x,y)+Math.max(x,y)` with `mod(x+y)`. For `mixed`, the bad masks are every 0,…,31 for chart, every 0,…,30 for budget, and 0,1,2,8,16 for spare. The whole-chart recursion returns its impossible sentinel; the budget and spare depths are 3 and 1. This is strictly different from knowing the mode and supplying all five fixed queries, which succeeds for either known mode. Transport by field units commutes with the compression, but does not eliminate the cross-model collision.
