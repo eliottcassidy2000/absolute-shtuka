@@ -1,0 +1,5 @@
+# Marked triangle hypergraph and the Frobenius leg
+
+[Full proof on math/main](https://github.com/eliottcassidy2000/math/blob/eff1b9a1d22bb9ed770fdac80e297d96c588a613/research/absolute-shtuka-marked-triangle-cech-defect-frobenius-price.md). The overlap object is the actual coefficient complex of three lattices in a common frame. Its triangle homology can carry order N on a fixed height-2 integral relation. A single unchanged rank-two Frobenius of determinant valuation one forces stable lattices to split or form a chain, destroying this defect. In an ordinary chart, permitting one moving comparison yields a sharp bound by the length of its Frobenius modification. The same elliptic curve is tested at 3 and 5. This is a local construction and obstruction, not a reconstruction of Project 11 or global descent.
+
+Next exact test: replace the movable diagonal by an independently defined integral chart from semistable comparison and identify its triangle class relative to the actual monodromy lattice; keep a fixed mark and a separate archimedean norm.
