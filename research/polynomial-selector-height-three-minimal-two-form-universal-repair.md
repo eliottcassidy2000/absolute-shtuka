@@ -76,3 +76,13 @@ if(!good([0,1,1,-1,0],[0,2,-1,-1,-1]))throw Error("repair");
 ```
 
 This is an integral finite-place repair with exactly two additional marked forms. It does not provide the global height estimate or a geometric shtuka comparison.
+
+### The three optimum pairs
+
+In coefficient order (constant, x₁, x₂, x₃, x₄), the height-two pairs, up to exchange and independent sign reversal, are exactly
+     
+    [[0,1,1,-1,0],[0,2,-1,-1,-1]]
+    [[0,1,1,-1,2],[0,2,1,-1,1]]
+    [[1,1,2,-2,0],[1,2,2,-2,-1]]
+
+All use seven nonzero gradient coefficients: one form is three-sparse and the other is four-sparse. The first two have zero constants. The last independently matches [the affine construction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b88f0af0580ab1bafe1f67301cccae6585b62308/research/polynomial-selector-height-three-sharp-all-prime-affine-repairs.md). The replay can return the list by collecting [F,G] whenever the count is incremented.
