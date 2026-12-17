@@ -17,6 +17,6 @@ For the upper comparison take the nearest integer k₀ to S/2 so |t|≤1/2, and 
 ```
 V = 16(1/k₀+1/L) + 16 Δ²/[L³(1−Δ²/L²)].
 ```
-The first term exceeds 64/S by at most [64/(1−1/S²)]/S³ < 65/S³. Since L≥(15/32)S and L≥15/2, the second term is at most [16(32/15)³/(1−4/225)]/S³ < 158/S³. The combined excess is <223/S³, strictly smaller than the fence 256/S³. This excludes all more distant quotas even after their sites move.
+The first term exceeds 64/S by at most [64/(1−1/S²)]/S³ < 65/S³. Since L≥(15/32)S and L≥15/2, the second term is at most [16(32/15)³/(1−4/225)]/S³ < 159/S³. The combined excess is <224/S³, strictly smaller than the fence 256/S³. This excludes all more distant quotas even after their sites move.
 
 When the two remaining interior quotas both occur, the stated single-site optimizations and comparison are exact; no assertion that the nearer of the two must always win is needed.
