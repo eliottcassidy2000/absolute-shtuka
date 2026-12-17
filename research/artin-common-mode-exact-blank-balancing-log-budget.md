@@ -1,0 +1,17 @@
+# Exact blank balancing reduces the whole finite search to four convex lists
+
+In the [two-site shared-offset model](https://github.com/eliottcassidy2000/absolute-shtuka/blob/82d135fb61fbe272d7353867eec3a377b4521154/research/artin-exact-saturation-with-common-mode-and-blank.md), set q=1/λ>0, let B≥2 and fix k physical reads at the interior site. Let L=B−k. The blank and right endpoint effective counts are M=z+q and N=L−z. The minimized cost for these counts is
+```
+G(k,M,N) = min_{0<x<1} [ (1/x+1/(1−x))²/k + 1/(Mx²)+1/(N(1−x)²) ].
+```
+For fixed k and fixed M+N, **G is strictly increasing in |M−N|**. Thus z is exactly the nearest legal integer to (L−q)/2, with both choices optimal in a half-integer tie. This applies at every B and λ>0, not just in a critical window.
+
+Indeed reflection shows symmetry. For M>N, put x₀=N/(M+N). The derivative in x at x₀ is strictly negative: the first term decreases there, and the other two sum to derivative 2W/(M+N) times W′, where W=1/x+1/(1−x), since the two weights at x₀ are proportional to M,N. At x=1/2 the derivative is strictly positive. The cost is strictly convex in x, so the unique minimizer satisfies x₀<x<1/2. Therefore 1/(Mx)<1/[N(1−x)]. Holding M+N fixed and differentiating the optimized cost with respect to M gives −1/(Mx)²+1/[N(1−x)]²>0. This also extends [Fermat's exact reflection tie](https://github.com/eliottcassidy2000/absolute-shtuka/blob/5cec54647cf7154c3d9feecb758d0ec7f233cb4b/sources/fermat-artin-common-mode-critical-window-three-residue-clock.md) to every fixed interior quota.
+
+## Full exact optimization by comparisons
+
+G is jointly convex in (k,M,N)>0. Before minimizing x, each term is jointly convex: (t,u)↦t²/u is convex and increasing in t≥0, and each numerator before squaring is a positive convex function of x. Partial minimization over the convex interval preserves convexity.
+
+On either parity of k choose a consistent nearest-integer tie convention. Advancing k by two decreases (L−q)/2 by one. Legal nearest z therefore is the maximum of zero and an affine function of k with slope −1/2 on each parity. The upper constraint z≤L−1 never forces separate clipping (for L≥2 the target is <L/2≤L−1; for L=1 choose zero). Thus on each parity there are at most two affine quota charts, giving at most four lists. On each such list G is convex in the index, so successive differences are nondecreasing. A binary search on those differences and a comparison of the surviving minima give the exact value in O(log B) scalar-minimum comparisons. This is a comparison count, not a bit-complexity claim about equality testing for arbitrary real λ. The unique site on each branch is given by its monotone first derivative; a tied blank choice is recovered by reflection.
+
+The archive lenses are [marked overlap projection](https://github.com/eliottcassidy2000/abstract-structures/blob/main/cards/kaczynski-observation-gluing-atlas.md), [two-sided lattice retuning](https://github.com/eliottcassidy2000/math/blob/746c1f8f76edbf02ac744415d0e0c4d5cb303e9c/research/artin-adaptive-bin-mass-lattice-sharp-retuning-threshold.md), and [sharp capped sine mesh](https://github.com/eliottcassidy2000/math/blob/701e5f9a62d8d25962cd654c46e043d75e5ab9eb/research/artin-symmetric-elliptic-mesh-exact-collapse-threshold.md): eliminate a continuous coordinate, retain its discrete phase and the clipping face, then optimize on each remaining chart. No claim about arithmetic frequency grids or higher-degree sine experiments.
