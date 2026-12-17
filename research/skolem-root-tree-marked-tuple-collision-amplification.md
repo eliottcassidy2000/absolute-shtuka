@@ -1,0 +1,13 @@
+# The eight-root collision amplifies to arbitrarily high marked-tuple order
+
+Start with the [two eight-root trees A and B with identical individual distance profiles](https://github.com/eliottcassidy2000/absolute-shtuka/blob/cb286672d482714c2b9fb4df422a8e636a3542a9/research/skolem-root-tree-collision-even-with-all-unpaired-root-profiles.md). A marked k-tuple reports every selected leaf's **unpaired** full profile, plus all mutual depths among the selected leaves. For that base example the first differing tuple order is two (the mixed-profile close-pair statistic is 0 versus 8).
+
+There is a general amplification: from a pair of equal-size trees first distinguished at marked tuple order d≥2, build two trees on four times as many leaves:
+```
+C = ((A,A),(B,B))        D = ((A,B),(A,B)).
+```
+Their two new splitting depths are distinct and strictly shallower than all old splitting depths. These trees agree on all marked tuple inventories of order less than 2d, but differ at order 2d. In particular **32 roots can agree even on all marked triples**, in addition to global pair counts and every capped charge, while a four-leaf comparison separates them. Iterating gives a collision on 8·4^j roots first distinguished at order 2^(j+1). No minimality claim is made above the eight-root case.
+
+Proof: each leaf's new profile is its old profile with identical counts at the two new outer depths. For a tuple of size <2d, its distribution across the four anonymous blocks has at most one block receiving d or more leaves. In the other blocks every local report has the same counts in A and B. Summing over the possible position of that exceptional block gives two copies of its A count and two of its B count in either tree; all cross distances are determined by the chosen block positions. If no block is exceptional every term already agrees. This argument compares each exact tuple report, not just an aggregate.
+
+For detection choose a d-tuple report whose counts in A and B are a≠b. Select a pair of sibling blocks with d leaves each, demanding that report in both blocks. The new splitting levels identify this event from the mutual distances; its counts are a²+b² and 2ab, with difference (a−b)². On the original eight-root example the event can just be a mixed-profile close pair; at 32 roots the resulting four-leaf counts are 64 versus 0. The capped charges are preserved because both lifted trees contain two of each inner block, with the same weighted depth shifts, and identical top branching. This is an auxiliary reconstruction obstruction, not a recurrence-zero result.
