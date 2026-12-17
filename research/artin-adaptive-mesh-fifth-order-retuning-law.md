@@ -45,3 +45,12 @@ For g(z)=1+z on [0,1], q=3/[4(1+z)²] and the coefficient is exactly 3/512. Dire
 ## Strictness for the actual Artin envelope
 
 In the original coordinate, q = −f''/(4f²)+11(f')²/(16f³). For the envelope of [the original bin note](https://github.com/eliottcassidy2000/math/blob/7c194e107d01a5fd98f060cde785fb1ab7dbcc50/research/heraclitus-artin-bin-mesh-factor-and-sharp-envelope.md), this is never constant on a positive-length interval. If A>0, the envelope has f~B/x with B=A u²/2>0, and q~3/(16Bx), which is nonzero and tends to zero. If A=0, write f=B/(x+u)²+J exp(−x/2), where B=D u²>0 and J=ε exp(−εT)D>0. The pure inverse square contributes q₀=5/(4B) exactly. The leading perturbation comes from the second derivative of the exponential in −f''/(4f²): q−q₀~−J x⁴ exp(−x/2)/(16B²). The other terms are O(x³ exp(−x/2)) or smaller. Analyticity on x>0 then excludes constancy even on a small positive-length interval, proving that the fifth-order gain is always strict for this envelope. The mixed logarithmic slope and curvature here are not the Schwarzian of the separate reflection-symmetric comparison.
+
+
+## Reconstruction from the next tape digit
+
+[The first optimal-length correction](https://github.com/eliottcassidy2000/math/blob/ec53b70449f162400e245f95196881fd57dd8eae/research/artin-optimal-bin-tape-reconstructs-centered-slope.md) recovers k but not its missing mean m. The next correction recovers m without an endpoint ratio whenever k is nonzero. Indeed build the first quantile mesh using k, which is already recovered. Subtract its length vector from the actual optimal length vector and divide by μ³. The limit uniformly over cell positions is (q−mean(q))/2: the discrepancy between the exact optimizer and the second quantile mesh has Euclidean norm O(μ^(7/2)), hence maximum entry o(μ³). Now
+
+    q−mean(q) = k'/2 + (5/4)(k²−mean(k²)) + (5/2) m k.
+
+Pair against k to solve for m, since integral k²>0. Thus the entire sequence of optimal mass tapes, with W and physical length X known, determines the envelope with no extra endpoint mark unless k vanishes. Recover c=k+m and integrate to get g up to a scalar, then normalize by integral g=X and invert z↦x. If k vanishes, all the exponential g have exactly the same equal-mass tapes, so even every order cannot recover m in that family. Every actual Artin envelope here has k nonzero: constant c would imply constant q, already ruled out. This is an instance where a second view of the same marked tape removes a calibration ambiguity without new endpoints.
