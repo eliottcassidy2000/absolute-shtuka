@@ -72,3 +72,25 @@ if(C.length!==579 || C.filter(x=>x.length===5).length!==1 ||
 ```
 
 The [exact/noisy trace atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/exact-vs-noisy-traces/README.md) separates physical faults from a chosen response alphabet. The [older unnamed Rule 90 observer](https://github.com/eliottcassidy2000/math/blob/cd556f9c2dbfefb3c3477b119f13e0ade3841c25/research/rule90-carousel-arc-noise-and-golay-unnamed-autocorrelation.md) retains punctures when dropping output identities; [the prime-11 unknown-mode test](https://github.com/eliottcassidy2000/absolute-shtuka/blob/89c3e6597a7e4b37843cd6d456e943656eb68134/sources/project11-prime11-known-top-mark-punctured-histogram-persistence.md) shows a different failure of pair-sum compression; [the prime-23 two-sided edge-sum observer](https://github.com/eliottcassidy2000/absolute-shtuka/blob/e373ac571add64b6690c8f98609a2ee455d715b5/sources/project11-prime23-edge-sum-compression-sticky-and-refreshed.md) does not authenticate a side charge at all. Here it is the whole chart alphabet and the menu, not the query count, that pay for compression. No claim is made about the terminal arithmetic witness.
+
+## Exact top mark can route the side site before the histogram
+
+For each supplied top mark g=t≠0, there are **exactly four** raw-charge sites that work across every first histogram compatible with g. These sites can be chosen before any histogram is seen. The lists for g=1,…,11 are below; the lists at −g are identical.
+
+```
+1: 8,11,12,15
+2: 1,7,16,22
+3: 1,10,13,22
+4: 2,9,14,21
+5: 6,9,14,17
+6: 2,3,20,21
+7: 8,10,13,15
+8: 4,5,18,19
+9: 3,7,16,20
+10: 5,11,12,18
+11: 4,6,17,19
+```
+
+For example, knowing g=6 means a single fixed authenticated read at site 2 works; the five-chart fiber above has that *same* top mark throughout, so simply learning g does not shrink the five-symbol lower bound. For a menu of sites shared across all known marks, if the router must choose the site from the mark alone (not from the histogram) its exact minimum size is six. There are 704 such six-site menus, including {1,2,3,5,6,8}. These are raw-charge menus, not a claim about a single common five-color lookup under all these routes. This is a different restriction from the three-site menu of the main theorem, where the router can use the histogram.
+
+Replay by intersecting each ambiguous candidate set with the mark class first, keeping sites that are injective on every resulting nontrivial fiber. Then enumerate six-site transversals of the eleven distinct lists, including smaller menus to certify none. There is a concrete check for the unused mark: the first histogram has exactly five competing origins at g=6 as above, so even conditional on the mark the pure alphabet lower bound does not improve.
