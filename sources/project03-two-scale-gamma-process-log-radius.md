@@ -38,3 +38,17 @@ For 0≤q<1, the limiting PD spatial profile satisfies
 E[∫ r^q μ(dr)] = 2 Γ(1+q) / [c^q (1−q)(2−q)].
 ```
 The q=1 moment diverges almost surely by independence of the E_i, since P_i(E_i/(cP_i))=E_i/c. Hence all q≥1 diverge almost surely (the bounded-radius part is finite). The mean computation uses the k=1 measure above. Thus finite-radius transport, a full scale-to-scale stochastic law, and an infinite center of mass really coexist. For an arithmetic analogy this distinguishes knowing a single local marginal from knowing the actual comparisons across filtrations; it supplies no new Frobenius gluing axiom.
+
+## First correction: the copies can be told apart
+
+The concurrent [PD residual expansion](https://github.com/eliottcassidy2000/absolute-shtuka/blob/2741916e42a4625a234a9153c39cc00e78943ba9/sources/project03-marked-spine-far-residual-gamma-process.md) gives a useful comparison. Match A=ca=1/ε, take t=1, and set the original marked depth to 1 for the interior. Then
+```
+                               mean               variance
+A · μ((A/c,∞))                 2−2ε+o(ε)          2−4ε+o(ε)
+c ε V_ε                        2−2ε+O(ε²)         2−6ε+O(ε²).
+```
+On the PD side the one-point and two-distinct-point factorial integrals are, respectively, the traces of 2(1−x/A)_+ and 4(1−(x+y)/A)_+ against independent exponential weights; the diagonal term of the second moment additionally carries x. Thus E[X²]=6−12/A+o(1/A); subtract the squared mean. On the tilt side the exact Laplace transform at depth 1 is
+```
+[sin(πε/2) / cos((1−ε)(π/2)√(1−2εs))]².
+```
+Its log has order-ε term (2s−s²)/(1+s)=2s−3s²+O(s³), by expansion uniform near s=0. Thus even the first moments agree to first order, but the second moments distinguish the two readouts. The common limiting recursion is real; identifying the finite-scale models would erase gluing data.
