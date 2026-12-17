@@ -1,0 +1,19 @@
+# Two return lengths erase the shore mark without losing a Witt digit
+
+The [three-shore tournament](https://github.com/eliottcassidy2000/absolute-shtuka/blob/fca24e21ec97bbb567728d454e9cee0685d1b96c/sources/project11-trace-ideal-marked-three-sheet-tournament.md) sends the j-th companion trace s_j to the unmarked read 3s_j. It therefore costs an extra 3-adic digit. This is a limitation of a single cycle, not of unmarked traces.
+
+**Construction.** For any D×D matrix C over a commutative ring, use four equal shores A,B,U,V. The nonzero-weight block pattern is A→B with weight matrix C and B→U, B→V, V→U, U→A with identity matrices. Orient all required cross-shore arcs as shown and complete the tournament arbitrarily, assigning zero weight to the other edges. There are two return routes from A to A, of lengths 3 and 4, both with transfer C. Write T for the weighted tournament matrix, t_n=tr(T^n) and s_j=tr(C^j).
+
+**Result.** All s_1,…,s_D can be read from unmarked t_n for n≤3D+1, without any division and in the same residue ring. The vertex count gives D separately. Consequently the scalar trace ideal and the [named directional Smith input](https://github.com/eliottcassidy2000/absolute-shtuka/blob/0d1b9c1e6c0ae4aa27f2b47a809fafc634a1314d/sources/project11-directional-shift-stabilizer-hankel-smith.md) can be recovered at the original precision whenever their required companion traces are among those read. If a further trace is desired, the same recurrence works to any order.
+
+**Integral proof.** Put f(z)=z³+z⁴. Block elimination of the B,U,V shores in I−zT, which are acyclic after deleting A, gives det(I−zT)=det(I−f(z)C). Formal logarithmic differentiation in division-free form (multiply the determinant derivative by its inverse unit series and by −z) gives
+```
+sum_(n≥1) t_n z^n = sum_(j≥1) s_j z f'(z) f(z)^(j−1).
+```
+Indeed these determinant identities hold integrally over the polynomial ring of indeterminate matrix entries, hence in every commutative coefficient ring. The coefficient series for s_j is z^(3j)(3+4z)(1+z)^(j−1). After subtracting all terms of lower j the residual reads at lengths 3j and 3j+1 are 3s_j and (3j+1)s_j. Subtract j times the first from the second to obtain s_j. Equivalently D paired linear reports t_(3j+1)−j t_(3j) are enough: they form an integral unit-triangular transform of the companion trace list. No shore labels enter those reports.
+
+Using only lengths up to 3D is not sufficient uniformly for this carrier: for D coprime to 3 compare companions of X^D and X^D−1 over F₃. The s_j for 1≤j<D vanish for both, but s_D differs by D. The sole differing coefficient in the prefix through 3D would be 3s_D, which vanishes mod 3. A triangle-only return graph has exactly the original multiplicity defect; the second route actually repairs it rather than adding a second marked copy of the carrier.
+
+**Replay.** For 16 signed integer matrices at each D=1,2,3,4, taking C_ij=((13u+7i+11j+3ij) mod 9)−4 with u=0,…,15, direct powers of the 4D×4D weighted tournament and the triangular formula give all 160 requested companion traces identically. To replay the subtraction at degree n, the coefficient for s_j is 3 binom(j−1,n−3j)+4 binom(j−1,n−3j−1), with out-of-range binomials zero.
+
+**Atlas bridge.** Compare the [Rule 90 one-neighbor clock](https://github.com/eliottcassidy2000/abstract-structures/blob/991fc0e3e2bb7a77b25aa6c2660af8f392ec056a/abstract-concepts/rule90-one-neighbor-retains-the-stable-clock.md): the carrier move determines what the sensor erases. Here the sensor remains unmarked; changing the carrier gives two adjacent, coprime multiplicities on the unknown trace. This recovers fixed-product comparison data, not an unweighted tournament invariant, not C up to similarity, and not the missing M05058 nonvanishing witness.
