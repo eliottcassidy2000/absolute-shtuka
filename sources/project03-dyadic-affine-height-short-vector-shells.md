@@ -21,3 +21,11 @@ For the affine-mark height, the neighboring basis row touches the sup-norm box a
 The first two shells give the axes p=(2,0) and rotations; then axes p=(4,0) and diagonals (2,±2). On an axis, a neighbor's fixed transverse coordinate gives the exact N/d. On the short diagonal the coordinates differ by N/2, and both are odd, so the closest balance to the even center costs one. For length six the only directions are the signed or swapped copies of (2,4). Write a neighbor as (x,2x+N/2) with x odd. When N/2=6j+2 or 6j+4, x=−2j−1 attains ceil(N/6) and the determinant lower bound proves equality. Larger shells cannot tie: N/8+sqrt(N)/2<N/6 for these N. Direct unit enumeration also gives the four heights at N=32,64,128. At N=16 lower shells are not yet separated.
 
 For example, the designated-ray height cutoff and individual worst-case palette height need not reveal these layers: discarding the two height-N/2 axes leaves a gap down to the diagonal and order-four-axis shell, not a chain of nearly as expensive rows. This is a finite interrogation calculation and does not classify any particular Lean angle.
+
+
+## Odd prime powers: same shell count with the unit factor
+
+For fixed p and N=p^k growing, the same argument applies to every fixed Manhattan length ell divisible by p. Put ell=p^r m with p∤m. The shell multiplicity is
+    2 sum_(j=1)^r φ(p^j) φ(ell/p^j)
+      = 2 φ(m) [φ(p^r)+(r−1)(p−1)^2 p^(r−2)],
+where the second term is zero if r=1. The reason is that a basis row (N/d)z_0+t v is primitive exactly for t in the unit classes modulo d=p^j, not just half its classes. The neighboring-row rounding proof is unchanged. For example, at p>=3 the 2p-length band contains 2(p−1) diagonal rows; the two most expensive residues on each diagonal give the four runner-ups above, while the other residues fill the rest of that same band. The bound for excluding longer short vectors uses the next multiple ell+p in place of ell+2. This counts all fixed short shells as k grows; it is not a claim that the bands stay separate when ell itself grows with k.
