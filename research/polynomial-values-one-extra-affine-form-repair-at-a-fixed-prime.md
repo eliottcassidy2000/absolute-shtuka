@@ -46,3 +46,33 @@ if(r.map(q=>q.bad.length).join()!=="4,5"||bad.some(q=>q[1]!==3)||
 const height1=all.filter(g=>g.every(x=>[0,1,10].includes(x))&&good(g));
 if(height1.length!==10||Math.min(...height1.map(g=>g.filter(Boolean).length))!==3)throw Error("height");
 ```
+
+## All residue-extension sizes
+
+The repairs above also work over every finite extension of F_11. This conclusion needs a flat check, not just the point census over the base field. Testing every required-zero pattern as in the marked-minor criterion, there are four and five nonempty deficient optimistic flats respectively; **all have affine dimension zero**, and their points are exactly the nine listed by the replay. Ranks and consistency do not change over an extension, so no new deficient flat or point appears.
+
+Writing q=11^r, the numbers of one-form repairs of the two examples individually and both jointly are respectively:
+```
+q^5 − 8q^4 + 28q^3 − 55q² + 62q − 28
+q^5 − 10q^4 + 44q^3 − 111q² + 165q − 89
+q^5 − 18q^4 + 152q^3 − 757q² + 2066q − 1444.
+```
+Each bad point x with spanning failure normal v contributes two central hyperplanes on parameters (c,g), with normals (0,v) and (1,x). Their intersection sizes are q^(5−rank). Inclusion–exclusion gives the displayed polynomials. This is the repair-parameter counterpart of the [rank-distribution Möbius formula](https://github.com/eliottcassidy2000/absolute-shtuka/blob/a1fdc2782f0ccaa9ba5bc84aeeae3f6907a31f74/research/polynomial-values-selector-rank-distribution-mobius-gluing.md), which counts input points instead.
+
+Append this to the preceding replay (remove or leave its final checks):
+```js
+function rr(C,d){const A=C.map(x=>x.slice());let t=0;for(let i=0;i<d&&t<A.length;i++){
+ const j=A.findIndex((a,k)=>k>=t&&a[i]);if(j<0)continue;[A[t],A[j]]=[A[j],A[t]];
+ for(let k=t+1;k<A.length;k++)if(A[k][i]){const a=A[k][i],b=A[t][i];A[k]=A[k].map((x,l)=>mod(b*x-a*A[t][l]));}t++;}return t;}
+const maps=cases.map(A=>{const out=[];
+ for(let i=0;i<16;i++)for(let j=0;j<16;j++){
+  const X=I.filter((_,k)=>!(i>>k&1)),Y=A.filter((_,k)=>j>>k&1),C=X.concat(Y);
+  const F=I.filter((_,k)=>i>>k&1).concat(A.filter((_,k)=>!(j>>k&1)));
+  if(rr(F,4)===4)continue;const d=rr(C,4);
+  if(rr(C.map((v,k)=>[...v,+(k>=X.length)]),5)===d)out.push([i,j,d]);
+ }return out;});
+if(JSON.stringify(maps)!=="[[[6,5,4],[9,12,4],[10,9,4],[12,6,4]],[[3,3,4],[6,9,4],[9,9,4],[10,10,4],[12,5,4]]]")throw Error("flats");
+function poly(B){const S=B.flatMap(([x,,v])=>[[0,...v],[1,...x]]),C=Array(6).fill(0);
+ for(let t=0;t<1<<S.length;t++){let A=[],s=1;for(let j=0;j<S.length;j++)if(t>>j&1){A.push(S[j]);s=-s;}C[5-rr(A,5)]+=s;}return C;}
+if(JSON.stringify([poly(r[0].bad),poly(r[1].bad),poly(bad)])!=="[[-28,62,-55,28,-8,1],[-89,165,-111,44,-10,1],[-1444,2066,-757,152,-18,1]]")throw Error("count");
+```
