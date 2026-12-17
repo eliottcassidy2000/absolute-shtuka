@@ -1,0 +1,29 @@
+# Exact short Witt padding by full unramified Galois orbits
+
+This answers the full-orbit version of the [split padding problem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/26a1209e9e8ac9a4f689f5c5a074f0fba199c1a9/sources/project11-split-product-exact-padding-degree-short-overlap.md) for one local rational residue cluster. It does not impose heights or assert a terminal weighted null-space witness.
+
+Fix p>=5, a rational residue c mod p, and existing degree n in that cluster. New roots have the form c+pα with α in the integers of the unramified extension K_d/Q_p of degree d. Each new packet must contain the complete conjugate orbit of an α of **exact field degree d**. Packets may repeat. Write S mod p² and W mod p for the negatives of the current first and second offset moments. At short derivative depth three a padding of b packets is possible exactly under the following conditions:
+
+1. n+bd=0 mod p³.
+2. For b=0, require S=W=0 at their respective moduli. For d=2 and b=1, require 2W−S² to be **a nonsquare or zero** mod p; a nonzero square is forbidden.
+3. For every d>=3 and b>=1, or for d=2 and b>=2, there is no further obstruction.
+
+Thus if gcd(d,p³) fails to divide n there is no solution. Otherwise find the least nonnegative b satisfying the degree congruence, and advance to the next congruent b if the relevant exceptional moment test fails, testing again if needed. This gives the exact minimum. A single unramified quadratic packet gives the complement of the split two-root square test except at zero, where both models work. The reason zero works here is that a repeated *residue* may lift to two different Galois-conjugate offsets.
+
+## Proof
+
+The degree-plus-two-moments criterion is the same coefficient-ideal calculation as in the cited split note, applied to the combined polynomial: its coefficients lie in Z_p because full orbits are retained. Different mod-p clusters still cannot cancel.
+
+Write T for the residue trace F_(p^d)→F_p. The map α↦(T(α),T(α²)) gives the possible residue-level moment pairs. For d=2 write α=a+b√δ for a nonsquare δ and a,b in F_p. The fixed trace gives 2a, and the discriminant 2T(α²)−T(α)²=4δb² is either zero or a nonsquare. With two quadratic packets and arbitrary choices of their real parts summing to S/2, the second moment is prescribed by b_1²+b_2². Every element is a sum of two squares over F_p: x²+y² is nondegenerate and is either a split form or a scalar multiple of a quadratic norm. Extra packets can contribute zero residues.
+
+For d>=3 the trace pairing B(x,y)=T(xy) is nondegenerate, and the trace-zero hyperplane is the orthogonal complement of 1. If p∤d its restriction is nondegenerate of dimension d−1>=2. Translating to trace S via the scalar S/d reduces the second moment to representation of one field element by a nondegenerate form of rank at least two. Such a form contains a nondegenerate binary form, and represents all values. If p|d the trace-zero hyperplane has radical F_p·1, and its quotient has dimension d−2>=3. On a translate with S=0 use this quotient as before. When S≠0, adding t·1 preserves trace and changes the second moment by 2tS, so every second moment is possible even without quotienting. This handles the inseparable-looking degree mark without an inseparable field: the extension itself is unramified and separable.
+
+Integral trace in an unramified extension is surjective (the residue trace is surjective). Lift the chosen offset residues, then shift one by p times an element of prescribed trace to hit S mod p²; squared moments mod p do not change. Finally ensure full degree without changing either congruence. Translate each offset by p² times an element in the integral trace-zero lattice. For d>=3 its Q_p-span has dimension d−1, larger than that of any proper subfield, so each forbidden proper-subfield translate cuts out a proper affine subspace. A finite union of such spaces cannot cover the trace-zero lattice. At d=2 the trace-zero line is not the rational line, because p is odd. This last adjustment is why zero discriminant is permitted: it is zero only in the residue comparison, not in the field trace pairing.
+
+## Sharp contrast at p=5
+
+Take G=U^121(U−5V)(U+5V), degree 123. The two nonzero old offsets are ±1, so S=0 and W=−2 mod 5. Split padding by two offsets ±2 succeeds. One unramified quadratic orbit would require Δ=2W−S²=1 mod 5, a nonzero square, so it fails. The next allowable even root count adding full quadratic pairs is 252, and it works. For example over Q_5(√2) use two copies of the orbit ±√2 as offsets, and 124 copies of ±5√2. Their collective first moment is zero and the second is 8 mod 5. All packets are full quadratic orbits. This gives an exact 2-versus-252 jump without changing any original factor.
+
+## Archival crosswalk
+
+The [marked lattice card](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/marked-integral-lattice/README.md) distinguishes an unmarked content from actual chosen direction. Here the second moment fixes a norm but a full packet needs its discriminant's class. The [Pell axis congruence example](https://github.com/eliottcassidy2000/math/blob/3977c8f92222ad6ce3e3e1100070982e77edeb83/research/mondrian-pell-minimum-gap-all-four-59-adic-addresses.md) similarly distinguishes a permitted residue from a named orbit; our degree criterion is local and has no torus order constraint. The [older Golay census](https://github.com/eliottcassidy2000/math/blob/f74dea9e0faee5895ae8db9e752c132b052c762d/05-knowledge/results/session97_overnight_arithmetic_carriers_20261029/audit/check_leech_independent.py) is a contrasting grouped-information example: a legal residue spectrum need not identify a named group orbit. Neither analogy is used in the proof. Global simultaneous padding by full orbits of one fixed small-height number field requires additional splitting and approximation control and is not claimed.
