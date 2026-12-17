@@ -22,15 +22,51 @@ Only the case of two units on each side remains. Let the missing coordinates be 
 Consequently over the integers an exact all-prime test uses **no finite-place enumeration**: require det A=±1, A·1=1; corresponding entries and cofactors have simultaneous zeros and the same prime supports; distinct nonzero integers a,b in the same column of A or A^(-1) satisfy rad(|a−b|) dividing rad(gcd(|a|,|b|)). Equality of two nonzero entries is forbidden. Reverse columns can be checked as cofactor rows since the determinant is ±1.
 
 The same small test shows a bounded obstruction: no normalized three-by-three universal A with connected bipartite support and coefficient height at most 100. The exact replay is below. This is not an assertion about arbitrary height. Connectivity is invariant under row and column permutations and under the sign normalization. An explicit four-coordinate coupled repair already works:
-[
-1+2x+3y,qquad 1+3x+4y,qquad 1+z+x,qquad 1+z+2x .
-]
+`1+2x+3y`, `1+3x+4y`, `1+z+x`, and `1+z+2x`.
 The first pair supplies the existing two-variable tangent selector. When z is a unit, use it; when z is zero modulo p, the last two values cannot both vanish, and each has z derivative 1. Every appended coordinate is necessary within this particular library: with x=y=0,z=−1 the first two are indispensable. With z=0 choose x giving the vanishing of whichever z-coordinate is retained, using an odd prime. This gives a sharp three-versus-four obstruction under the displayed height cap and connectivity requirement, not a general minimum for unbounded coefficients.
 
 ## Exact bounded replay
 
 Normalize the mod-2 permutation to the identity by row permutation. In the search the third row is determined from its row sum and the prescribed determinant ±1 once one coordinate is chosen. The nonzero differences and shared prime supports are tested by repeated gcd, without a factoring limit. Since diagonals are odd, contracting the marked diagonal matching reduces bipartite support connectivity to the three-index check.
 ```js
-undefined
+
+const det=(a,b,c)=>a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0]);
+const mod=(n,p)=>(n%p+p)%p;
+function check(A,p){
+ const a=[[1,0,0],[0,1,0],[0,0,1],...A],C=[];
+ for(let S=0;S<64;S++){const R=a.filter((_,i)=>S>>i&1); C[S]=false;for(let i=0;i<R.length;i++)for(let j=0;j<i;j++)for(let k=0;k<j;k++)if(det(R[i],R[j],R[k])%p)C[S]=true;}
+ for(let x=0;x<p;x++)for(let y=0;y<p;y++)for(let z=0;z<p;z++){
+ let m=+(x!==0)+2*+(y!==0)+4*+(z!==0);
+ A.forEach(([a,b,c],i)=>{if(mod(1+a*x+b*y+c*z,p))m|=1<<(3+i);});if(!C[m])return false;
+ }return true;
+}
+const smallPrime=[2,3,5,7,11,13,17,19], g=(a,b)=>b?g(b,a%b):Math.abs(a);
+function cols(A){for(let i=0;i<3;i++)for(let j=0;j<3;j++)for(let k=0;k<j;k++){
+ const a=A[j][i],b=A[k][i];if(a&&b){let d=Math.abs(a-b);if(!d)return false;for(let f;(f=g(d,a))>1;)d/=f;if(d!==1)return false;}
+ }return true;}
+function *scan(B){
+const ALL=[0,1,2].map(i=>{const L=[];for(let a=-B;a<=B;a++)for(let b=-B;b<=B;b++){let c=1-a-b;if(Math.abs(c)>B)continue;const r=[a,b,c];if(r.every((v,k)=>mod(v,2)===+(i===k)))L.push(r);}return L;});
+
+const ok=(a,b)=>{if(!a||!b)return true;let d=Math.abs(a-b);if(!d)return false;for(let f;(f=g(d,a))>1;)d/=f;return d===1;};
+for(const a of ALL[0])for(const b of ALL[1]){
+ if(!a.every((x,i)=>ok(x,b[i])))continue;
+ const k=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ const u=k.findIndex((v,i)=>v!==k[(i+1)%3]);if(u<0)throw Error("degenerate");
+ const v=(u+1)%3,w=(u+2)%3;
+ for(const d of [-1,1])for(let cw=-B;cw<=B;cw++){
+  if(mod(cw,2)!==+(w===2)||!ok(a[w],cw)||!ok(b[w],cw))continue;
+  const cu=(d-k[v]-(k[w]-k[v])*cw)/(k[u]-k[v]),cv=1-cw-cu;
+  if(!Number.isInteger(cu)||Math.abs(cu)>B||Math.abs(cv)>B||mod(cu,2)!==+(u===2)||mod(cv,2)!==+(v===2)||!ok(a[u],cu)||!ok(b[u],cu)||!ok(a[v],cv)||!ok(b[v],cv))continue;
+  const c=[];c[u]=cu;c[v]=cv;c[w]=cw;const A=[a,b,c];
+  let V=[0];for(let i=0;i<V.length;i++)for(let j=0;j<3;j++)if(V[i]!==j&&(A[V[i]][j]||A[j][V[i]])&&!V.includes(j))V.push(j);if(V.length<3)continue;
+  const cof=A.map((_,i)=>A[i].map((_,j)=>{const R=[0,1,2].filter(x=>x!==i),C=[0,1,2].filter(x=>x!==j);return ((i+j)%2?-1:1)*(A[R[0]][C[0]]*A[R[1]][C[1]]-A[R[1]][C[0]]*A[R[0]][C[1]]);}));
+ const rad=(a,b)=>{if(!a||!b)return a===b;let d=Math.abs(a),h;while((h=g(d,b))>1)d/=h;return d===1;};
+ if(!A.every((r,i)=>r.every((x,j)=>rad(x,cof[i][j])&&rad(cof[i][j],x))))continue;
+ if(!cof.every(r=>r.every((x,j)=>r.slice(0,j).every(y=>ok(x,y)))))continue;
+ yield A;
+ }
+}
+}
+
 if([...scan(100)].length)throw Error("connected bounded chart");
 ```
