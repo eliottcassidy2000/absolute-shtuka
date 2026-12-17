@@ -19,3 +19,7 @@ Each class needs at most three successful times and at most h erased ones. There
 At one extra bit query times 0,…,5. The three-per-parity strategy in the cited adaptive proof asks for a fourth mod-8 class in the troubled parity, if needed. Take time 6 or 7 according to that parity. At two or more extra bits, the fixed six-time bank 0,…,5 already has distance three. Thus both endpoint comparisons are explicit within the cited heights. Extra-bit mixed faults with h>0 are not covered by the sharp-height conclusion here.
 
 The physical height argument separates a read-count certificate from the existence of short, distinct representatives. It is about the specific geometric-root model rather than the Lean theorem.
+
+## The same sharp heights are possible in chronological order
+
+At clean precision sweep times upward, querying a class only while it has fewer than two successes. If h_0 erasures have occurred by the end of this stage, the stage finishes no later than the end of cycle h_0+1 (cycles start at 0). In any class, an unresolved second success could only take longer by consuming more than h_0 erasures. Once the transcript names its single undecided class, the first next time of that class is at latest in cycle h_0+2; every later erased retry adds one four-time cycle. Thus the chronological strategy still ends by cycle h+2, at latest time 4h+11. The zero-erasure extra-bit strategies are already chronological.
