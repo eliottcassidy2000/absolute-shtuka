@@ -9,6 +9,15 @@ In the [sharp p=23 census](https://github.com/eliottcassidy2000/absolute-shtuka/
 
 The first minimum occurs at dilation 22 of the named representative. The deeper minimum occurs at dilations 8, 15, 17. Although dilation preserves the original root-budget question, it does not preserve the second digit relative to the canonical integer representatives.
 
+## Sharp mass versus second-digit sparsity, for e≥3
+
+The [independent mass bound and balancing construction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/a4fb289dec3bedcdd1dc018d3c1327ec0bd59aa4/sources/project11-split-wild-sharp-root-mass-and-height-trade.md) give an exact tradeoff when this mark is retained. Among the 415-root witnesses at depth e≥3:
+
+- At the minimum movement count **21**, the least total absolute root mass is **6·23^(23e)**.
+- Allowing one more movement, to **22**, gives the unrestricted optimum **23^(23e)**.
+
+Indeed it is only dilations 8,15,17 that permit 21 movements. The representative has g=1, so their actual root sums are respectively congruent to −8,−15,−17 times 23^(23e) modulo 23^(23e+1). The least absolute multiple on these three classes is 6 times, attained at dilation 17 with positive sign. At dilation 22 the target multiplier is +1 and the exact movement budget is 22. In both cases the cited slot-by-slot balancing uses changes of the normalized roots by multiples of 23^(e(23−2)+1), which leave every second digit fixed. Since 23^(e−1)≥415 for e≥3, its positivity argument applies at either target sum. This gives the two sharp mass values, not merely a lower bound. At e=2 the digit bound still holds but this positivity argument is not asserted.
+
 ## Repair cost on the third digit
 
 The 17 occupied nonzero residues have unique displacement sums S_u modulo 23: the rows j=2,…,22 contain a weighted Vandermonde with rank 17. All S_u and the spare displacement S₀ are nonzero in the representative. On dilation by t these sums multiply by t in the field: the change in choice of representative adds a common carry to all 23m_u roots at u and so vanishes in the sum. At least 18 movements are therefore mandatory before imposing the next digit.
