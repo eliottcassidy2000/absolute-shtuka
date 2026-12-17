@@ -32,3 +32,7 @@ Its leading monomial is X^i Y^j. Terms with lower y-degree k have x-degree ≤i+
 For a concrete hostile small prime, Φ=X−Y at p=3 forces the single slope class 2. For total degree ≤4 the valuations are 0,1,2,3,4,5 with multiplicities 2,4,5,1,2,1. In particular the top slope column loses five digits, not the two of the unguarded unit comparison. The stated loss is sharp without increasing the Witt degree or assuming an auxiliary-polynomial height theorem.
 
 This is the marked-gluing distinction: reading two marginal unit sets is not reading the allowed graph. Here a homogeneous change of basis restores an explicit product of guarded coordinates without leaving the integral polynomial support.
+
+## Weighted homogeneous chart
+
+The identical comparison works when Φ is homogeneous for weights (1,k), k a positive integer. Set u=Y/X^k; then Φ(X,Y)=X^m φ(u), with m the weighted degree, so the exact same allowed slopes and valuation formula apply. Replace each linear slope factor by Y−u_b X^k. The precise support condition is now that (i,j) imply (i+k(j−l),l) for 0≤l≤j; in particular each weighted-degree truncation i+kj≤D satisfies it. The common graph coordinates are y_ab=x_a^k u_b, with integer height at most M_X^k M_U on y. For example the parabola guard Φ=Y−X^2 at p=3 is genuinely nonhomogeneous in ordinary degree; it becomes a one-slope obstruction in the (1,2) chart with the stated losses. The ordinary-degree support bound is not invariant under this shear, which is precisely why the marked weighting matters.
