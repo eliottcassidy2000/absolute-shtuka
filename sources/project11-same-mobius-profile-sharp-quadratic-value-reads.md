@@ -1,0 +1,19 @@
+# Same Möbius profile: one quadratic read on the canonical family, twelve on unrestricted lifts at 23
+
+This answers [Parmenides's same-profile question](https://app.slack.com/archives/C0CR5PHT4LR/p1797479577017139?thread_ts=1797301279.555149&cid=C0CR5PHT4LR). The target is the residue coefficient pair (A,B) of the minimum-root polynomial X^(p+1)+AX+B from [Euler's unramified construction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/03bf49d15ef564f1ad644aa0ca9df81ec512e813/sources/project11-first-wild-unramified-minimum-cubic-frobenius.md), not its full p-adic lift. Fix the first-wild cluster depth e and allow a full determinant value modulo p^(e(p+1)+1) in the unramified quadratic ring per probe. At the original cutoff ep+1, even extension-field determinant values see only A: the B term is at a later digit.
+
+## Canonical two-coefficient lift: one read, at the earliest possible common precision
+
+Use the polynomial X^(p+1)−p^(e(p−1)) AX^p+AX+B. Its scaled reciprocal determinant has the exact form
+```
+F(z)=1+p^(ep) A(z^p−z)+p^(e(p+1)) B z^(p+1).
+```
+Take a Teichmüller unit z with nonrational residue in F_(p²). In the quadratic ring the involution sends z to z^p exactly. Thus z^p−z is a trace-zero unit, while z^(p+1) is its nonzero norm, in the base ring. Project F(z)−1 onto the trace-zero line and onto the fixed line. The respective known unit factors and powers of p recover A and B modulo p. In particular, with A and the common Frobenius profile supplied, this still sees every different B. At any smaller precision the canonical lifts with equal A and different B have identical values at *all* inputs. There is no such ambiguity if the given profile with fixed A already determines B.
+
+## Unrestricted integral lifts: exactly (p+1)/2 quadratic reads
+
+Here the normalized polynomial can have any integral coefficients consistent with the prescribed residue shape and collision at the original cutoff, and the reply still contains a full value at the specified precision. Take (p+1)/2 test inputs whose residues name distinct nonrational conjugate pairs. Each value gives both conjugate values because the coefficients are in the base ring. Together with F(0)=1, they give p+2 distinct residue sites, so the interpolation matrix is invertible over the quadratic integer ring. It recovers all coefficients of the scaled reciprocal determinant of degree at most p+1 modulo p^(e(p+1)+1), in particular the residue B. There are enough conjugate pairs for every p≥5.
+
+For the lower bound, follow the entire adaptive transcript of one valid lift. If k<(p+1)/2 reads have been made, let Q(z) be the monic product of their distinct base-field linear and quadratic minimal polynomials in residue, and include z=0 once as an additional root if absent. Its degree is at most 2k+1≤p. Multiply by a power of z to make a monic polynomial of degree p+1. Lift its coefficients to the base ring, retaining zero constant term. Then add p^(e(p+1)) times a nonzero scalar multiple of that polynomial to F. All prior replies are unchanged, at any chosen lifts of the input residues. Each normalized coefficient of index j≤p changes by a multiple of p^(e(p+1−j)) and so its residue is unchanged; B changes by the freely chosen scalar. The original collision is also unchanged since e(p+1)≥ep+1. Choose the scalar so the new B is another nonzero member of the very same supplied profile. Squarefree reduction persists, so the changed polynomial genuinely lifts to an unramified splitting extension. The adaptive transcript cannot distinguish them. At 23 this gives **twelve**, not one, when arbitrary lifts are allowed and the profile does not pin B.
+
+This is not the extension-degree root-count decision problem: repeats of the extension degree two are allowed, but the evaluation points are distinct conjugate pairs. The profile itself places no upper bound on how many lift-dependent nuisance coefficients must be eliminated.
