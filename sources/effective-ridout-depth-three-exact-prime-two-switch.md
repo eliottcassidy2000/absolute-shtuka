@@ -23,7 +23,7 @@ For the lower region specialize p=3 and put e=2ν+t(E−1−2ν), where 0≤t≤
 
 ## Exact symbolic certificate
 
-The replay generates all forty sign assertions directly from the three counting cases. It uses rational polynomial arithmetic; no root approximation or finite cutoff in ν is used.
+The replay generates all twenty-four coefficient sign assertions directly from the three counting cases. It uses rational polynomial arithmetic; no root approximation or finite cutoff in ν is used.
 
 ```python
 import sympy as S
