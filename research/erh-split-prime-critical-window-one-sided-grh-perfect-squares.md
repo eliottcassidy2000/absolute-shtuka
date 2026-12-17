@@ -4,7 +4,7 @@ Fix a finite Galois field L/Q of degree n. For any fixed lambda>1 put
 
     D(x) = sum_{x<p<=x^lambda, p splits completely} 1/p − (log lambda)/n.
 
-Dedekind GRH for L is equivalent to D(x)>=−C_L,lambda log(x)/sqrt(x) at every sufficiently large perfect square x, for some finite C_L,lambda. Take lambda=exp(n) for the unit-mass threshold. At that exact threshold the uncorrected discrepancy has both signs arbitrarily far out under Dedekind GRH. For L=Q the uncorrected oscillation is unconditional. We make no uniform discriminant claim and no Lean replay.
+Dedekind GRH for L is equivalent to D(x)>=−C_L,lambda log(x)/sqrt(x) at every sufficiently large perfect square x, for some finite C_L,lambda. Take lambda=exp(n) for the unit-mass threshold. At that exact threshold the uncorrected discrepancy has arbitrarily large normalized deficits on squares unconditionally, and arbitrarily large normalized excesses on squares under Dedekind GRH. For L=Q the two signs on squares are unconditional. We make no uniform discriminant claim and no Lean replay.
 
 ## From one window to the retained endpoint
 
@@ -28,7 +28,13 @@ Conversely Dedekind GRH gives psi_L(x)=x+O_L(sqrt(x) log²x) by the prime ideal 
 
 Let P_L be the reciprocal prime-ideal Mertens product. Its logarithm differs from n times the split-prime reciprocal sum by a constant plus O_L(1/(sqrt(x) log x)). For the higher residue degrees this follows from sum_{p>sqrt(x)} p^−2 = O(1/(sqrt(x) log x)), and the higher logarithmic powers of primes already included contribute a convergent constant with a smaller tail. For each fixed degree f>=2 the tail sum_{p>x^(1/f)}p^−f is O_f(x^(−1+1/f)/log x), so the square scale is the largest possible correction. Match the constants by Mertens' theorem.
 
-[Hathi–Lee, Theorem 1](https://arxiv.org/abs/2112.02166) gives both unbounded signs of sqrt(x)(P_L(x)−e^gamma kappa_L log x) under Dedekind GRH. On taking logs this gives unbounded positive and negative sqrt(x) log(x) r(log x): the transfer costs only a bounded correction. The upper endpoint r(lambda log x) is negligible on this normalized scale under GRH. Thus the normalized window has both unbounded signs on real endpoints. This oscillation argument is not a statement about the smaller set of square endpoints. For Q off RH, the no-real-zero property of zeta on (1/2,1) also rules out eventual D<=0: telescope to r>=0, then use Landau for r with no eligible real singularity. Eventual D>=0 is already excluded by the one-sided equivalence. This proves unconditional both signs for Q on real endpoints.
+[Hathi–Lee, Theorem 1](https://arxiv.org/abs/2112.02166) gives both unbounded signs of sqrt(x)(P_L(x)−e^gamma kappa_L log x) under Dedekind GRH. On taking logs this gives unbounded positive and negative sqrt(x) log(x) r(log x): the transfer costs only a bounded correction. The upper endpoint r(lambda log x) is negligible on this normalized scale under GRH. Thus the normalized window has both unbounded signs on real endpoints. For Q off RH, the no-real-zero property of zeta on (1/2,1) also rules out eventual D<=0: telescope to r>=0, then use Landau for r with no eligible real singularity. Eventual D>=0 is already excluded by the one-sided equivalence. The same reasoning works if D<=0 at all large squares, by the short-interval comparison below and telescoping the summable interpolation error.
+
+## Oscillation transfers to squares; the negative half is unconditional
+
+Round x to a neighboring square. Each endpoint moves within an interval of length O(sqrt x) at the lower end and O_lambda(x^(lambda−1/2)) at the upper end. The q=1 [Brun–Titchmarsh upper bound](https://math.mit.edu/~drew/PrimeGapsOberwolfach3.pdf#page=4) gives O(h/log h) primes in an interval of length h (pad the shorter interval up to the stated length). Consequently D changes by only O_lambda(1/(sqrt x log x)), and the ratio of normalizers tends to one. Both unbounded normalized signs under Dedekind GRH survive on squares.
+
+If Dedekind GRH is false, the criterion implies that for every C, arbitrarily large squares have D(x)<−C log(x)/sqrt(x). Thus in either case the liminf of sqrt(x) log(x) D(x) on squares is −infinity, unconditionally for any fixed Galois field. For Q the positive sign also occurs infinitely often unconditionally: if D<=0 on all large squares and RH is false, interpolate to D<=O(1/(sqrt x log x)), telescope, and apply Landau to r(a)+C exp(−a/2)/a, which is eventually nonnegative. The off-line nonreal zero forces an abscissa to the right of −1/2, but there is no real singularity there. This does not assert the positive sign unconditionally for general fields with possible real zeros.
 
 ## Transfer mechanisms
 
