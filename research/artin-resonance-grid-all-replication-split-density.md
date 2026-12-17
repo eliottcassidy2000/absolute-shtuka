@@ -32,7 +32,7 @@ Positive quadratic growth and the rounded trial force all the inner offsets to b
 
 ## Integer comparison, phases, and density
 
-In local mesh units the offsets are i_j−θ to leading order, up to common sign, where θ={N/√a_N} and each i_j is an integer. For a prescribed sum of the i_j, the variance is minimized exactly when the integers differ by at most one, by convexity of squares. If their mean is outside [0,1], translate all of them by an integer so the same variance has a closer mean in [0,1] (ignore θ=0,1 ties). Thus only h upper and k−h lower bracketing reads can win. Their normalized cost is
+In local mesh units the offsets are i_j−θ to leading order, up to common sign, where θ={N/√a_N} and each i_j is an integer. For a prescribed sum of the i_j, the variance is minimized exactly when the integers differ by at most one, by convexity of squares. If their mean is outside [0,1], replacing all of them by the nearer boundary integer (0 or 1) both moves the mean closer to θ and sets variance to zero. Thus only h upper and k−h lower bracketing reads can win. Their normalized cost is
 
     (h/k−θ)²+η(h/k)(1−h/k).
 
