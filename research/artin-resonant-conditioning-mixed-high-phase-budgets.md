@@ -1,0 +1,25 @@
+# Mixed phase budgets: which high-frequency power actually sets the noise cost?
+
+Fix the grid and the L two-phase low anchors in the [anchored Stieltjes inverse](https://github.com/eliottcassidy2000/absolute-shtuka/blob/ad81506e62a9e8c7a2b7ff77d1d59da124600876/research/artin-resonant-high-frequency-conditioning-with-low-anchors.md). Let r=R−2L>0. At high frequencies Ωn measure s raw sine and c raw cosine samples. Within each phase the positive multipliers n are distinct and fixed; between phases they need not agree. If s+c<r the coefficients are not identifiable even on the open cone of decreasing positive weights. Otherwise form the sorted list
+```
+{1,3,…,2s−1} ∪ {2,4,…,2c}.
+```
+The smallest r entries e₁,…,eᵣ are precisely the exponent scales of the remaining r singular values: they have orders Ω^(−e₁),…,Ω^(−eᵣ). The other 2L singular values have order one. In particular the sharp local amplification with bounded endpoint observation errors is Ω^eᵣ, with grid, number of bins and multipliers fixed.
+
+For instance six remaining directions and five sine reads plus one cosine read cost Ω^9, compared with Ω^6 for three of each. The missing cosine observations cannot be replaced at the same noise scale by spare sine observations.
+
+## Keep the common prefix before the parity-only suffix
+
+Keep only the number of sine and cosine rows needed for the first r exponents. After a possibly empty contiguous prefix, this selected list continues in just one parity. The moment indices (one less than the exponents) are thus a prefix 0,…,k−1 followed by increasing indices of constant parity at step two; if the prefix already fills the list, the rest is empty. To combine these moments with the anchor kernels, clear the same positive polynomial P(t)=∏(λ_i+t²). The anchors give all monomials below degree 2L. The next k rows P(t)t^j, j<k, extend them triangularly to all monomials below degree 2L+k. For the remaining rows P(t)t^j, only exponents of one parity at or above that cutoff can contribute in the monomial determinant expansion.
+
+The residual coefficient minors are minors of the totally nonnegative Toeplitz matrix from ∏(λ_i+X), a product of lower bidiagonals with nonnegative entries. The chosen leading degrees supply a positive triangular minor. Generalized Vandermonde determinants are positive on increasing positive nodes, so the evaluation determinant has a strict sign after division by P. Pair it with the reversed Vandermonde on exp(−ht), as in the anchored theorem. Integration over ordered nodes proves that the first r selected moments and the low anchors really are a coordinate system. Counting them would not have sufficed.
+
+## Sampling and the unused rows
+
+For the kept rows, the first selected moments in each parity expand via a fixed full-column-rank Vandermonde matrix in n^(−2). The leftover **in that phase** starts two powers below its last selected exponent; one parity may therefore have an omitted exponent smaller than eᵣ, if all of its available samples are already used. To handle this, first apply the fixed inverse Vandermonde separately to each phase so its leading block is diagonal. Divide these rows by their own Ω^(−e_j). For a row in a given phase the earliest leftover exponent exceeds every exponent retained in that phase, so its scaled remainder is O(Ω⁻²||c||). Together with the anchor rows the resulting matrix converges to the invertible coordinate system proved above. Undoing scales and bounded basis changes gives all singular orders for the kept subsystem.
+
+To bound the full system, instead take a nested flag: at level j annihilate the anchor rows and those moments from the first j−1 entries. Apply fixed inverse Vandermondes to **all** s and c rows. For any row of exponent order e<e_j its own leading moment vanishes. If that phase has unused moment terms in its remainder below e_j, they are the moments after the last physically sampled exponent of that phase. Such terms cannot be ignored by merely taking the flag just stated. The following exact adjustment removes them.
+
+For each phase whose whole available list lies below e_j, impose its actual measured rows as exact zero, not its moments. For the other phases impose the selected lower moment rows as zero. Normalize the exact rows by their own powers after the fixed inverse Vandermonde. They converge to the respective lower moment rows with O(Ω⁻²) error. The joint limiting constraints are independent by the same prefix-plus-parity argument (or extension to the full selected coordinate basis), so their kernel has codimension 2L+j−1 for large Ω. Every nonzero observation on that kernel is O(Ω^(−e_j)) times the coefficient norm: the exhausted phase is identically zero, and the other phases have no unremoved moment below e_j. The min-max principle gives the matching upper singular bounds. The subsystem already gives the lower ones.
+
+As before the last singular scale yields the local worst-case noise bound by perturbing an interior decreasing positive vector in opposite directions. All statements refer only to the scalar inverse on a fixed grid, not extra observations available in Lean.
