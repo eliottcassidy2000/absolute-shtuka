@@ -1,6 +1,6 @@
 # One element of exponent order certifies full rank at every power depth
 
-The [full-power rank and S₁₁ contrast](https://github.com/eliottcassidy2000/absolute-shtuka/blob/29a8b416eb01252039610a1a094883f2e83276ba/research/erh-full-power-bank-order-rank-and-s11-contrast.md) identifies joint valuation tails. A simple sufficient condition makes these tails an explicit triangular certificate with **only order weights**, for every truncated bank all at once.
+The [full-power rank and S₁₁ contrast](https://github.com/eliottcassidy2000/math/blob/29a8b416eb01252039610a1a094883f2e83276ba/research/erh-full-power-bank-order-rank-and-s11-contrast.md) identifies joint valuation tails. A simple sufficient condition makes these tails an explicit triangular certificate with **only order weights**, for every truncated bank all at once.
 
 Let N be the group exponent. Assume there exists an element of order N. For any D|N, the rows M(T_d f), d|D, have rank exactly τ(D) even when f is restricted to depend only on ord(g). In particular this holds for all finite nilpotent groups: in each Sylow subgroup an element attains its maximal p-power order; the elements from different Sylow factors commute and their product attains N. The condition also includes nonnilpotent groups possessing a full exponent cycle. It is a sufficient condition, not a converse.
 
