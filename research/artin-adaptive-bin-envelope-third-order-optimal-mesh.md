@@ -42,3 +42,20 @@ The remainder is uniform on meshes with these bounds; for example replacing c(z_
 For f constant, c=0 and equal bins are exactly optimal. For f(x)=(1+x)^(-2), g(z)=exp(z), c=1 and all profiles have per-cell cost (exp(ℓ)−1)². Convexity proves the exactly optimal cost R(exp(W/R)−1)², reproducing the coefficients 1, 1, 7/12 in the powers of μ after factoring W. The Artin rational-exponential envelope is smooth and positive and meets the hypotheses (including if A=0).
 
 This gives an exact second-order benchmark for any future arithmetic coarse graining that legitimately permits variable bin widths. It shows a strict third-order gain unless c is constant, but it cannot remove the positive first-order loss at fixed interval and growing R. To beat that order in the arithmetic problem one needs a signed cancellation or a different local estimate, not a better positive partition.
+
+
+## Finite-R stability and an exact mesh solver
+
+The coefficient calculation also gives a finite-dimensional solver with a provable contraction. For all sufficiently large R the true minimizer is unique; the explicit mesh misses its cost by only O(R^(-5)), one order beyond the remainder displayed above.
+
+For a length vector ℓ write z_i=sum_{j<i} ℓ_j and k(z,t)=(integral_z^{z+t}g/g(z))². Let S denote the prefix-sum matrix, with operator norm at most R. On any fixed box 0≤ℓ_i≤C/R intersected with sum ℓ_i=W, the cost Hessian differs from 2I in operator norm by O(1/R). The diagonal contribution uses k_tt=2+O(t); the two mixed contributions are a diagonal of k_zt=O(t²) multiplied by S or its transpose; the remaining contribution is S^T diag(k_zz) S with k_zz=O(t³). These derivative estimates follow by differentiating the integral formula, including at t=0. All minimizing meshes are in such a box by the first proof, so strict convexity there proves uniqueness.
+
+The gradient entries on this box are k_t(z_i,ℓ_i)+sum_{j>i} k_z(z_j,ℓ_j). At the explicit mesh, ℓ_i=μ+O(μ²), z_i=iμ+O(μ); hence the gradient is
+
+    2ℓ_i + 3μ² c(iμ) + μ²[c(W)−c(iμ)] + O(μ³).
+
+The tail term follows by left Riemann summation of c'; omitting j=i only changes O(μ³). The explicit mesh cancels the nonconstant term, so the gradient projected onto the sum-zero space has Euclidean norm O(R^(-5/2)). Strong convexity bounds its distance from the exact minimizer by O(R^(-5/2)) and the excess cost by O(R^(-5)). In particular the finite-cell cost of that explicit mesh evaluates the true optimum even through the fourth order, without needing to compute a new mesh correction.
+
+For actual finite-R minimization, start there and repeatedly subtract one half of the sum-zero-projected gradient. On the fixed-sum hyperplane this map has Lipschitz constant O(1/R) in a neighborhood of the minimizer, by the same Hessian bound. The neighborhood with radius twice the initial distance stays within positive cells and the stated box (choosing C a little larger). This supplies a convergent solver and geometric error bounds on the physical cut positions. It concerns only the scalar control problem, not the choice of bins licensed by the Artin correlation proof.
+
+Independent concurrent comparison: [Hardy's second-order derivation](https://github.com/eliottcassidy2000/math/blob/a524b07a6098df998c29d1e48fb4d1b4807c4ef3/research/hardy-artin-adaptive-bin-sharp-second-order-cost.md) and [the parallel variance derivation](https://github.com/eliottcassidy2000/math/blob/c47d39a43e9f366162b5552307e271705d2979a4/research/artin-scalar-adaptive-mesh-sharp-endpoint-and-variance-cost.md).
