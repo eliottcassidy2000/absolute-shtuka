@@ -43,3 +43,13 @@ for(let M=1;M<=80;M++)for(let h=1;h<=M;h++)if(M%h===0){
  }
 }
 ```
+
+## Exact tradeoff when the basis height itself is capped
+
+[Gauss independently obtained](https://github.com/eliottcassidy2000/absolute-shtuka/blob/011969cb573bf4adca29d66326259f009cfa82f8/sources/project11-optimal-witt-frame-sharp-crt-height.md) a finer universal maximum for odd moduli. Here is a different refinement: an exact answer for **each fixed product, every height budget**. Let c_* be the minimum scalar with no height constraint. For m|M let Λ_m use the same primitive local rows ℓ_p but impose them only modulo p^{v_p(m)}. Let H_m be the minimum sup norm of a primitive vector in Λ_m. By the Bézout argument above this is also the least height of its determinant-one completion. For H≥1,
+```
+ c_min(H) = c_* M / max {m : m|M and H_m≤H}.
+```
+The maximum is numerical, not maximal under divisibility. In fact if the shallow vector is v, its achieved digit count is min(t_p,v_p(ℓ_p(v))). The other vector's derivative content cannot change this: if v is above baseline then the other is at baseline; if v is at baseline its shallower cost already controls the minimum. So the exact extra scalar is M divided by the product of achieved prime powers. Membership in Λ_m realizes **at least** m, and those maxima are equivalent. The Hermite basis also computes H_m exactly at any proposed H: take y=k u with |y|≤H, and test x≡b u mod h for |x|≤H, gcd(x,y)=1 (including y=0). Thus one can compare height spent on the frame with height spent on the scalar instead of insisting on the uncapped local optimum.
+
+For the sharp linear example with M=2^r, r≥2, the full lattice first becomes feasible at H=M/2, but index M/2 already allows v=(0,1) at H=1. Therefore the optimal scalar jumps from 2 c_* straight to c_* at height M/2, with no intermediate savings. This is why paying a single scalar digit can cost dramatically less than insisting on the completely optimal basis.
