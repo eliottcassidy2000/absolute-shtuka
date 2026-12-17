@@ -51,3 +51,43 @@ if(checked!==6000)throw Error(checked);console.log(checked,out);
 ```
 
 This is the same useful distinction as a [residue-tree carry versus its order mark](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/residue-tree-precision/README.md): a forbidden interval is eliminated by an exact polynomial zero, not by dropping the carry label or pretending an inadmissible integer point exists.
+
+## Extension: laminar coalition cutoffs
+
+The base-two argument also covers **any laminar family of strict integer coalition cutoffs**. Laminar means that two coalitions are disjoint or one contains the other. Complete the family by adding the full set and all singletons, then form its inclusion tree. The full set enforces the exact total. This extends the separate-cut theorem and the [previous eventual coalition polynomial](https://github.com/eliottcassidy2000/absolute-shtuka/blob/a8abaae790f443ce174ba68c18d4aa6c2ffc2b11/sources/effective-ridout-witt-exact-carry-polynomial-coalitions.md). Overlapping cuts with neither contained in the other are outside the argument.
+
+For every internal tree vertex with b children keep its own cross carry in [0,b−1]. For fixed incoming and outgoing carries across the whole tree in one digit stage, send a polynomial from each subtree to its parent in the prescribed output digit a of that subtree. The leaves send S_j. For an internal vertex with carries z,z', combine child polynomials over child digits a_1,…,a_b satisfying Σa_i=pz'+a−z. After upper-bound inclusion-exclusion the moment total is N=p(z'−|J|)+a−z. When |J|>z', it is negative throughout 0≤a≤p−1. Otherwise N≥−(b−1), exactly the interval where the polynomial binomial moment matches the empty sum. Thus the parent message is polynomial jointly in a and p. If the child degrees are d_i, its degree is at most Σd_i+b−1. At the root put a=0. In any rooted tree with m leaves, the sum of b−1 over internal vertices is m−1, so the stage degree remains at most mj−1. The root and every marked vertex's final coarse weight are recovered by summing the children's coarse weights and adding its final carry. Strict integer cutoffs therefore impose only base-independent constraints in the final sum. This proves the same degree bound from base two for all laminar marks.
+
+A check by aggregating two disjoint coalitions before the cross carry confirmed 1,620 named bank entries at bases 2, 3, and 4, for coalitions 1|2, 2|2 and 1|3 through five weights. For that independent check reuse the Newton functions above with this driver (replace its loop, retaining the pinned `choose`):
+```js
+function coalition(p,n,l,r){
+ let K=new Map([["0,0,0",1n]]), A=[1n],B=[1n];
+ function conv(a){let b=Array(a.length+p-1),s=0n;for(let t=0;t<b.length;t++){s+=(a[t]??0n)-(a[t-p]??0n);b[t]=s;}return b;}
+ for(let j=1;j<n;j++){
+   for(let i=0;i<l;i++)A=conv(A); for(let i=0;i<r;i++)B=conv(B);
+   let next=new Map();
+   for(const [key,m] of K){
+     let [x,y,z]=key.split(",").map(Number);
+     for(let u=0;u<A.length;u++){
+       let q=(x+u)%p,v0=(p-((q+y+z)%p))%p;
+       for(let v=v0;v<B.length;v+=p){
+         let dst=[Math.floor((x+u)/p),Math.floor((y+v)/p),(q+(y+v)%p+z)/p].join(",");
+         next.set(dst,(next.get(dst)??0n)+m*A[u]*B[v]);
+       }
+     }
+   }K=next;
+ }return K;
+}
+let checks=0;
+for(const [l,r] of [[1,2],[2,2],[1,3]])for(let n=2;n<=5;n++){
+ const d=(l+r)*n*(n-1)/2-(n-1),start=5, K=Array.from({length:d+1},(_,i)=>coalition(start+i,n,l,r));
+ const keys=new Set(K.flatMap(b=>[...b.keys()]));
+ for(let p=2;p<start;p++){
+  let P=coalition(p,n,l,r);
+  for (const k of new Set([...keys,...P.keys()])){
+   if(ev(diffs(K.map(b=>b.get(k)??0n)),p-start)!==(P.get(k)??0n))throw Error([l,r,n,p,k]);checks++;
+  }
+ }
+}
+if(checks!==1620)throw Error(checks);console.log(checks);
+```
