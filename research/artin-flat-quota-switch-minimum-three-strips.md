@@ -20,3 +20,64 @@ Here is a certificate using only six integer comparisons in each model. Put a=(2
 Both objectives are separable convex, so if a quota vector differs by multiple moves, increasing steps away from this candidate cost at least the corresponding first moves. Thus positivity of these six comparisons proves unique global minimization. The strict gaps and bounded near-optimal offsets then give the eventual exact quotas in the original costs. The exact eventual snapped cost is 1/R+(280/81)/R³+(188/9)/R⁴. Direct finite checks show the switch can lie one order beyond the leading signal: m=1 selects the continuous quota, m=2 ties the two, and m=3 through 12 selects the switched quota.
 
 For the finite check, use F_Q(r)=(2a'+1)Q−a'(a'+1)r with a'=floor(Q/r), or the [exact greedy solver](https://github.com/eliottcassidy2000/absolute-shtuka/blob/aa58b19aac2f38c1d25c5bf4fad3a7178299658f/research/artin-flat-wall-tick-interaction-sharp-quarter.md). The three-strip threshold is about number of strips, not minimization of the denominator 81.
+
+
+## Exact least denominator for disjoint third-order minimizers
+
+Exhaustion through D=81 yields 15,709 primitive sorted triple/phase instances (excluding the zero phase, which never switches). None below 81 has disjoint third-order minimizer sets; at 81 the complete list is
+
+    numerators       phases
+    (2,22,57)        9,72
+    (6,14,61)        9,72
+    (10,20,51)      18,63
+    (14,19,48)      36,45
+
+This statement concerns disjoint minima already at the third coefficient, not a search over changes decided only by fourth or higher terms. The finite search needs no heuristic quota radius: choose any proportional rounded quotas z, compute the snapped score B scaled by D, and test all quotas whose n_i²≤a_i B. Both minima are at most B in this common scale because interpolation is at least the square. Here is a self-contained Python replay using integer arithmetic:
+
+```python
+from math import gcd, isqrt, prod
+
+hits = []
+cases = 0
+for D in range(3, 82):
+    for a in range(1, D//3 + 1):
+        for b in range(a, (D-a)//2 + 1):
+            A = (a, b, D-a-b)
+            if gcd(*A) != 1:
+                continue
+            for r in range(1, D):
+                if r*r % D:
+                    continue
+                cases += 1
+                z = [r*x//D for x in A]
+                order = sorted(range(3), key=lambda j: -(r*A[j] % D))
+                for j in order[:r-sum(z)]:
+                    z[j] += 1
+                def snapped(x,n):
+                    q = -n//x
+                    return -(2*q+1)*n-x*q*(q+1)
+                B = sum(snapped(x, D*j-r*x) for x,j in zip(A,z))
+                rg = []
+                for x in A:
+                    h = isqrt(x*B)
+                    rg.append(range((r*x-h+D-1)//D, (r*x+h)//D+1))
+                scores = {}
+                for i in rg[0]:
+                    for j in rg[1]:
+                        k = r-i-j
+                        if k not in rg[2]:
+                            continue
+                        ns = [D*d-r*x for x,d in zip(A,(i,j,k))]
+                        p = prod(A)
+                        scores[i,j,k] = (sum(n*n*(p//x) for x,n in zip(A,ns)),
+                                         sum(snapped(x,n) for x,n in zip(A,ns)))
+                u = min(x[0] for x in scores.values())
+                v = min(x[1] for x in scores.values())
+                if (u,v) not in scores.values():
+                    hits.append((D,A,r))
+assert cases == 15709
+assert hits == [(81,A,r) for A,rs in
+                [((2,22,57),(9,72)), ((6,14,61),(9,72)),
+                 ((10,20,51),(18,63)), ((14,19,48),(36,45))]
+                for r in rs]
+```
