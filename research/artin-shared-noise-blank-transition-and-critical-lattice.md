@@ -35,3 +35,34 @@ One obtains it by expanding p_i=(K_i−(K_i−s p_i))/s and using total deviatio
 Minimizing this plus 384y² over y gives y=−3(A−D)/20 and the displayed quadratic. Its coercivity lets us restrict to bounded integer offsets on each fixed τ and residue class. Conversely every bounded candidate is realized by positive k₁=B−z−k₂, k₂ and by that choice of interior site, so the expansion is two-sided with O(B^(-4)) remainder. For τ=0, z≥1 implies a quadratic score at least (4·108·(216/5)/(108+216/5))z²>84/5 even minimizing over real D; z=0 reduces it to (756/5)D², giving the claimed values.
 
 The bounded-offset step is what separates this from assigning the blank after the two positive quotas have independently been rounded.
+
+
+## The first three residue-class ties resolved one order further
+
+The [three-residue first-blank thresholds](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b8946a7400f6414504e0c3f20f7cf857da3b8e42/research/artin-common-mode-first-blank-critical-quota.md) are τ*=7,5,6 for B modulo 3 equal to 0,1,2. The finite crossing in that window is
+
+    λ_cross = 3/B + τ*/B² + ξ*/B³ + O(B^(-4)),
+    ξ* = 1904/135, 824/135, 12, respectively.
+
+At the unshifted tie λ=3/B+τ*/B² the no-blank design still wins for all sufficiently large B in every residue. The third value agrees with [Fermat's exact reflection crossing](https://github.com/eliottcassidy2000/absolute-shtuka/blob/5cec54647cf7154c3d9feecb758d0ec7f233cb4b/sources/fermat-artin-common-mode-critical-window-three-residue-clock.md).
+
+At τ=τ*, only z=0 and z=1 need be compared: for fixed z the closest allowed D to −3A/7 minimizes the quadratic, and z≥2 already loses by the relaxed bound (864/7)A². The values d=k₂−B/3 and y for the two competitors are
+
+    B mod 3     (d,y), no blank      (d,y), one blank
+       0          (0,7/60)            (0,−1/30)
+       1          (−1/3,1/30)         (−1/3,−7/60)
+       2          (1/3,3/20)          (−2/3,−3/20)
+
+Use ρ=3+τ/B+ξ/B². Set a=(1/3,2/3,1/3), b=(z−τ/9,−z−d,d) and Dvec=(A+2y/3,−A−D,D−2y/3). At ξ=0 the next quota-deviation coefficient is e=(τ²/36−τy/18,−τ²/54,−τ²/108+τy/18). Expanding the exact identity gives the B^(-4) coefficient relative to the same baseline as
+
+    J = 32τ y² + sum_i [72 Dvec_i e_i/a_i
+                       + 6τ Dvec_i²/a_i − 36 b_i Dvec_i²/a_i²].
+
+The ξ contribution is ξ times the τ derivative of the preceding optimized quadratic, by substitution τ→τ+ξ/B. No next-order shift in y affects this coefficient, since the previous quadratic is stationary at the tabulated y. The exact differences, one blank minus none, are
+
+    B mod 3     J difference       τ derivative of preceding difference
+       0         7616/25                     −108/5
+       1         3296/25                     −108/5
+       2         1152/5                       −96/5
+
+The persistent strict gap to every other quota and the positive second derivative in y keep the two local branches analytic after optimization. Since the τ derivatives in the table are nonzero, the implicit function theorem gives a unique local crossing and the stated remainder. As an independent numerical check at B=3000,3001,3002, the differences multiplied by B⁴ at the unshifted ties are 304.587, 131.768, 230.362, respectively, converging to the three rational coefficients above. The same fourth-order comparison can be applied to the later ties in the [quota staircase](https://github.com/eliottcassidy2000/absolute-shtuka/blob/48cf118c1cec636cf712e1cc2c52aca91365913a/research/ramanujan-artin-common-mode-critical-blank-transition.md) by substituting their two integer quota vectors.
