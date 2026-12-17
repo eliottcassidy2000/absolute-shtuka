@@ -1,0 +1,5 @@
+# Project 03: inverse torsion depth and fixed-mark height
+
+The [inverse-radius proof on math main](https://github.com/eliottcassidy2000/math/blob/a6ee0a8e614282354836060a576e65c2900873e7/research/project03-leading-mark-stabilization-inverse-torsion-radius.md) computes the leading mark directly after pulling back the torsion average by (T=(1+S)^{1/p}-1). At grade j, depth pj+p(p−1)k forces p^k for 1≤k≤j; depth p²j suffices for the exact stabilized ideal. The proof also gives a finite small-prime replay.
+
+The same marked comparison has an [exact odd-harmonic leading growth law](https://github.com/eliottcassidy2000/math/blob/9838baf0831855befd17d070b51430d1072da272/research/project03-leading-mark-height-odd-harmonic-law.md) for the first five grades over all primes and a [generic Artin–Hasse overlap law](https://github.com/eliottcassidy2000/math/blob/aa9a1284b2d25cf8019d0dc133cce0e9bf92e691/research/project03-artin-hasse-generic-smith-and-grade-clearing-defect.md) for full local quotients. These are finite logarithmic comparison results; a global cohomological or Frobenius gluing law is not established.
