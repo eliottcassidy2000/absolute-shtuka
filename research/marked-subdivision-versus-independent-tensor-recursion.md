@@ -1,0 +1,5 @@
+# Two inequivalent recursions
+
+[Carrier-module subdivision](https://github.com/eliottcassidy2000/math/blob/47f187539e5ee74aabf29e99d3bb46135670adee/research/marked-face-subdivision-exact-overlap-and-height.md) preserves the marked overlap class integrally and is isometric on transferred face coefficients under additive area weights. A different central module can erase a computable divisor of the same marked torsion without changing the mesh.
+
+[Independent Frobenius-probe tensoring](https://github.com/eliottcassidy2000/math/blob/3a369c6d04722144aa3e65c51f89c98f6c51a76c/research/frobenius-probe-fibers-gram-and-fractal-tensor-budgets.md) instead multiplies the coefficient matrix. The full quadratic-extension probe matrix has permutation blocks and a pure residue-prime determinant. In the Fano case, clean covering at tensor depth two costs six, whereas three separate probes in each coordinate give nine. At depth r its exact integral Smith series is (3+3z+z²)^r. This changes the lattice and does not identify or reconstruct a shtuka over Spec Z.
