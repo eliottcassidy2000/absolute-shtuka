@@ -28,3 +28,17 @@ Thus at γ=0, every sufficiently large B optimally uses zero blanks, including b
 To derive it, the three effective quotas are (k₁, B−k₁−z, z+B/c). Their deviations from (B+B/c)(1/2,1/4,1/4) are (a,b,d)+O(B⁻¹) with b=−a−d. The optimum lies within O(B⁻¹) in scaled fractions and x of the central stationary point by quadratic growth and a rounded feasible trial. Put x=1/2+y/B. The ideal quota shifts to first order by (0,2y/3,−2y/3). Taylor expanding the scaled variance yields coefficient
   384y²+54a²+108(b−2y/3)²+108(d+2y/3)²
 at B⁻² above 64/(1+1/c). Equivalently, this follows from the exact identity Σw_i²/r_i−(Σw_i)²/T=Σ(w_i−r_iΣw_i/T)²/r_i for total effective fraction T. Minimize the quadratic in y to get 108a²+(216/5)(a+2d)². All relevant j,z,y stay bounded, so Taylor errors are uniform. When γ=0, the z=0 nearest a has |a|≤1/3 and cost at most 84/5, whereas optimizing freely over a at any z≥1 still costs at least (864/7)z². Hence the strict lattice separation and eventual absence of blanks at the critical point.
+
+
+## All critical-window blank jumps
+
+The quadratic gives more than the first-blank crossover. For γ≥0, the entire sequence repeats after γ↦γ+36, j↦j−2, z↦z+3. In the first period the three blank jumps (0→1, 1→2, 2→3) are
+```
+B mod 3    0→1   1→2   2→3
+   0        7     18    29
+   1        5     19    30
+   2        6     17    31
+```
+Every open interval between listed boundaries has a unique quota pair. Thus one residue class puts its second blank at γ=17, another at 19, reversing their order at the first blank.
+
+For an exact finite check complete the square as (864/7)d²+(756/5)(a+4d/7)². Rounding z and then j gives cost at most (864/7+756/5)/4<864/7. Consequently |d|<1 at an optimum, so only floor and ceiling of γ/12 need be considered, with no negative z for γ≥0. For each of those choose j nearest to the center −4d/7 minus its fixed offset in a. On 0≤γ≤36 this confines z to 0,1,2,3 and j to −4,…,2. To verify the table, put o=3 floor(2ρ/3)−2ρ, A=18j+6o, D=A+36z. After removing a common positive factor and common γ² term compare lines 5A²+2D²+(10A−8D)γ over that finite box. The winning pairs (j,z), in order, are (0,0),(−1,1),(−1,2),(−2,3) at ρ=0; (1,0),(0,1),(−1,2),(−1,3) at ρ=1; and (0,0),(0,1),(−1,2),(−2,3) at ρ=2. Translation keeps a and d unchanged and translates both allowed nearest integers of z, proving the period law. Exact fixed-γ limits away from a boundary follow from the strict quadratic gap; at each boundary the finer term still decides.
