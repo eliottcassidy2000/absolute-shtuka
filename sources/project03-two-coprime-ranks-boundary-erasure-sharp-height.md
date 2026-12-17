@@ -1,0 +1,23 @@
+# A full CRT period is necessary at the two-rank erasure boundary
+
+Let the two qualifying root-coset registers have coprime ranks M>m≥2. Physical times are distinct nonnegative integers, and may be queried out of order. Put h=M−m+1, and assume m≥h+1. With h flagged erasures and no wrong replies, the exact joint optimum is
+```
+M+h reads, maximum time M m.
+```
+For adjacent ranks M and M−1 this gives **M+2 reads by time M(M−1)** for every M≥4, and both resources are sharp. This proves the quadratic obstruction observed in the [small exact decision trees](https://github.com/eliottcassidy2000/absolute-shtuka/blob/f6c875e2121e847ae87001823c19e9931c8f59dc/sources/project03-two-erasures-shared-clock-small-sharp-heights.md) for the adjacent pair. It does not assert that the same upper bound covers every smaller rank simultaneously.
+
+## Reduction and lower bound
+
+As in the [shared root-coset clock theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/6b1993bdec409767ea1f73699f3a2b784944f390/sources/project03-root-coset-shared-physical-time-fault-budget.md), a successful read supplies one residue modulo M and one modulo m. All residues on each side must be covered; an unobserved residue leaves a target-changing one-panel signature on a zero transcript. The M-side alone requires M successful reads. On an optimal M+h strategy, no offered slot can use an already successful M-residue: the adversary can answer success and then use all remaining erasures before the missing residues have been supplied, exhausting the budget. If the M-side is full but the m-side is not, the same adversary can erase the remaining reads. Thus there is no spare successful read for either kind of repair.
+
+View each time as a bipartite edge between the two residues. For height less than Mm each edge appears at most once. Follow the zero, no-erasure transcript until just before the last previously unvisited residue on the m-side is first queried. Already there have been at least m−1 successful reads, so there are at most M−m+1=h unused M-residues. Erase every query for the last m-residue from those unused M-residues. There are at most h such slots, no matter how feedback changes their order. The last residue cannot be recovered. This proves the height bound without requiring consecutive success times.
+
+## Upper bound: a single duplicated pivot edge
+
+Times 0,...,Mm−1 realize every edge exactly once; time Mm supplies a second copy of (0,0). A successful read always consumes a new M-residue. First cover the m-side, targeting one as-yet-uncovered residue at a time; try successive edges from unused M-residues to that target until one succeeds. Only then advance to another target.
+
+While at least two m-residues are uncovered, there are at least h+1 unused M-residues, because each preceding success covered exactly one m-residue. Thus every current target can be supplied even if all h erasures are spent trying it. There is one extra rule on the no-erasure path: save right residue 0 for last, and do not use left residue 0 while covering the other m−1 right residues. This is possible since there are M−1 other left residues. Drop this reservation immediately if any erasure occurs. If one has occurred before the last target, there are h unused left residues and at most h−1 erasures left, so the ordinary edges suffice. If no erasure has occurred, the last right target is 0 and the h unused left residues include 0; the duplicated edge gives h+1 slots. Trying those slots guarantees success. In either case, at that point all right residues are covered.
+
+Finish by giving each remaining left residue any successful read. It has m regular edges, at least h+1 by hypothesis. Some may already have been erased, but in total at most h attempts on that left residue can fail; none of its slots has already succeeded. Thus the procedure always collects exactly M good reads and at most h extra reads. It uses no slot twice.
+
+An exhaustive replay of this scheduler over all possible erasure placements checked (M,m)=(4,3),(5,4),(6,5),(7,5),(9,7),(9,8),(10,7),(11,8), including up to four erasures. The successful sets need not be consecutive. The [archived CRT admissibility cover](https://github.com/eliottcassidy2000/math/blob/f4f59e1a9e3c766ff19a777e82048f1fc0c3ccda/research/ramanujan-gilbreath-shortest-tapes-force-consecutivity-wheel.md) records the difference between independent local residues and the single height needed to realize them. Here CRT gives all pairs, but only the repeated pivot buys the last repair. This is an exact read-clock result, not a finite precision change to the Lean proof.
