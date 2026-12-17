@@ -47,7 +47,7 @@ v         nine (take a prefix when fewer suffice)
 22        7,10,12,14,15,16,17,18,19
 other     12,13,14,15,16,17,18,19,20
 ```
-The lower bound also applies to arbitrary feedback: the first site has a repeated value, so two different hypotheses can both answer it honestly. With at most 2a later queries, an adversary answers agreeing sites honestly and allocates each disagreement to whichever hypothesis still has room to be wrong. Thus both remain possible. In particular four false answers cost *10* adaptively versus *11* fixed. Costs beyond four with unrestricted feedback are not settled here.
+The lower bound also applies to arbitrary feedback: the first site has a repeated value, so two different hypotheses can both answer it honestly. With at most 2a later queries, an adversary answers agreeing sites honestly and allocates each disagreement to whichever hypothesis still has room to be wrong. Thus both remain possible. In particular four false answers cost *10* adaptively versus *11* fixed. The five-error case needs a different continuation, given below.
 
 ## Replay for the cycle law
 
@@ -75,3 +75,42 @@ The nine-site sets were also checked against every unordered pair directly in re
 - [The silver-ratio Q-jitter operator](https://github.com/eliottcassidy2000/math/commit/cef0e4e3a96f84821663cbf04016f3ebcac14028) suggested an exact two-state Pell transfer, here counting extremal banks rather than a recurrence's fluctuations.
 - [Nine-clock partner return](https://github.com/eliottcassidy2000/math/commit/f03d960be8f102ba4824e4b5216936c41bc34be7) distinguishes named partners from a shore statistic. That is the distinction between antipodes of measurement coordinates and the actual holes.
 - [Omission-product probe covers](https://github.com/eliottcassidy2000/math/commit/20ce0518ca7cbc2cf7918871bdff5249b8c55c16) give the proof move from raw transcripts to agreement hyperedges, preserving exactly the subsets that can conceal a named difference.
+
+## Five false answers: two feedback rounds reach 12
+
+The exact arbitrary-feedback lower bound above is 12. Start at site 1 as before. If the answer is not 8, extend to the following eleven-site banks, whose maximum agreement by group satisfies the same 0/1/2 test:
+```
+0: 2,11,13,15,16,17,18,19,20,21,22
+3: 8,11,14,15,16,17,18,19,20,21,22
+5: 5,8,9,11,13,16,17,19,20,21,22
+6: 3,8,10,12,14,16,17,18,19,21,22
+7: 2,5,7,8,12,13,14,17,19,20,22
+9: 6,8,9,11,15,16,17,18,20,21,22
+13: 7,9,12,13,14,15,18,19,20,21,22
+15: 4,10,12,13,14,15,16,17,19,20,21
+16: 4,6,7,10,12,14,15,16,18,21,22
+18: 3,4,8,12,14,15,16,17,18,20,22
+19: 3,11,13,14,15,16,17,18,19,21,22
+20: 9,11,12,13,16,17,18,19,20,21,22
+22: 7,10,12,14,15,16,17,18,19,21,22
+other: 12,13,14,15,16,17,18,19,20,21,22
+```
+If the first report is 8, read site 2 next. The three candidates that could report the first 8 truthfully give three distinct second values. Give hypothesis i its number m_i of matches, 0, 1, or 2, to this prefix. For the remaining ten reads the permitted pair agreement is 3−m_i−m_j: the residual error allowances are 3+m_i and 3+m_j. The following ten-site banks meet all the simultaneous bounds.
+```
+0: 4,7,9,10,12,13,15,17,18,19
+3: 3,6,7,10,11,12,13,14,15,17
+5: 3,4,6,7,9,10,11,12,13,14
+6: 3,4,6,7,10,11,12,13,14,15
+7: 3,4,7,10,11,12,13,14,15,17
+8: 3,6,7,8,12,13,14,15,17,18
+9: 7,9,10,11,12,13,17,18,19,20
+13: 3,5,6,7,10,12,13,14,15,17
+15: 3,4,7,8,9,10,11,12,13,17
+16: 3,5,6,7,8,12,13,14,15,17
+18: 6,7,9,11,12,13,15,17,18,19
+19: 3,6,7,10,11,12,13,15,17,18
+20: 3,6,7,9,10,11,12,13,14,15
+22: 3,4,6,7,9,10,11,12,13,14
+other: 3,4,6,7,9,10,11,12,13,14
+```
+All listed banks are checked by comparing the projected portion of every pair of hypotheses with the same two reported prefix values. Thus five false answers cost 12 under feedback, versus 14 fixed. This is a genuine second feedback round: after the first report 8, the best further bank satisfying the one-round 0/1/2 constraint has size nine (13 such banks, via deletion of singleton/pair/triple forbidden masks), not the needed eleven.
