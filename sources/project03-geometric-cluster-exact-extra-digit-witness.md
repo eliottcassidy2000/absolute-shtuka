@@ -12,8 +12,8 @@ To prove the identity, compare with the full product omitting b. All factors oth
 
 For s extra digits beyond clean precision, the scaled coefficient ambiguity p^(t−1)P_a is detectable exactly when the displayed excess is at most s. Among uniformly distributed times modulo p^(k+s), put J=min(k,s). Its detectable fraction is exactly
 ```
-p^(J−k) − [p^(J−s−k−1)(p^J−1)].
+p^(J−k) − (p^(2J)−1)/[(p+1)p^(k+s)].
 ```
-Indeed the a-class contributes p^(−k); for each shell d=k−v_p(a−b) in 1,…,J there are (p−1)p^(d−1) classes, each visible on a fraction 1−p^(−(s−d+1)) of its long lifts. Summing the geometric terms yields the formula. It gives p^(−k) at s=0, and for s≥k the unseen fraction is (p^k−1)/p^(s+1).
+Indeed the a-class contributes p^(−k); for each shell d=k−v_p(a−b) in 1,…,J there are (p−1)p^(d−1) classes, each visible on a fraction 1−p^(−(s−d+1)) of its long lifts. Summing the geometric terms yields the formula. It gives p^(−k) at s=0, and for s≥k the unseen fraction is (p^(2k)−1)/[(p+1)p^(k+s)].
 
 Consequently a universal fixed bank at extra precision and target distance δ must hit the detectable set of each of these N witnesses at least δ times. This is a necessary condition for the geometric root family, not a sufficiency claim or an exact noisy optimum at extra precision. It sharpens the clean-class witness without making the distinct-time residue obstruction disappear by assumption.
