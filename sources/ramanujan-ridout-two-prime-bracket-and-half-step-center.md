@@ -2,9 +2,11 @@
 
 Let v be the strict first-slot cutoff, e=2v+s with fixed positive integer s, and F_v(p)=A_p/R_p in the [depth-three count](https://github.com/eliottcassidy2000/absolute-shtuka/blob/3773c1e96d75077ee2624a3193dc6b2184e459bd/sources/effective-ridout-depth-three-exact-prime-two-switch.md). The [moving-prime theorem](https://github.com/eliottcassidy2000/math/blob/2e3f0fc020ca9a24b4e7dbf01b1d07c383b52267/research/littlewood-witt-depth-three-moving-worst-prime-at-lower-cutoff.md) locates every minimizing prime at p/v→4/s. Here is a finer rule, at fixed s as v→∞:
 
-* There is a real local minimizer at **p`*=(4v+2)/s+O_s(1/v)`**, unique in a fixed relative neighborhood of 4v/s. Every minimizing prime is one of the two primes bracketing p*. If p* is prime it is the unique minimum over primes.
+* There is a real local minimizer at **`p* = (4v+2)/s + O_s(1/v)`**, unique in a fixed relative neighborhood of 4v/s. Every minimizing prime is one of the two primes bracketing p*. If p* is prime it is the unique minimum over primes.
 * The approximate comparison of the bracketing primes P<Q uses their **harmonic mean**, not their arithmetic midpoint. If the harmonic mean lies above (4v+2)/s by more than a suitable C_s/v, the smaller prime P wins; if below by more than C_s/v, the larger Q wins. Inside the band compare exact rational counts.
 * At (v,s)=(25,4), the center estimate is 25.5, yet the unique worst prime is 29, not the closer prime 23. This is an exact all-prime comparison for that record, not a counterexample to the asymptotic rule outside its error band.
+
+For s=1 there is also a [nonasymptotic interval compiler](https://github.com/eliottcassidy2000/absolute-shtuka/blob/d4ddb68e5c888924a1db82309d8981506123eacb/sources/effective-ridout-first-rung-exact-two-prime-compiler.md) valid for v≥5. The argument here concerns every fixed s and the reciprocal-prime comparison.
 
 ## Two further coefficients
 
