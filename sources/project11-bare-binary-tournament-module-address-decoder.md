@@ -64,3 +64,5 @@ for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j&&E(groups[i][0],groups[j][0])!=
 ```
 
 The address gadget turns an external mark into internally observable discrete structure. It does not produce a geometric shtuka, a terminal weighted Witt witness, or an unmarked spectral characterization on the original undressed tournament.
+
+**Strongly connected variant.** The substitution preserves strong connectivity of the original quotient. If the quotient is not strong and a strong carrier is required, wrap the entire addressed tournament in one further directed triangle u→T→v→u. Its two extra vertices are identified by their unique maximum and minimum outdegrees, by the same argument (every central vertex has an outneighbor and an inneighbor in its address module). Remove them and decode with total order reduced by two. Unlike a [transitive address scaffold](https://github.com/eliottcassidy2000/absolute-shtuka/blob/27c775d7f92ac8d2c0dfc03636f0048c691e6b4a/sources/project11-bare-binary-tournament-canonical-route-labels.md), this method keeps a genuine module quotient and can make the whole carrier strongly connected; it uses more vertices.
