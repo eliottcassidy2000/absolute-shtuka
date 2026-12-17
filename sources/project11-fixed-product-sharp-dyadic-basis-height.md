@@ -18,6 +18,6 @@ For r≥1 let M=2^r and c=M/2. Use the fixed product G=(U−cV)^3, depths e=1, f
 
 If y is even, x is even and this column is not primitive. For odd y, x is congruent to M/2 modulo M, so |x|≥M/2. The basis with columns (M/2,1), (−1,0) attains equality. The short kernel vector (0,2) is precisely the trap: it passes the linear congruence but cannot be the first column of an integral unimodular basis.
 
-The same example with c=p^(r−1) proves a lower bound p^(r−1) on the worst height at any odd prime p: a primitive first column with x≡c y mod p^r must have y a unit mod p, and then nonzero x is a multiple of c. This is a local, single-target result, not a sharp multiprime CRT height estimate. It illustrates why even an exact marked kernel or scalar toll need not price the smallest common basis.
+The linear example G=U−cV with c=p^(r−1) proves a lower bound p^(r−1) on the worst height at any odd prime p: a primitive first column with x≡c y mod p^r must have y a unit mod p, and then nonzero x is a multiple of c. This is a local, single-target result, not a sharp multiprime CRT height estimate. It illustrates why even an exact marked kernel or scalar toll need not price the smallest common basis.
 
 [Related marked-lattice vocabulary](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/marked-integral-lattice/README.md): preserve primitive lifts, not only generated residues or a short nonprimitive kernel vector.
