@@ -1,6 +1,6 @@
 # Exact selector rank law of the height-three integer counterexample
 
-Apply the [marked rank-distribution law](https://github.com/eliottcassidy2000/absolute-shtuka/blob/a1fdc2782f0ccaa9ba5bc84aeeae3f6907a31f74/research/polynomial-values-selector-rank-distribution-mobius-gluing.md) to the [height-three unimodular obstruction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/7bd576b7566812c405d42027bad92cc61fdec061/research/polynomial-selector-four-coordinate-small-prime-and-height-strata.md). Over every finite field of order q with characteristic outside {2,3,5,7,11,13}, exactly **two points fail**, each by rank one. They are the reductions of (0,0,1,−2) and (0,1,0,2). In exceptional characteristic the entire failure counts are:
+Apply the [marked rank-distribution law](https://github.com/eliottcassidy2000/absolute-shtuka/blob/a1fdc2782f0ccaa9ba5bc84aeeae3f6907a31f74/research/polynomial-values-selector-rank-distribution-mobius-gluing.md) to the [height-three unimodular obstruction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/7bd576b7566812c405d42027bad92cc61fdec061/research/polynomial-selector-four-coordinate-small-prime-and-height-strata.md). Over every finite field of order q with characteristic outside {2,3,5,7,11,13}, exactly **two points fail**, each by rank one. They are the reductions of (0,0,1,−2) and (0,−5,0,−2). In exceptional characteristic the entire failure counts are:
 
 | Characteristic | Rank-3 points | Rank-2 points |
 |---:|---:|---:|
