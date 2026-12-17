@@ -68,3 +68,28 @@ if(JSON.stringify(F)!=="[[1,2,3,5,7,8,10,11,13,14,16],[1,2,4,6,7,9,11,12,14,16,1
 ```
 
 The comparison to [unnamed Rule 90 autocorrelation](https://github.com/eliottcassidy2000/math/blob/cd556f9c2dbfefb3c3477b119f13e0ade3841c25/research/rule90-carousel-arc-noise-and-golay-unnamed-autocorrelation.md) is deliberate: losing the absolute site of an observation is different from losing the fact that two incidences were missing at the marked origin. The new observable explicitly keeps the latter. This identifies charts of the fixed-product model; it is not the missing terminal witness.
+
+## Two adaptive displacements correct one replacement
+
+Feedback saves one displacement for the chart or budget target: **two adaptive queries versus three fixed**. First use d=1. If the reported histogram is not a codeword, every surviving chart has spent its error, and any unused clean displacement identifies it. If it is the exact word of chart a, the only threat to a comes from opposite-target charts at distance one on that first displacement. Those alternatives have spent their errors. Choose a second displacement at which all those alternatives have distance at least two from a. They then cannot mimic a with its remaining error; the spent alternatives distinguish themselves because each clean displacement is injective. If there are no opposite-target alternatives the target is already determined. One query cannot correct one error, because the exact cross-target distance at one displacement is one. A query still costs all 21 anonymous pairs.
+
+The following can be appended to the replay. For whole-chart recovery there are 200 potentially ambiguous exact first reports, and at least two legal second displacements for each. For the budget target there are only 16 potentially ambiguous exact reports, all with seven legal second displacements.
+```js
+const ban=rows.map(()=>[0,0]);
+for(let i=0;i<rows.length;i++)for(let j=0;j<i;j++){
+ const a=rows[i],b=rows[j];if(a.t!==b.t||G[a.a]!==G[b.a])continue;
+ let mask=0;
+ for(const d of steps){
+  const x=[a.q[d],a.q[23-d]].sort((x,y)=>x-y),
+        y=[b.q[d],b.q[23-d]].sort((x,y)=>x-y);
+  if(common(x,y)===1)mask|=1<<(d-1);
+ }
+ if(!(mask&1))continue;
+ ban[i][0]|=mask;ban[j][0]|=mask;
+ if(pop(a.a)!==pop(b.a)){ban[i][1]|=mask;ban[j][1]|=mask;}
+}
+for(const [target,count,least] of [[0,200,2],[1,16,7]]){
+ const B=ban.map(x=>x[target]).filter(Boolean);
+ if(B.length!==count||Math.min(...B.map(x=>11-pc(x)))!==least)throw Error("feedback");
+}
+```
