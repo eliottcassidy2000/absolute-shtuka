@@ -51,3 +51,9 @@ for(const p of [5,7,11,13,17,19,23,29,31]){
  if(f!==(p%3===1?2:0))throw Error([p,f]);
 }
 ```
+
+## All cycle profiles at the minimum
+
+For each nonzero A,B in F_p the reduction X^(p+1)+AX+B is realized by making the actual X^p coefficient −p^(e(p−1)) times an integral lift of A. The preceding computation applies unchanged. If m is split semisimple of projective order d, it has two fixed roots and all other cycles have length d; d ranges over divisors ≥3 of p−1. If it is nonsplit semisimple it has no fixed root and every cycle has length d; d ranges over divisors ≥3 of p+1. If it is nontrivial unipotent it has one fixed root and one p-cycle. A semisimple nonidentity power has the same projective fixed points, so there can be no intermediate-length cycles; a rational fixed point is exactly a fixed root, whereas nonrational projective fixed points are not roots of the Frobenius equation.
+
+For a semisimple eigenvalue ratio r, the invariant A²/B is (r+1)²/r; r is in F_p^× in the split case and in the norm-one subgroup of F_(p²)^× in the nonsplit case. A ratio determines the invariant up to inversion, and the invariant is nonzero exactly when r≠−1. There is one repeated-eigenvalue invariant 4. Each invariant has p−1 pairs (A,B) with A,B nonzero, so a semisimple order d occurs for (p−1)φ(d)/2 pairs, and the unipotent order p occurs for p−1 pairs. The number of distinct profiles among the minimum-size witnesses is therefore τ(p−1)+τ(p+1)−3. These count all minimum-size Frobenius cycle profiles without requiring that the global integer polynomial be irreducible over Q.
