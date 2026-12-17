@@ -28,3 +28,10 @@ For tame Borel ramification (r≠p), inertia must be cyclic and therefore k=1. T
     ord_(F_p*) r = 11 f,       r^f ≡ μ or μ^(-1) mod p.
 
 There are exactly two tame residue classes mod 23. Mod 89 the f=1,2,4 cases supply respectively 2,2,4 classes; in the split torus each is a unique order-11 component and one primitive f-component. These residue tests are necessary for each recorded local type, not existence statements for number fields with prescribed local data. For p=89 any Borel k>1 row can contribute only at the wild rational prime 89. The two distinct modulus sizes therefore differ both in the unramified powering chain and in which inertia corrections are available, even though the central order-11 comparison is common.
+
+
+## Projective resolvent: what breaks the tie, and what cannot
+
+The degree-(p+1) point-stabilizer resolvent recognizes the cyclic rows and reads d,k exactly. Its local factor types (ramification degree e, residue degree f_res) are two copies of (1,1), followed by (p−1)/d copies of (k,d/k). This is because a diagonal group fixes the two eigenlines and acts freely on the other points, while its inertia subgroup has orbits of size k there. In a Borel row the same resolvent instead gives exactly (1,1),(p,1), regardless of d,k: translation inertia is transitive on the entire affine orbit. Thus it detects the translation sheet but forgets its cyclotomic projection.
+
+Even a bank of every permutation splitting type cannot recover the marked inverse class from an unramified order-11 element: g and g^a for 1≤a≤10 generate exactly the same cyclic subgroup, hence have the same orbit lengths in every G-set. More generally at ramification ordinary splitting types depend on (D,I), not on the chosen Frobenius generator in D/I. This explains why the explicit multiplier/coset read is an actual extra datum. At order 11 there are five inverse-pair classes, so at least three binary bits would be needed to encode the mark without the multiplier or another distinguishing observable. This is a lower bound on a named encoding, not an assertion that any three prescribed probes supply it.
