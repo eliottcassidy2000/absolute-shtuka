@@ -3,6 +3,8 @@
 
 The [shortest-extension classification](https://github.com/eliottcassidy2000/absolute-shtuka/blob/6e5fb55af36f2ac08919f859589e233e202ac9b8/sources/project11-binomial-frobenius-first-extension-sufficient.md) says that, at fixed p,t with p∤t, the binomial wing's shortest root degree L determines all its Frobenius cycle data. Every cycle degree is a multiple of L. A point count over extension degree n is either zero or gcd(t,pⁿ−1), so it gives exactly the test **L divides n**. The [clean bank](https://github.com/eliottcassidy2000/absolute-shtuka/blob/744f6fdfcd0d61d5c133ffb7809cbff17b5ea7db/sources/project11-minimal-affine-frobenius-cycle-class-and-fixed-read-budget.md) measures the number of such tests. Here we price independent errors and the actual extension degrees, which need not be consecutive.
 
+Parmenides independently gives the [parallel fixed fault count](https://github.com/eliottcassidy2000/absolute-shtuka/blob/f2d5067704252bccbffd2b750b0dd0737c7b6d2d/sources/project11-binomial-frobenius-sharp-extension-read-budgets.md) and [peak-degree cutoffs for fixed banks](https://github.com/eliottcassidy2000/absolute-shtuka/blob/3a557a490a550419d425d43bcf513c97186f18ed/sources/project11-distinct-extension-degree-fault-cutoff.md). The extension here is the adaptive peak proof, seven-query case and aggregate minimax cost.
+
 ## Exact noisy fixed bank and optimal peak degree even with feedback
 
 Write the possible L as a product of prime powers with independent choices: in coordinate q the exponents are
@@ -62,4 +64,27 @@ function solve(F,D){
  return go(M,0,F.map(([,n])=>n),D);
 }
 if(solve(all.map(b=>[b,6]),6)||!solve(available(48),7)||solve(available(47),7))throw Error("adaptive");
+```
+
+## The adaptive worst-case sum is also sharp: 93 versus fixed 166
+
+Charge each distinct probe its degree, and take the sum on the worst answer path. The optimal sum for the p=19, t=72 example is **93**. A strategy achieving it simultaneously uses at most seven probes and has peak 48. For the lower bound, any putative cost ≤92 uses only degrees ≤92 and at most 13 distinct degrees, since 1+⋯+14=105. Within one query type, the smallest unused degree can always be used first: permuting equivalent tests into ascending cost order never increases any prefix cost or later cap. Thus it suffices to keep the number already used of each of the five types. Reuse the definitions N,M,mask,all,pc from the preceding code block:
+
+```js
+function minSum(B,D){
+ const K=all.map(z=>Array.from({length:B},(_,i)=>i+1).filter(n=>mask(n)===z)),memo=new Map();
+ function go(a,b,V,d){
+  const S=a|b;if(!(S&(S-1)))return 0;
+  if(!d||pc(a)*(d+1)+pc(b)>2**d)return Infinity;
+  const k=[a,b,V.join(),d].join(";");if(memo.has(k))return memo.get(k);
+  let c=Infinity;
+  for(let i=0;i<all.length;i++)if(V[i]<K[i].length){
+   const U=V.slice(),w=K[i][U[i]++],p=all[i],q=M^p;
+   c=Math.min(c,w+Math.max(go(a&p,(b&p)|(a&q),U,d-1),go(a&q,(b&q)|(a&p),U,d-1)));
+  }
+  memo.set(k,c);return c;
+ }
+ return go(M,0,all.map(()=>0),D);
+}
+if(minSum(48,7)!==93||minSum(92,13)<=92)throw Error("aggregate cost");
 ```
