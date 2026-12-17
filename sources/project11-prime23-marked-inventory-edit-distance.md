@@ -34,8 +34,8 @@ for(let x=1;x<p;x++){
 const W=inv.map(i=>inv.map((_,u)=>ell[i*u%p])).map((r,c)=>r.map(x=>c*x%p));
 const H=[2,11,20,21,22];
 const base=inv.map((_,u)=>u&&!H.includes(u)?1+Number(u===8):0);
-function census(drop,add){
- const a=base.slice(), del=new Set(), out=[0,0];
+function census(drop,add,source=base){
+ const a=source.slice(), del=new Set(), out=[0,0];
  function check(){
   if(!mod(a.reduce((s,m,u)=>s+m*u,0)))return;
   let v=-1;
@@ -69,3 +69,22 @@ console.log(got);
 ```
 
 Thus the global optimum at a new size and the closest extension of a particular old optimum are different problems. Compare the [full-orbit scalar padding chart](https://github.com/eliottcassidy2000/absolute-shtuka/blob/333fae3881c8314a7b217637e5dcb6c7856407a4/sources/project11-full-orbit-scalar-grid-block-all-divisor-degrees.md): both forbid intermediate sizes, but there the obstruction is a required split correction when only full orbits are permitted, whereas here it is inconsistency among charges at the remaining holes. Neither concludes terminal auxiliary-polynomial nonvanishing.
+
+## Even free reanchoring does not lower the six-packet edit distance
+
+In the [origin-change chart](https://github.com/eliottcassidy2000/math/blob/c67a06f2779723d6752cd580b5dffabe2154b265/research/littlewood-wild-packet-origin-budget-spectrum.md) the completed old board has population 5 at zero. Put that board's origin at any field site *before* measuring net packet edits. The exact smallest distance to a 20-packet no-spare inventory, in packet-multiplicity L1, is still **six**. The full replay below checks every distance ≤5 for all 23 named origins, before using the explicit six-edit witness at the old origin. Dilation is free and preserves the edit norm.
+
+With the same census function, run:
+
+```js
+const completed=base.slice();
+completed[0]=5;
+for(let origin=0;origin<p;origin++){
+ const moved=completed.map((_,u)=>u?completed[(u+origin)%p]:0);
+ const budget=moved.reduce((a,b)=>a+b,0);
+ for(let distance=Math.abs(budget-20);distance<=5;distance+=2){
+  const d=(budget-20+distance)/2, a=distance-d;
+  if(census(d,a,moved)[1])throw Error("short edit at "+origin);
+ }
+}
+```
