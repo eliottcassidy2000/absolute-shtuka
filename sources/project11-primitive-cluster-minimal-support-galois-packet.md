@@ -1,0 +1,21 @@
+# Minimal primitive support in a Witt overlap, attained by one Galois packet
+
+The [fixed-product trace test](https://github.com/eliottcassidy2000/absolute-shtuka/blob/88d99e6ad949f528147d9f6f12bb1a14e2e62bba/sources/project11-colliding-product-trace-ideal-exact-shift-toll.md) gives an exact inverse problem: build one monic product with no scalar toll and with *primitive multiplicities*. This is a fresh-packet problem, different from [keeping a prescribed named product and padding it](https://github.com/eliottcassidy2000/absolute-shtuka/blob/26a1209e9e8ac9a4f689f5c5a074f0fba199c1a9/sources/project11-split-product-exact-padding-degree-short-overlap.md). It does not assert the weighted null-space conclusion from Project 11.
+
+## Sharp number of physical root buckets
+
+At a prime p demand derivative content divisible by p^a (so the p-small shift holds modulo p^(a+1)). Suppose the distinct roots in a local cluster are r_i=p^e b_i after a common translation, where the b_i are pairwise distinct mod p and e≥1. Write n_i>0 for their multiplicities, require at least one n_i a p-unit, and put t=ceil(a/e). Then the number of occupied buckets is at least t+1. In particular if t≥p there is no solution under the distinct-first-normalized-digit condition.
+
+Indeed the trace criterion implies Σ n_i b_i^j≡0 mod p for every 0≤j<t: at j=0 use the degree, and at j>0 divide the j-th trace by p^(ej) since ej<a. If the number of buckets is s≤t, the first s rows are an invertible Vandermonde matrix mod p, contradicting primitivity. Conversely when t+1≤p, *every* choice of t+1 such root addresses admits positive unit multiplicities: choose a nonzero Vandermonde kernel vector by its barycentric weights, now over Z/p^a, and take positive integer representatives. Every weight is a unit, the first t normalized moments vanish mod p^a, and the remaining moments already carry p^a from the cluster depth. This construction controls support but not necessarily the minimum degree for a prescribed root menu.
+
+## Common minimum degree, small height, full Galois orbit
+
+Take a nonempty finite set of primes, depths a_p,e_p≥1, and t=max_p ceil(a_p/e_p). Assume t divides each p−1. Put M=∏p^(a_p) and H=∏p^(e_p). Let ℓ be any reserve prime distinct from the selected ones and choose the least positive integer q with q≡1 mod every selected p and q≡ℓ mod ℓ². The *single* integral form
+```
+G(U,V)=U^(M−t) (U^t − q H^t V^t)
+```
+has minimum possible positive monic degree M: the leading derivative at every marked prime forces p^(a_p)|D. Its only two monomials have coefficient height qH^t, with explicit log bound t·log H + log(ℓ²∏p). Both derivative columns are divisible by every p^(a_p), since t e_p≥a_p. At any marked prime the t nonzero roots are depth-e_p multiples of distinct p-adic units (Hensel on Z^t−q); together with 0 they occupy t+1 first-normalized-digit buckets. All multiplicities are p-units: the wing multiplicities are 1 and the center multiplicity M−t is prime to each selected p. At any prime attaining the maximum t, this is the minimum possible support. The nonzero roots are one rational Galois orbit, because Z^t−q is Eisenstein at ℓ and rescaling by H preserves irreducibility. At every marked prime, evaluation is a unit whenever U is a unit, because G reduces to U^M. This is ordinary fixed-product evaluation, **not** the Witt weighted null-space evaluation assertion.
+
+Example: a_7=a_13=3 and e_7=e_13=1 give t=3, M=753571, H=91. Take ℓ=2 and q=274. The form is U^753571−206478454 U^753568 V³. The normalized nonzero roots reduce to {1,2,4} at 7 and {1,3,9} at 13, up to multiplication by the complementary factor H/p. This attains four buckets and the least degree while keeping one irreducible cubic wing. The exact arithmetic is checked by enumerating x mod p with x³=q mod p, and checking p³ divides both M and H³q.
+
+Via the [marked three-shore tournament](https://github.com/eliottcassidy2000/absolute-shtuka/blob/fca24e21ec97bbb567728d454e9cee0685d1b96c/sources/project11-trace-ideal-marked-three-sheet-tournament.md), the wing is an order-t return packet: taking traces of powers makes the first t−1 returns cancel and leaves the t-th. This is exact, not a classification of all mixed Galois padding problems.
