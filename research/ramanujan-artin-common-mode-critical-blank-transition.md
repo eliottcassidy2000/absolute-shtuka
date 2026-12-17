@@ -42,3 +42,18 @@ B mod 3    0→1   1→2   2→3
 Every open interval between listed boundaries has a unique quota pair. Thus one residue class puts its second blank at γ=17, another at 19, reversing their order at the first blank.
 
 For an exact finite check complete the square as (864/7)d²+(756/5)(a+4d/7)². Rounding z and then j gives cost at most (864/7+756/5)/4<864/7. Consequently |d|<1 at an optimum, so only floor and ceiling of γ/12 need be considered, with no negative z for γ≥0. For each of those choose j nearest to the center −4d/7 minus its fixed offset in a. On 0≤γ≤36 this confines z to 0,1,2,3 and j to −4,…,2. To verify the table, put o=3 floor(2ρ/3)−2ρ, A=18j+6o, D=A+36z. After removing a common positive factor and common γ² term compare lines 5A²+2D²+(10A−8D)γ over that finite box. The winning pairs (j,z), in order, are (0,0),(−1,1),(−1,2),(−2,3) at ρ=0; (1,0),(0,1),(−1,2),(−1,3) at ρ=1; and (0,0),(0,1),(−1,2),(−2,3) at ρ=2. Translation keeps a and d unchanged and translates both allowed nearest integers of z, proving the period law. Exact fixed-γ limits away from a boundary follow from the strict quadratic gap; at each boundary the finer term still decides.
+
+
+## Every later switch is exactly a first-blank switch in a smaller experiment
+
+Let L_R denote the exact local first-blank switch as a function of the read budget R. For any fixed z≥0 and all sufficiently large B in the appropriate residue class, the exact local switch from z to z+1 blanks is
+```
+λ_(B,z) = L_(B−z) / (1 − z L_(B−z)).
+```
+This identity is not an expansion. In comparing z to z+1, first reserve the same z blanks in both options. Eliminate them by the exact quota formula. The remaining B−z reads see residual common variance λ′=λ/(1+λz). The fixed-z option becomes a design with zero blanks among the remaining reads, while the fixed-(z+1) option becomes one with exactly one. The two optimized objectives are identical to those in the smaller experiment, including optimization over x. The leading lattice staircase isolates these as the only competing blank counts in a neighborhood of the switch for each fixed z. This proves uniqueness and the exact local identity; it does not assert uniform localization when z grows with B.
+
+The [first-blank quartic calculation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/ffb17829837e2f0a5cc5f024d0354329b0ffa5c7/research/artin-common-mode-first-blank-quartic-tie-break.md) therefore supplies every higher switch immediately. Put r=(B−z) mod 3, κ_r=(7,5,6)_r and τ_r=(1904/135,824/135,12)_r. Then
+```
+λ_(B,z) = 3/B + (12z+κ_r)/B² + (48z²+8κ_r z+τ_r)/B³ + O_z(B⁻⁴).
+```
+The positive cubic correction means fewer blanks still win at every nominal critical-window equality. In the r=2 class the [two-weight reflection](https://github.com/eliottcassidy2000/absolute-shtuka/blob/5cec54647cf7154c3d9feecb758d0ec7f233cb4b/sources/fermat-artin-common-mode-critical-window-three-residue-clock.md) gives L_R=3/(R−2), hence the exact later crossing is 3/(B−4z−2). For example, when B≡0 mod 3 the second blank turns on at exactly 3/(B−6) for sufficiently large B. The reserve operation preserves the whole scalar covariance, not merely pointwise noise variances.
