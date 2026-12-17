@@ -1,6 +1,6 @@
 # The first useful blank: a three-residue clock in common-mode calibration
 
-Start from the [exact saturation and quota formula](https://github.com/eliottcassidy2000/absolute-shtuka/blob/82d135fb61fbe272d7353867eec3a377b4521154/research/artin-exact-saturation-with-common-mode-and-blank.md). In the two-site sine model (α=1), scaling the shared offset variance as λ=τ/B separates the no-blank and blank regimes at τ=3. The first finite correction is not a single constant: it depends on B mod 3.
+Start from the [exact saturation and quota formula](https://github.com/eliottcassidy2000/absolute-shtuka/blob/82d135fb61fbe272d7353867eec3a377b4521154/research/artin-exact-saturation-with-common-mode-and-blank.md). In the two-site monomial model (α=1, the cosine moment convention), scaling the shared offset variance as λ=τ/B separates the no-blank and blank regimes at τ=3. The first finite correction is not a single constant: it depends on B mod 3.
 
 ## Result
 
