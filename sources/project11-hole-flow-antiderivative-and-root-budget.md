@@ -60,3 +60,7 @@ if(Dm.includes(0))empty++;else ok++;for(let g=1;g<p;g++){const m=Dm.map(a=>M(g*a
 return {p,best,roots:p*best+1,nbest,ok,empty,example};}
 for(const p of [13,17,19,23])console.log(half(p));
 ```
+
+## Information-set enumeration for the low-support bands
+
+The same chart gives a way to enumerate actual low integer budgets without all multiplicity tuples. Put d=D+1=p−2k. On occupied u the population is the row vector with entries u^j(B²)′(u)+j u^(j−1)B(u), applied to the d coefficients of P, where j=0,…,D. These rows collectively have rank d: vanishing of all populations gives G′ zero on all p−1 nonzero residues, but its degree is ≤p−2. Hence G′=0 and G(0)=0 force P=0. Choose any information set of d independent occupied rows by elimination. Under an integer budget cap W, enumerate only positive counts on those d rows whose sum is ≤W−(k−1); the remaining k−1 occupied rows each cost at least one packet. This makes exactly binom(W−k+1,d) inputs per support instead of binom(W,s), before global residue-budget and top-mark checks. Reconstruct P, reject if g=0, then take least positive residues at the other sites and check the total. To count inventories that cost ≤W<p no adding of p-packets can be relevant. At p=23,W=20,s=12 this cuts the per-support input bank from binom(20,12)=125970 to binom(11,3)=165. This improvement targets the low-support bands; for denser support the complementary hole-flow meet-in-the-middle may be cheaper.
