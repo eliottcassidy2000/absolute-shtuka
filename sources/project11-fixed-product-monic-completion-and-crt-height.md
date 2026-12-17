@@ -37,3 +37,25 @@ Example: p=3, s=3 and G=t^25(t−3), degree 26, has D₀=27. The forced missing 
 ## Source placement
 
 The [colliding Roth-branch comparison](https://github.com/eliottcassidy2000/math/blob/2f848ee2a42f3ffd1964e0f6d47fa806a2cb6011/research/roth-colliding-witt-branches-joint-versus-product-smith.md) supplies the separation between independent vanishing and fixed-product divisibility. The [guarded Ferrers calculation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/01d43a795ca1eaa3658d339625b8e3702f57ae5a/sources/project11-homogeneous-guard-exact-ferrers-loss.md) supplies the marked-column discipline; the [two-grade Smith pencil](https://github.com/eliottcassidy2000/absolute-shtuka/blob/01c4202c3b7130c639d4042389980f87ee2d73ea/sources/project04-marked-pencil-exact-two-grade-smith-thickness.md) is the corresponding warning that reduction alone cannot read the cost. Here the constructed witness is monic and integral in the fixed-product sector. It is not the released weighted null-space nonvanishing assertion or a solution of the simultaneous Stepanov height inequalities.
+
+## Two named legs can have different depths
+
+Combine the completion with [Euler's directional shift read](https://github.com/eliottcassidy2000/absolute-shtuka/blob/50f9676cebe92034a5f8ac4785e9f486c6a0d137/sources/project11-fixed-product-directional-witt-shift-toll.md). In the original coordinates require p^{s_U}∣F_U and p^{s_V}∣F_V on coefficients, independently. Set S=max(s_U,s_V) and use R=Z/p^S in the marked quotient. The top degree must be divisible by p^{s_U}; for the coefficient of U^j V^{D-j}, the exact weight on its column is
+```
+p^max(0, s_U−v_p(j), s_V−v_p(D−j)).
+```
+The weighted-column criterion, with the same column T^D, therefore works without merging the two depths. Multiplying by U^{p^{s_U}} carries any solution up one degree step even if s_V is much larger. For existence, raising the entire fixed product to p^S works. At finitely many primes the degree grid is ∏p^{s_U}, but the coefficient CRT uses ∏p^S. Keeping only a single maximum depth would impose a fictitious increase in degree. At p=3, depths (s_U,s_V)=(1,3) and fixed factor G=U need degree 3 (use U³), not 27; reversing the named legs need not preserve this degree grid. This comparison is stated in the fixed chart; translation can mix legs of unequal precision.
+
+### Tiny integer replay
+
+```js
+const mod = (a,m)=> (a%m+m)%m;
+function rootsWork(a,b,degree,power){
+ if(degree%power)return false;
+ for(let j=1;j<=degree;j++)if(mod(a**BigInt(j)+b**BigInt(j),power))return false;
+ return true;
+}
+const lin = a => Array.from({length:27},(_,b)=>BigInt(b)).filter(b=>rootsWork(a,b,27n,27n));
+if(lin(3n).length!==0 || String(lin(9n))!=="18")throw Error("missing-root census");
+if(27n%3n || (3n*1n)%3n)throw Error("directional leading term");
+```
