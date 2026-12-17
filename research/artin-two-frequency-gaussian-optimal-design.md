@@ -6,7 +6,7 @@ Use the minimally determined scalar resonant experiment with fixed paired low an
 
     2 x^(p+1) + (p+2)x - p = 0,
 
-with p=1 for raw sine and p=2 for raw cosine. The ratios are approximately 1.887 for sine and 1.490 for cosine. Thus the variance-optimal spacing lies strictly between the determinant-optimal and bounded-noise-optimal spacings in both phases.
+with p=1 for raw sine and p=2 for raw cosine. The ratios are approximately 1.887 for sine and 1.485 for cosine. Thus the variance-optimal spacing lies strictly between the determinant-optimal and bounded-noise-optimal spacings in both phases.
 
 ## Independence replaces the sum of absolute values by its square-sum
 
