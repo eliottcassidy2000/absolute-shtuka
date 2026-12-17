@@ -16,8 +16,11 @@ For p=89 choose h=11, so m=4 and the resolvent degree is 4·90=360. Now d'=d/11 
 
 By [Dickson's subgroup classification](https://annals.math.princeton.edu/wp-content/uploads/annals-v172-n2-p11-p.pdf), a proper subgroup of PSL₂(89) of order greater than 89·11 is conjugate to B_h with h=22 or 44. The dihedral and exceptional subgroups are too small and the other large possibility, a proper subfield group, is absent over a prime field. Thus aside from the trivial degree-one action, every transitive permutation degree below 360 is 90 or 180. For either h=22 or 44 the two Borel pairs
 
-    (U⋊C_22,U)      and      (U⋊C_44,U)
+    (U⋊C_11,U)      and      (U⋊C_22,U)
 
-have precisely the same d' and k' (respectively d'=2 or 1, k'=1). The full splitting patterns above are equal in both smaller resolvents. In the order-11 transfer these pairs instead allow residue degrees two and four. This proves the lower bound even for an arbitrary joint bank of smaller permutation actions. At p=23, the Borel is a largest proper subgroup (order 253); this follows from the same list, since the dihedral and exceptional orders are smaller. Thus 24 is already the smallest nontrivial permutation degree.
+have precisely the same d'=k'=1. The full splitting patterns above are equal in both smaller resolvents. In the order-11 transfer these pairs instead allow residue degrees one and two. This proves the lower bound even for an arbitrary joint bank of smaller permutation actions. At p=23, the Borel is a largest proper subgroup (order 253); this follows from the same list, since the dihedral and exceptional orders are smaller. Thus 24 is already the smallest nontrivial permutation degree.
 
 The method is not a replacement for the marked Frobenius coset: it recovers the subgroup pair needed to assign the local weight, while a marked multiplier still determines whether the weight is present.
+
+
+Independent check: model G/B_h as nonzero column vectors in F_p² modulo the scalar subgroup of order 2h. Enumerate D-orbits using diagonal matrices and translations, then inertia orbits in each. All 38 cases agree. In particular for p=89 and the two colliding Borel pairs, the degree-90 row is (1,1),(89,1) for either, and in degree 180 each pair appears twice for either. In degree 360 the d=11 type has four copies of each (1,1),(89,1); d=22 has two copies each of (1,2),(89,2).
