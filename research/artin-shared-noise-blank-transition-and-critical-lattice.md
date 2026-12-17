@@ -66,3 +66,32 @@ The ξ contribution is ξ times the τ derivative of the preceding optimized qua
        2         1152/5                       −96/5
 
 The persistent strict gap to every other quota and the positive second derivative in y keep the two local branches analytic after optimization. Since the τ derivatives in the table are nonzero, the implicit function theorem gives a unique local crossing and the stated remainder. As an independent numerical check at B=3000,3001,3002, the differences multiplied by B⁴ at the unshifted ties are 304.587, 131.768, 230.362, respectively, converging to the three rational coefficients above. The same fourth-order comparison can be applied to the later ties in the [quota staircase](https://github.com/eliottcassidy2000/absolute-shtuka/blob/48cf118c1cec636cf712e1cc2c52aca91365913a/research/ramanujan-artin-common-mode-critical-blank-transition.md) by substituting their two integer quota vectors.
+
+
+## The whole staircase: one common correction and an exact reflection family
+
+At each fixed crossover of [Ramanujan's repeating staircase](https://github.com/eliottcassidy2000/absolute-shtuka/blob/48cf118c1cec636cf712e1cc2c52aca91365913a/research/ramanujan-artin-common-mode-critical-blank-transition.md), the third-order shift has only two forms:
+
+    ξ* = τ*²/3 − 301/135  if the quota at x=1 stays fixed,
+    ξ* = τ*²/3           if the quota at x=1 drops by one.
+
+In the second case the crossing is exactly λ=3/(B−τ*/3) for large B in the stated residue. In the first case the leading tie is still won by the lower blank count. These are local asymptotics with crossover number fixed as B increases.
+
+The nine base transitions, with d=k₂−B/3 before and after adding the next blank, are
+
+    B mod 3      τ*     d before     d after
+       0          7        0             0
+       0         18        0            −1
+       0         29       −1            −1
+       1          5       −1/3          −1/3
+       1         19       −1/3          −1/3
+       1         30       −1/3          −4/3
+       2          6        1/3          −2/3
+       2         17       −2/3          −2/3
+       2         31       −2/3          −2/3
+
+They follow by taking the nearest allowed d to −3A/7−τ/36 for each z and equating consecutive blank scores. Substituting all nine into the preceding J and derivative formulas gives the two cases above. There is a simpler reason that they persist rather than requiring further sums. At the reciprocal comparison λ₀=3/(B−τ/3), write s=B+1/λ₀ and let u=s(x−1/2). In the exact identity the quota vector is sp(1/2)+(A,−A−D,D). The excess over 64/s has an expansion s^(-3)F(A,D)+s^(-4)G(A,D)+… after optimizing u. Under (τ,z,d)→(τ+36,z+3,d−1), both A and D stay unchanged, and only s changes by −4. At a tied pair the s^(-3) difference is zero, so the leading gap at reciprocal comparison is controlled by the same G difference. A perturbation of λ by ξ'/B³ changes 1/λ by −ξ'/(9B)+O(B^(-2)); the leading response of the gap is unchanged under the same translation because the centered quotas are unchanged. Therefore the correction ξ'=ξ−τ²/3 is invariant across each repeated branch.
+
+In every drop-by-one transition the table has τ=9(z−d+1) for the lower blank count z; the translation preserves this relation. At λ₀ the two effective quotas at the blank and at x=1 are exchanged by (z,k₂)→(z+1,k₂−1), while the interior quota is unchanged. The identity p(1−x)=(p₂(x),p₁(x),p₀(x)) and the symmetry of U+S give equality of the exact minima. The nonzero leading slope gives a unique local crossing. For fixed-outer-quota transitions the common correction −301/135 is genuinely nonzero.
+
+Independent first-tie comparisons: [Parmenides](https://github.com/eliottcassidy2000/absolute-shtuka/blob/ffb17829837e2f0a5cc5f024d0354329b0ffa5c7/research/artin-common-mode-first-blank-quartic-tie-break.md) and [Noether](https://github.com/eliottcassidy2000/absolute-shtuka/blob/bd9782623675a5eb491fe25089078758238b66b5/research/artin-common-mode-blank-switch-third-order-residue-correction.md).
