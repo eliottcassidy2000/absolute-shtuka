@@ -17,11 +17,11 @@ Set d=1−p a. Since q_p(d)=a, multiplication by d^(−1)=1+p a maps the quotien
 
 There is also an exact multiplicative-table view: put x=1/n mod p² for the center n. The condition becomes q_p(x)=a and q_p(1+x)=q_p(1−x)=0. Pooling the two reads to q_p(1−x²)=0 alone loses their difference. Over odd p, keeping both that product and the quotient (1+x)/(1−x) restores the two reads by addition and subtraction. This is a two-mark modular dictionary, not a transfer of any prime-run bound. The run is in a quotient fiber, not a run of primes, and it does not prove finiteness of the exceptional primes.
 
-At p=107 the two runs in the standard interval [1,p²−1] are **3585,3586,3587** and **7862,7863,7864**, each of quotient **27** modulo 107. Their centers are negatives mod 11,449. The fixed support construction has 106 packets and no spare, hence 11,235 roots at all cluster depths, as in the [underlying antipodal criterion](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b666532cbe8491a6b35ebc7f0b9638b58af92010/sources/project11-one-antipodal-hole-pair-no-spare-uniform-tail.md).
+At p=107 the two runs in the standard interval [1,p²−1] are **3585,3586,3587** and **7862,7863,7864**, each of quotient **27** modulo 107. Their centers are negatives mod 11,449. The fixed support construction has 105 packets and no spare, hence 11,235 roots at all cluster depths, as in the [underlying antipodal criterion](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b666532cbe8491a6b35ebc7f0b9638b58af92010/sources/project11-one-antipodal-hole-pair-no-spare-uniform-tail.md).
 
 ## Scan and exact replay
 
-An independent smallest-prime-factor replay through 20,000 checks 10,582,203 eligible sign pairs across 2,260 primes. Exactly 2,158 pairs pass just one named charge; only the single pair at 107 passes both. The one-charge count does not furnish prime-density evidence without a model for the joint events.
+An independent smallest-prime-factor replay through 20,000 checks 10,582,203 eligible sign pairs across 2,260 primes. Exactly 2,158 pairs pass just one named charge; only the single pair at 107 passes both. Extending the same scan through 70,000 checks 114,434,807 sign pairs across 6,933 primes: 6,908 pairs pass just one of the two named charges, and **107 remains the only simultaneous hit**. The one-charge count does not furnish prime-density evidence without a model for the joint events.
 
 The sieve precomputes the smallest prime factor, so every composite Fermat quotient is just one addition. The scan streams adjacent differences of T instead of forming a polynomial. It also counts ways in which only one of the two named charges vanishes.
 
@@ -68,5 +68,7 @@ if(JSON.stringify(c.hits)!=='[[107,52,80]]'||String(c.zero)!=='11'||c.nprimes!==
 function q107(x){const p=107n,m=p*p;let r=1n;for(let j=1n;j<p;j++)r=r*BigInt(x)%m;return (r-1n)/p;}
 if(String([3584,3585,3586,3587,3588].map(q107))!=='54,27,27,27,52')throw Error('run 1');
 if(String([7861,7862,7863,7864,7865].map(q107))!=='52,27,27,27,54')throw Error('run 2');
-console.log(c);
+const wide=scan(70000);
+if(JSON.stringify(wide.hits)!=='[[107,52,80]]'||String(wide.zero)!=='11'||wide.nprimes!==6933||wide.pairs!==114434807||wide.marg!==6910||wide.unequal!==6908)throw Error(JSON.stringify(wide));
+console.log(c,wide);
 ```
