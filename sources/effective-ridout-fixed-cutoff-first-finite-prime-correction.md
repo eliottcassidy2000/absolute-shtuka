@@ -1,0 +1,3 @@
+# Fixed-cutoff first finite-prime correction
+
+[Proof and exact integer replay](https://github.com/eliottcassidy2000/math/blob/32bb3eba70160c9583bb14cf582dbb169c847db1/research/witt-fixed-cutoff-first-finite-prime-correction.md). For weights through p^r, r≥3, the fixed-cutoff two-slot count has normalized coefficients I_b and J_b/2, computed by one-dimensional rational quadrature. Only the first interior mesh contributes at order 1/p. Exact reflection plus the marked slice gives the first two inverse-prime coefficients of A/R−2 at the midpoint. Distinct from the moving-degree prime switch; neither coefficient gives geometric specialization.
