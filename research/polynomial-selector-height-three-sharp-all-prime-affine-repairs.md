@@ -46,3 +46,17 @@ for(const F of [[[1,2,2,-2,-1],[1,1,2,-2,0]],[[0,1,-1,-1,-1],[0,0,1,-1,-1],[0,1,
 ```
 
 The repaired bank meets the finite-place unit and tangent criterion. No height theorem or shtuka descent is used.
+
+## Sharp sparsity at minimum number and coefficient height
+
+Counting just the gradient entries, the height-two repair above uses seven nonzeros in total. **Seven is optimal for two forms of height at most two.** With totals 2,3,4,5,6 nonzero entries, the numbers of pairs remaining after characteristic 2 are 4,48,240,640,1104. After characteristic 3 only two pairs with six entries survive, and characteristic 5 excludes both. Thus at minimum coefficient height one of the two repaired forms must involve all four variables; no three-plus-three bank works.
+
+```js
+const P=[2,3,5],R=P.map(points),V=bank(2),wt=V.map(w=>w.slice(1).filter(Boolean).length);
+const C=Array.from({length:5},()=>[0,0,0]);
+for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++){
+ const k=wt[i]+wt[j];if(k>6)continue;
+ for(let l=0;l<P.length&&ok([V[i],V[j]],R[l],P[l]);l++)C[k-2][l]++;
+}
+if(String(C)!=="4,0,0,48,0,0,240,0,0,640,0,0,1104,2,0")throw Error("sparsity");
+```
