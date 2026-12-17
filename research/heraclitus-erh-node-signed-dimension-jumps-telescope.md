@@ -1,6 +1,6 @@
 # ERH node reduction: keep signed section increments until the end
 
-The [reading-edition #1151 trace](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/ec7d4a3024773785c58f0df750c826f779a2b979/Guides/ERH.md#the-box-estimate-hypotheses) correctly follows the original assembly. The original proof first replaces a signed difference of neighboring section jumps by one nonnegative jump, then replaces that jump by the sum of *all* jumps, and finally charges that sum at every step. The earlier signed line suffices for a stronger node error bound: **the entire section-jump contribution is one boundary term**, not one copy of the full jump ledger at each step. The positive evaluation loss and saturated-family defect remain in the budget.
+The [reading-edition #1151 trace](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/ec7d4a3024773785c58f0df750c826f779a2b979/Guides/ERH.md#L611-L637) correctly follows the original assembly. The original proof first replaces a signed difference of neighboring section jumps by one nonnegative jump, then replaces that jump by the sum of *all* jumps, and finally charges that sum at every step. The earlier signed line suffices for a stronger node error bound: **the entire section-jump contribution is one boundary term**, not one copy of the full jump ledger at each step. The positive evaluation loss and saturated-family defect remain in the budget.
 
 ## Exact source edge
 
