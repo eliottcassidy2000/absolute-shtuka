@@ -75,6 +75,7 @@ for(let k=0;k<3;k++){
  const F=Array(12).fill(0);for(let m=1;m<2048;m++)if(!marked[m])F[m.toString(2).replace(/0/g,'').length]++;
  results.push({amb,none,min,ex,F});
 }
+if(mask(2,20)!==2047)throw Error('universal alias');
 return {pairs:C.size,results};
 };
 if(JSON.stringify(test())!==JSON.stringify(expected))throw Error("refreshed sum replay");
@@ -130,4 +131,63 @@ return {states:data.length,hists:obs.map(x=>x[1]),tables};
 };
 const S=sticky();
 if(S.states!==245410||JSON.stringify(S.tables.map(x=>[x.amb,x.bad,x.least,x.fixed]))!=="[[2988,0,9,444],[230,0,10,1023],[0,0,10,1023]]")throw Error("sticky sum replay");
+```
+
+## Compress further: three scalar moments with feedback
+
+For each displacement, take the first K power sums of the 21 edge sums, mod 23. The moments can be maintained directly: an overwrite changes only the terms on the one or two surviving incident edges. No histogram has to be transmitted.
+
+For one sticky overwrite, **K=3 is necessary and sufficient for two adaptive displacements**, for every target, when both queries use the same moment depth K. For the whole chart, every ambiguous first report has at least six legal second displacements; for the two smaller targets the minimum is seven. With two fixed displacements, **K=4 is necessary and sufficient** for every target. With K=3 no fixed second displacement corrects all the ambiguous first fibers. These sharpness claims are restricted to equal-depth initial segments of the moment sequence and exactly the stated query model, not arbitrary scalars or mixed moment depths.
+
+```js
+const moments=(K)=>{
+const p=23, V=Array.from({length:p},(_,i)=>i), U=V.slice(1), M=x=>(x%p+p)%p;
+const inv=[0,...U.map(x=>U.find(y=>x*y%p===1))];
+const H=[2,11,20,21,22], pop=x=>x===0?5:x===8?2:H.includes(x)?0:1;
+const ell=V.map(x=>{let z=1,v=0;for(const j of U){z=z*x%p;v=M(v+z*inv[j])}return v});
+const G=V.map(c=>c?M(U.reduce((s,d)=>s+pop(d)*c*ell[d*inv[c]%p],0)):0);
+const rows=U.flatMap(t=>V.map(a=>({t,a,q:V.map(c=>M(t*(G[M(a+c*inv[t])]-G[a])))})));
+const steps=U.slice(0,11);
+
+const data=rows.flatMap((r,i)=>[[i,-1,0],...U.flatMap(x=>V.filter(y=>y!==r.q[x]).map(y=>[i,x,y]))]);
+function observations(d){
+ const edges=U.filter(x=>x!==p-d).map(x=>[x,M(x+d)]);
+ const pw=V.map(x=>[x,M(x*x),M(x*x*x),M(x*x*x*x),M(x*x*x*x*x),M(x*x*x*x*x*x)]);
+ const ii=V.map(x=>edges.filter(([a,b])=>a===x||b===x).map(([a,b])=>a===x?b:a));
+ const base=rows.map(r=>Array.from({length:K},(_,k)=>edges.reduce((z,[a,b])=>z+pw[M(r.q[a]+r.q[b])][k],0)%p));
+ const ids=new Uint32Array(data.length);
+ data.forEach(([i,x,y],j)=>{let key=0, q=rows[i].q;
+ for(let k=0;k<K;k++){let z=base[i][k];if(x>=0)for(const w of ii[x])z+=pw[M(y+q[w])][k]-pw[M(q[x]+q[w])][k];key=key*p+M(z);}
+ ids[j]=key;
+ });return [ids,new Set(ids).size];
+}
+const obs=steps.map(observations), group=new Map();
+for(let i=0;i<data.length;i++){let id=obs[0][0][i];if(!group.has(id))group.set(id,[]);group.get(id).push(i);}
+const target=(i,k)=>{let [c]=data[i];return k===0?c:k===1?pop(rows[c].a):Number(G[rows[c].a]===7);};
+const tables=[];
+for(let k=0;k<3;k++){
+ let amb=0, bad=0, least=10, fixed=1023,firstBad=null;
+ for(const a of group.values()){
+  if(a.every(i=>target(i,k)===target(a[0],k)))continue;
+  amb++;let mask=0;
+  for(let d=1;d<11;d++){
+   let m=new Map(),ok=true;
+   for(const i of a){let v=obs[d][0][i], c=target(i,k);if(m.has(v)&&m.get(v)!==c){ok=false;break;}m.set(v,c);}
+   if(ok)mask|=1<<(d-1);
+  }
+  fixed&=mask;
+  let count=mask.toString(2).replace(/0/g,'').length;least=Math.min(least,count);
+  if(!mask){bad++;firstBad??=a.map(i=>data[i]);}
+ }
+ tables.push({amb,bad,least,fixed,firstBad});
+}
+return {states:data.length,hists:obs.map(x=>x[1]),tables};
+};
+const summary=K=>moments(K).tables.map(x=>[x.amb,x.bad,x.least,x.fixed]);
+const want=[
+ [[529,529,0,0],[529,529,0,0],[529,529,0,0]],
+ [[12167,0,6,0],[12107,0,7,0],[11984,0,7,0]],
+ [[56086,0,9,444],[28352,0,10,1023],[20980,0,10,1023]]
+];
+if(JSON.stringify([2,3,4].map(summary))!==JSON.stringify(want))throw Error("moment replay");
 ```
