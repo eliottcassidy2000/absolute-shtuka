@@ -1,0 +1,15 @@
+# Which named grades can carry a mixed overlap of exact order p^t?
+
+Use the generic Artin–Hasse block of the [mixed-grade torsion theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/6a7f6b1effeb359fe8a372c4062cdf411ba80484/research/project03-generic-mixed-grade-quotient-complete-torsion.md): odd p, length l, and initial grade l−1≤j≤p−1, below degree p². Number the original columns 0,…,l−1. Let S be any set of columns on which a lift is allowed to have nonzero coefficients. For 1≤t≤l−1, put m=l−1−t. **There is a lift supported in S of exact order p^t in I/D if and only if S contains at least t+1 columns from 0,…,m.** In particular, t+1 marked grades are necessary, not just sufficient, and the first t+1 grades are not uniquely privileged. The result concerns support in the named wild basis, not in a diagonalized quotient.
+
+## Consecutive bottom rows work with arbitrary named columns
+
+Use the same comparison coefficients p^(c−i) B_ic and normalized mod-p matrix. Up to invertible row and column factors the matrix is 1/(i−c)!, with zero for i<c. Put R=l−1. Take the bottom k consecutive rows and any k distinct columns c. Multiply each column by (R−c)!. The resulting entries are falling factorials (R−c)_(R−i), of degrees 0 through k−1 (reverse the rows). This includes zeros when i<c. All factors are valid because the indices are below p, and the distinct values R−c give a unit Vandermonde determinant. Thus every such bottom-row minor is invertible, not just the usual leftmost corner.
+
+## Necessity and construction
+
+For an input x_c whose class has exact order p^t, set z_c=p^(c−m)x_c. The coordinate clearing exponents of D imply all z_c are integral and at least one is a unit: t is exactly the maximum clearing deficit l−1−c−v_p(x_c). Any unit z_c must have c≤m since x_c itself is integral. The last t rows of Bz are zero modulo p, because [comparison x]_i=p^(m−i)(Bz)_i is integral. If there are only k≤t nonzero coordinates of z modulo p, the last k rows and exactly those k columns give an invertible matrix, a contradiction. Hence at least t+1 allowed columns must lie at or before m.
+
+Conversely select any t+1 allowed columns at or before m. Fix one chosen z-coordinate to one, and solve the last t normalized equations exactly for the other t coordinates. The minor just proved is a unit, so the solutions are p-integral. In fact every chosen normalized coordinate is a unit: omitting even one nonzero residue would violate necessity. Put x_c=p^(m−c)z_c on the chosen grades and zero elsewhere. Earlier comparison rows are integral because i≤m, and all later rows vanish. This gives exactly order p^t. The solutions can be taken rational and a single integer multiplier prime to p clears denominators away from p in both finite coordinate frames. This preserves every chosen address and the order at p.
+
+For l=7 and t=2, any three of columns 0,1,2,3,4 work, and no support with only two of those columns works, even if it includes every later grade. For t=3 the only size-four support is the first four columns. This is a local support criterion and a finite integer lifting recipe, not global Frobenius descent.
