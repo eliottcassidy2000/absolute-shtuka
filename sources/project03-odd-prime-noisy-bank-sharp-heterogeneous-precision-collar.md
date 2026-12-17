@@ -1,0 +1,22 @@
+# A sharp one-digit precision collar on the optimally noisy p+3 bank
+
+Let p be odd, with p+1 distinct roots congruent to one nonzero residue mod p. As in the [clean-precision one-wrong bank](https://github.com/eliottcassidy2000/absolute-shtuka/blob/49559db16086ab2260de01f6a93e4f93aefd0bf9/sources/project03-cluster-one-wrong-sample-at-clean-precision.md), take times 0,...,p+2, target coefficients modulo p^t, and let L=t+D, where D is the maximum initial Vandermonde inverse denominator. The following coordinatewise precision profile is sufficient for one wrong sample or two erased samples:
+```
+time 0,1,2,p,p+1,p+2 : L digits;
+time 3,...,p-1       : L-1 digits.
+```
+All six full-precision places are forced for **every** root list on this bank. The one-digit saving in the middle is universally sharp: for each odd p>=5 the list 1+pi, 0<=i<=p prevents saving a second digit at any middle place. The full profile, relative to the corresponding time labels, is unchanged by the [independent p² relocations](https://github.com/eliottcassidy2000/absolute-shtuka/blob/8249bd6de2f55bdee87eff45447862545f93bed8/sources/project03-cluster-exact-recurrence-clock-and-noisy-time-relocation.md). At p=3 the middle set is empty.
+
+### Read the actual inverse columns
+
+Scale the common residue to one, use the initial square Vandermonde V, and put Z=p^D V^(-1). For any two erased times let F be the surviving row matrix in initial-sample coordinates. The clean result gives integral W=Z F^(-1). A retained time j can be read with one fewer digit exactly when column W_j vanishes mod p. Sufficiency follows by multiplying the resulting sample ambiguity p^(L-1) by W, and necessity follows by choosing that ambiguity alone and taking coefficient difference p^(t-1)W_j, which is integral and nonzero modulo p^t. More generally a saving of k digits requires divisibility of the corresponding column by p^k (the same argument whenever it is used below). Checking all two-erasure survivors is equivalent to correcting one wrong value even with unequal coordinate alphabets.
+
+Write the first extra row as c and subtract c_p times it from the second, leaving the shifted row c^- with entries c_(j-1), c_(-1)=0. For a surviving middle j, both c_j and c_(j-1) vanish mod p, and Z_j vanishes mod p by the Lagrange numerator. If exactly one initial sample was erased, the eliminated unknown has an integral target coefficient after division by its replacement coefficient, as shown in the clean proof. Its contribution to W_j is therefore divisible by p, since the coefficient of the surviving j in either retained extra row is divisible by p. If two initial samples were erased, write C for their two replacement columns; the target row (Z_i,Z_k) C^(-1) is integral by the same clean proof, and multiplying it by (c_j,c_(j-1)) preserves divisibility by p. If neither was erased there is no correction. This proves the simultaneous middle saving.
+
+### Why the collar cannot shrink further
+
+All calculations in this paragraph are mod p. The clean proof gives Z_0=-Z_p nonzero, the other initial Z_j zero, and replacement columns C_0=(-1,0), C_1=(1,-1), C_2=(0,1), with c_p=1. Erasing both extras forces the original reads 0 and p. Erasing initial indices 0,2 makes the surviving column at 1 nonzero and also the column at p+1 nonzero: the replacement target row is (-Z_0,0). Erasing 0,1 makes the surviving column at 2 and the column at p+2 nonzero: the replacement target row is (-Z_0,-Z_0). The actual extra columns are read after undoing the row subtraction, so the stated nonzero conclusions hold in the physical chart. These are individual witnesses against any attempt to lower the designated six precisions.
+
+For the standard list x_i=1+pi, at root i=0 the Lagrange denominator has valuation p+1, the maximum. In the numerator prod_(i=1)^p (X-1-pi), the first-order correction to (X-1)^p is zero mod p² since sum_(i=1)^p i ≡0 mod p. Every middle coefficient of (X-1)^p has valuation exactly one. Hence the corresponding entries of Z have valuation exactly one, and the survivor with both extra times erased cannot afford a second saved digit at any middle site.
+
+Finally, the relocation proof gives F'F^(-1)≡I mod p for every retained system, so Z(F')^(-1)≡Z F^(-1) mod p. Thus the one-digit collar and the six forced labels persist under relocation. The universal obstruction against a two-digit saving includes the original locations. This concerns the coefficient target; restoring the full recurrence state is a different, stronger readout.
