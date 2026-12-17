@@ -1,0 +1,25 @@
+# At the first wild cutoff, sparse split collisions can have the smallest possible root mass
+
+Use the [first-wild split sector](https://github.com/eliottcassidy2000/absolute-shtuka/blob/0802cd372ce2f7a92ed0cedbbbaf528c7e8209ec/sources/project11-split-wild-collision-two-digit-criterion-eleven-thirteen.md): a=ep+1, all roots in p^e Z, all powered base residues available, and D divisible by p^a. Compare against the all-zero base transcript with a nontrivial hidden determinant coefficient. Here root **mass** means the sum of absolute values of the actual integer roots with multiplicity, not a polynomial coefficient norm. In particular, zeros used to fill the nominal degree cost no mass.
+
+**At p=23 and all cluster depths e≥3, the sharp 415-root inventory can simultaneously attain the sharp mass (23^{23e}), with all 415 nonzero roots positive.** At e=3 this already gives mass (23^{69}). More generally, if n is the optimal nonzero root count at this p, the simultaneous sharp result holds whenever p^(e−1)≥n, and the least peak height at that count has the bounds
+```
+p^(ep)/n ≤ H_min < p^(ep)/n + p^(e(p−1)+1).
+```
+Thus for fixed p and optimal n the leading peak height is exactly p^(ep)/n as e→∞. This concerns the root height of a split fixed-product obstruction, not the projective-frame height or the terminal weighted witness.
+
+## Lower bound from the linear coefficient alone
+
+Write actual roots as p^e u_i. A nontrivial hidden determinant against this transcript has the form 1+c(z^p−z) modulo p^(ep+1), with v_p(c)=ep. The linear coefficient is minus the sum of the actual roots; hence their sum is a nonzero multiple of p^(ep) modulo p^(ep+1), and in particular every integer lift has absolute sum at least p^(ep). Triangle inequality gives the mass lower bound; at most n nonzero terms give the peak height lower bound.
+
+## Lift the first moment as a positive balanced sum
+
+Start with any passing inventory using the minimum n, for example the [415-root construction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b847f9fb5db2b79f101df31326e857393adf3375/sources/project11-fully-split-wild-determinant-minimum-at-twenty-three.md). Multiplying its normalized roots by a p-unit makes its marked first power sum congruent to **+M** modulo pM, where M=p^(e(p−1)). In determinant language this dilation preserves z^p−z as a multiple modulo the target precision, since the dilation factor satisfies u^p≡u mod p. It preserves nonzero root count.
+
+Set B=p^(e(p−2)+1). Independently changing each normalized root by a multiple of B preserves every required normalized moment of order j≥2, since the tightest of their congruences is mod B. It preserves the normalized degree-p elementary sum modulo p, and all determinant coefficients of degrees >p are zero regardless. Therefore one can use the same residues mod B while changing the first sum by any multiple of B; enforcing the sum exactly M leaves the prescribed determinant unchanged by Newton's identities through degree p−1. Keep the zero filler roots fixed.
+
+Choose each of the n slots' representatives in the interval (M/n−B,M/n]. That interval has one integer of each residue class modulo B, with its length understood as half open even if the endpoints are not integers. When M/n≥B all chosen values are positive. Their sum is at most M and strictly greater than M−nB. The deficit is a multiple kB, with 0≤k<n, since B divides M and the original sum is M mod pM. Add B to any k distinct slots. The final normalized roots are positive, sum **exactly M**, and each is strictly less than M/n+B: If k>0, at least k slots are strictly below M/n (otherwise the deficit, a sum of k or fewer numbers each less than B, would be less than kB). Increment any k such slots. For k=0 no increment is needed. Returning to original roots gives mass p^e M and the asserted peak interval.
+
+## What is and is not being optimized
+
+The degree divisibility and all inactive zero factors remain as in the input sector. This is independent of the multiplicity-free question. The theorem optimizes mass and the leading constant for peak root height, not the exact finite-e best peak, nor the coefficient height of the resulting monic product. The [separate Witt-frame trade](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b7c18cf0a9676474ecbe845f69a8442a47ef13be/sources/project11-common-witt-basis-sharp-archimedean-height.md) measures matrix-entry height instead. The [CRT-labelled slot calculation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/26a1209e9e8ac9a4f689f5c5a074f0fba199c1a9/sources/project11-split-product-exact-padding-degree-short-overlap.md) provides the idea of changing each slot under one common modulus, and the [Mondrian fixed-gap budget](https://github.com/eliottcassidy2000/math/blob/3dd232bb893c9023e99db6f252c5bb3a2e96f1ca/research/mondrian-bezout-frontier-prescribed-prime-valuations.md) provides a separate example where keeping a named low-height coordinate and keeping a gap modulo the precision are distinct conditions.
