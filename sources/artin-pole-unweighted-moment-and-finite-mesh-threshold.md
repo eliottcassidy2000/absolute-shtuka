@@ -15,7 +15,7 @@ Q(H) = a²(∫F)^2−2a∫F² ≤ a(aT−2)∫F².
 ```
 For aT≤2 it is strictly negative for nonzero H: at equality in the bound, F would be constant, incompatible with F(T)=0 except for the zero function.
 
-For aT>2 the sign is not always negative. The admissible functions F∈H¹ with F(T)=0 and F(0)=a∫F are dense in L². Take smooth compactly supported approximants and add a boundary bump of height one at 0 and vanishing L² norm, with coefficient chosen to enforce the linear relation. The bump's boundary-minus-integral tends to 1, so the correction coefficients stay bounded. Approximate the constant function 1 in this way; Q tends to aT(aT−2)>0. Thus the ordinary cancellation works up to and including the threshold, and fails above it. A positive mean-zero H can also be taken smooth and supported inside (0,T), by approximating the resulting H in L² and correcting the mean with a single fixed smooth bump.
+For aT>2 the sign is not always negative. The admissible functions F∈H¹ with F(T)=0 and F(0)=a∫F are dense in L². Take smooth compactly supported approximants and add a boundary bump of height one at 0 and vanishing L² norm, with coefficient chosen to enforce the linear relation. The bump's boundary-minus-integral tends to 1, so the correction coefficients stay bounded. Approximate the constant function 1 in this way; Q tends to aT(aT−2)>0. Thus the ordinary cancellation works up to and including the threshold, and fails above it. A mean-zero H with Q(H)>0 can also be taken smooth and supported inside (0,T), by approximating the resulting H in L² and correcting the mean with a single fixed smooth bump.
 
 ## Finite mesh: the cutoff is a sum of hyperbolic tangents
 
