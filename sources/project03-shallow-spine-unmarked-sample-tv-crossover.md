@@ -33,3 +33,9 @@ For random N, the likelihood ratio is E_N L_(N,m)(π). On the high-probability e
 Finally L=U/(1−r)^2 is nonconstant (its log has positive variance from the Poisson size-one coordinate) and strictly positive. It is bounded above by (1−r)^(-2), and U<1 almost surely since the total Poisson intensity Σ2/j diverges. Hence E min(1,L) is strictly greater than (1−r)^2, giving the strict upper comparison with the marked coupling failure probability.
 
 This is the law of finite **unmarked equality partitions**, not the TV of ranked mass sequences (which have different support), ancestry-labeled samples, or physical Lean data.
+
+## The two ends of the unmarked crossover
+
+At a↓0 the TV is 4e^(−2)a+O(a²), whereas the marked omission probability is 2a+O(a²). In fact the product over j≥2 differs from one in expected absolute value by at most Σ_(j≥2)(2/j)r^j=O(r²). Also (1−r)^Z_1=1−r Z_1+O_L¹(r²) by the Poisson second factorial moment. Multiplying by (1−r)^(-2) gives L=1+r(2−Z_1)+O_L¹(r²). For Z_1∼Poisson(2), half the expected absolute deviation is E(2−Z_1)_+=4e^(−2). Finally r=a+O(a²).
+
+At a→∞ the unmarked TV tends to one. Put ε=−log r and H=log(1/ε). For j≤1/ε the expansion log(1−e^(−εj))=log(εj)+O(ε j) holds uniformly. For higher j its absolute value decays exponentially. The mean of log L is therefore −H²+O(H), using Σ_(j≤e^H)log j/j=H²/2+O(1). Its variance, given by the independent Poisson variables, is O(H³): sum 2 log²(εj)/j on the first range and an exponentially summable tail on the second. Hence log L/H²→−1 in probability, so E min(1,L)→0. The regimes are limits of the crossover function, after first taking the linear m/c limit.
