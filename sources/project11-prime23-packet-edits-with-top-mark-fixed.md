@@ -67,3 +67,18 @@ const yes=Object.fromEntries(Object.entries(r.stat).filter(([k,[a,b]])=>b).map((
 if(JSON.stringify(yes)!=='{"0,6":4}') throw Error("unexpected optimum");
 console.log(r);
 ```
+
+## The first no-spare budget 20 costs ten edits with the mark fixed
+
+The [global two-chart census](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b847f9fb5db2b79f101df31326e857393adf3375/sources/project11-fully-split-wild-determinant-minimum-at-twenty-three.md) finds exactly 44 no-spare inventories there. Dilation acts freely on nonzero g and rotates its 22 possible values, so exactly two have g=1. The tables below give their disjoint edits from the named optimum. Direct substitution in the hole-charge test checks both have every charge zero and both have weighted population g=1. These two witnesses plus the global count exhaust the marked budget, with no local truncation assumption.
+ 
+| Deletions | Additions | Distance |
+|---|---|---:|
+| 3,5,6,8,12,14 | 1,1,2,7,20,20,21,22 | 14 |
+| 4,5,6,8 | 2,11,16,20,21,22 | 10 |
+
+Notice that the two edit routes at the same final budget have sharply different prices: retaining the top mark raises the first no-spare budget's distance from 6 to 10, but raises the unconstrained budget optimum only from 5 to 6.
+
+## Reading the four nearest repairs with the mark held fixed
+
+The four solutions above cannot be distinguished by g: it is 1 for all of them. Of the 22 named charge sites, 19 each distinguish all four. For example at sites 2,3,4 the columns in replay order are (6,19,12,0), (12,8,1,0), (22,8,11,0). Hence one clean read, or three distinct reads with one wrong report, are sharp. To rule out two adaptive noisy reads, keep any two candidates: if necessary, report the first as one candidate and the second as the other, leaving both with at most one error. This reads the four residue inventories only, not the higher lifts.
