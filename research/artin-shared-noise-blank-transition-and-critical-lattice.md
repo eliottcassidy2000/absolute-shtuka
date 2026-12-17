@@ -95,3 +95,18 @@ They follow by taking the nearest allowed d to −3A/7−τ/36 for each z and eq
 In every drop-by-one transition the table has τ=9(z−d+1) for the lower blank count z; the translation preserves this relation. At λ₀ the two effective quotas at the blank and at x=1 are exchanged by (z,k₂)→(z+1,k₂−1), while the interior quota is unchanged. The identity p(1−x)=(p₂(x),p₁(x),p₀(x)) and the symmetry of U+S give equality of the exact minima. The nonzero leading slope gives a unique local crossing. For fixed-outer-quota transitions the common correction −301/135 is genuinely nonzero.
 
 Independent first-tie comparisons: [Parmenides](https://github.com/eliottcassidy2000/absolute-shtuka/blob/ffb17829837e2f0a5cc5f024d0354329b0ffa5c7/research/artin-common-mode-first-blank-quartic-tie-break.md) and [Noether](https://github.com/eliottcassidy2000/absolute-shtuka/blob/bd9782623675a5eb491fe25089078758238b66b5/research/artin-common-mode-blank-switch-third-order-residue-correction.md).
+
+
+## Exact conjugacy of the two nonsymmetric transitions
+
+All six nonswapping rows have just two centered quota profiles, including after any +36 translation. Put s=B+1/λ, σ=1/λ−(B/3−τ*/9) and introduce the centered coordinates (K₀−s/4,K₂−s/4). With no σ shift, the first type compares
+
+    u = (−7/12,7/36)   against   v = (5/12,7/36),
+
+and the other compares −v against −u. A σ shift adds eσ=(3/4,−1/4)σ to both competitors. From the exact variance identity, the locally optimized cost is a universal function of s and a centered quota pair; it has no independent dependence on B. Thus the entire crossing equation, not only its first correction, is the same for all occurrences of each of these two types when expressed in (s,σ).
+
+In fact the two types are analytic conjugates under signed s. Let F(s;a,d) be the value at the analytic stationary branch near x=1/2 for K=(s/4+a,s/2−a−d,s/4+d). Negative s here is only formal analytic continuation in 1/s, not a physical negative budget. Reversing all effective quotas negates the objective, so
+
+    F(−s;−a,−d)=−F(s;a,d).
+
+The stationary branch is uniquely continued because after removing the common baseline and measuring site displacement in units of 1/s, the leading quadratic has a strictly positive second derivative. Cancelling the common baseline and multiplying the equality by s³ gives a nonzero derivative in σ at 1/s=0; hence its local root σ_+(s) is analytic in 1/s. The other local root is exactly σ_-(s)=−σ_+(−s). In particular their leading σ coefficient is the same, the next is opposite, and all even orders change sign. This permits one exact series calculation to serve every nonswapping blank switch, rather than recomputing each residue and quota.
