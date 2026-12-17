@@ -104,3 +104,11 @@ for(let s=0;s<1<<masks.length;s++){
 }
 if(b.join()!=="3,4,6,7")throw Error(b);console.log(b);
 ```
+
+### Repeated comparisons: the full mixed-rank budget
+
+With repetitions allowed, the exact optimum for requiring D positive disagreement reports on every moving hyperplane (and permitting either rank one or rank two) is
+```
+7 floor(D/4) + c[D mod 4],   with c=[0,3,4,6].
+```
+The upper bound uses every one of the seven rank-two masks floor(D/4) times, then a smallest distinct-mask bank for the residue. Each complete round contributes exactly four witnesses on every moving orbit. In the lower direction, work on the seven conjugate orbit labels rather than fourteen individual hyperplanes: a rank-one probe covers exactly one orbit; a rank-two probe covers four; rank zero or three covers none. The incidence bound is ceil(7D/4), sharp in residues 0,2,3. For D=4a+1 suppose T=7a+2 checks suffice. The slack 4T−7D=1 forbids even one rank-one probe (it would use three units of slack), or a void probe. So all checks have rank two. Write x_P for the number of checks at point P. Every Fano line has selected weight at most T−D=3a+1. The three lines through P sum to T+2x_P, giving x_P≤a. Summing over P contradicts T=7a+2. This prices arbitrary fixed rank mixtures in this finite dimension, not the existential Gaussian object.
