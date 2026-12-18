@@ -1,0 +1,15 @@
+# Exact grouped-box reduction for a translation pencil at any tail order
+
+The [identical-box erosion theorem](https://github.com/eliottcassidy2000/math/blob/f3645a3bf4c2c908e87a475435eb5e43d8178358/research/witt-rectification-identical-box-all-tail-erosion-sharp-read-count.md) gives a monomial answer when every physical box is the same. For unequal boxes an exact reduction keeps a separate root register for every output monomial. It also gives an exact compression when boxes repeat.
+
+In the homogeneous two-slot polynomial ring, fix degree D, tails A,B of weight p, and tail total degree ≤m. Under the shift (A,B)→(A+λF,B+λG), expand each output monomial indexed by its head exponents and tails A^i B^j. Its coefficient is a scalar polynomial C(λ) of degree at most m−i−j. Let S be the set of distinct marked λ whose box excludes that monomial, with duplicates removed. The conditions on this coefficient are exactly
+
+    ∏_(λ∈S) (T−λ) divides C(T).
+
+If |S|>m−i−j, this is precisely the identically-zero condition. Both conclusions hold in all characteristics: binomial coefficients determine C, while the exclusion factor has distinct roots. Different output monomials are not independent free variables; this gives an explicit linear map on the original polynomial, not a product formula for its rank.
+
+In particular every family of repeated identical boxes at distinct λ can be compressed to any m+1 of its views without losing *any* joint condition with other unequal boxes. If one group has at least m+1 views, close it into the formal identical-box requirement. This removes input directions by the erosion theorem. Then for every output monomial rerun the root bound using its actual degree in λ *after* erosion; if all remaining input terms for that coefficient have degree at most s, only s+1 exclusions from the group are needed. No choice of roots at different monomials needs to be coherent: all these tests are equations on the same original coefficient vector.
+
+One can also eliminate the tail-degree-zero unknowns exactly. At an output head monomial write C(T)=H_r+J_r(T) with J_r(0)=0. If its exclusion set is empty, H_r is free. Otherwise choose any λ_0 in that set and set H_r=−J_r(λ_0); the remaining higher-tail conditions are J_r(λ)=J_r(λ_0) for the other excluded views. Thus the head contribution is precisely the size of the common head interval, and the remaining dimension is the nullity of a matrix on positive-tail inputs alone. For m=1 this recovers the [second-extreme endpoint law](https://github.com/eliottcassidy2000/absolute-shtuka/blob/819627320abc4c7fca6d4e6afeb8915c57e0b7ec/sources/witt-rectification-multiple-box-pencil-exact-overlap.md). At higher orders the root sets, not just their sizes, can enter; for example distinct pairs of exclusions force distinct one-dimensional quadratic coefficient spaces when m−i−j=2.
+
+This is an exact translation-pencil reduction. It does not impose the original three vanishing gates or claim that their rank is recovered from local root-count marginals.
