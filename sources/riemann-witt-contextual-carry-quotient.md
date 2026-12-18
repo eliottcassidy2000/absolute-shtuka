@@ -1,0 +1,15 @@
+# Exact future-product quotient for marked Witt carries
+
+[Earlier diagonal census and monomial bound](https://github.com/eliottcassidy2000/absolute-shtuka/blob/57f56dcdf7a0073176e69a52ab78fdd02d9e6bee/sources/riemann-witt-simultaneous-frobenius-diagonal.md). This note removes the monomial hypothesis under an explicit, stronger observation model: the named coefficient reads must remain valid after every subsequent product, even after choosing arbitrary old corrections. Compare [the generic inseparable line lift](https://github.com/eliottcassidy2000/abstract-structures/blob/8a33fd70f2780c27e4195e0297bac41efaacd43d/abstract-concepts/witt-carry-generic-inseparable-descent-degree.md), which minimizes a different object, one next-degree generator.
+
+In B=K[y_1,...,y_d]/(y_i^N), let f be a coefficient read at exponent T, plus any correction supported componentwise below T and with no additional contribution at T. The contextual equivalence is u~v iff f((u-v)h)=0 for every h in B. Then its quotient is exactly
+
+    B/(y_i^(T_i+1) : 1<=i<=d).
+
+**Proof.** The stated monomial ideal is invisible because each supported exponent is componentwise at most T. On its quotient, index rows by monomials y^a in the T-box and columns by their complementary monomials y^(T-b). An entry f(y^(T+a-b)) can be nonzero only if a<=b componentwise; it is 1 on a=b. Any linear extension of the componentwise order makes this matrix triangular. Thus the common kernel is exactly the stated ideal. The proof does not require the quotient chosen by a user to be monomial: every algebra quotient through which f factors has kernel contained in this ideal, as follows by multiplying a kernel element by arbitrary h.
+
+## Simultaneous Witt specialization
+
+Let m=p^r, N=pm. The named first-diagonal outputs are coefficient reads at the p-divisible exponents in the new precision box with at least one coordinate >=m, and allow arbitrary corrections in the old dual box (every exponent <m). The bank includes T=(N-p,...,N-p). Every other named exponent and every old correction lies componentwise at or below T, and all old corrections miss T. Hence the previous argument at T proves the sharp size **(N-p+1)^d even among arbitrary algebra quotients that preserve the named reads**; the T-box quotient works for the whole bank. At binary depth 4→8 with two coordinates this sharp contextual size is 49. The number of independent named diagonal values remains 12. They answer different questions.
+
+For higher q=p^a with 1<=a<=r, the analogous top exponent is (N-q,...,N-q), and the sharp contextual size is (N-q+1)^d by the same proof. The family of contextual quotients is nested. The contextual kernel is intrinsic after fixing the marked probes, in the same sense that two partial computations agree only if *all* allowed continuations give the same answer. Here testing complementary monomials is sufficient. This does **not** settle the minimum dimension of an arbitrary quotient merely injective on the Frobenius-span subspace, with outputs allowed to change on all other inputs, nor assert that the actual Lean witness can make all these reads.
