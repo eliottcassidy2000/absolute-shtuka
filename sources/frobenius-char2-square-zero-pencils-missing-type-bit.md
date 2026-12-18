@@ -1,0 +1,19 @@
+# All Jordan jets can miss a polarization bit in characteristic two
+
+[The alternating-pencil theorem](frobenius-polarized-pencils-sharp-jordan-depth.md) assumes the comparison form B(x,Ay) itself is alternating. If it assumes only self-adjointness, even *untruncated* Jordan data can fail to descend in a symplectic frame. In the sector where every primary nilpotent part squares to zero, exactly one extra bit per eigenvalue repairs the test. The first missed Frobenius descent is in dimension 8.
+
+Work over an algebraic closure K of F₂ with symplectic B and B-self-adjoint A. Distinct primary spaces are B-orthogonal. On the λ-primary space put N=A−λ, N²=0, U=im(N), and r=dim U. Then U is isotropic because B(Nx,Ny)=B(x,N²y)=0; ker N=U^⊥ by self-adjointness. Choose a symplectic basis extending a basis of U. The induced isomorphism from the dual U* to U is an invertible symmetric r-by-r matrix C. A change of U-basis (and its dual) acts by congruence on C; the residual symplectic summand is killed by N. Conversely any equivalence of polarized operators induces this same congruence on the quotient V/U^⊥. Thus dimension, r, and the congruence class of C classify the polarized primary block.
+
+## The additional exact bit
+
+Over any perfect field of characteristic two, an invertible symmetric form is, up to congruence, either alternating or the identity. For completeness: split off and normalize a nonisotropic line when possible, using square roots. Continue until the remainder is alternating. Every residual hyperbolic plane can be absorbed using [1]⊕H≅I₃: in coordinates for [1]⊕H the three orthonormal vectors are (1,1,0), (1,0,1), (1,1,1). The alternating case is the usual symplectic normal form. The bit is therefore whether B(x,Nx) vanishes identically on the primary space. It already lives on V/U^⊥, and depends on the comparison form, not just on the operator rank. For r=0 it is always zero.
+
+Full Jordan jets give r and the dimension; append this bit and compare it along each Frobenius orbit. This criterion is necessary and sufficient for descent in some symplectic frame within this sector. For sufficiency use the displayed normal form over the field F_(2^e) of an eigenvalue of degree e, then restrict scalars to F₂ with symplectic form Tr(B). The trace pairing is nondegenerate and the trace form is alternating. After base change this becomes the orthogonal sum over the orbit; add these sums over distinct orbits. This is a local algebraic repair, not a cross-prime gluing theorem.
+
+## Sharp 8-dimensional example
+
+Take α∈F₄\F₂. For λ=α take four symplectic dimensions and C=[[0,1],[1,0]]. For λ=α² use four symplectic dimensions and C=I₂. In either case A=λI+N, with N taking the dual two-plane to the first two-plane by C. Both have Jordan type (2,2). Every scalar jet nullity agrees with the Frobenius twist and so does the characteristic polynomial. But the bit is zero at α and one at α²; no symplectic change of frame can repair this.
+
+To miss a failure requires a Frobenius orbit of size at least two with differing types at the same r. At r=0 or 1 one type only is possible, so r≥2. An isotropic image of dimension r costs at least 2r dimensions at each orbit point. Hence dimension 8 is necessary as well as sufficient, in this square-zero sector.
+
+This is the characteristic-two counterpart of retaining the relation on a marked binary seam after all the numeric ranks have been read. Outside this sector higher powers can require further type information; see [Hesselink's original form-module analysis](https://pure.rug.nl/ws/files/3439006/1979MathZHesselink.pdf).
