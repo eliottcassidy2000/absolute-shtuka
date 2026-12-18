@@ -85,3 +85,21 @@ there. Only after adjoining a fourth root of t does the minimum
 drop to 3. This field-of-definition statement concerns arbitrary
 old corrections of a single finite lift, not a choice of compatible
 lifts for the Lean certificate or across primes.
+
+
+## Two simultaneous outputs: no degree ceiling needed
+
+[Lagrange's joint-output theorem](https://github.com/eliottcassidy2000/math/blob/71afd8c497397f34698f74abd2894f41bb062a25/research/witt-joint-carry-degree-filtered-rank.md)
+has minimum shared rank 2(m-1) for two independent output directions
+under a total-degree ceiling. The same minimum holds **without** that
+ceiling, over every K of characteristic p. If there is a higher old
+term, choose a scalar component with top degree L>m. Its scalar
+matrix has rank >=2(L-1), as proved above, and a scalar projection
+cannot increase the shared rank. If no such term exists, the
+degree-filtered theorem applies. The two bare coordinate outputs
+attain 2(m-1). This simultaneously proves the result for shared
+tensor rank and for the left flattening minimum: the scalar
+projection and the degree-filtered proof both lower-bound the
+flattening rank directly. For d>2 this argument only excludes a
+saving if a component has L with 2(L-1)>=d(m-1); it does not
+resolve the unrestricted d-output problem.
