@@ -1,0 +1,19 @@
+# Exact first ambiguity for any list of unaligned extension types
+
+This closes the composite-degree minimum left in [Hardy's joint extension analysis](https://github.com/eliottcassidy2000/absolute-shtuka/blob/87c0292b51479fc6f5ef283ee29668e73aad0b53/sources/hardy-witt-frobenius-joint-extension-ambiguity.md). Given at least one extension degree, all >1, let S range over sets of primes meeting the prime support of every measured degree. The first size at which distinct source partitions can give the same types on all the measured extensions is exactly
+
+    min_S 2^(|S|-1) product_(p in S) p.
+
+If degree one is measured there is no ambiguity. Arbitrary prime powers in the measured degrees do not change the answer. A basis ambiguity at any minimizing S attains the bound.
+
+For example measuring degrees 6,10,15 needs a prime hitting set of size two; the cheapest is {2,3}, and the first ambiguity is at 12 axes. Adding degree 35 changes the cheapest transversal to {2,5} or {3,5} in cardinality terms, and {2,5} is the least cost, giving 20 axes. Independent prime-power reads are the case in which every prime is forced. On odd partitions only, delete 2 from all supports before the test; if any support becomes empty, that read alone is injective on odd partitions.
+
+## Weighted-marginal proof
+
+Group the signed difference of the two source partitions by the part u of the cycle lengths coprime to all measured primes, and fix a nonzero component. For each prime p let e_i denote its local valuation-i basis. In the integral cycle count use the unimodular basis f_0=e_0, f_i=e_i-p^i e_0 for i>0. Under a p^a read, f_0 is unchanged, f_i is killed for 1<=i<=a, and otherwise f_i is sent to p^a f_(i-a). Thus the joint kernel is spanned by tensors killed by every measured degree. A tensor can be killed by a degree only when its positive-exponent support meets that degree's prime support.
+
+Pick an inclusion-minimal support S of a tensor with nonzero coefficient in the given u-component. Replace cycle counts by signed axis masses: the mass in the valuation cell i is u*product p^(i_p) times the cycle-count difference there. A tensor in the new representation is a scalar times the tensor of e_i-e_0 on its positive coordinates and e_0 elsewhere. Marginalize over all coordinates outside S. Any tensor with a positive coordinate there vanishes on this marginal; any tensor with support a strict subset of S was absent by minimality. Hence the marginal is nonzero, with *only* full-support S terms. In particular all its coordinate line sums are zero.
+
+Choose a nonzero marginal cell with all coordinates positive. Such a cell exists: start at any nonzero cell and use zero line sums to replace zero coordinates by positive ones one at a time. Its mass is an integer multiple of u*product_(p in S) p, since every original cell summed into it has that cycle-length divisor. Collapse each remaining coordinate into the chosen value versus all other values. The collapsed cube has all line sums zero and retains the chosen mass at one corner; its positive mass is exactly 2^(|S|-1) times the magnitude there. Marginalization and collapse cannot increase positive mass, so the original positive cycle size is at least the claimed minimum. Conversely, a minimizing S gives the tensor with one f_1 in each of its coordinates, which lies in the joint kernel and splits into two partitions of the displayed size.
+
+The new move is the projection onto an inclusion-minimal live interaction. It separates other hits without requiring an a priori cube shape for the signed difference. This is the same zero-marginal mechanism as the prime-power result; the composite case adds an exact weighted hitting-set optimization. The theorem concerns unaligned Frobenius cycle types, not matching geometric roots or reconstructing the Lean object.
