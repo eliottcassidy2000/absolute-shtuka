@@ -1,0 +1,9 @@
+# Exact high-degree price for two active directions
+
+In the old coefficient box with each exponent <m, let the highest nonzero homogeneous read have total degree L with m<L≤2m−2 and exactly two active linear directions in its apolar quotient. Then the smallest possible reduced product rank, among reads with such a highest component and arbitrary lower parts, is
+```
+m(L−m+2)−2.
+```
+For the lower bound, change coordinates to the two active directions as in the [three-direction carry theorem](https://github.com/eliottcassidy2000/abstract-structures/blob/a203a2e598b9315dceaa1e00ade3fbb55daa5fce/abstract-concepts/witt-three-direction-carry-no-degree-ceiling.md). The old ideal (y_i^m) is invariant because m is a Frobenius power. Choose the highest x exponent A in the top homogeneous read, with B=L−A. At every degree split use the complementary-divisor minor for x^A y^B. Multiplying its size bounds is not needed: the ranks **add** over the degree splits because the chosen minors are block triangular against contributions of lower total degree. Every proper nonconstant divisor belongs to one split, so the sum of the bounds is (A+1)(B+1)−2. Since L−m+1≤A≤m−1 and A+B=L, the product is concave as a function of A and is minimized at either endpoint, giving the stated formula.
+
+For sharpness with no additional prescribed lower marks, use the bare coefficient of x^(m−1)y^(L−m+1). Its pairing is a complementary-divisor permutation, and both directions really are active. At L=m+1 this recovers 3m−2; at L=2m−2 it gives m²−2. For example m=8 the lower bound for a two-active top term of degree 14 is 62, rather than the degree-only bound 37 from the coarser three-per-degree estimate. This is a refinement of one exact branch, not a rank lower bound for top components of three or more active directions, and not an assertion that arbitrary prescribed lower marks attain the same minimum.
