@@ -1,0 +1,3 @@
+# Integral rectified Witt jet erosion
+
+[Named Smith exponents and 168 matrix checks](https://github.com/eliottcassidy2000/math/blob/19dc73b8ef3ac30386d12252bc3296a3433c4874/research/witt-integral-hasse-erosion-named-smith-factors.md) lift Hadamard's residue-field erosion to the same monomial lattice over Z_p. A slot keeps exactly the minimum p-adic valuation of the binomial coefficients of illegal pure reads. Mixed reads cannot lower that valuation. Dividing each marked column by its own power of p gives a split injection on the finite directions. This concerns the rectified chart, not proof of equality with the simultaneous original Witt filtration.
