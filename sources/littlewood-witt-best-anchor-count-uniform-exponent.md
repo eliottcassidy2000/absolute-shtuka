@@ -30,3 +30,16 @@ with L the log primitive quartet product. For a local clade with split h|g−h a
 For each fixed triple, there are O(Y²) reduced rational coordinates of height at most Y. Dyadic grouping gives O_g(Y²(1+log Y)^(g−3)) ordered normalized tuples whose *product* of coordinate heights is at most Y. Taking the union over the finitely many possible anchor triples proves the count. We count labelled banks, and ignoring exclusions of equal coordinates only increases the bound.
 
 For the closed form put z=h(g−h). The displayed ratio is `18z/[g(g−2)]` when 3 does not divide h, and `18(z−g+1)/[g(g−2)]` when it does. For g divisible by six the maximum is at h=g/2±1; for g≡3 mod 6 it is at either nearest integer to g/2. This evaluates the formulas above. The argument bounds the arithmetic of the split model, not any global gluing space.
+
+## Counting the primitive legs directly improves every exponent by a factor 2/3
+
+[Hardy's six-name refinement](https://github.com/eliottcassidy2000/math/blob/3bf846bd66cc6979e84616d655bae7f16f369a44/research/hardy-split-witt-anchor-average-count.md) uses the product of the primitive legs directly. Combining it with the closed all-g formula gives `O_(g,epsilon)(δ^(−(2/3)A_g−epsilon))`, so the uniform exponent is **4**, the nine-node exponent is **80/21**, and the two families approach **3**.
+
+In fact the number of individual rational coordinates whose primitive triple norm is at most Y has an asymptotic with a power-saving error:
+```
+# { [A:B:C] : A+B+C=0, ABC≠0, gcd(A,B,C)=1, |ABC|≤Y }
+   = (3 Beta(1/3,1/3)/(2 ζ(2))) Y^(2/3) + O(Y^(1/2)).
+```
+Orient the primitive triple to have two positive legs a,b and third leg −a−b. There are three positions for the negative leg; the two positive positions are ordered. Before imposing coprimality the planar domain ab(a+b)≤Y has area `Y^(2/3) Beta(1/3,1/3)/2` by a=su, b=s(1−u). In the half a≤b, the upper boundary b_max(a) decreases, the lower boundary is b=a, and one only needs a≤(Y/2)^(1/3). A sum–integral comparison loses at most O(Y^(1/2)): it pays the missing slice 0<a<1 using b≤sqrt(Y/a), the first positive slice of the monotone boundary, and the integer rounding along O(Y^(1/3)) columns. Möbius inversion replaces Y by Y/m³; the main sum gives 1/ζ(2), and the errors sum as Y^(1/2) sum m^(−3/2).
+
+For the global bound, use the exact anchor-average identity on the primitive norms to get a product budget `Y≤δ^(−A_g−o(1))` (instead of bounding each log norm by twice a projective height in reverse). Dyadic grouping with the individual O(Y^(2/3)) count completes the stated improvement for ordered banks. Distinctness of the coordinates can only lower the count.
