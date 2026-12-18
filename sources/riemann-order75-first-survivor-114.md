@@ -61,3 +61,15 @@ for(const n of [113,114]){
 ```
 
 The exponent encoding uses base 128 with all individual exponents below 128. Additions, reductions and rank calculations use integers exactly representable in JavaScript. This is a replay of the pinned valuation model, not a Lean build.
+
+## Factored second survivor and sharp first-weight cap
+
+Back substitution and factoring give a simple basis. With U=x+y and F=(xyU)^35 it is
+
+    F*(xyU)^3,
+    F*[ y^3(x+3y) X1 + x^3(y+3x) Y1 + 2x^4 y^4 U ].
+
+The second expression has no second-tail variables. It can be checked without a large matrix. The common factor F contributes raw order 70 in each sector. For the bracket the identity and swap tests at residual order 5 hold termwise. In the shear chart y=1,x=U−1, the spectator-tail coefficient x^3(1+3x)−(x+3) vanishes mod U³. The head coefficient modulo U³ is
+`(4U+2U²)(U+2)+2(U−1)^4 U`, which vanishes. The collapsing first tail has value 5 itself. Homogeneity reinstates y, so all three tests pass. The head and tail expressions are independent, and the matrix rank proves they span.
+
+The least equal original slot cap **at this first degree** is 76. The head direction contains terms of one-slot weight 76. In the second direction the monomial x^38 y^71 Y1 has nonzero coefficient and right-slot weight 76; the head direction cannot cancel it. Thus every nonzero combination has at least one term of slot weight 76, whereas no term of any survivor exceeds that by the opposed-sector floor of 38 in the other slot. This does not assert the least cap across *all higher degrees*.
