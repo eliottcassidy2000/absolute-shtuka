@@ -18,4 +18,10 @@ A quotient of dimension <=13 has radical J with J^4=0; a nonzero fourfold produc
 
 In the f=1 case, the contraction-space dimension e is the rank bound for the original map V→Λ²V*. A nondegenerate six-by-six restriction of one output implies the support dimension is at least six, since its radical contains the radical of that original map. The proof does not assume a graded quotient: with J⁴=0, the cubic reads depend only on linear classes and the contraction constraint holds for the associated graded.
 
-The extra six choices of degree-two forms in the all-triples solution are forced by the affine hyperplane, not by simply adding another copy of the Paley chart. This is a finite selected-product result, not a statement about arbitrary tournaments or about the Lean witness.
+The six-dimensional degree-two space in the all-triples solution are forced by the affine hyperplane, not by simply adding another copy of the Paley chart. This is a finite selected-product result, not a statement about arbitrary tournaments or about the Lean witness.
+
+## Eight labels at the same cost; a scalar-output obstruction
+
+The upper construction also works with all eight affine-hyperplane points, giving the exact same fourteen-dimensional cost for all 56 triples on eight labels by restriction to seven.
+
+More generally, if a *single* scalar cubic form reads one on all triples of n>=4 binary labels, pair any presumed linear dependence with two of the labels. This yields sum_i alpha_i=alpha_j+alpha_k for every pair j,k. Therefore all coefficients alpha_i are equal. For odd n they are all zero; for even n the sole possible nonzero relation is the sum of all labels. Thus a scalar output needs linear support dimension at least n for odd n and n-1 for even n, a stronger reason the five-variable scalar Paley optimum cannot handle all triples.
