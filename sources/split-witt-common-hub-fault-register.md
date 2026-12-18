@@ -1,0 +1,3 @@
+# Exact common-hub fault register
+
+[Proof and replay](https://github.com/eliottcassidy2000/math/blob/fdd9c32f4057d3ed617fca5b552b79477790eb5e/research/split-witt-common-hub-quartet-fault-distance.md): k auxiliary anchors sharing a hub give exactly k signed-quartet distance using binom(n−1,3)−binom(n−1−k,3) reports. The proof is a reserved-witness argument after gauging away the hub row. Works for the named local split tree; not a geometric absolute-shtuka transport.
