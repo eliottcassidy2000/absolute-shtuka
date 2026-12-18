@@ -1,6 +1,6 @@
 # One marked prefix carry, with exact loss on every branch
 
-In the [common-origin lattice model](https://github.com/eliottcassidy2000/absolute-shtuka/blob/e798bfc665e493981185b43a68d4a7ed8bcab7a0/sources/heraclitus-project-zeros-many-grid-sharp-rectangularity-test.md), two separately rounded branches must compare the **same** integral change of prefix. The prefix does not need to be stored in full. In the model below the complete response of all continuations is one finite cyclic carry, with exact modulus, constructive witness, and a replay independent of the weight size.
+In the [common-origin lattice model](https://github.com/eliottcassidy2000/absolute-shtuka/blob/e798bfc665e493981185b43a68d4a7ed8bcab7a0/sources/heraclitus-project-zeros-many-grid-sharp-rectangularity-test.md), two separately rounded branches must compare the **same** integral change of prefix. The prefix does not need to be stored in full. In the model below the complete response of all continuations is one finite cyclic carry, with exact modulus, constructive witness, and an independent finite modular replay.
 
 ## Set-up and theorem
 
@@ -26,3 +26,32 @@ Holding subsequent y's fixed leaves the change of representative equal to the ol
 - With dyadically nested widths starting q₀=1 and weights (1,2,3,4,5,6), the reachable generators after the successive added rows are (2,3,2,5,6). Thus W=21 but the attainable carry already has only seven states. Multiplying by 3 preserves all seven; multiplying by 7 forgets them entirely. Here the limiting register comes from actual integer prefix compatibility, not merely from the total mass.
 
 The overlap with the [same-physical-word tests](https://github.com/eliottcassidy2000/math/blob/9e5ea9fe950aaf8fb4631700fb47a7c74bb7ebd1/research/riemann-gilbreath-tight-spacing-runs-and-density.md) is the named prefix rather than the shape of the windows. For reconstruction, this extends the [two-row nearest-lift](https://github.com/eliottcassidy2000/absolute-shtuka/blob/59e62877bf29c9590e9aa3a4da61196c6656bbdb/sources/project-zeros-paired-lattice-rounding-exact-gain.md) and [three-row loss](https://github.com/eliottcassidy2000/absolute-shtuka/blob/cb3f50bb1b63261d88bb0f1519aece04a0f34aac/sources/project-zeros-five-layer-three-row-exact-dyadic-loss.md) calculations in a different direction: it finds the exact information to retain before optimizing, not a new loss bound. The actual [Lean rounding step](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-zeros/src/P/M06609.lean#L76-L105) supplies the L² loss estimate, not the common nested integer chart assumed here. Neither an integral height bound nor cross-prime descent is inferred.
+
+## Exact independent replay
+
+The finite checkpoint modulus at row j−1 is a multiple of both the checkpoint modulus at j and W_(j−1). Thus the direct propagation never discards any information needed to test the next row. The check compares all reachable residue classes, not just their number.
+
+```js
+const gcd=(a,b)=>b?gcd(b,a%b):a, lcm=(a,b)=>a? a/gcd(a,b)*b : 0;
+function compare(w,a,N){
+ const r=w.length-1,W=w.map((_,j)=>w.slice(0,j+1).reduce((x,y)=>x+y,0));
+ const M=Array(r+1);M[r]=N;
+ for(let j=r;j>0;j--)M[j-1]=lcm(M[j],W[j-1]);
+ let R=new Set([0]),h=0;
+ for(let j=1;j<=r;j++){
+  const P=new Set(),s=a[j-1],z=w[j],m=M[j];
+  for(const x of R)if((s*x)%W[j-1]===0)
+   for(let k=0;k<m/gcd(z,m);k++)P.add((s*x+z*k)%m);
+  R=P;h=gcd(z,s*lcm(h,W[j-1]/gcd(W[j-1],s)));
+  const g=gcd(h,m);
+  if(R.size!==m/g||[...R].some(x=>x%g))throw Error("residue subgroup");
+ }
+ return h;
+}
+let cases=0;
+for(let x=1;x<=4;x++)for(let y=1;y<=4;y++)for(let z=1;z<=4;z++)
+for(let a=1;a<=4;a++)for(let b=1;b<=4;b++)for(const n of [6,7,11]){
+ compare([x,y,z],[a,b],n);cases++;
+}
+if(cases!==3072||compare([1,2,3,4,5,6],[2,2,2,2,2],21)!==6)throw Error("coverage");
+```
