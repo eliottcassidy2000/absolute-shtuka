@@ -1,0 +1,17 @@
+# Several protected shores reduce to one translation matching in a quotient
+
+Extend the [single-shore syndrome matching](https://github.com/eliottcassidy2000/math/blob/9fa2807b5b1905b300999d1cd492a5d7ca47cd3b/research/split-witt-protected-singletons-safe-pair-translation-matching.md) when several protected shores share the same safe neighbors. There is an exact solution within the following affine-coset architecture.
+
+Fix a binary linear code C of length q and dimension k with distance at least 2t+1, let S be its syndrome group, and let E be the syndromes of errors of weight at most t. Take a subgroup H<=S and d not in H. The protected singleton candidates fill every word in the cosets with syndromes in d+H. Assume E meets each H-coset at most once, so their t-error sets are disjoint. There are m named neighboring vertices; every neighbor forms a safe pair with every protected singleton. Exactly h of those neighbors are also safe singleton candidates.
+
+In the quotient S/H let F be the complement of d+E modulo H, and let dbar=d+H. The exact feasibility conditions within this architecture are
+```
+h <= |F intersect (F+dbar)|/2,     m+h <= |F|.
+```
+The first count is a genuine matching: translation by dbar is fixed-point free. This result allows all the named protected shores to share every neighbor; it does not treat several unrelated sets of protected shores.
+
+Indeed the protected singleton error sets fill precisely the blocked syndrome orbits (d+E+H). A neighbor of syndrome s gives a complete orbit of safe pair words with syndromes d+s+H, not just one coset. Two neighbors therefore need distinct pair orbits. When the neighbor itself is marked safe, its one word lies in the orbit s+H, which must also be free and not used by any pair. This forces the two inequalities. Conversely pick h disjoint free matching edges, route each marked neighbor's singleton and pair orbit on opposite ends, and allocate distinct unused free orbits to the other pair demands. Assign its actual word arbitrarily with the selected syndrome. Coordinate parities are legal on the named vertices, and each pair word uniquely determines its neighbor and protected label. Two different marked neighbors cannot share a singleton orbit in this architecture, since they would already share their pair orbit.
+
+Equivalently enlarge C to the code C' comprising all words with syndrome in H. Its distance is at least 2t+1: a difference of weight at most 2t splits as the sum of two errors of weight at most t; their syndromes in the same H-coset must then coincide, and the original distance rules out any nonzero difference in C. Thus the quotient construction literally reduces to the one-shore theorem after coarsening the syndrome chart, without coarsening the candidate labels. A partially used singleton orbit wastes only one word; its remaining words again split into dyadic bins because C' is linear.
+
+For a concrete instance start with q=8 and syndrome columns (1,2,3,4,5,8,9,16) in five bits. Use t=1 and H={0,31}. The nine error syndromes have distinct images modulo H. Choose d=1. In the sixteen quotient classes, the free set has seven elements; it contains three intact translation pairs (use representatives 0 through 15, for which the free set is {6,7,10,11,12,13,14}). One can therefore take three shared safe singletons and four neighbors altogether. The protected side now comprises two original cosets, each holding eight named singletons. This is a local decoding construction, not a full determinant continuation or frame gluing.
