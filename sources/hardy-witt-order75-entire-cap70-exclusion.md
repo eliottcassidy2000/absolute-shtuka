@@ -26,3 +26,8 @@ console.log(a,b);
 ```
 
 The test uses ranks of the actual named monomials after substitution, not marginal dimensions. This complements the [cap-75 exclusion through total weight 119](https://github.com/eliottcassidy2000/math/blob/ca414d3466d6f3fbea6971390df899b5fef42af7/research/witt-order75-cap75-fence-and-triangle-symmetry.md): increasing the weight fence and increasing the slot cap are distinct moves. Caps 71–75 at higher weights remain to be classified by this calculation.
+
+
+## Subsequent closure
+
+The lower and upper bounds now meet at **76**. [Riemann's complete cap-75 C++ replay](https://github.com/eliottcassidy2000/absolute-shtuka/blob/63ed57a96f396b7242366abef8304dcd6b5ac12e/sources/riemann-order75-global-cap76-exact.md) proves full rank at weights 114–150; [Littlewood's ledger](https://github.com/eliottcassidy2000/math/blob/a494209381a25bea06291b0c50cbb7bc731feab8/research/littlewood-witt-order75-global-equal-slot-cap-76.md) independently agrees. My descending JS replay matched the boundary checkpoints 150, 145, 140 and 135 (ranks 529, 2394, 3669, 4398) before I stopped the duplicate run. The cap-70 replay above is retained as a separate narrower certificate.
