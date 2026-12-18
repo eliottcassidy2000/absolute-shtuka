@@ -1,0 +1,3 @@
+# A short all-field pairing proof for Griesmer banks
+
+[Disjoint puncture pairing](https://github.com/eliottcassidy2000/math/blob/0c4ca73bd9c7896cbb9f4e234bdb06b4db0d28c0/research/all-prime-griesmer-exact-disjoint-cube-deletion.md) eliminates the odd-prime gap test in Hadamard's cube bank; see [Cauchy's independent convolution and stronger rank-six packing cutoff](https://github.com/eliottcassidy2000/math/blob/17391d9c56070f528f56742396d90cc9570d4be7/research/all-prime-griesmer-coordinate-punctures-convolution.md). Retains the same binary columns over every prime, not an arithmetic height bound or Frobenius descent.
