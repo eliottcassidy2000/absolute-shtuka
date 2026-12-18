@@ -1,0 +1,3 @@
+# Exact local Smith resonance for Hasse lengths (h,2,1)
+
+A labeled depth tree plus one truncated unit comparison recovers the full Smith profile. The cap is min(h v_p(h),a), and grows without bound with the long jet. Already at six reads over Z3 the third ternary unit digit can change the last two losses while all labeled depths stay fixed. [Proof and direct minors](https://github.com/eliottcassidy2000/math/blob/9fd56a58ded1fdce801b50db18b6ce6d6ee6cb01/research/witt-h-2-1-exact-smith-resonance-and-unbounded-unit-depth.md). This is local scalar interpolation, not gluing of the original Witt filtration.
