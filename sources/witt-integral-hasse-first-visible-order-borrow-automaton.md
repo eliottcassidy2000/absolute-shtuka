@@ -1,0 +1,12 @@
+# General tail exponents: the first visible Hasse order by a borrow automaton
+
+The [marked Smith law](https://github.com/eliottcassidy2000/math/blob/19dc73b8ef3ac30386d12252bc3296a3433c4874/research/witt-integral-hasse-erosion-named-smith-factors.md) reduces a pure left leak to minimizing v_p binom(i,k) over an interval of derivative orders. For an arbitrary exponent i, not just a p-power, this minimization and the first visible derivative can be computed directly from the digits, without forming binomial coefficients or scanning all derivatives.
+
+For a fixed prime p, let K be the first forbidden order from the slot bound and let U=min(i,h−1), where h is the number of read orders. For 1≤K≤U, run subtraction of k from i from low digit to high. Its outgoing borrows b_t∈{0,1} obey b_t=[k_t+b_(t−1)>i_t], starting with b_(−1)=0. The valuation v_p binom(i,k) is Σb_t by Kummer (equivalently subtract the three digit sums in Legendre's formula). To constrain K≤k≤U simultaneously, subtract K from k and k from U in the same digit walk. Each has its own incoming borrow bit, and both must terminate at zero. All three borrow bits begin at zero. Therefore:
+
+* A shortest path through this layered eight-state graph, cost one on each outgoing borrow in i−k and cost zero for the other two, gives exactly the marked Smith exponent among the left leaks. Reflect for the right.
+* For visibility modulo p^ν, keep an additional budget counter b≤ν−1. Among accepting paths satisfying the budget, minimize the digit sum with positional weights p^t to recover the **first** visible order k. This uses O(p ν log_p(i+U+2)) operations on integers of size O(log(i+U+2)); the feasibility scan itself uses only the bounded states. If no feasible path exists, the input is invisible in this range.
+
+Keeping only the cheapest path to a state is valid: future borrow transitions depend on the three incoming bits (and on the spent budget in the second problem), not the lower digits already chosen. Leading zero padding makes the final zero-borrow condition equivalent to the desired inequalities.
+
+Example: for i=30 in characteristic 5 and K=2, the first visible order is 5 modulo 5 and 2 modulo 25. In fact binom(30,5) is a 5-adic unit, while binom(30,2)=435 has valuation 1. The same graph handles uneven intervals, for example K=6 gives the first unit at 25, because 30 has base-five digits 110 and its only nonzero proper digit-submasks are 5 and 25. This is a digit algorithm for the rectified chart; it does not handle simultaneous unrectified Witt gates.
