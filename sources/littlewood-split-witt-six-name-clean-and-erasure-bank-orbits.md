@@ -11,7 +11,7 @@ As in the noisy analysis, deleting any pair of vertices from the complementary g
 In the same complementary graph, the five successful isomorphism types are:
 - a triangle with a two-edge tail and an isolated vertex;
 - the three-legged tree with lengths 1,2,2;
-- the three-legged tree with lengths 1,1,3;
+- a triangle with one leaf, plus a disjoint edge;
 - a pentagon and an isolated vertex;
 - a six-vertex path.
 
