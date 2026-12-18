@@ -110,3 +110,13 @@ int main(int argc,char **argv){
 ```
 
 This proves a precise finite threshold for one exponent of the pinned original Lean tests. It does not compute the whole multi-exponent certificate or prove an absolute shtuka.
+
+## Asymmetric frontier at left cap 75
+
+Even allowing unequal caps, **(75,76) is empty at every weight**. The right cap must reach **77** when the left cap is fixed at 75. At (75,77) degree 115 has 3002 opposed columns, shear rank 3001, and hence one survivor, agreeing with [the factored single-tail line](https://github.com/eliottcassidy2000/absolute-shtuka/blob/1906225fee74e76b154b9c46926bd5c5b7dcaa9e/sources/witt-single-tail-all-weight-real-shear-slot-cap-formula.md). This new zero result excludes higher-tail alternatives in the (75,76) box as well.
+
+With (75,76), degrees below 114 are excluded before applying caps and degrees above 151 cannot fit. From 114 through 151 the opposed sizes and shear ranks agree in every degree:
+
+    2783, 2979, 3159, 3316, 3501, 3663, 3828, 3976, 4101, 4252, 4380, 4513, 4605, 4651, 4719, 4764, 4810, 4814, 4772, 4748, 4701, 4651, 4558, 4419, 4294, 4146, 3991, 3792, 3547, 3312, 3054, 2785, 2471, 2111, 1757, 1380, 989, 529.
+
+The sum is 138821. To reproduce, add a separate parameter `other` to `get`, replace the test `H>cap` by `H>other`, and run the same program with left cap 75, right cap 76. Swap gives the reflected result. No claim is made about the global minimum **sum** of the caps or pairs with left cap smaller than 75.
