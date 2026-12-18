@@ -1,0 +1,17 @@
+# Physical homometric phase ladder at extended-Hamming size
+
+The [finite homometric selector](https://github.com/eliottcassidy2000/absolute-shtuka/blob/5b4db406a1e3aabeb999a121fc9f5fcc90570e00/sources/split-witt-doubled-code-homometric-bent-selector-triples.md) survives in an arbitrarily large explicit packing of extended-Hamming cardinality. Use a saturated parallel parent, not a zero-padded eight-cube.
+
+Let m=2^s≥8, let C be the even extended Hamming code of length m (even words with zero XOR of coordinate labels in F₂^s), and fix a coordinate i. In the base use C and C+eᵢ. Same-shore distances are ≥4, and the only cross contacts form the prescribed parallel matching a↔a+eᵢ; every other cross distance is ≥3. For even u keep
+`(u, u+a+Q_g(z)eᵢ),   a∈C`,
+where z is u with coordinate i deleted. Split z into (x,y,b) with |x|=|y|=r=(m−2)/2 and b a spare bit. Take Q_g=x·y+g(y) over F₂ with g(0)=0.
+
+The distance between two lifted words is at least the distance between their second-half minus first-half values. If those values are equal, their lifted address distance is twice a nonzero even distance. For a parent cross contact, the two addresses must differ, since exactly one endpoint is retained at each address. The resulting lifted distance is at least three: an address difference of weight at least two can lose at most one bit in the second half. Hence every board has minimum distance ≥3 and size |C|2^(m−1)=2^(2m−2)/m, equal to the size of the length-2m extended Hamming code. (It is not a claim of optimal distance-three size.)
+
+Every one of these 2^(2^r−1) distinct labelled boards has the *same complete XOR-difference histogram*. For fixed a,a' and a named address shift w, their lifted difference is determined by w, a+a', and Q_g(z)+Q_g(z+w). The sum of (-1) to this last Boolean exponent is 2^(m−1) when w vanishes in its (x,y) coordinates and zero otherwise, by summing over x if the y shift is nonzero and over y if only the x shift is nonzero. It never depends on g. This handles all parent pairs simultaneously, not just one marked contact.
+
+They are not all equivalent. In invertible coordinates (z,h,v), h is the parity of u and v the XOR of the two halves. The indicator is
+`(1+h) · 1[punctureᵢ(v)∈punctureᵢ(C)] · (1+sum_j v_j+Q_g(z))`.
+The punctured code has codimension s in the m−1 remaining v-coordinates, so its indicator has degree s. Highest-degree monomials cannot cancel across these coordinate groups; the degree is exactly s+1+deg Q_g. Thus degrees 2,3,…,r on the selector give r−1 ambient-affine-inequivalent boards, all with exactly the same pair counts. Counting against the full affine group gives a stronger asymptotic bound: at least 2^(2^r−1−(2m)(2m+1)) classes, whenever this is nontrivial. This uses the elementary bound |AGL(2m,2)|≤2^((2m)(2m+1)).
+
+At any one fixed parent contact, the [projective triangle register](https://github.com/eliottcassidy2000/absolute-shtuka/blob/83ef8db72d3550bd69ab3c9fc867617f2ddf137a/sources/split-witt-triangle-phase-code-projective-distance.md) now exists as actual named readings at *every* rank r=(m−2)/2 in the ladder. Its normalized triangle sign for y-shifts v,w is (-1)^(g(v)+g(w)+g(v+w)), and the coding distance there is sharp. For any desired smaller rank, pad only the selector with unused bits; the physical packing stays the same size. Thus the field-of-labels phase can scale without shrinking the board or conflating ordinary pair histograms with marked third-order transport. This remains a finite Boolean construction, not arithmetic gluing.
