@@ -16,7 +16,7 @@ Write B_s=3s(N−s)/2, an integer. The results are as follows (s>=1 and in the i
 | Unordered off-diagonal | B_s−2s | 18s+6<=N |
 | Three distinct nonzero roles (x,y,x+y), unordered inputs | B_s−3s | 18s+12<=N |
 
-All minimizing subspaces in these ranges are, modulo a common linear gauge, the coordinate span of s named nonzero points. Their exact combinatorial equality conditions appear below. In ternary rank four N=81 and s=3, four independent phases cost different budgets depending on s: for s=3 the ordered, unordered, merged and fully punctured counts are 696,351,345,342; for s=4 the ordered/unordered are 916/468 and merged is 460 (the last punctured formula is outside the stated s=4 sufficient range). These are erasure counts, not second individual weights.
+All minimizing subspaces in these ranges are, modulo a common linear gauge, the coordinate span of s named nonzero points. Their exact combinatorial equality conditions appear below. In ternary rank four N=81, for s=3 the ordered, unordered, merged and fully punctured counts are 696,351,345,342; for s=4 the ordered/unordered are 916/462 and merged is 454 (the last punctured formula is outside the stated s=4 sufficient range). These are erasure counts, not second individual weights.
 
 ## Coordinate support: exact union count
 
