@@ -44,3 +44,9 @@ for(let i=0;i<7;i++){
   if(Math.abs(Q[i][i]*Q[j][j]-Q[i][j]*Q[j][i])!==1)throw Error("double deletion");
 }
 ```
+
+## Three erasures: the binary half-space bound cannot be met with equality
+
+Let h=n−r be the complementary rank. For three-erasure protection, the rows of U and columns of V in Q=UV are sets of n distinct nonzero vectors with no dependent triple. Either set S in F₂^h is sum-free: for a∈S, S and S+a are disjoint. Thus n≤2^(h−1). If equality holds they partition the whole space. For any x,y∈S, S+x and S+y both equal the complement of S, so x+y stabilizes S under translation. Its stabilizer contains S+a, hence has size at least 2^(h−1); it is proper, so S is a coset of an index-two subgroup.
+
+Apply this to both factors. The rows of U are an affine hyperplane not through zero, so there is a nonzero vector w with Uw the all-ones vector. The columns of V also form an affine hyperplane, whose sum is zero for h≥3. This gives VUw=0, contradicting VU=I_h. Consequently **n<2^(h−1)** when h≥3. In rank four it rules out eight names even modulo 2, and the simpler half-space bound rules out fewer. This is stricter than applying the binary code distance bound to one factor at a time: the two parity-check systems also have to multiply to the identity. Existence for rank four on nine or more names, and integral protection against three erasures, are not settled by this argument.
