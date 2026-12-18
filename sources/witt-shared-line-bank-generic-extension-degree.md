@@ -18,7 +18,7 @@ E.g. for two marks at degrees 2 and 4 in four coordinates, sizes 2,3,4 cost resp
 
 ## Lower bound (and a nongeneric test)
 
-Write u_i=c_i^{[1/m_i]} and let E=K(u_i:1≤i≤s). An F-bank of q lines exists iff there is an F-linear subspace W⊂F^d of dimension at most q with all u_i in W after base change to EF. This follows by taking the m_i-th root of each line coefficient, and conversely by raising back to degree m_i. Enlarge W to dimension q if needed.
+Write u_i=c_i^{[1/m_i]} and let E=K(u_i:1≤i≤s). An F-bank of q lines exists iff there is an F-linear subspace W⊂F^d of dimension at most q with all u_i in W after base change to EF. Taking m_i-th roots proves necessity. Conversely, solve for the coefficients of u_i in an F-basis of W using pivot coordinates. These coefficients are F-linear combinations of entries of u_i, so their m_i-th powers belong to F and give the required scalar weights. Enlarge W to dimension q if needed.
 
 Choose a set J of q coordinate positions on which W projects bijectively. Then EF is generated over F by the columns of u in J: all other coordinates are the same F-linear combinations of those columns. Whenever the first column equals 1 for every row, coordinate functional 1 is nonzero on W and can be included in J by extending it to a coordinate basis of W*. For any given marks this gives the reusable lower bound
 \[
