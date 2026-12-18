@@ -1,0 +1,11 @@
+# Exact minimal syzygy degree on congruence depths over finite fields
+
+Use the [odd two-coordinate corner criterion](https://github.com/eliottcassidy2000/math/blob/8608fd030f13fe323c05c8c523fb9f52494959e1/research/witt-corner-sharp-field-extensions-rough-depths.md): at p≥5 the marked binary form g has degree e=2p−2 and nonzero middle coefficient, and compression is controlled by the least k with g dividing U x^N+V y^N for homogeneous U,V of degree k. Fix K=F_(p^b) with b≥2. In any congruence class
+```
+a≡c mod b·lcm(1,…,e),   c≥1,
+```
+the entire possible syzygy-degree optimization is **identical to the optimization at exponent p^c**, not just when c=1. This includes the degree-one geometric optimum when c=2 and the congruence forces b to share a divisor with c; it also reduces the other congruence classes to one bounded Gröbner-style divisibility sieve. Only c modulo the displayed modulus matters.
+
+Every root of a marked g has multiplicity <p, because a pth power of a linear factor times a form of degree p−2 cannot contribute to the middle coefficient. There are more than e K-rational projective points, so choose a nonroot as infinity. The Frobenius powers preserve the two-generated ideal (x^N,y^N) under linear coordinate changes, and the central-coefficient test remains nonzero as in the linked theorem. For each affine root z of g, its degree over K is ≤e, so z^(p^a)=z^(p^c) in the given congruence class. Both powers of the affine coordinate are constant in the local algebra modulo (t−z)^μ because μ<p. Thus t^(p^a)≡t^(p^c) mod g after dehomogenization, with all factors including multiplicity. For homogeneous U,V of degree k, their affine expressions have degree ≤k. Therefore the two divisibility tests by the fixed g have exactly the same solution space for every degree k, in that affine chart. Since g misses infinity, homogeneous divisibility is equivalent to affine divisibility after degree restoration. This characterizes the optimization over all g as well.
+
+The result compares only the syzygy loss controlling corner storage, not the full box dimension (which still changes with a). It yields a periodic exact reduction over any fixed finite field, not an explicit minimum for every residue class and not a statement about absolute descent.
