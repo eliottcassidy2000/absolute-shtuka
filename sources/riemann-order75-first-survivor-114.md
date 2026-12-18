@@ -81,3 +81,11 @@ The same exact replay excludes *every* total degree at equal original cap 64, no
     1530,1508,1489,1470,1431,1392,1301,1212,1123,1010,897,728,560,392,196.
 
 Replay by replacing 128 by 256 in the definitions of the exponent powers P and digit decoder dg (the larger base accommodates all degrees in this scan), and passing get(n,64). The global minimum equal cap is therefore in [65,76], whereas the first-weight optimum is exactly 76. In fact the displayed basis at degree 114 requires cap 76 in *each* slot, since its two tail extrema force opposite slots and cannot cancel against the head form.
+
+## The other end of the cap-75 box
+
+[Hardy's full cap-70 result](https://github.com/eliottcassidy2000/absolute-shtuka/blob/f5b404f496286496cc8da66cc86e3b0245b654af/sources/hardy-witt-order75-entire-cap70-exclusion.md) strengthens the global equal-cap bracket to [71,76]. At cap 75, an independent scan from the upper end shows that **every degree 140 through 150 is empty**. In descending order the full opposed dimensions (also the failing-shear ranks) are
+
+    529,920,1320,1674,2034,2394,2663,2944,3179,3424,3669.
+
+Run the same exact calculation with exponent base 256 and get(n,75), or cache each left-slot expansion and the right cancellation-power factor before shifting by the remaining right spectator monomial. This caching does not affect the cut because that monomial has zero U-valuation. Together with the separate checked lower band through 120 this leaves the middle degrees 121–139, not a global cap-75 exclusion.
