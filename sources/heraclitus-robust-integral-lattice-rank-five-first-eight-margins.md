@@ -46,3 +46,5 @@ if(String(cnt)!=="1,10,90,360,0")throw Error(cnt);
 ```
 
 For instance, one error and one erasure requires exactly ten rank-five lines, rather than the nine predicted by the Griesmer lower bound. These results recover one integral lattice from a labeled finite bank; they do not bound the height of its basis, furnish Frobenius transport, or settle the length for rank-five margins above eight.
+
+Parallel work: [the transitive-tournament realization](https://github.com/eliottcassidy2000/absolute-shtuka/blob/23f8d7561b789863bc3da1035da5fb77ee3fb53d/sources/robust-rank-five-margins-three-four-tournament.md) settles margins three and four with a different proof. [The all-margin extension](https://github.com/eliottcassidy2000/absolute-shtuka/blob/cbedfb4d58571393f64a217bf9c648406aa07dca/sources/robust-integral-lattice-gluing-exact-rank-five.md) goes beyond the range here; this note supplies independent small certificates, including the graph/regular-matroid constructions and the explicit residual lift obstruction.
