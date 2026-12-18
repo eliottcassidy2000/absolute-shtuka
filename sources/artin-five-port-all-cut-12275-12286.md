@@ -25,7 +25,7 @@ For T=12.286, put equal weights within each of the permutation orbits of the fol
     (0,0,0,0,120), (11,12,12,12,73), (24,24,24,24,24),
     (0,0,40,40,40), (0,30,30,30,30).
 
-Solve for the five total orbit weights with columns (1,M) and target (1,0,0,0,0). The exact weights are the Cramer ratios; the replay certifies they are strictly positive. This produces a 51-state rational-mesh clock, with no rounding of its weights in the definition. The [connected-hyperedge gluing](https://github.com/eliottcassidy2000/absolute-shtuka/blob/1c2956bc6ecc23910d13b09acd46d0553f879659/sources/artin-four-port-weighted-product-and-cut-block-gluing.md) therefore gives a horizon at most 12.286m+eπ for r=1+4m+e, 0≤e≤3. One shared port attaches each new block. This is a finite phase-clock statement, not arithmetic divisor location.
+Solve for the five total orbit weights with columns (1,M) and target (1,0,0,0,0). The exact weights are the Cramer ratios; the replay certifies they are strictly positive. This produces a 41-state rational-mesh clock, with no rounding of its weights in the definition. The [connected-hyperedge gluing](https://github.com/eliottcassidy2000/absolute-shtuka/blob/1c2956bc6ecc23910d13b09acd46d0553f879659/sources/artin-four-port-weighted-product-and-cut-block-gluing.md) therefore gives a horizon at most 12.286m+eπ for r=1+4m+e, 0≤e≤3. One shared port attaches each new block. This is a finite phase-clock statement, not arithmetic divisor location.
 
 ## Integer replay
 
