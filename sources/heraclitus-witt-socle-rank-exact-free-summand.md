@@ -2,7 +2,7 @@
 
 The [reading edition](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/c3a8a4741ea9b063875c8935547df19f3f39c0c7/RATIONAL_ABC.md#L104-L145) remains pinned at c3a8a474. The original [Project 13 operator realization](https://github.com/Deicyde/alpoge-dec14/blob/97456339/Arithmetic/project-13/src/P/M62172.lean#L56-L107) supplies a commutative coefficient-algebra factorization (v343950), realizes it on the bounded space selected by N (w160280), shifts operator powers through Frobenius (w482457), and puts powers into their correct weight spans (w402816). It does not identify each concrete operator module with a faithful universal model. This note strengthens the preceding [finite-window weight and faithful-dimension calculation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/c01eb18f630ebb4126209a4002274d5b90e212f1/sources/heraclitus-witt-coefficient-algebra-sharp-faithful-dimension.md), retaining that distinction.
 
-Let B=k[a_0,…,a_(R−1)]/(a_i^q), q=p^d, and s=∏a_i^(q−1) its top coefficient line, fixed up to rescaling. The results extend to tensor products of windows with different exponents q_i. For any finite-dimensional B-module M, put r=rank(s:M→M). Then
+Let B=k[a_0,…,a_(R−1)]/(a_i^q), q=p^d, and s=∏a_i^(q−1) its top coefficient line, fixed up to rescaling. The splitting result extends to tensor products of windows with different exponents q_i; the coordinate substitution below assumes a common exponent. For any finite-dimensional B-module M, put r=rank(s:M→M). Then
 ```
 M ≅ B^r ⊕ N,      sN=0.
 ```
