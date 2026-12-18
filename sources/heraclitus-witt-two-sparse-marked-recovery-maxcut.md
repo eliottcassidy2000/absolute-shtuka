@@ -13,11 +13,11 @@ Make the grounded graph of the two-sparse theorem. In the surviving graph, a pat
 
 Use the [simple Max-Cut decision problem](https://doi.org/10.1016/0304-3975(76)90059-1). Let the graph have n vertices and m edges, ask for a cut of size at least K, and assume 0≤K≤m. Use n+1 output coordinates with coordinate 0 reserved for the target. Set L=m+1 and f=nL+m−K. The supplied bank is:
 ```
-f+1 separate copies of 3e_i, for every i=0,…,n;
+nL+m+1 separate copies of 3e_i, for every i=0,…,n;
 L copies of each e_i+e_0 and e_i+2e_0, for i=1,…,n;
 one e_i+e_j for every graph edge ij.
 ```
-The construction is polynomial in the graph size and duplicates are separate physical names. Before deletion the bank spans the whole lattice: the two columns for any variable have difference e_0, then their single combination gives e_i. After any f deletions every 3e_i is still present. Hence the remaining integral lattice contains 3Z^(n+1), and membership of e_0 is exactly membership in its mod-3 span. There is no higher-power obstruction and no other bad prime.
+The construction is polynomial in the graph size and duplicates are separate physical names. Before deletion the bank spans the whole lattice: the two columns for any variable have difference e_0, then their single combination gives e_i. After any nL+m deletions every 3e_i is still present. Hence the remaining integral lattice contains 3Z^(n+1), and membership of e_0 is exactly membership in its mod-3 span. There is no higher-power obstruction and no other bad prime.
 
 If e_0 is lost, a linear functional x over F_3 annihilates the surviving columns and has x_0≠0. Rescale it to x_0=1. Every column on which it is nonzero must have been erased, and erasing precisely those columns suffices. For each variable label x_i∈{±1} the two groups of L checks cost exactly L erasures, while x_i=0 costs 2L. Since L>m, any zero label already exceeds f. Thus all variables are signs, and each edge contributes one erased column exactly when its endpoints have the same sign. The minimum destructive deletion size is therefore **nL+m−MaxCut(G)**. To justify the formula without the threshold premise, the best all-sign assignment costs at most nL+m, strictly smaller than any zero-label assignment. This proves the reduction. The complement has an NP certificate consisting of the erased names, using [polynomial-time Smith form](https://epubs.siam.org/doi/10.1137/0208040) for integral membership in the general supplied-bank problem, or just Gaussian elimination modulo 3 in the exhibited subclass.
 
