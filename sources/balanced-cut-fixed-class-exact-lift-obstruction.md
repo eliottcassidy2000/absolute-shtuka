@@ -18,3 +18,11 @@ The 1 sector requires alternation on every cycle, so all cycles must be even. Ea
 For example on four slots two disjoint swaps give dimension two: neither nontrivial obstruction bit has a fixed integral lift. One four-cycle gives dimension one: there is an alternating fixed class modulo the comparison but no fixed integral lift. The two phenomena are distinct from the raw quotient Q, which has the same size for both actions.
 
 This is a finite, explicit test of “take invariants then reduce” versus “reduce then take invariants,” adjoining a transport obstruction to the [split involution index calculation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/a316ca977733ded8e01ff9a1f1c7186e869e8fe2/sources/lichtenbaum-subset-sum-marked-dyadic-gluing-tests.md). It does not identify the permutation with arithmetic Frobenius. In particular it is a model for the distinction between invariant dimensions and a marked integral fixed lift, not a claim about the Lean source’s existence theorem or a comparison among actual primes.
+
+## The same chart has an exact continuous loss constant
+
+Let D be the number of complementary cuts. The Gram matrix M^T M has diagonal D and constant off-diagonal −D/(N−1): each diagonal is a sum of D ones, coordinate permutation symmetry makes the off-diagonal constant even though row signs can change, and the constant vector is in its kernel. Thus on the sum-zero hyperplane,
+
+    (1/D) ||M(a−b)||₂² = N/(N−1) ||a−b||₂².
+
+This holds on the same named marks before and after any permutation; the correction for lifting fixed classes is purely integral and is invisible to this real Gram identity. It is the finite counting-measure model of the *single-input-law* comparison shape in [original Project Zeros, M06609](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-zeros/src/P/M06609.lean): w559687 integrates the squared difference of two maps against x.v008408, and w037161 bounds it using a pointwise displacement and the same measure's mass. No identification of x.v008408 with these cut rows is asserted; rather, this shows exactly what extra fixed-lift condition would be needed in this finite common-law model.
