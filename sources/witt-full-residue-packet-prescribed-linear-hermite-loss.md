@@ -43,6 +43,18 @@ At p=5, fix u_0=0,u_1=1 and kill the other three sums modulo 5^6. One tuple of l
 ```
 The first digits at 0 and 1 are 3 and 2. At depth d=2 those two centers pay 17 digits, while the other three pay 16 on this local inverse test. This is a statement about named inverse columns in one Hermite comparison, not a new global Smith profile or a cross-prime shtuka gluing. In particular it is compatible with the [lift-independent global two-jet profile](https://github.com/eliottcassidy2000/math/blob/595c6827b576e1b7d884a5c09842e2371ce6cb34/research/riemann-witt-full-wild-packet-two-jet-smith-profile.md).
 
+## The zero-target packet has a closed polynomial form
+
+Hold the two anchors at 0 and 1 for notation. If all other reciprocal sums vanish, the monic root polynomial P has P'' vanishing at those p−2 simple roots. Thus
+```
+x(x−1) P'' = p(p−1) P.
+```
+The monic solution is unique by descending coefficients: at every lower degree j<p the diagonal differs from p(p−1). An explicit formula is
+```
+P(x) = [p!/(2p−2)!] (d/dx)^(p−2) [(x²−x)^(p−1)].
+```
+To verify it, put X=x²−x and F=X^(p−1), then differentiate X F'=(p−1)X'F a total of p−1 times. The X' terms cancel and X''=2 gives X F^(p)=p(p−1)F^(p−2). This also shows the geometry behind the anchor choice: only the affine normalization of the endpoint pair matters. For arbitrary anchors r,s in Z_p with distinct residues, apply the affine change of variable taking their actual lifts to 0,1 and make the polynomial monic. The Hensel proof above shows it splits into the one root per residue required by the marked packet. Thus the exact cancellation construction has a single root polynomial, not just compatible independently chosen approximate jet readouts.
+
 ## Exact modular replay
 
 ~~~js
