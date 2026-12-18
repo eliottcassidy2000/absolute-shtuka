@@ -1,0 +1,3 @@
+# All overlapping marked charts: unordered root-product dual
+
+[Proof on math/main](https://github.com/eliottcassidy2000/math/blob/f3691d22fd386679405dcbcdb0a86149c99ad9dc/research/absolute-shtuka-all-chart-obstruction-dual-root-product-ideal.md). If every b-site chart on n marked roots admits one integral report restriction, the simultaneous local obstruction is dual to the quotient by all root products of size n−b. A reference chart and its perfect monic pairing prove this without making that reference part of the ideal. Its scalar membership threshold is the universal multiplier, which can be used for the same lift. This is a finite local comparison model, not absolute shtuka descent.
