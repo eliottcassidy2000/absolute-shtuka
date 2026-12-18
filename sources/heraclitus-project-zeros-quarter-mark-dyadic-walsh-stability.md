@@ -22,6 +22,8 @@ If L is the longest zero-mark run, replace odd slots temporarily by half marks t
 
 Because N is orthogonal to A+B, the full norm F=||A+B+N|| satisfies ||u||²≤(13/(9a_L))F² and ||v||²≤(4/3)F². For the former, use ||A||≤||A+B||+||B||≤||A+B||+(2/3)||N|| and Cauchy. The Gram minimum is therefore at least 1/(13/(9a_L)+4/3). The Gram maximum is ≤3 by the absolute geometric row-sum bound. Conversely a length-L zero-mark run is exactly the [unshifted dyadic Gram](https://github.com/eliottcassidy2000/absolute-shtuka/blob/d77950af519cca9061e856de5c002e9e27ab6139/sources/project-zeros-dyadic-rounding-gram-exact-inverse-and-stability.md) on a principal block, so unbounded runs force the minimum to zero. These estimates also give matching order L⁻² when L grows.
 
+The criterion extends to arbitrary omitted widths: fill each omitted dyadic rung with a half mark, then take the principal submatrix on the original rows. Its longest zero run is exactly the longest consecutive run of *present* zero-mark widths. The upper bound again comes from that run itself. No arithmetic marks on the original rows are changed.
+
 ## Band and cuts
 
 For i<j write the covariance as 2^(i−j)α_i when j−i≥2 and 2^(i−j)β_i when j=i+1. In the scalar Bernoulli formula α_i uses m_i alone; β_i uses m_i−2m_(i+1) modulo four. The four values at 0,1,2,3 are (−1/2,−1/8,1,−1/8). Under adjacent differences the matrix is pentadiagonal, and its distance-two entry at (i,i+2) is (α_i−β_i)/4. Its first upper diagonal at (i,i+1) is (β_i−1)/2+(β_(i−1)−α_(i−1))/8, with the final summand absent for i=0.
