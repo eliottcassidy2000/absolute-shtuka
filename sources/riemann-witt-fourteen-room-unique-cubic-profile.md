@@ -1,6 +1,6 @@
 # The fourteen-dimensional all-triples register is unique as an unmarked graded algebra
 
-The [exact fourteen-dimensional size](https://github.com/eliottcassidy2000/absolute-shtuka/blob/054da58eeecc304627dea134121854c76e0c7d8a/sources/riemann-witt-all-seven-triples-sharp-fourteen.md) for seven and eight binary labels has exactly one unmarked associated graded type. Nine labels cannot fit in dimension fourteen. This parallels [the two Paley-only optimal types](https://github.com/eliottcassidy2000/math/blob/6f6dfbc5b25aa015fef314cc882c6cb4ec589ca1/research/paley-seven-two-optimal-witt-graded-quotients.md), but here the all-triples condition removes the extra type. This is not a classification of filtered lifts.
+The [exact fourteen-dimensional size](https://github.com/eliottcassidy2000/absolute-shtuka/blob/054da58eeecc304627dea134121854c76e0c7d8a/sources/riemann-witt-all-seven-triples-sharp-fourteen.md) for seven and eight binary labels has exactly one unmarked associated graded type. Nine labels cannot fit in dimension fourteen. This parallels [the two Paley-only optimal types](https://github.com/eliottcassidy2000/math/blob/6f6dfbc5b25aa015fef314cc882c6cb4ec589ca1/research/paley-seven-two-optimal-witt-graded-quotients.md), but here the all-triples condition removes the extra type. Filtered lifts and named kernels are classified in the addendum.
 
 Write the associated graded dimensions as (1,d,e,f); J^4=0 as before. The single-output dependence obstruction forces d>=7 for either seven or eight labels, with e>=7 as well, so it cannot occur in dimension fourteen. For f>=2, e>=5 as before. If e=5 and a rank-five scalar form occurs, its contraction space lies in Λ²W for its five-dimensional support W. Every other form then lives on W too, and the contraction calculation in the earlier proof permits only that one form. (In general if all contractions lie in Λ²W, so does the support of the form: contract in a basis extending W.) Thus with e=5 all forms have rank three. Two independent volume supports must intersect in a plane; their contractions already fill E* and lie in Λ² of the four-dimensional sum of supports. All cubic reads therefore factor through a four-space, where three independent forms require e=6, and two cannot read every triple on seven labels. This excludes e=5 at every d.
 
@@ -68,3 +68,15 @@ if(banks!==31)throw Error('unexpected bank count');
 ```
 
 The unique grade-one space in the optimum is four-dimensional and its sum-free capacity is eight. Thus nine labels need more space. The replay uses only binary exterior operations and does not infer anything about the arithmetic certificate.
+
+## Filtered rigidity and the exact named census
+
+Choose arbitrary lifts of a basis of J/J² in any optimal quotient. They are square-zero and generate. There are no quadratic leading relations since e=6. The single cubic relation is exactly its graded version, not just a leading term, because J^4=0; in adapted coordinates it is the product of the three H directions. Consequently the map from the explicit graded fourteen-dimensional algebra onto the filtered quotient is an isomorphism. Thus there is also exactly one unmarked filtered type.
+
+Now fix that target algebra and count surjections from the named n-generator square-zero ring, for n=7 or 8, preserving every triple. The n linear parts are distinct points in the prescribed affine coset V\H, giving (8)_n=8! ordered choices. Each named generator can then receive any correction in J² of dimension nine, independently. These maps are all surjective since the seven or eight linear parts span V; the corrections do not change cubic marks and every element of J is square-zero. Two surjections have the same kernel exactly when postcomposed by a target automorphism.
+
+The graded automorphism group preserves H and acts as AGL(3,2) on the affine coset, with order 8*168=1344. Every such automorphism lifts; the kernel of the graded action allows every one of four basis images to change arbitrarily by J², giving 2^36 choices. The defining relations remain valid because every element of J is square-zero and products of three basis images are unchanged by those corrections. Hence the number of distinct optimal named ideals is
+
+    (8)! * 2^(9n) / (1344 * 2^36) = 30 * 2^(9(n-4)).
+
+This gives 4,026,531,840 for seven labels and 2,061,584,302,080 for eight labels. These are kernel counts, not counts of unmarked algebras; compare [the different filtered census for just Paley's directed triangles](https://github.com/eliottcassidy2000/math/blob/a0a9e7464b0c04acd899eb9ad00f4150ac2c297e/research/paley-seven-filtered-rigidity-and-labelled-optimum-count.md).
