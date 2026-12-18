@@ -120,3 +120,7 @@ With (75,76), degrees below 114 are excluded before applying caps and degrees ab
     2783, 2979, 3159, 3316, 3501, 3663, 3828, 3976, 4101, 4252, 4380, 4513, 4605, 4651, 4719, 4764, 4810, 4814, 4772, 4748, 4701, 4651, 4558, 4419, 4294, 4146, 3991, 3792, 3547, 3312, 3054, 2785, 2471, 2111, 1757, 1380, 989, 529.
 
 The sum is 138821. To reproduce, add a separate parameter `other` to `get`, replace the test `H>cap` by `H>other`, and run the same program with left cap 75, right cap 76. Swap gives the reflected result. No claim is made about the global minimum **sum** of the caps or pairs with left cap smaller than 75.
+
+## Full original two-slot frontier
+
+[Hardy's independent one-sided exclusion](https://github.com/eliottcassidy2000/absolute-shtuka/blob/66bcb4c33015ff83719fc5a5d2f2556b66c8b5ac/sources/hardy-witt-order75-sharp-one-sided-slot-cap.md) proves that even with the other slot unrestricted, a cap below 75 fails. Combined with the two boxed rank exclusions here, the exact minimal ordered pairs are **(75,77), (76,76), (77,75)**. Every feasible pair dominates at least one of these, and all three are attained. In particular the minimum sum of original slot caps is 152. This concerns the two original slot bounds for one source test, not three transported chart budgets.
