@@ -21,3 +21,26 @@ There is a dual redundancy obstruction as well as the girth obstruction. Write Q
 For f=2 the rows of U must be distinct nonzero vectors, hence n≤2^h−1. At rank four, n=4,5,6 would have h=0,1,2 and violate this bound. The Paley(7) construction therefore uses the **minimum possible number of named directions**. More generally the two parity-check codes obey the ordinary sphere-packing constraint sum_(j=0)^floor(f/2) binom(n,j)≤2^(n−r), by disjointness of radius-floor(f/2) balls around their codewords. For the seven-name example the f=2 bound is tight: the two codes are binary length-seven Hamming codes up to coordinate order. This is a dual coding interpretation of the same precommitment test, distinct from the fresh-recombination line-cover problem.
 
 An integral projection cannot have exactly the loopless Paley support without creating extra even entries: if all off-diagonal products P_ij P_ji were zero, the diagonal of P²=P would force each P_ii to be 0 or 1, whereas single-erasure unimodularity forces 0 or 2. Positive rank needs some diagonal 2 and hence some nonzero reciprocal pairs. Thus simply lifting the 0/1 adjacency pattern cannot solve the integral problem.
+
+## An integral rank-four lift: two erasures are sharp over ℤ as well
+
+The extra even entries can be supplied. Take the seven rows u_i of U and seven columns v_i of V (listed as row triples) as follows:
+```
+U rows: [[1,1,1],[0,1,1],[0,0,1],[1,0,0],[0,1,0],[1,0,1],[1,1,0]]
+V cols: [[-1,0,0],[0,1,0],[0,0,1],[1,0,-1],[1,-1,-1],[1,-1,0],[0,1,1]]
+```
+Then VU=I₃, so Q=UV is an integral rank-three projection, and P=I−Q is an integral rank-four projection lifting the Paley projection modulo 2. The one-element principal minors of Q, in index order, are [-1,1,1,1,-1,1,1]. The two-element principal minors, in lexicographic order, are [-1,-1,-1,1,-1,1,1,1,1,1,-1,1,-1,1,1,-1,1,1,-1,-1,1]. All are ±1, as required for deletion with fixed coefficients. Factoring P through an integer basis of its free image gives C,A with CA=P and AC=I₄, and hence a bona fide precommitted top bank on seven names. This is optimal in name count by the binary lower bound above. Taking direct sums proves **every positive rank divisible by four** admits two-erasure protection over ℤ; the parity obstruction proves necessity. No particular source witness is being assigned this bank.
+
+```js
+const U=[[1,1,1],[0,1,1],[0,0,1],[1,0,0],[0,1,0],[1,0,1],[1,1,0]];
+const V=[[-1,0,0],[0,1,0],[0,0,1],[1,0,-1],[1,-1,-1],[1,-1,0],[0,1,1]]; // V's columns, each written as a row triple
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+const Q=U.map(u=>V.map(v=>dot(u,v)));
+for(let i=0;i<3;i++)for(let j=0;j<3;j++)
+ if(V.reduce((s,v,k)=>s+v[i]*U[k][j],0)!==+(i===j))throw Error("not a projection");
+for(let i=0;i<7;i++){
+ if(Math.abs(Q[i][i])!==1)throw Error("single deletion");
+ for(let j=i+1;j<7;j++)
+  if(Math.abs(Q[i][i]*Q[j][j]-Q[i][j]*Q[j][i])!==1)throw Error("double deletion");
+}
+```
