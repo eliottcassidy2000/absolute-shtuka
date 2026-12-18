@@ -18,7 +18,7 @@ For n=0 there is nothing to decode. For n=1, four fresh singleton reports plus t
 
 For q>=1 and W<=2^q let L=2^q−W. The zero branch for a weight-k first parity requires Z=W−m+k²−(m−1)k leaves. Both branches fit precisely when |2Z−W|<=L. Completing the square gives the equivalent test
 ```
-exists 0<=k<=n:  m−1 <= (2k−m+1)^2 <= m−1+4L.
+exists 0<=k<=n:  m−1−2L <= (2k−m+1)^2 <= m−1+2L.
 ```
 In particular a perfect sphere needs m−1 square, with the root lying in the range of possible parity weights. This exposes exactly which part of the integer obstruction is caused by the first physical feedback query. It is a necessary condition for a full parity tree, not a continuation theorem.
 
