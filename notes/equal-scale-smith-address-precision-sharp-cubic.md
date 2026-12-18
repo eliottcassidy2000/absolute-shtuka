@@ -52,3 +52,5 @@ for(const p of [7n,11n,17n,31n])for(let k=1;k<=9;k++)
    if(String(smith(p,k,d))!==String(w))throw Error([p,k,d,w]);
  }
 ```
+
+**Sharper higher-degree bound.** A [subsequent comparison of normalized matrix lattices](https://github.com/eliottcassidy2000/math/blob/8de72036deb99a92ae388d9577bedf8f3193b9e5/research/littlewood-shtuka-sharp-linear-equal-scale-root-precision.md) improves the general address cutoff to $\min(r,s)k$ for chart sizes $r,s$. The cubic cutoff above is unchanged; the exterior-power calculation still identifies the individual minor that changes in the sharp cubic family.
