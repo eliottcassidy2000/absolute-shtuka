@@ -1,0 +1,3 @@
+# Nine-cube saturation and edits
+
+[Proof and replay](https://github.com/eliottcassidy2000/math/blob/62fe28e98361233897c67d8194e916537bd45073/research/split-witt-nine-cube-flat-frontier-exchange-barrier.md): 40 centers throughout the scalar frontier, exactly four replacements to leave the all-isolated board at fixed size, and no saturated board with just one contact. The finite extension test is applied to the published distance-three code classification; it does not construct global shtuka gluing.
