@@ -1,0 +1,3 @@
+# Joint scalar Hasse root-pin geometry
+
+With lower root digits fixed, the underlying fiber for a fixed joint report is an evaluation code in the physical root digits. Consecutive derivative positions give an ordinary Reed–Solomon fiber; periodically spaced positions give a norm-fiber distance and a smaller arbitrary-pin budget. The two dimension-nine examples over F81 have distances 73 and 61 and pin guarantees nine and five. [Proof and replay](https://github.com/eliottcassidy2000/math/blob/d026684ac3c76e0741badf43eab9a552a0945819/research/witt-joint-hasse-fiber-root-pin-and-norm-distance.md). This does not give an original Witt/source comparison across primes.
