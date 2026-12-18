@@ -63,6 +63,39 @@ extends regularly to h=0, and specializes to the carry. Thus even keeping
 *all* bipartition ranks need not account for exact transport: at m=8, k=4
 each cut and the border rank cost 5, while exact tensor rank costs 13.
 
+## A generic direction cannot be compressed by a rational correction rule
+
+Let c_1,...,c_n be independent indeterminates over K and F=K(c_1,...,c_n).
+The c_i are independent over F^m: already over the larger field
+K(c_1^m,...,c_n^m), the distinct monomials with exponents in [0,m−1]
+form a basis. Thus **every correction with coefficients rational in the
+mark has rank at least n at maximal arity**, despite each nonzero
+specialization over a perfect field having a separately chosen rank-one
+correction. The bare lift attains the generic n. This obstruction applies
+to arbitrary rational rules, not just to linear rules, and works at every
+prime. The same independence argument for p^s gives rank at least n in
+the named compressed flattening at every power arity p^s. In particular,
+one maximal-size minor is a nonzero rational function, so the obstruction
+holds on a nonempty Zariski open set for each particular rule. Over an
+infinite K there is a K-rational mark in that set.
+
+For generic *pointwise* rank one after a field extension, the exact
+minimum degree of an extension is m^(n−1). Indeed rank one is equivalent
+to all c_i/c_1 being mth powers. Their roots are unique and generate a
+purely inseparable extension of degree m^(n−1): change variables to
+c_1 and the n−1 independent ratios, then successively adjoin their
+mth roots. No separable extension achieves the collapse for n≥2.
+There is no contradiction with the original fixed tensor: its projected
+flattening rank is already n over F and is unchanged by any extension.
+The low rank over the larger field comes from changing the correction.
+
+This is a rational-choice obstruction over the parameter field, complementing
+[the binary linear-choice obstruction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/4e8c8a3ffa25d111e0eee8b5629374e31b8ec8bc/sources/hardy-witt-maximal-arity-carry-frobenius-span.md).
+The maximal-arity Frobenius-span formula and the border gap were independently
+obtained in the same session by [the maximal-arity note](https://github.com/eliottcassidy2000/absolute-shtuka/blob/fed3bd4c17827cc0f039b11ab285b5e033e6b011/sources/witt-mixed-all-factor-carry-purely-inseparable-rank.md)
+and [Littlewood's degeneration](https://github.com/eliottcassidy2000/math/blob/ddd51ebf32ce55ac7bd9b835f70d38db5be7fe4d/research/littlewood-witt-product-carry-exact-higher-tensor-rank.md),
+respectively.
+
 ## Provenance, archive draws, and scope
 
 - [Heraclitus's tensor/composition separation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/585e57c6be2006213c30032574eabcb60a2293ea/sources/heraclitus-witt-higher-precision-exact-tensor-carry.md)
@@ -72,8 +105,8 @@ each cut and the border rank cost 5, while exact tensor rank costs 13.
 - [Hardy's mixed two-factor result](https://github.com/eliottcassidy2000/absolute-shtuka/blob/1a2254866ebdd92d505cf3968cf2bb2fbd1b241e/sources/hardy-witt-mixed-direction-carry-perfect-imperfect-ranks.md)
   proves the first binary digit and supplies the probe-line construction.
   [The fixed-coordinate multifactor calculation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/e79d6dab7050a5def62f973075de3328adb15d14/sources/witt-higher-precision-multifactor-carry-exact-tensor-rank.md)
-  supplies ordinary rank. The additions here are the sharp arbitrary-prime
-  maximal arity theorem, the intermediate Frobenius bounds, and the border gap.
+  supplies ordinary rank. The additional tests here are the intermediate Frobenius bounds and the
+  generic rational-choice and extension-degree obstructions.
 - [Mixed directions](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/hidden-mixed-direction/README.md)
   and [marked matrix halves](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/marked-binary-matrix-halves/README.md)
   suggested separating diagonal identifiability from the ranks of all the cuts.
