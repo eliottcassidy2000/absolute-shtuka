@@ -29,6 +29,15 @@ The same rank computes the shared-bank size for *several* requested generators a
 
 For example in K=F8, take a primitive a with a^3=a+1. At levels r=1,2, the two vectors (1,a^2),(1,a^4) have raw rank two but need one line, of direction (1,a). Conversely the same raw vector (1,a) at both levels gives unwound vectors (1,a^4),(1,a^2) and needs two lines. This is an explicit same-address failure across precisions despite pointwise optimality.
 
+
+### Imperfect fields: retain the coefficient directions as well
+
+The shared-line law extends to any K, without line directions over its perfect closure. For each r work inside E_r=K^(1/p^r). Let beta_(rj) be a K-basis of the finite-dimensional K-span of the entries of u^(r) in E_r, and write u^(r)=sum_j beta_(rj) w_(rj) with w_(rj) in K^d. Then the minimum size of a common K-line bank is exactly the K-rank of the combined list of all w_(rj). Neither this rank nor the span depends on the chosen coefficient bases.
+
+Indeed, writing c^(r) as a weighted sum of pure mth powers of K-lines is equivalent to writing u^(r) in the E_r-span of the same K-lines: the scalar weights on taking mth roots range over all E_r. Membership of u^(r) in an extended K-subspace is equivalent to membership of each w_(rj) in the original K-subspace, by taking the quotient by that subspace and using independence of the beta_(rj). This argument is also valid when the ground field has infinite imperfection degree, since only finitely many coefficient directions are used here. It extends the [single-level extremal-arity field test](https://github.com/eliottcassidy2000/absolute-shtuka/blob/fed3bd4c17827cc0f039b11ab285b5e033e6b011/sources/witt-mixed-all-factor-carry-purely-inseparable-rank.md) to a fixed family of lines shared across levels.
+
+For K=F2(T), use raw marks (1,T^2,0) at r=1 and (1,0,T^2) at r=2. The first alone needs only the line (1,T,0). The second alone needs exactly the first and third coordinate directions, since the fourth root of T^2 is a square root of T, outside K. Taken together these three forced K-directions are independent, so the common bank needs three lines, even though the raw marks span only two directions. This example is a statement about the line-bank model, not a lower bound for every nonlinear multi-level representation.
+
 ## Related mechanisms, and scope
 
 * The [marked 9/4 tensor chart](https://github.com/eliottcassidy2000/math/commit/80020bcc600c79db3303695133eefe03e1542849) likewise separates interpolation sites from the continued local register, but retains a different coefficient and a different integral descent problem.
