@@ -19,4 +19,6 @@ The opposed head gates restrict H to x^r_x y^r_y times the binary homogeneous fo
 
 For an asymmetric example take p=5, e=(2,2,2), h=(9,9,8), n=14. Then r=(5,5,4), b=(2,2,2), a=(3,3,2), L=3. The two constant tail coefficients give distinct residues 0 and 3, so the tail contribution vanishes and there is one head line. For h=(9,9,9), n=15, the same formula gives one head and one tail, as in the [equal-cut trichotomy](https://github.com/eliottcassidy2000/abstract-structures/blob/64fd05507a76e6e5ef44ea9ad23b6186c65a9beb/abstract-concepts/witt-first-tail-head-boundary-exact-prime-trichotomy.md).
 
+A genuine layer below the head boundary occurs at p=5, e=(2,3,4), h=(15,16,17), n=18. Here r=(8,6,5), b=(5,2,1), and L=5. The two column intervals [0,1] and [3,5] have five columns but only four distinct residues modulo 5. Their rank is four, leaving one tail pair, which lifts uniquely. The head-only dimension is zero because Σr_i=19.
+
 This applies without separate slot ceilings. Binding slot ceilings can invalidate the head surjectivity argument. Below n=Σr_i−1 the exact additional test is whether the carry jet lies in the image of the restricted head space; it is not determined by tail rank alone.
