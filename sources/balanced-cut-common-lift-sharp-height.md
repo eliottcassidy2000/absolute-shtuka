@@ -1,0 +1,3 @@
+# Common fixed-lift height
+
+[Proof in math/main](https://github.com/eliottcassidy2000/math/blob/a3aefbfd3faad6aeddf2d970362cd06259b9b583/research/balanced-cut-invariant-lift-sharp-height-by-orbit-gcd.md). In the balanced-cut model every liftable marked invariant class has a fixed integral representative of sup height at most max orbital length divided by the gcd of the orbit sizes. The bound is exact. In a regular binary group orbit plus a two-point orbit every cyclic subgroup can realize the same class at height one, yet the common height grows as 2^(d−1). In the minimal eight-slot nonliftable frame, height-one cyclic representatives likewise do not glue. This is a comparison-lattice model, not an arithmetic height bound.
