@@ -12,7 +12,7 @@ The directed support steps are the powers of two through 2^(k−1). A directed c
 
 Consequently P passes the parity test for k−1 erasures. To obtain a literal precommitted bank over F₂, take an inclusion C of the image of P and a coordinate map A equal to projection P followed by coordinates on its image; then AC=I and CA=P. Block sums preserve the guarantee, so every rank divisible by 2^(k−1) admits such a bank with k−1 tolerable erasures. In particular for **two erasures** choose k=3: exactly the ranks divisible by 4 can pass, since the necessary power-of-two obstruction already forces this divisibility. The rank-four example uses seven names and the directed steps 1,2,4 mod 7. The support triangles are a literal seven-label orientation, not a claim identifying the underlying lattice with a tournament invariant.
 
-For three erasures this construction works at ranks divisible by 8, whereas the necessary characteristic-polynomial bound only forces divisibility by 4. This note leaves that gap open. It also provides no integral lift with all deletion determinants ±1 and no common frame for the Lean source.
+For three erasures this construction works at ranks divisible by 8, whereas the necessary characteristic-polynomial bound only forces divisibility by 4. This note leaves that gap open. The construction so far is only over F₂; the integral two-erasure lift appears below. No common frame for the Lean source is claimed.
 
 ## Seven names are necessary in rank four
 
