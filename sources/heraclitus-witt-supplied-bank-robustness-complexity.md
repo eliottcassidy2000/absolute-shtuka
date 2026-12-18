@@ -9,6 +9,8 @@ This is a statement about a proposed integral comparison matrix, not the cost of
 
 ## Factorization-free test at fixed rank
 
+The same fixed-rank bound was obtained independently in the [variable-erasure verification note](https://github.com/eliottcassidy2000/abstract-structures/blob/bedf96245217eaa6a218d8543d413752e14f3742/abstract-concepts/witt-named-support-variable-erasure-verification.md). The complementary variable-rank lower bound below isolates the change in verification complexity.
+
 At each prime keep the subsets of r columns having at least one nonzero r-row minor modulo that prime. These are the bases of the truncated column matroid of rank r, provided any exist. If the full bank has rank below r anywhere it already fails. Otherwise the fewest columns whose deletion reduces the target rank is, locally,
 ```
 n − max_(S independent, |S|=r−1) |S ∪ { j outside S : S∪{j} is not a basis }|.
