@@ -31,3 +31,14 @@ Write δ=N_x+N_y−n. The size of J is the positive part of the minimum of n−2
 This proves the required injectivity. When A=B, that common polynomial has degree at most N_x−p in X and N_y−p in Y, because it fits both tail slots. It is also divisible by X^aY^a. Therefore H=−CA is a legal head correction with the original slot bounds. All compatible tails lift in every case. Adding the free head kernel gives the formula.
 
 This uses the [original identity, swap and shear matrices](https://github.com/Deicyde/alpoge-dec14/blob/97456339/Arithmetic/project-13/src/P/M34780.lean#L14-L37) and the established valuation in the first-tail window. It is not a claim about cases with two first-tail factors, second-tail coordinates, or the final certificate. The [first-positive-cut computation with slot bounds](https://github.com/eliottcassidy2000/absolute-shtuka/blob/6b08b426678d39107ab5db8aa029d169dd1f4216/sources/hardy-witt-three-sector-small-positive-cut-with-slot-bounds.md) treats some later weights not covered by this theorem.
+
+## Higher exponent indices in the same weight window
+
+The same first-tail proof permits any positive exponent e, including p-divisible exponents. Replace the definition of b by
+
+    b=max(0,max_e ceil((G_e−ν_e)/e)),
+    ν_e=(e−1)p for p∤e, and ν_e=ep for p|e.
+
+The head order remains e. In Witt coordinates write z₁=[t]+V(u). The first-tail contribution from the term with one Verschiebung is e times a vector beginning in index one. If p|e it moves to depth at least two and disappears from the first-tail coordinate. The head-only product [t]^e z₂ then gives U₁=t^(ep) z₂,₁, leading in an independent residual coordinate. If p∤e the first Verschiebung term instead leads at (e−1)p, also in a residual coordinate independent of that of U₀. The probes scaled by t^((e+m+1)p^j) are higher order. Thus the same monomial valuation is valid in the first-tail window, with this modified ν_e; after taking the maxima the interval formula is unchanged. Compare the [all-exponent depth-three single-sector result](https://github.com/eliottcassidy2000/abstract-structures/blob/bb9542ae2997fae06a901de354ef74cf8ac49867/abstract-concepts/original-witt-depth-three-all-exponents-prime-power-clock.md), where further digits require additional cases.
+
+For example at p=7, n=13, a=2, b=0, the unrestricted count is 16; with N_x=N_y=8 the interval formula gives two head and two tail dimensions, hence four. With both ceilings equal to seven it gives zero.
