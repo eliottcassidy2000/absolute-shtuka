@@ -22,3 +22,13 @@ If u contains opposite positions, all v entries vanish. If u has positions i and
 Each outside vertex therefore contributes to BC only on the opposite entries of the old cycle. But the upper-left block of P²=P says BC=S+S², which also requires the four arrows of S. Contradiction. The argument does not require counting outside vertices or their arrows to one another.
 
 This leaves the next structural questions distinct: whether integral rank eight lifts the 15-name trace example, and which larger ranks congruent to four modulo eight can survive. The proof is a finite directed-geometry obstruction for proposed precommitted banks, not a comparison extracted from the Lean source.
+
+## General girth bound: a nonzero projection has rank at least 2g−2
+
+The same seam proves a field-independent graph bound. Let g≥3 be the length of a shortest directed cycle in the support of an idempotent matrix of positive rank. Fix a shortest cycle and index it cyclically; it has no chord, so its principal block S is an invertible weighted shift. Use B,C,D as above and put L=D−CS^(−1)B, so rank P=g+rank L.
+
+For each i, the (i−1,i) entry of BC must equal the nonzero (i−1,i) entry of S−S². Thus choose an outside vertex w_i with an arrow from old vertex i−1 and an arrow to old vertex i. In general an outside path j→w→k followed by the old cycle must have length at least g. Therefore the outgoing old neighbors of w_i lie in {i,i+1} and its incoming old neighbors lie in {i−2,i−1}. In particular no such outside vertex serves two different i: if it served i+1 it would require old source i too, outside the allowed pair; the outgoing-neighbor restriction rules out all other i.
+
+On the indices w_i, the matrix CS^(−1)B has nonzero diagonal, since the arrow back to old i and the arrow out of old i−1 yield the unique diagonal product. It is supported on the cyclic offsets 0,1,2 by the two allowed neighbor pairs. The matrix D on these indices is also supported on those offsets: an arc w_i→w_j would close a cycle with the old path from j to i−1, and that cycle has length below g unless j−i is 0,1,2 modulo g. Its diagonal is zero. Hence this principal submatrix of L has nonzero diagonal and possible cyclic forward offsets 1 and 2 only. Its kernel has dimension at most two: prescribe the last two coordinates and solve the first g−2 rows backward. Thus rank L≥g−2 and rank P≥2g−2.
+
+For g=3 the Paley rank-four projection attains equality over F₂. For g=4 the bound is rank at least six over any field with this no-short-cycle support, and the precommitted binary divisibility obstruction raises this to eight. The argument uses the orientations and the actual weighted Schur complement, not the number of orbit states.
