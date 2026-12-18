@@ -1,0 +1,13 @@
+# Two-coordinate descent with double fibers
+
+Extend the [mixed singleton criterion](split-witt-two-coordinate-mixed-mark-singleton-exact-criterion.md) to prescribed multiplicities. Over a base word, at most two labels of F₂² can appear: any three contain an opposite pair and hence a forbidden distance-two pair. A double fiber consists of an edge of the label square, has a vertical contact, and cannot contain a marked point.
+
+A double fiber cannot have any occupied base neighbor at distance one. Given one label on that neighbor, a lift avoiding a forbidden distance-two pair and any second contact at the double would have to be opposite to both of its labels, which is impossible. At base distance two, all constraints involving a double are precisely that the sets of labels be disjoint. Base distances at least three impose no constraint.
+
+Build the graph on double fibers with edges at base distance two. Across each of its edges the label-square domino must be replaced by its set complement. Thus every connected component must be bipartite; conversely a bipartition and a choice of one of the four dominoes at a reference vertex fixes the whole component. This retains both which extra coordinate the vertical contact flips and which side of the square it lies on. Isolated doubles have the same four choices.
+
+For each such assignment the remaining singleton problem is the previous signed four-color test with lists. If a singleton is at base distance two from a double, exclude both labels used by that double. Apply the parity gauge, the equality contraction for the proposed singleton contact matching, and the complement propagation exactly as before, transporting each list through its gauge and intersecting lists on contraction. These conditions are necessary and sufficient and reconstruct every lift. There is no assumption that reports incident to different doubles can be satisfied independently.
+
+For example the weight-two pentagon in five of the six labelled tournament edit coordinates cannot lift with all five fibers double, even though there are no distance-one base edges. Its double graph has one odd cycle, so a domino comes back as its complement. If one fiber is made singleton, the four remaining doubles form a path; its two ends have complementary dominoes, and their lists together forbid all four labels at that singleton. Making two adjacent fibers single does permit a lift: the three remaining doubles can be assigned domino, complement, domino, and the two singleton labels can be distinct in the unused domino. This gives an exact stable obstruction under changing just one multiplicity.
+
+The statement concerns finite two-coordinate comparison registers, not cross-prime descent.
