@@ -1,0 +1,3 @@
+# Rank-six unsigned automatic lift starts at 41
+
+[Last-margin proof and explicit obstruction](https://github.com/eliottcassidy2000/math/blob/a3feafc765e57fced86ec6d480b2ddc9a4f33d31/research/rank-six-griesmer-sharp-automatic-unsigned-cutoff-41.md). At length 80, the binary margin 40 can fall to 39 mod 3. At 41 the named Walsh signs and the 8-divisible joint fiber tests complete the previous cutoff 42. [Euler's extension](https://github.com/eliottcassidy2000/math/blob/93cbf4817eb7732517d5dddef458382a30372d7e/research/unsigned-griesmer-cube-lift-all-rank-obstruction.md) propagates the obstruction to higher ranks. This is a fixed common lattice and not a global height bound.
