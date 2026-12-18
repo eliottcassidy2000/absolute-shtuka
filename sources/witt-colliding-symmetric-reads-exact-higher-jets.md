@@ -1,0 +1,17 @@
+# Exact higher-order symmetric Witt reads at colliding slopes
+
+Extend [Shannon’s first-order collision test](https://github.com/eliottcassidy2000/abstract-structures/blob/97dda723054e0bc6a9d8a2d95e930812b2aced25/abstract-concepts/witt-symmetric-reads-labelled-base-cover-and-collision.md). Let R be a local algebra with a nilpotent ideal J and with distinct residue slopes b represented by constants in a field K⊂R. The unperturbed class at b has r_b entries. Compare any two tuples of perturbations in J, each perturbation remaining in its prescribed residue class. The global symmetric read is the whole root polynomial.
+
+**Exact registered state.** For every k≥1 the two global symmetric reads agree modulo J^k iff the elementary symmetric coefficients of the perturbations in *each residue class* agree modulo J^k. Thus there is no cancellation between disjoint collision classes at any order. The loss within a class, however, can be permanent.
+
+To prove the statement, ignore any classes whose factors are already identical and let s be the least J-adic order among differences of class polynomials. Write P_b=(X−b)^(r_b). Modulo J^(s+1), the difference of the two products is
+```
+sum_b Δ_b · product_{c!=b} P_c,
+```
+where Δ_b in (J^s/J^(s+1))[X] has degree below r_b. Reduce modulo P_b for any component of order exactly s. All other summands disappear and the remaining multiplier is invertible modulo P_b, since residue slopes are distinct. The nonzero polynomial Δ_b has degree below r_b, so does not disappear. Products and recovery can therefore be done classwise with no loss of jet order.
+
+For a class with a common shift ε∈J in characteristic p, the old factor is (X−b)^r and the new factor is (X−b−ε)^r. Lucas, or extracting r’s lowest nonzero base-p digit, gives the first possibly nonzero term at exponent **p^v_p(r)** in ε, with coefficient −r/p^v_p(r) times the corresponding power of X−b (the sign agrees in characteristic two as well). If ε is an indeterminate modulo ε^m, this is exact provided p^v_p(r)<m. If p^v_p(r)≥m, the entire unmarked packet is unchanged despite every labeled slope moving. For instance a binary pair shifted by the same square-zero ε is permanently invisible, whereas over K[ε]/ε⁴ its first difference is ε².
+
+For any r<m, sharp order r can be necessary. Factor r=p^v q with p not dividing q. After a coefficient-field extension containing the q-th roots of unity, use each of the q shifts εζ with multiplicity p^v. Their factor is ((X−b)^q−ε^q)^(p^v)=(X−b)^r−ε^r, so the first change occurs exactly at order r. It is not claimed that a fixed physical probe menu exposes arbitrary high symmetric moments without enough input degree.
+
+Relevant perspectives: [the earlier overlap-depth law](https://github.com/eliottcassidy2000/absolute-shtuka/blob/11d676098f5c7a0bf1a545b37e2a05ab5a56dde4/sources/witt-selected-direction-reads-cover-and-overlap-depth.md) tracks the first retained p-adic exponent; the [toric shared-root model](https://github.com/eliottcassidy2000/math/blob/bfabba66c8cb5d43c2741370985de5245307d173/05-knowledge/results/session59_f1_geometry_and_information_20261025/toric-shared-roots/RESULT.md) separates decomposable strata from descent; the [two-boundary Gilbreath observer](https://github.com/eliottcassidy2000/abstract-structures/blob/4711ecc2e86b7aea72175cb79994c236810ce8a4/abstract-concepts/gilbreath-arbitrary-strip-exact-two-boundary-observability.md) likewise asks what a fixed external observer cannot recover. No global arithmetic gluing or joint rank theorem follows.
