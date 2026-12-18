@@ -1,6 +1,6 @@
 # The original three-sector Witt profile at rung three is zero
 
-At p=5, depth three (m=2), r=3, Ts=0 and Tℓ=3, the original local certificate space w516496 is zero. This advances [Euler's exact full counts at rungs one and two](https://github.com/eliottcassidy2000/math/blob/b5a9342f9f728d3daa1b4d799fecff23f7f70b6e/research/witt-original-shear-diagonal-contact-and-two-exact-kernels.md). Rung three is the first where the uncancelled leading monomial inequalities cannot be used to compute the shear test. Its original slot caps are both 75 and the e=2,3 tests require raw orders 75 and 150. The original e=1 test is automatic. The proof uses e=2 below weight 114 and e=3 above; it does not assert that either shear exponent alone suffices globally.
+At p=5, depth three (m=2), r=3, Ts=0 and Tℓ=3, the original local certificate space w516496 is zero. This advances [Euler's exact full counts at rungs one and two](https://github.com/eliottcassidy2000/math/blob/b5a9342f9f728d3daa1b4d799fecff23f7f70b6e/research/witt-original-shear-diagonal-contact-and-two-exact-kernels.md). Rung three is the first where the uncancelled leading monomial inequalities cannot be used to compute the shear test. Its original slot caps are both 75 and the e=2,3 tests require raw orders 75 and 150. The original e=1 test is automatic. The proof below uses e=2 below weight 114 and e=3 above. An independent replay above weight 113 also gives full rank for e=2 alone, so the e=3 shear gate may be omitted at this rung provided the two opposed sectors still enforce both exponents.
 
 ## Exact reduction
 
@@ -14,7 +14,7 @@ There are only 37 relevant total weights 114–150: [the single-exponent order-7
 
 ## Finite modular replay
 
-Run with Node.js. The ghost polynomials are built over integers before reduction. All rank arithmetic is in F5. Base-160 keys keep all exponents distinct over these capped degrees and the largest encoded key is less than 2^53. The analytic low-weight exclusion is separate from this replay.
+Run with Node.js. The ghost polynomials are built over integers before reduction. All rank arithmetic is in F5. Base-160 keys keep all exponents distinct over these capped degrees and the largest encoded key is less than 2^53. The analytic low-weight exclusion is separate from this replay. Replacing scanZ(3,3,114) by scanZ(3,2,114) reproduces the same full ranks at every tested weight; only for this exponent can the lower analytic exclusion also be used to drop the other shear gate entirely.
 
 ~~~js
 const B=160,p=5,N=6,K=Array.from({length:N},(_,i)=>B**i),mod=x=>(x%5+5)%5;
