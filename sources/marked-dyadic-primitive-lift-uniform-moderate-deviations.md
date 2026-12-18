@@ -39,3 +39,14 @@ This is a direct product expansion with each qualifying prime product paying the
 Given any small mark vector, choose N primes of order N log N and assign them bijectively to the N survivors. Their specified CRT modulus, together with D_0, has log O_m(K log K)=o(log M). Relative CRT accuracy is therefore uniform even after conditioning on the small marks. Since a prime >L hits at most one cell, these N! assignments using the same chosen primes are disjoint. The probability is at least exp(-(m-1)N log N-O_m(N log log N)), again as in the limiting calculation. Omitting charts with a zero coordinate loses at most O_m(1/M), harmless here. The bounds match in the claimed regime.
 
 Equivalently, for R=o((log M/log log M)^(1/m)) tending to infinity, the iterated-limit exponent is valid at the actual finite modulus. The regime strictly below the worst obstruction scale is deliberate: controlling the tail at that scale needs more than negligible CRT errors in the exponent.
+
+## The second logarithm also holds uniformly
+
+[Euler's second-term calculation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/0f498d1361e50aa6ecb2013175b721d0eeb53924/sources/random-primitive-offset-tail-second-logarithm.md) sharpens the independent model. The product truncations above transfer it in the same simultaneous range, giving
+```
+-log P(H_M>RM)
+  = (m-1) delta_m K log K + m delta_m K log log K + O_m(K).
+```
+In detail, the small-prime survivor count can be made N=delta_m K+O_m(K/log K), uniformly in the marks through L. Count first by CRT through a sufficiently small constant times log L (the resulting period is at most L^(1/2), by the Chebyshev bound for the sum of log primes), then bound all further losses through L by the cell union bound. Its tail sum over integers is O(1/log L) for every m>=2. For the upper matching bound extract the elementary symmetric coefficient at (N log N)^m, rather than N^m. The log product over primes of 1+(N log N/p)^m is O_m(N), by the usual prime-counting bound and partial summation split at N log N. Thus the logarithm of the upper probability is at most -(m-1)N log N-mN log log N+O_m(N). On the lower side the primes chosen in an interval of size and scale N log N already give the matching expression by the disjoint assignment count. The finite-M errors from large primes and large subassignment products remain exp(-c log M+o(log M)); they are negligible also at this precision.
+
+For pairs this is (64/pi²) R² (log R+log log R)+O(R²) in the simultaneous range, not just an iterated limit.
