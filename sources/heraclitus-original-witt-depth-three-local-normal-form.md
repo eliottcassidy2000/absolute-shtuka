@@ -106,7 +106,10 @@ Taking the minimum proves the filtration rule.
 
 For example at p=5,e=2, the earlier tied terms have order 50;
 their difference R has order **75**, not merely order greater
-than 50. The exact coefficient-counting series for integral source
+than 50. A direct ghost-coordinate check specializes z_1=(t,1,1),
+ z_2=(1,0,0) and the probe to zero. Squaring the ghosts
+(t, t^5+5, t^25+30) and dividing back gives, modulo 5,
+U=(t²,2t^5,1+t^25), so R is exactly t^75 in this fixture. The exact coefficient-counting series for integral source
 degree S and raw t-order T is
 
     (sum_(0<=b<2p) S^(pb) T^((e−1)pb))
