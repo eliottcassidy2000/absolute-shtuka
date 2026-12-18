@@ -1,0 +1,7 @@
+# Equal gap inventories first separate on a six-phase clock
+
+The [arbitrary-budget circular sweep](https://github.com/eliottcassidy2000/absolute-shtuka/blob/6c4d58a00a5a7b6fe28a930514bddcbe44240743/sources/project-zeros-arbitrary-copy-budget-one-cut-phase-refill.md) retains ordering in a way neither the real optimum nor the whole-k parity tax needs. The smallest example has k=6 and N=7. Cyclic gaps (2,2,1,1) give squared loss 107δ²/588 and a unique optimum in the marked phase frame, counts (2,2,2,1). Alternating the same gaps (1,2,1,2) raises the sharp loss to 131δ²/588, with four optimizing count vectors.
+
+For the exact check take δ=1, and choose phase sets (0,2,4,5) and (0,1,3,4). Put e_j=Σ_i n_i[2s_i+12 floor((j−s_i)/6)+6]−7(2j+1) on j=0,...,5. Evaluate Σ_j e_j² over the 20 positive compositions of 7 into 4 counts. The respective minima are 214 and 262; divide by 6·14² to get the losses.
+
+For minimal size: gaps at m≤3 have only one cyclic order up to reflection, and reflection preserves midpoint squared loss (the measure-zero boundary convention is irrelevant). With k≤5 and m≥4 the gaps are all equal or only one differs, hence again there is just one order. At k=6 the aligned budget N=6 depends only on the gap parity mass by the parity-tax theorem; N=7 is the first admissible larger budget. The shared real-weight optimum in this example is δ²/6, so the integer additions are δ²·3/196 and δ²·11/196 respectively. This is a concrete marked-order obstruction on one finite chart, not an arithmetic gluing theorem.
