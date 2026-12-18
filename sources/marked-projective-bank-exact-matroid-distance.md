@@ -1,0 +1,11 @@
+# Exact distance for an arbitrary marked projective bank
+
+The [general-position frame bound](https://github.com/eliottcassidy2000/absolute-shtuka/blob/311b41a8ac40f6e021fdee6fa9aaea38c7c2739d/sources/marked-frobenius-projective-frame-sharp-reads.md) has a version for bad primes and non-general-position marks. Let the coefficient dimension be d≥2 over a field with at least three elements, and let N named nonzero covectors be given, with multiplicity. For a proper nonzero linear subspace U, write b(U) for its number of marks. The exact distance of the reports of injective maps, modulo a common scalar, is
+```
+N − max_(V=U⊕W, dim U,dim W>0) [b(U)+b(W)].
+```
+Equivalently, it is the fewest deletions that make the surviving marked vector matroid fail to be **both spanning and connected**. No genericity assumption or uniform coordinate chart is needed.
+
+For the lower distance bound, consider any agreement set for two distinct maps A,B. If its covectors fail to span, place their span in a hyperplane U and choose any complementary line. Otherwise the images agree, and T=A^(-1) B is a nonscalar automorphism. Each agreed covector is an eigenvector of T. Since the agreed points span, these eigenvectors supply an eigenbasis over the coefficient field. Group its distinct eigenspaces into two nonzero complementary sums; every agreed mark belongs to one of them. For the converse, take any decomposition V=U⊕W and act by two distinct nonzero scalars on its summands. Composing A with this automorphism gives a different input with at least b(U)+b(W) agreeing reports. For a spanning bank, a direct-sum split of its vector matroid is exactly a partition whose two ranks sum to d, equivalently a decomposition of its two spans with no reported point mixing them. The nonspanning case was already included. Consequently e erasures and t wrong reports are correctable exactly when this deletion number exceeds e+2t.
+
+For example, install every point in PG(d−1,q), q≥3, once. A split of dimensions j and d−j retains (q^j+q^(d−j)−2)/(q−1) agreeing points, maximized at j=1 or d−1 by convexity. Subtracting from the full point count gives exact distance q^(d−1)−1. This offers a dense small-field benchmark when the long Vandermonde bank is unavailable. It does not claim a minimal common integer bank over several primes, or descent of the source's auxiliary sections.
