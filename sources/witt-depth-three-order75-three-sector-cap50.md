@@ -1,6 +1,6 @@
 # The third Witt sector removes every order-75 vector in the cap-50 box
 
-In the original depth-three local test, set p=5, e=2, and g=3, so that each sector requires raw order 75. The two opposite sectors admit 49 vectors at weight (50,50). **With the third sector added the intersection is zero in the entire box with both slot degrees at most 50.** Without slot caps, the same calculation excludes total weights through 90. This is an exact finite certificate for one exponent and threshold, not for all parameters or the global shtuka claim.
+In the original depth-three local test, set p=5, e=2, and g=3, so that each sector requires raw order 75. The two opposite sectors admit 49 vectors at weight (50,50). **With the third sector added the intersection is zero in the entire box with both slot degrees at most 50.** Without slot caps, the first total weight is **114**, and its kernel has dimension **2**. This is an exact finite certificate for one exponent and threshold, not for all parameters or the global shtuka claim.
 
 ## Reduction
 
@@ -13,7 +13,7 @@ Change the sign of the second named Witt slot and write the third test as X=U+V,
 
 After substitution reduce the exponent of u1 below 10 using u1^10=4(u0^25 u2−R_U). Keep all normalized terms with U-order less than 75, leaving V in ordinary monomials. They are independent coordinates of the residual test by the single-sector normal form. The matrix on the opposed basis therefore has kernel equal to the three-sector space. The computation discards a group early only when even its smallest possible order (2a+5b+50q, for original u1 power 10q+b with b<10) already passes. All changes preserve total weight, so direct sums over the integer weights are exact even though the separate caps are imposed before the shear. The packed keys use base 128, greater than every integral degree tested. The second carry numerator is checked coefficientwise for divisibility by 25 before reduction.
 
-There are 25 nonempty opposed blocks in the box (weights 76 through 100). Their rank equals the entire opposed dimension in every block, including rank 49 at weight 100. Without slot caps the last tested block, weight 90, has rank 160 out of 160. As a separate regression the same code reproduces all eleven nonzero dimensions in [Weil's order-25 range through weight 49](https://github.com/eliottcassidy2000/math/blob/a0900af022a0e5a72d614bd00931b350a83dd541/research/weil-witt-three-sector-first-weight-and-slot-cap.md). This extends the [first-deficit-layer order-75 exclusion through weight 78](https://github.com/eliottcassidy2000/abstract-structures/blob/2a74bd83159d27f7af6142a870eef76de72bd255/abstract-concepts/witt-depth-three-shear-first-deficit-layer.md).
+There are 25 nonempty opposed blocks in the box (weights 76 through 100). Their rank equals the entire opposed dimension in every block, including rank 49 at weight 100. As a separate regression the same code reproduces all eleven nonzero dimensions in [Weil's order-25 range through weight 49](https://github.com/eliottcassidy2000/math/blob/a0900af022a0e5a72d614bd00931b350a83dd541/research/weil-witt-three-sector-first-weight-and-slot-cap.md). This extends the [first-deficit-layer order-75 exclusion through weight 78](https://github.com/eliottcassidy2000/abstract-structures/blob/2a74bd83159d27f7af6142a870eef76de72bd255/abstract-concepts/witt-depth-three-shear-first-deficit-layer.md).
 
 ## Replay (Node.js)
 ~~~js
@@ -36,32 +36,31 @@ const U2=mon(K[2]);U2.set(K[5],1);
 for(const [k,v]of Q){if(v%25n)throw Error("nonintegral");add(U2,k,Number(v/25n%5n));}
 const lin=plus(mon(K[0]),mon(K[3])), tail=new Map([...W].map(([k,v])=>[k,mod(Number(v))]).filter(x=>x[1]));
 function cache(f){const m=new Map;return k=>{if(!m.has(k))m.set(k,f(k));return m.get(k);}}
-function scan(capX,capY,D,cut=75,car=true){
+function scan(capX,capY,D,cut=75,car=true,lo=0){
 const X=car?[lin,tail,U2]:[lin,plus(mon(K[1]),mon(K[4])),plus(mon(K[2]),mon(K[5]))],Y=K.slice(3).map(k=>mon(k));
 const bases=[X,Y].map(([x,y,z])=>[x,y,z,plus(mul(pow(x,25),z),scale(pow(y,10),-4))]);
 const get=bases.map(Q=>cache(word=>word.split(',').reduce((c,a,i)=>mul(c,pow(Q[i],+a)),mon(0))));
 const polys=cap=>{const out=Array.from({length:D+1},()=>[]);for(let f=0;50*f<=Math.min(D,cap);f++)for(let d=0;50*f+25*d<=Math.min(D,cap);d++)for(let b=0;b<10&&50*f+25*d+5*b<=Math.min(D,cap);b++)for(let a=0;a+5*b+25*d+50*f<=Math.min(D,cap);a++)if(2*a+5*b+75*f>=cut)out[a+5*b+25*d+50*f].push([a,b,d,f].join(','));return out;};
 const [A,Bb]=[polys(capX),polys(capY)],tab=[];
-for(let n=0;n<=D;n++){
+for(let n=lo;n<=D;n++){
  const bank=new Map;let cnt=0;for(let i=0;i<=n;i++)for(const a of A[i])for(const b of Bb[n-i]){
   cnt++;const raw=mul(get[0](a),get[1](b)), row=new Map;
   for(const [k,v]of raw){const h=dec(k), q=Math.floor(h[1]/10),rem=h[1]%10;if(2*h[0]+5*rem+50*q>=cut)continue;
   for(let f=0;f<=q;f++){const u=h[0]+25*(q-f);if(2*u+5*rem+75*f>=cut)continue;
-  const mark=[u,rem,h[2]+q-f,f,...h.slice(3)].join(',');
+  const mark=u+128*(rem+128*(h[2]+q-f+128*(f+128*(h[3]+128*(h[4]+128*h[5])))));
   add(row,mark,v*4**q*bin(q,f)*(-1)**f);
   }}
-  while(row.size){const k=[...row.keys()].sort()[0],v=row.get(k), old=bank.get(k);
+  while(row.size){let k=Infinity; for(const j of row.keys()) if(j<k)k=j; const v=row.get(k), old=bank.get(k);
   if(!old){bank.set(k,scale(row,[0,1,3,2,4][v]));break;}for(const[j,w]of old)add(row,j,-v*w);}
  }
  if(cnt)tab.push([n,cnt,cnt-bank.size]);
 }
 return tab;}
-const capped=scan(50,50,100), lower=scan(49,49,49,25), open=scan(90,90,90);
-const verify=(x)=>{if(!x)throw Error("rank mismatch")};
-verify(capped.length===25 && capped.at(-1).join()==="100,49,0" && capped.every(r=>r[2]===0));
-verify(open.at(-1).join()==="90,160,0" && open.every(r=>r[2]===0));
-verify(lower.filter(r=>r[2]).map(r=>r[2]).join()==="2,5,11,21,34,52,74,96,124,152,183");
-console.log(JSON.stringify({capped,open}));
+const capped=scan(50,50,100), lower=scan(49,49,49,25), boundary=scan(114,114,114,75,true,113);
+if(capped.length!==25 || capped.at(-1).join()!=="100,49,0" || capped.some(r=>r[2]))throw Error("cap-50 rank");
+if(lower.filter(r=>r[2]).map(r=>r[2]).join()!=="2,5,11,21,34,52,74,96,124,152,183")throw Error("order-25 regression");
+if(JSON.stringify(boundary)!=="[[113,2590,0],[114,2806,2]]")throw Error("boundary rank");
+console.log(JSON.stringify({capped,boundary}));
 ~~~
 
 ## Transfer and novelty ledger
@@ -72,4 +71,15 @@ console.log(JSON.stringify({capped,open}));
 - [November equal-quintile Pell rails](https://github.com/eliottcassidy2000/math/blob/6f9c5d59b0d4a5616397be00f4a08edda15f4d17/05-knowledge/results/first25_spread_target_returns_20261116/QUINTILES.md): record each rail's reflection center before composing two matchings. Here record which slot earns each order before rotating. The Pell recurrence does not constrain the common ideal.
 - [Signed wheel comparison](https://github.com/eliottcassidy2000/math/blob/c4ceb934336936f9da94fd3bb5de56fc460ec5ff/research/heraclitus-gilbreath-signed-overlap-density-order-comparison.md) and the [nested-prefix prime ratio reduction](https://github.com/eliottcassidy2000/math/blob/5f76d28751ff140d22e8ba32d2abf80f328b0b66/research/hardy-littlewood-nested-prefix-ratio-power-width.md) each rely on aligning the shared quantity *before* cancellation. Here it is the opposed tensor basis, not an unmarked maximum. The wheel and prime-distribution conclusions do not transfer.
 
-No fresh Lean build is claimed. Next: find the first surviving order-75 block and compare actual and carry-free subspaces on the same named polynomials. This does not settle Gilbreath.
+No fresh Lean build is claimed. Next: find the sharp separate-slot cap and compare actual and carry-free subspaces on the same named polynomials. This does not settle Gilbreath.
+
+## Sharp uncapped boundary
+
+[Ramanujan's algebraic exclusion through degree 112](https://github.com/eliottcassidy2000/math/blob/d92c7fdca0b507387fe80b687bc43790664983a5/research/ramanujan-witt-order-75-no-three-sector-through-112.md) leaves only 113 to rule out before the head witness x^38 y^38 (x−y)^38 at 114. The same residual matrix gives the exact boundary ranks:
+
+| Weight | Opposed dimension | Third residual rank | Common dimension |
+|---:|---:|---:|---:|
+| 113 | 2590 | 2590 | 0 |
+| 114 | 2806 | 2804 | 2 |
+
+Every head-only solution must be divisible by the three indicated powers of degree 38, so the head-only space at weight 114 has dimension one. The second direction in the kernel necessarily involves higher digits. The exact cutoff uses Ramanujan's analytic exclusion and the two finite rank computations together.
