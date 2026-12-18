@@ -50,3 +50,14 @@ Equivalently, for R=o((log M/log log M)^(1/m)) tending to infinity, the iterated
 In detail, the small-prime survivor count can be made N=delta_m K+O_m(K/log K), uniformly in the marks through L. Count first by CRT through a sufficiently small constant times log L (the resulting period is at most L^(1/2), by the Chebyshev bound for the sum of log primes), then bound all further losses through L by the cell union bound. Its tail sum over integers is O(1/log L) for every m>=2. For the upper matching bound extract the elementary symmetric coefficient at (N log N)^m, rather than N^m. The log product over primes of 1+(N log N/p)^m is O_m(N), by the usual prime-counting bound and partial summation split at N log N. Thus the logarithm of the upper probability is at most -(m-1)N log N-mN log log N+O_m(N). On the lower side the primes chosen in an interval of size and scale N log N already give the matching expression by the disjoint assignment count. The finite-M errors from large primes and large subassignment products remain exp(-c log M+o(log M)); they are negligible also at this precision.
 
 For pairs this is (64/pi²) R² (log R+log log R)+O(R²) in the simultaneous range, not just an iterated limit.
+
+## Transfer of the third term
+
+The same range transfers the [three-term saddlepoint expansion](https://github.com/eliottcassidy2000/math/blob/bb5e32f0b008daa8d613a94b4b8f19db8afcb542/research/marked-dyadic-primitive-lift-three-term-random-tail.md):
+```
+-log P(H_M>RM)
+= delta_m K [(m-1)log K + m log log K
+     +(m-1)log delta_m - (m-1) - m log(c_m)] + o(K),
+c_m = pi/[m sin(pi/m)].
+```
+The upper bound is the untruncated elementary symmetric estimate from that calculation, with our negligible large-product and large-prime errors. For the sharp lower bound take a cutoff Y with K log K=o(Y) and Y=o(log M), possible in the range under consideration. CRT gives relative accuracy 1+o(1) over *all* odd primes up to Y jointly, since their product has logarithm O(Y). In the independent model demand a bijection from N assigned primes in (L,Y] to the N surviving cells, with every other prime in (L,Y] missing the survivors. This makes the events disjoint and costs a factor exp(-o(K)) in addition to the truncated coefficient, by the same avoidance product bound. The truncated coefficient has the same saddle asymptotic through error o(K): the saddle W is still asymptotic to N log N/c_m, since the interval p>Y contributes o(W/log W) to both saddle sums at each fixed multiple of N log N. This follows from the polynomial decay of the kernels and Y/(N log N)→infinity. The local central limit step is unchanged, with variance comparable to N from primes in [W,2W], all below Y. Hence the same coefficient expansion applies. Finally the uniform survivor estimate is N=delta_m K+o(K/log K) by using the prime, rather than integer, tail in counting p above the small logarithmic cutoff. This is the required precision for the linear term.
