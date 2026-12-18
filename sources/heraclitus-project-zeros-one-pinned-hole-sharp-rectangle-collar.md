@@ -28,3 +28,30 @@ For the 3×3 case, write the excesses in the two arms as x₁,x₂,z₁,z₂. Eq
 The [original compatibility proof M48617 / w024930](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-zeros/src/P/M48617.lean#L124-L151) needs the same values at the marked nodes under the injective relabelling, not just equality of rank. The [unchanged reading edition](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/fdcd369af82144e9543786706ea52100278ceea6/Edition/P/PrimeCoordinates/G/GeodesicMixRowInterpolation.lean) offers a reading map. The missing box here models a known absent *label*, not a random erased report. The forced row/column collar is a complexity bound in the finite polynomial surrogate, not a Lean reconstruction of global shtuka descent.
 
 In the rectangular extension take R and C distinct residue labels in each coordinate over F_p (so R,C≤p), and degrees at most R−2 and C−2. For each coordinate set A, multiply its evaluations by the nonzero factors 1/∏_(u∈A,u≠a)(a−u). Lagrange interpolation at its leading coefficient makes the weighted sum zero for the stated degrees. Multiply in both directions. The resulting rectangular arrays are exactly the cycle-code arrays by the two one-variable root bounds and their common dimension (R−1)(C−1). The minimal-coefficient-valuation argument from the square case then gives exactly the same weighted distance at arbitrary p-adic precision. The experiment makes no inference that those bidegrees occur in the source.
+
+## Newly traced original dependency: marked Frobenius, not rank invariance
+
+The shared callee is now located in [M12300, lines 18–49](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-zeros/src/P/M12300.lean#L18-L49). The statement of w771558 explicitly requires equality of the two value functions on the finite set N. It unfolds the canonical enumeration v842903 via v997628 and substitutes the values at those enumerated labels. Its neighbor w144377 allows enlargement of N only when the additional values are zero. Neither lemma says unknown missing values can be filled by decreasing the expected rank.
+
+The same exact w771558 edge is reused in [w878228, lines 88–96](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-zeros/src/P/M12300.lean#L88-L96), not just in w024930. Here w385714 first moves the marked set and argument by the iterate v485831 and scales the output by the real nonnegative scalar p^e. Then w314239 fixes each named F_p point in the embedded projective line, both for the forward iterate and its up-map; its proof checks infinity and uses ZMod.pow_card for the finite coordinates. The rewrite of the value function in w878228 is consequently legal *point by point*. This is a concrete arithmetic Frobenius covariance identity on the marked F_p interpolation object, stronger than saying only its rank is invariant. It does not supply compatible geometric lifts or descent between different primes. The finite collar calculation above addresses a separate question: how much redundancy is needed when the value at one label cannot be read, rather than proved identical.
+
+## Small exact check
+
+For d=t=1 and side three, enumerate the eight remaining multiplicities through the first feasible total. The six-cycle masks are the complements of the six perfect matchings.
+```js
+const perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+const masks=perms.map(p=>511^p.reduce((m,j,i)=>m|1<<(3*i+j),0));
+for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)
+for(let a=0;a<3;a++)for(let b=a+1;b<3;b++)
+ masks.push((1<<(3*i+a))|(1<<(3*i+b))|(1<<(3*j+a))|(1<<(3*j+b)));
+function count(total){
+ const w=[0], f=(p,n)=>{
+   if(p===8){
+      w[8]=n;
+      return masks.every(m=>w.reduce((s,v,i)=>s+((m>>i)&1)*v,0)>=4)?1:0;
+   }
+   let ans=0;for(let c=0;c<=n;c++){w[p]=c;ans+=f(p+1,n-c);}return ans;
+ };return f(1,total);
+}
+if(count(9)!==0||count(10)!==10)throw Error("p=3 collar count");
+```
