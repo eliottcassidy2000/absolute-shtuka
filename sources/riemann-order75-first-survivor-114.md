@@ -73,3 +73,11 @@ The second expression has no second-tail variables. It can be checked without a 
 `(4U+2U²)(U+2)+2(U−1)^4 U`, which vanishes. The collapsing first tail has value 5 itself. Homogeneity reinstates y, so all three tests pass. The head and tail expressions are independent, and the matrix rank proves they span.
 
 The least equal original slot cap **at this first degree** is 76. The head direction contains terms of one-slot weight 76. In the second direction the monomial x^38 y^71 Y1 has nonzero coefficient and right-slot weight 76; the head direction cannot cancel it. Thus every nonzero combination has at least one term of slot weight 76, whereas no term of any survivor exceeds that by the opposed-sector floor of 38 in the other slot. This does not assert the least cap across *all higher degrees*.
+
+## Global equal-cap bracket
+
+The same exact replay excludes *every* total degree at equal original cap 64, not just the first weight. Degrees up to 113 are excluded above without any caps, and degrees above 128 cannot meet the two caps. From 114 through 128, the failing-shear ranks equal the full opposed basis sizes, in order:
+
+    1530,1508,1489,1470,1431,1392,1301,1212,1123,1010,897,728,560,392,196.
+
+Replay by replacing 128 by 256 in the definitions of the exponent powers P and digit decoder dg (the larger base accommodates all degrees in this scan), and passing get(n,64). The global minimum equal cap is therefore in [65,76], whereas the first-weight optimum is exactly 76. In fact the displayed basis at degree 114 requires cap 76 in *each* slot, since its two tail extrema force opposite slots and cannot cancel against the head form.
