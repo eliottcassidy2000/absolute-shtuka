@@ -1,0 +1,23 @@
+# Project Zeros source ledger: pairwise filtration laws need not glue
+
+The [previous source pass](./heraclitus-project-zeros-sharp-joint-transport-second-moment.md) sharpened a transport estimate for a **specified pair** of filtrations. Following its pairing constructor shows a separate obstruction: there need not be one probability space realizing all those pair laws simultaneously. This failure already occurs inside one ordinary rational vector space. It is not a claim that the published Lean source makes an invalid gluing inference.
+
+## Source dependency and a classical test case
+
+* [M49636:19–24](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-zeros/src/P/M49636.lean#L19-L24) constructs `w663959 x y` and obtains the one-dimensional law and first moment from it.
+* [M81603:21–23](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-zeros/src/P/M81603.lean#L21-L23) specifies the complete joint survival table: at separate thresholds a and b, the mass of the upper rectangle is the dimension of the intersection of the two filtration steps. [M81603:108–115](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-zeros/src/P/M81603.lean#L108-L115) checks both marginals and total dimension. The law is not in general the product of its marginals.
+* [M65838:110–129](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-zeros/src/P/M65838.lean#L110-L129) independently extracts the one-sided rectangle and integrates it as the threshold deficit. This verifies the directed-deficit computation below in the same notation. The reading edition main is still [fdcd369af82144e9543786706ea52100278ceea6](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/tree/fdcd369af82144e9543786706ea52100278ceea6) in this pass; the typed assertions used here are from the original pin.
+
+In Q², give each of N distinct rational lines L_i a two-jump filtration: the whole space at a≤−1, L_i at −1<a≤1, zero at a>1. Normalize dimension by two. Every variable is then a fair sign. For distinct lines the intersection at threshold zero is zero, so their canonical pair law gives probability zero to (+,+). Fair margins force probability zero for (−,−) as well. Each pair is perfectly anticorrelated. Its directed disagreement at threshold zero is 1/2, and likewise throughout the interval of length two. Thus the integrated directed deficit is 1; [M65838:128–129](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-zeros/src/P/M65838.lean#L128-L129) gives W₁=2 as it should for distance two between the two signs.
+
+Already three such laws cannot be marginals of one joint law: three bits cannot all be opposite. This does not depend on extra primes, denominators, heights or choices of local bases. Each individual filtration is fixed and each pair law exists; the missing condition is simultaneous gluing of their comparison data.
+
+## Exact repair cost
+
+Keep all the fair one-dimensional marginals. Approximate each desired pair law in total variation by the marginals of a single joint law. At N≥2 the sharp uniform error is
+```
+1 − floor(N²/4)/binom(N,2).
+```
+Indeed total variation from the anticorrelated fair pair is exactly its agreement probability: its off-diagonal masses are equal and at most 1/2. In each deterministic sign assignment with k plus signs, only k(N−k) pairs disagree. Average over any law, then take the worst pair. To attain equality, choose a uniformly random balanced cut and uniformly choose which side is plus. Every one-dimensional marginal is fair and, by symmetry, every pair attains the same maximal disagreement. For three flags the error is exactly 1/3; the projective line over F_7 has eight directions, and with those eight flags the same formula yields 3/7.
+
+If only pairs in a graph G are requested, exact gluing exists precisely when G is bipartite. In general, symmetrizing a random cut by complement restores fair margins without changing edge data. Thus the best uniform disagreement is the largest minimum edge coverage of a random cut, equivalently by finite minimax the least, over probability weights on edges, of the maximum weighted cut. For an odd cycle of length 2d+1 the sharp error is 1/(2d+1), by mixing its cuts which each miss one edge. This gives a concrete threshold test for selecting compatible named comparisons, rather than assuming that matching all pairwise scalar summaries constructs a global object.
