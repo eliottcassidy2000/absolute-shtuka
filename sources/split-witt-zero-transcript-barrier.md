@@ -1,0 +1,3 @@
+# Certifying no internal split
+
+[Quadratic adaptive obstruction and exact small banks](https://github.com/eliottcassidy2000/math/blob/87bd2b45e1ffc1aef48239bdeab5935d68865873/research/split-witt-zero-transcript-quartet-cover.md). Even along a zero transcript, test every potential 2|2 crossing. Repeated pairs forced by triple alternatives sharpen the counting lower bound from binom(n,2)/6 to binom(n,2)/5. This is a local signed-quartet result, not cross-prime gluing.
