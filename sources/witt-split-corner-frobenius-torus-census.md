@@ -21,6 +21,16 @@ These frames are the eigenline sets of rational maximal tori. The total q^(n(n�
 
 For q=2,n=3 the counts 28,28,8 recover the observed 64. For q=2,n=4 they are 840,1680,280,960,336 for cycle types 1111,112,22,13,4, totaling 4096 labelled quartics and five rational types. At cutoff L=4 each of these costs 81 dimensions. An exact integer partition replay checked the count for q=2,4,8,16 and every n from 1 to 12. This proves neither a lower bound nor rigidity for nonsplit-linear quartic multipliers.
 
+## Which rational types come from a smaller field?
+
+Under extension degree b, a cycle of length d gives gcd(d,b) cycles of length d/gcd(d,b). There is an exact inverse test. For each target cycle length r let
+```
+b_[r] = product over primes ell dividing r of ell^v_ell(b).
+```
+A target partition μ descends to F_q if and only if the number M_r of its parts of length r is divisible by b_[r] for each r. A source cycle contributing r has length rg and contributes g copies, where g|b and gcd(r,b/g)=1. These g are precisely b_[r] times the divisors of b/b_[r], so divisibility is necessary. Bundling in groups of the smallest permitted size b_[r] proves sufficiency. Moreover the number of distinct source types over a fixed target is the product over r of the numbers of partitions of M_r into these permitted g's. The ordinary generating series for the image of base change on rational types is product_(r≥1)(1−T^(r b_[r]))^(−1).
+
+For four axes and a quadratic extension, the only image types are 1111, 22 and 13. Their numbers of preimages are respectively 3, 1 and 1. In particular 112 over the larger field is a valid split-linear form but cannot descend, even though 112 itself is a valid type over the smaller field. This inverse test concerns isomorphism classes, not the survival of an individual set of marked coordinates. [Gauss independently identified](https://github.com/eliottcassidy2000/abstract-structures/blob/3ea277281b71e0eaba37e19b61ca0628dbfe51e3/abstract-concepts/witt-split-box-rigidity-and-maximal-torus-dictionary.md) the split-box torus dictionary in the same session and additionally treats filtered perturbations in the split-leading stratum.
+
 ## Archive crosswalk
 
 - The [March metagraph cycle-index enumerator](https://github.com/eliottcassidy2000/math/blob/ec04ab6fe99634336cae6e5811d94965843aeca7/04-computation/turbo_metagraph_s258.py) sums over odd partitions: an even-cycle permutation can reverse an arc. Frobenius here permits **all** partitions. The shared cycle-index operation does not identify the two objects.
