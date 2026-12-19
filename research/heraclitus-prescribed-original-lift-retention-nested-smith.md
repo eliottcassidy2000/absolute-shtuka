@@ -1,0 +1,3 @@
+# Prescribed original lift menus
+
+The minimum extra DVR length to retain an already specified subset of named original lifts is the sum of their atom saturation defects. If the original columns may be selected from a finite menu, the least Smith marginal costs are attained by one nested order of those exact columns. Over ℤ three columns already prevent a common nested optimum. This refines unrestricted lifting, where one can take arbitrary linear combinations of eligible vectors. [Proof and 2,560 exact checks](https://github.com/eliottcassidy2000/math/blob/0f68afab478c104d24640130697a0338fe9afab1/research/heraclitus-absolute-shtuka-prescribed-flag-lifts-nested-smith-budget.md). No operator descent or original Lean premise is claimed.
