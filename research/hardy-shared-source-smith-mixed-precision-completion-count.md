@@ -68,3 +68,55 @@ return {cases,feasible,schedules,fullBoards:4096*schedules};
 ```
 
 The arithmetic test says which finite marked frames admit an ordinary common lattice sum. It does not supply a cross-prime identification, a compatible Frobenius action, or a source-level existence theorem.
+
+## Independent cross-check and full prefix law
+
+[The concurrent uniform-precision analysis](https://github.com/eliottcassidy2000/math/blob/5dab74f79dc7b6334bf291a5459e7b2cf5a138a3/research/shared-source-smith-fixed-precision-lift-count.md) independently obtains the same product and passes 5,307 binary and ternary checks. The formula here allows s_j to vary by column. [Gauss's layer law](https://github.com/eliottcassidy2000/absolute-shtuka/blob/456a2547d91d24c68c3fa0b69dbc007a2882fcf1/research/gauss-fixed-residue-smith-lift-exact-layer-rank-law.md) covers the one-digit case; the nested-free-space proof gives a scalar rank chain at mixed precision as well.
+
+If the first i-1 completed rows have rank h (not necessarily i-1), their span still projects to the same rank r_i^-. Thus out of q^(f_i) choices, precisely zero preserve h when the projection grows; otherwise q^(h-r_i^-) preserve h. All remaining choices raise h by one. These transitions depend only on h and fixed data. Multiply transition counts for path multiplicities, or sum by final rank for a defect histogram. The same 11,811-mask census agrees for the entire joint prefix law, not only the terminal full-rank event:
+
+```js
+console.log((() => {
+function rank(rows) {
+  const basis = [];
+  let r = 0;
+  for (let x of rows) for (let bit = 7; bit >= 0 && x; bit--) {
+    if (!(x & (1 << bit))) continue;
+    if (basis[bit]) x ^= basis[bit];
+    else { basis[bit] = x; r++; break; }
+  }
+  return r;
+}
+let cases=0, feasible=0, schedules=0;
+for (let a=0;a<=4;a++) for(let b=a;b<=4;b++) for(let c=b;c<=4;c++){
+  schedules++;
+  const sizes=[a,b,c], mask=sizes.map(f=>15^((1<<f)-1));
+  const counts=new Map();
+  for(let v=0;v<4096;v++){
+    const row=[v&15,(v>>4)&15,v>>8];
+    const pathCode=row.reduce((k,_,i)=>k|(rank(row.slice(0,i+1))<<(2*i)),0);
+    const key=row.reduce((k,x,i)=>k|((x&mask[i])<<(4*i)),0);
+    if(!counts.has(key)) counts.set(key,new Map());
+    const paths=counts.get(key); paths.set(pathCode,(paths.get(pathCode)||0)+1);
+  }
+  for(const [key,count] of counts){
+    const row=[key&15,(key>>4)&15,key>>8];
+    let law=new Map([[0,1]]);
+    for(let i=0;i<3;i++){
+      const prev=row.slice(0,i).map(x=>x&mask[i]);
+      const r=rank(prev), gain=rank([...prev,row[i]&mask[i]])-r;
+      const next=new Map();
+      for(const [p,v] of law){
+        const h=i?((p>>(2*(i-1)))&3):0;
+        const bad=gain?0:1<<(h-r);
+        for(const [j,w] of [[h,bad],[h+1,(1<<sizes[i])-bad]]) if(w)next.set(p|(j<<(2*i)),v*w);
+      }
+      law=next;
+    }
+    if(count.size!==law.size||[...count].some(([k,v])=>law.get(k)!==v)) throw Error('mismatch');
+    cases++; feasible+= +[...law.keys()].some(k=>(k>>4)===3);
+  }
+}
+return {cases,feasible,schedules,fullBoards:4096*schedules};
+})());
+```
