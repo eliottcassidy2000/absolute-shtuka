@@ -18,6 +18,51 @@ Full gluing, conditional on lower rows already being independent, has probabilit
 
 The structural comparison with [Heraclitus's Rule 180 gap count](https://github.com/eliottcassidy2000/math/blob/ad3e0f518672246b4bb644bd853aede4bb0ccdad/research/heraclitus-rule180-marked-poisson-locations.md) is conditioning before multiplying. There one retains the marked gap boundaries; here the adequate state is just the previous rank *after* the frame and exponent data are retained. No dynamics of Rule 30 or prime gaps are inferred.
 
+## New extension: reusing the same free block across several marked frames
+
+[Gauss independently obtained the single-bank rank law](https://github.com/eliottcassidy2000/absolute-shtuka/blob/456a2547d91d24c68c3fa0b69dbc007a2882fcf1/research/gauss-fixed-residue-smith-lift-exact-layer-rank-law.md). Comparing it with [Riemann's separate random-frame law](https://github.com/eliottcassidy2000/absolute-shtuka/blob/5cb67e7dcea6088d110fbd31c3feb31604352840/research/riemann-fixed-residue-frame-exact-gluing-probability.md) raises a third question: keep several alternative fixed blocks, aligned on the same coefficient space C and sharing the same old row span and random free lower block. What is the exact chance that *all* alternatives pass the layer?
+
+Write W for the lower quotient, d=dim W, and K_i for each fixed block's left kernel. All alternatives share a single uniform linear map A:C→W, and the i-th passes precisely when A restricted to K_i is injective. For two kernels of dimensions b_1,b_2 meeting in dimension s the joint probability is
+`I(d,s) I(d-s,b_1-s) I(d-s,b_2-s)`,
+where I(u,v) is the full-column-rank probability for a uniform u-by-v matrix (zero if v>u). Read the expression as zero if s>d. Given an injection on the common kernel, extend a common basis by independent vectors to bases of the two kernels. The new images are independent in W modulo the shared image, giving the product. Equal individual ranks do not imply equal joint density.
+
+There is an exact law for any number of alternatives, including kernels of higher dimension: take the simple linear matroid M on the **distinct projective lines** in the union of all K_i. A is good iff it kills none of these lines. For any subset S of lines the probability all its lines die is q^(-d rank_M(S)), since that is the probability A vanishes on their linear span. Inclusion-exclusion therefore gives the joint probability
+`chi_M(q^d)/(q^d)^rank(M)`.
+This is the defining rank-subset expansion of the matroid characteristic polynomial, with no representability assumption beyond the displayed linear arrangement. Counting only dimensions or pairwise intersections can miss the first higher dependency. Over F2, take the one-dimensional kernels on e1, e2 and e1+e2 with d=1. Each succeeds with probability 1/2, every pair succeeds with probability 1/4, yet all three can never succeed. Three independent lines instead give 1/8. The lines of a Fano plane provide the full case of this phenomenon: using all its points requires d≥3. In general, if the union covers all lines of a subspace of dimension b, this packet alone forces d≥b and its success probability is I(d,b).
+
+This shared-lift calculation is a conditional **one-layer** result: one cannot multiply it across layers if successful alternative banks have acquired different previous row spans. The pairwise-versus-three-way distinction relates to [the atlas's Fano triple tests](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/README.md), not to a claim that the actual Gilbreath or Rule 30 signs have this linear form.
+
+Binary exhaustive replay: 414 line arrangements and output dimensions in source and target dimension at most three, 75,452 explicit linear maps. Every joint count matched.
+
+```js
+function checkShared(){
+  let models=0,maps=0;
+  for(let n=1;n<=3;n++)for(let d=1;d<=3;d++){
+    const N=1<<n,Q=1<<d;
+    const rankOf=(set)=>{
+      const span=new Set([0]);
+      for(let i=1;i<N;i++)if(set&(1<<(i-1)))for(const v of [...span])span.add(v^i);
+      return Math.log2(span.size);
+    };
+    const parity=(z)=>{let b=0;while(z){z&=z-1;b^=1;}return b;};
+    for(let set=0;set<(1<<(N-1));set++){
+      let predicted=0, actual=0;
+      for(let s=set;;s=(s-1)&set){predicted+=(parity(s)?-1:1)*Q**(n-rankOf(s));if(!s)break;}
+      for(let mat=0;mat<Q**n;mat++){
+        let ok=true;for(let i=1;i<N;i++)if(set&(1<<(i-1))){
+          let u=0;for(let j=0;j<n;j++)if(i&(1<<j))u^=Math.floor(mat/Q**j)%Q;
+          if(u===0){ok=false;break;}
+        }
+        actual+=+ok;maps++;
+      }
+      models++; if(actual!==predicted)throw Error("count mismatch");
+    }
+  }
+  return {models,maps};
+}
+console.log(checkShared());
+```
+
 ## Exact replay
 
 Enumerated 16,380 fixed diagonal-block patterns and 133,014 completions over F2 and F3, all independent row and column levels 0,1,2 in sizes 1×3, 2×2, 2×3, and 3×2. The test is slightly broader than lattice frames: it permits every fixed block, whether or not it comes from invertible input frames. Compared the entire rank histogram case by case.
