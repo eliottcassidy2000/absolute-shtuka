@@ -1,0 +1,3 @@
+# Ordinary integral adapted bases: optimal finite index
+
+[Proof on math/main](https://github.com/eliottcassidy2000/math/blob/b96d25a3417584f8bd92eca13e7a8b1d3a56f3da/research/absolute-shtuka-boolean-splitting-minimum-index-and-dual-repair.md). After rational splitting, multiply the Smith indices of the actual graded images in saturated prefixes. This constructs a minimum-index adapted sublattice. Local link-index products can overcount; optimal Smith groups need not be unique; enlargement and shrinking have dual, potentially different prices. No Frobenius-compatible splitting or arithmetic height inequality is asserted.
