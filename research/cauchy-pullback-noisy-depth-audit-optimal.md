@@ -33,6 +33,29 @@ With **no rereads**, let P be a finite set of available integer depths and put R
 
 If all mandatory intervals are pairwise disjoint and have at least R available depths, the same optimal adaptive count k(t+1)+t+s holds without rereads. In the adaptive strategy read distinct sites in each still-unconfirmed interval. Every nonsplit board is nonzero throughout at least one mandatory interval, and after R reads in a group the global error/erasure allowance forces either t+1 zeros there or t+1 nonzeros in total. Thus it never needs to reuse a site. With arbitrary overlapping intervals, the fixed greedy bound and impossibility criterion still apply; no general no-reread adaptive optimum is asserted.
 
+## Overlap can make the no-reread adaptive budget larger
+
+The distinction from [Erdős's fixed multicover theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b01fe4192b82df3d14de3b70fb448a47b7fd792c/research/dvr-pullback-precision-multicover-noisy-zero-test.md) is visible on five available depths. Take mandatory intervals [1,3] and [3,5], with a diagonal mask and each allowed entry either zero or at its highest detectable valuation. These are honest Smith bands: select pairs (a,b)=(1,3),(3,5) and floors 0,2. The four possible truth words are 00000,11100,00111,11111. With one wrong report, repeated-read adaptation needs only three queries of the common depth. Without repeats, **even adaptive ordering needs all five**. The recursion below verifies the exact five: a candidate remains live precisely while its mismatch count is at most one, and one minimizes the larger successor depth over unused sites. The all-five upper bound holds by three-site distance from the zero word. Thus the packing number alone does not give the no-reread adaptive budget, even with just one wrong report, k=1, no erasures and nonempty interval overlap.
+
+```js
+function overlapExample(){
+ const truths=[0,0b00111,0b11100,0b11111],memo=new Map();
+ function f(used,budgets){
+  if(!budgets[0]||!budgets.slice(1).some(Boolean))return 0;
+  const key=used+":"+budgets;if(memo.has(key))return memo.get(key);
+  let best=Infinity;
+  for(let j=0;j<5;j++)if(!(used>>j&1)){
+   const costs=[0,1].map(b=>f(used|(1<<j),budgets.map((v,i)=>v&&v-Number((truths[i]>>j&1)!==b))));
+   best=Math.min(best,1+Math.max(...costs));
+  }
+  memo.set(key,best);return best;
+ }
+ const value=f(0,[2,2,2,2]);if(value!==5)throw Error("overlap example");
+ return {value,states:memo.size};
+}
+console.log(overlapExample());
+```
+
 ## Replay
 
 Checks the coordinate visibility formula on 40 depth/valuation models and greedy optimality on all 1,024 interval families on four depths. The adversarial budgets above follow by the explicit strategies and lower-bound transcripts.
