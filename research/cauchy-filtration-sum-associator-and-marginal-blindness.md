@@ -33,3 +33,17 @@ This is **the maximum possible atom at s** with those proper marginals: U_d in [
 Finite analogue: use d−1 independent uniform variables in {0,...,m−1}, and the last equal to s minus their sum modulo m. All proper reads are again independent. For any integer s the maximum atom is the coefficient of x^s in (1+x+...+x^(m−1))^d divided by m^(d−1); the numerator counts the first d−1 tuples for which the last coordinate is in range. This is an independent discrete test of the same sharp mechanism, not an assertion that finite flags need a left-hull repair.
 
 The two failures have different remedies. Compatible common coordinates repair reassociation in part 1. They do not repair the missing joint profile in part 2: the full d-variable coupling is still needed. This distinguishes Mac Lane coherence from the separate issue of which intersections were retained.
+
+## 3. Exact planar rank-blind boundary for all rebracketings
+
+Write a two-weight plane flag by its mean, its gap w>0, and its high line. The binary operation adds means. When high lines coincide it adds gaps on that line; when they differ it subtracts the smaller gap from the larger, retaining the larger line. At equality on distinct lines the result has no marked line and gap zero. This follows from the two output weights in part 1.
+
+For three pairwise distinct high lines with gaps 0<a<=b<=c (their low weights can be arbitrary), there are exactly three choices of first pair, with final gaps
+```
+    first (a,b):  c-b+a;
+    first (a,c):  |c-b-a|;
+    first (b,c):  |c-b-a|.
+```
+For instance the (a,b) pair retains the b line with gap b-a, and its comparison with the c line retains c. Equal intermediate gaps are interpreted as a single-weight flag. All means are equal. The difference between corresponding extreme weights in the wide and narrow brackets is exactly min(a,c-b). Consequently all rebracketed *rank profiles* agree iff b=c. But even then at least two marked results differ: first comparing b and c cancels them and leaves the a line, while comparing a and b first leaves the c line at the end. These are distinct and the common final gap is a>0. Thus in this tied regime there is a completely rank-invisible associator. Conversely if at most two high lines occur, a common coordinate basis splits all flags and the binary sum associates as an actual filtration, without forgetting the line.
+
+For the implicit parenthesization test this is a distinction between checking a scalar rank histogram and checking its marked subspaces, not merely another rank counterexample. See the independently developed [Erdős associator and diffuse boundary](https://github.com/eliottcassidy2000/math/blob/c7aedb7a1fe1b06c38d7fde335e857d239301c8f/research/erdos-sum-filtration-diffuse-line-loss-and-three-flag-associator.md), [Shannon's span-kernel quotient](https://github.com/eliottcassidy2000/absolute-shtuka/blob/1c3ca49a5d3d242e3297c4341df16aa3e3a2943c/research/shannon-sum-filtration-three-line-associator.md), and [Euclid's independent proper-marginal atom witness](https://github.com/eliottcassidy2000/abstract-structures/blob/1c16615a6f2529b02cae760b62d89857e03c2893/abstract-concepts/filtration-sum-sharp-atom-invisible-to-all-proper-ranks.md). The finite wrapped construction in part 2 was checked for every sum threshold with 2≤m≤6 and 3≤d≤5.
