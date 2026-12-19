@@ -1,0 +1,13 @@
+# Cap two reads the first invisible bit of an all-unit tournament chart
+
+Continue the [cap-one decoder](https://github.com/eliottcassidy2000/absolute-shtuka/blob/bc7212eeab5245daf61bfe73dcaa0e1a636d1bcb/sources/hadamard-project-zeros-cap-one-binary-tournament-reconstruction.md) attached to the ordinary lattice comparison for [Project Zeros uniform image growth](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-zeros/src/P/M50779.lean#L109-L118). In this note the ring is Z_2, the named basis is in identity form, and every entry in the q-by-r outsider block X is odd. Cap one is identical for every such chart. At cap two, exactly (q−1)(r−1) pointed double-exchange bits suffice to recover X modulo four **up to row and column signs**. This is optimal among double-exchange corners. It concerns the mod-four chart, not exact higher valuations or an action in the Lean model.
+
+Fix the first row and column as marks. For each i,j other than them, take the r-row corner replacing pivot columns 1,j's basis rows by outsider rows 1,i. Leave the marked r rows unscaled, and scale every other row by 4. By the corner formula, its normalized index is
+```
+min(2, v2(X11 Xij − X1j Xi1)).
+```
+Indeed, every competitor costs at least two. A one-exchange unit minor at distance one exists by keeping one of those outsiders and restoring one missing basis row, since all entries are odd. The minimum is 1 or 2. It is 2 exactly when the oriented four-cycle cross-ratio X11 Xij / (X1j Xi1) is +1 modulo four; otherwise it is −1.
+
+Write the units mod four as signs. Multiplying rows and columns by signs lets us set the first row and column to +1; this is unique on the block (the common simultaneous sign acts trivially). In this normalization each pointed four-cycle sign is the corresponding interior entry. In the tournament dictionary, signs are cross-edge bits for two marked shores, while switching all cross edges incident to a vertex is a gauge change. Thus this is a spanning-tree normalization of the complete bipartite comparison graph: the first row and column form a tree, and each unread edge closes one four-cycle. There are 2^((q−1)(r−1)) chart classes, and any double-exchange corner has only two outcomes, so no smaller double-exchange bank suffices even adaptively. This does not claim a lower bound for richer shifts.
+
+Replayed the normalized sign formula against 27,664 four-cycle tests from all odd residue blocks through 3 by 4. The dense assumption is essential to this simple proof: on a sparse chart the one-exchange competitor need not be a unit and a longer fundamental cycle can carry the missing bit.
