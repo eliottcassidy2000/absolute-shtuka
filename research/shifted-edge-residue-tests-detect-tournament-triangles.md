@@ -14,7 +14,7 @@ For the four tournament classes on four vertices the all-pass laws are the follo
 | 0222 or 1113 | \(1-6z+14z^2-13z^3\) |
 | 1122 | \(1-6z+13z^2-10z^3\) |
 
-At \(Q=3\) the labeled counts are 24, 18, 18, and 12 out of 81. Thus the coefficient of \(z^2\) recovers the number of directed triangles, but the two non-self-converse classes in the middle remain paired. The counts 12 and 24 here are labeled residue assignments, not orbit sizes or Hamilton-spine multiplicities.
+At \(Q=3\) the labeled counts are 12, 6, 6, and 6 out of 81. At $Q=9$ the counts are 3276, 3204, 3204, and 3150 out of 6561, so the strong class separates from the middle converse pair. Thus the coefficient of \(z^2\) recovers the number of directed triangles, but the two non-self-converse classes in the middle remain paired. The counts 12 and 24 here are labeled residue assignments, not orbit sizes or Hamilton-spine multiplicities.
 
 These four polynomials can be evaluated by testing the cycle sums on each of the 64 edge subsets, as in the following replay. It independently checks 425,088 labeling cases over \(A=\mathbb F_3\) and \(A=\mathbb F_3^2\) for all 64 arc orientations. This is a local finite graph test, not a construction of a Frobenius descent datum.
 
