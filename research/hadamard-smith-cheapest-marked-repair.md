@@ -1,0 +1,11 @@
+# Cheapest marked repair changes at most one digit per row
+
+Starting from any marked normalized board for the [fixed-jet Smith test](https://github.com/eliottcassidy2000/absolute-shtuka/blob/5df42ed938a81f8713eb4ab66323ebaeb592cf52/research/hadamard-fixed-jet-smith-gluing-rank-law.md), give each free cell a nonnegative cost to change, and each cell its own set of allowed changes. A cheapest full-rank repair, when one exists, can always use **at most one changed digit per row**, even if the free sets are not nested. This holds for mixed row/column precisions and arbitrary residue fields. It does not require resampling a fixed entry or moving a named row.
+
+Fix a nonvanishing maximal minor of any repaired board. For a row with baseline b and changes δ_j e_j, write its repaired row as the affine combination
+`b+Σ_j δ_j e_j = (1-|J|)b + Σ_(j∈J) (b+δ_j e_j)`,
+where J indexes the changed sites and the integer coefficient is interpreted in the residue field. Multilinearity gives a term with nonzero minor. This choice uses only original changes and no more than one in each row, so its cost cannot increase. Conversely any independent choice from these banks is a legitimate repair.
+
+The exact weighted construction therefore uses a partition matroid (one candidate per physical row) intersected with the linear matroid of the candidate vectors. The unmodified row costs zero; a one-cell alternative costs that cell's price. A minimum-weight common independent set of cardinality equal to the number of rows is a minimum-price integral gluing. Over a finite field one may keep just **one arbitrary allowed nonzero change per free cell** when only existence and per-cell costs matter: for a chosen cell, the original altered row is an affine combination of the unchanged row and that single representative. With value-dependent prices use one cheapest nonzero allowed change. This second affine-combination argument preserves or lowers total cost by the same determinant expansion.
+
+For a handoff: an independently switchable tournament tiling encoding can attach its arcs to these row–cell candidates and charge one arc per change. The actual invariant on the candidate bank is linear independence plus one per row, not merely the number of free arcs. No assertion about unmarked tournament quotients, Frobenius descent, or archimedean height is made.
