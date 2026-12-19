@@ -1,0 +1,19 @@
+# The spanning rank raises the shared line-test obstruction
+
+The [pencil and non-pencil comparison](https://github.com/eliottcassidy2000/absolute-shtuka/blob/0ec6cbb557457a064a69585e1adacfcd0d2ab6ce/research/riemann-shared-residue-line-tests-sharp-joint-success-floor.md) extends to every spanning rank. Let k distinct F_q lines span rank r≥2. Feed them d independent uniform common columns, and let a test pass iff its evaluation is not zero on at least one column. Set Q=q^d. For r≤k≤q+r−1, the sharp probability floor for all passing is
+
+    (Q−1)^(r−1) (Q+r−1−k) / Q^r.
+
+The minimizing construction uses k−r+2 lines in one plane and r−2 independent outside directions. If Q>2 and k>r, these are exactly the minimizers up to a change of coordinates. With one column, the least possible number of tests making joint success impossible at spanning rank r is therefore q+r−1. At q=2 and d=1 the minimum is attained by a basis plus any additional form having even support in that basis; it need not be a pencil. For d>1 the displayed floor stays positive throughout its sharpness interval.
+
+## Proof
+
+Choose r independent forms first; their evaluation vectors can be identified with independent uniform coordinates in the extension field F_Q. The other forms still use coefficients in F_q. Passing the first r tests is the torus (F_Q^*)^r. Each later failure plane meets that torus in at most (Q−1)^(r−1) points: fix all but one coordinate with a nonzero coefficient and solve uniquely for it. Subtract k−r such bounds from the torus size and divide by Q^r.
+
+If each extra form compares the same pair of coordinates with a different nonzero F_q ratio, each failure plane attains the intersection bound and the torus intersections are disjoint. There are q−1 extra ratios, accounting for the full stated interval and attaining the bound.
+
+For rigidity when Q>2, a form with at least three nonzero coefficients misses the intersection bound strictly. After designating one coordinate to solve for, one can choose the other nonzero summands to add to zero: any number ≥2 of nonzero summands can be made to sum to zero using pairs and, when necessary, one triple. Then the designated coordinate would be zero and is not allowed in the torus. Thus all additional forms at equality have support two. Two equations on distinct pairs can always hold simultaneously on the torus: their two distinct edges form a forest, so one can assign a nonzero value at a root and propagate. Equality of the union bound therefore forces all extra forms to use the same pair. At Q=2 the torus instead has one point, and the exceptional description follows by evaluating each form there.
+
+For d>1, zero success beyond this short interval has a different classical description. The common evaluation map has a kernel of dimension at least r−d. When r>d, zero success means the selected lines meet every (r−d)-dimensional vector subspace. Without a spanning-rank restriction, the [Bose–Burton theorem](https://doi.org/10.1016/S0021-9800(66)80007-8) gives the minimum (q^(d+1)−1)/(q−1), realized by a complete (d+1)-dimensional vector subspace. This includes the [Fano example at two shared columns](https://github.com/eliottcassidy2000/absolute-shtuka/blob/959f652e256dfd0e4a44daed1d20090cd628ce23/research/shared-residue-one-dimensional-tests-matroid-law.md). The exact sharp spanning-rank threshold for d>1 is not claimed here. If r≤d, an injective evaluation map exists, so zero success is impossible for any line bank.
+
+The proof uses the same freedom on two independent graph edges as the [graphic cycle law](https://github.com/eliottcassidy2000/absolute-shtuka/blob/d3f446658f5a0864ac7a39eddd90d476ab4de34a/research/hardy-shared-residue-tests-graphic-cycle-law.md), but the torus bound applies to all linear tests, including those not represented by any graph. These are local residue readouts, not a construction of Frobenius gluing.
