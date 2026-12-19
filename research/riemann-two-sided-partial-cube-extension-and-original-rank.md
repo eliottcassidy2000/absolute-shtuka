@@ -1,0 +1,16 @@
+# Partial binary cubes extend by a full half-cube
+
+Start with distinct nonzero binary primal supports x and distinct signed-binary dual supports y(x) in dimension d≥3, whose integral pairing sum is I_d. Suppose there is at least one old row. Then there is a matching frame in dimension d+1 on **n+2^d** rows, still using distinct nonzero supports in both banks. This extends the [full cube](https://github.com/eliottcassidy2000/absolute-shtuka/blob/89c0bd958d4f992ff62c18b08cfc98d3de865588/research/full-binary-cube-two-sided-integral-projection-without-padding.md) and propagates the [partial Fano solutions](https://github.com/eliottcassidy2000/absolute-shtuka/blob/e668a36dd084f60993faeaa128a7524cfe068af7/research/riemann-two-sided-fano-parity-all-profiles.md), without padding by untested axes.
+
+## Construction
+
+Put the old rows and supports in the last-bit-zero half. In the other half put each primal direction (z,1), z∈F₂^d. Choose one old row x_*, with dual support y_*. Pair the new directions with dual supports (z⊕x_*⊕y_*,1). Before changing supports, put the sign σ(z)=(-1)^(z₁+⋯+z_d) on all supported coordinates in each new dual row. For each output column, every new pairing coordinate is a signed sum of a Boolean polynomial in z of degree at most two: it is a product of at most two bit coordinates or complemented bit coordinates. That sum is zero for d≥3. For the final dual column only, multiply these signs globally by a constant so that the row z=x_* has sign −1.
+
+The old primal row (x_*,0) and the new row (x_*,1) have dual supports (y_*,0) and (y_*,1). Swap those **supports**, leave all old bits and their signs unchanged, and move the final-coordinate sign −1 from the new row to the old row. The pairing changes only by the last unit diagonal: the replacement in that column is −(x_*,0)+(x_*,1). The old block remains I_d, so the entire pairing is I_(d+1). Unit minors for signed vectors with distinct supports preserve the pair marks at every prime as before.
+
+## Two consequences
+
+1. For every k≥3 and d'=0,1,2,3,4, the complete graph on 2^k−1−d' original axes has an integral rank-k projection retaining all pairs on both sides without extra axes. This follows by carrying the defect d' of the Fano tables through the extension unchanged. In saturated multipartite graphs it likewise gives zero auxiliary cost for those five near-all-odd profiles at rank k: assign the listed supports to odd parts, then fill the even parts with the unused supports and balanced signs.
+2. A saturated complete (2^k−1)-partite graph with **all parts even** has exact minimum rank k+1 on its original axes. Rank k is ruled out by the [parity obstruction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/36ac40b277ce39b4fdc3afa4b9f9277bc7b28a2a/research/riemann-two-sided-mark-exact-multipartite-auxiliary-budget.md). Split each part into two odd subclasses to get 2^(k+1)−2 classes, use the one-defect complete palette on those classes, and expand with signed balances. This only adds comparisons, not coordinates. For k=1 use rank two directly. More generally the same argument gives exact rank k+1 whenever the number t of odd parts is <k and t≤3: after splitting the even parts the defect at rank k+1 is t+1.
+
+These are exact two-sided coordinate-mark constructions. They do not claim a global object for arbitrary integral input lines.
