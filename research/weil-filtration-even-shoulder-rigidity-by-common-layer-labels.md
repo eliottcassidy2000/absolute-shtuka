@@ -1,0 +1,21 @@
+# The even-dimensional rigidity interval closes at both half-unit endpoints
+
+For n=2m≥4, let X₁,…,Xₙ have independent uniform proper marginals on [0,1). For a threshold c in (0,n), consider the largest possible atom of their sum S at c. The standard modular extremizer μ has S≡c mod 1 and projects onto the independent law in every proper chart. It is the **unique** maximizer if and only if |c−m|≤1/2.
+
+The unit-band upper bound and modular attainment are in the [sharp atom law](https://github.com/eliottcassidy2000/abstract-structures/blob/1c16615a6f2529b02cae760b62d89857e03c2893/abstract-concepts/filtration-sum-sharp-atom-invisible-to-all-proper-ranks.md). [Cauchy's parity trade](https://github.com/eliottcassidy2000/absolute-shtuka/blob/f7688aa03a0394be48ca9b95cd5cb061aa7205fb/research/cauchy-filtration-atom-odd-dimension-rigidity-exact-cutoff.md) proves nonuniqueness outside the stated interval. The advance here is uniqueness on the rest of the even shoulder, including the endpoints (for arity four: 3/2 through 5/2).
+
+## Outside the exceptional cube
+
+Reflect if necessary, and put c=m+η, 0≤η≤1/2. Let ν be any maximizing law. As in [Shannon's shoulder reduction](https://github.com/eliottcassidy2000/abstract-structures/blob/9888138a4e12bb2e14cdc718ec6082f952daecd7/research/shannon-sum-filtration-even-shoulder-rigidity.md), condition on X_i=t. Independence of proper marginals gives independent proper marginals of the remaining n−1 coordinates. The conditional atom upper bounds for c−t integrate to the sharp full upper bound by the unit-band formula. Thus ν must be conditionally extremal almost everywhere. If t≥η, the conditional target c−t lies in [m−1,m], the odd-dimensional uniqueness interval; hence the conditional law coincides with the canonical modular coupling there. This applies to every i, so ν agrees with μ on the complement of B=[0,η)^n. If η=0 the proof is already complete.
+
+## Every proper chart identifies the same remaining layer
+
+The restrictions ν|B and μ|B have identical proper projections, since their full proper projections agree and the exterior agrees as a measure. For each i write S_i=S−X_i. On μ|B, S is η+j for some integer j. Since 0≤X_i<η, every S_i lies in a window
+
+    J_j = (j,j+η].
+
+Consequently every S_i under ν|B lies almost surely in the union of those same windows. For i≠h these numbers obey |S_i−S_h|=|X_i−X_h|<η. Distinct windows are spaced by at least 1−η≥η, so at any such point all S_i belong to a single common J_j. The strict bound on the difference still holds at η=1/2. The layer label j is now readable by *each* deletion chart independently.
+
+Let ν_j and μ_j be the restrictions to that common label. They still have identical proper projections: in the chart deleting i the restriction is just the chart-measurable test S_i∈J_j. On μ_j the sum is η+j. Thus the nonnegative test (S−η−j)^2 has zero integral on μ_j and the same integral on ν_j, because every term uses at most two coordinates, strictly fewer than n. Hence ν_j also has S=η+j almost surely. All layers together give S≡c mod 1 on ν|B, and exterior equality supplies the same congruence on the whole law. The first n−1 coordinates are already jointly uniform, so the residue congruence determines the last coordinate and ν=μ.
+
+This avoids the global vanishing polynomial whose degree grew with the number of layers: separating first reduces the entire test to a second moment. The [block-cut boundary register](https://github.com/eliottcassidy2000/abstract-structures/blob/5ef261785c4d1b94020c18d15cc3cd5dce0e999a/research/moonshine-wired-polarization-block-cut-exact-seam.md) is an analogue of splitting by a visible boundary; the [nested-partition run capacity](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/nested-partition-minority-run-capacity.md) is an example where forgetting the coarse label changes the observable; [grid-aligned seam budgets](https://github.com/eliottcassidy2000/absolute-shtuka/blob/15eaf12febd963311c5d9d774f4c7d9aa738f76e/research/weil-sum-filtration-grid-aligned-seams-box-for-arbitrary-quotas.md) give a different example of exact locality after labels are fixed. This is a statement about scalar coupling of rank laws, not about the existence of absolute shtukas or a cross-prime comparison.
