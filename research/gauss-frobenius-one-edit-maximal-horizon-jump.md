@@ -16,3 +16,11 @@ The sole edit changes the e_m coefficient of the second named generator from 0 t
 For L, the first k conjugates span e_0,…,e_k modulo π until this reaches the full board; the horizon is r−1. For L', the first m conjugates contain e_0,…,e_(m−1) and e_(i+1)+e_(i+m) for 0≤i<m. Using i=0,…,m−2 successively extracts e_m,…,e_(2m−2). The final mixed vector e_m+e_(2m−1) then gives the last direction. Hence m conjugates suffice and fewer cannot supply r independent directions from two columns per conjugate. This argument works over every residue characteristic. Nakayama turns the spanning assertions into exact integral equality of the orbit sums.
 
 The universal upper horizon r−1 for two initial directions also follows directly: successive residue-span dimensions strictly increase until stable, and the first contributes two. Thus editing one named coefficient allows the entire possible range between the extremes in this family. The result tests what a marked local frame must retain. It does not supply compatibility between primes.
+
+## Why this does not contradict the stable-axis bound
+
+[Shannon's simultaneous one-edit bound](https://github.com/eliottcassidy2000/math/blob/60845c99591f52c4276c68b34206c899701e9d1e/research/frobenius-hull-stopping-time-stability-under-marked-edits.md) is for coordinates whose axes are fixed by Frobenius. The basis above is instead *transported*: its edited axis e_m successively points along different axes. Both results are instances of a single comparison. If two banks share a final hull and their differing columns have residue differences in a subspace W, then their t-step prefix spans agree after quotienting by
+```
+W_t = W + σW + … + σ^(t−1)W.
+```
+When the faster bank closes at t, the slower one has codimension at most dim W_t, and every next step gains at least one until it closes. Thus the delay is at most dim W_t. For a stable one-dimensional axis this is one. In the moving-axis family at t=m the comparison span is m-dimensional, and the actual delay is m−1, which is already the maximum permitted by the rank-two initial bank. The distinction is whether the edit is stable under transport, not how many coordinates it occupied on the original chart.
