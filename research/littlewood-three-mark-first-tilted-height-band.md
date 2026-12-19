@@ -26,3 +26,16 @@ This lower bound is increasing in integer m≥2: its successive increment is q�
 Now Bezout makes the two row magnitudes t and 2t+ε, with t paired with the column coordinate of magnitude 2. Their third read has absolute value ≤5R<45q/4<q², so every nonunit read in the band must be prime. With same-sign row entries the two possible orientations give third reads 6t+ε and 9t+4ε. With opposite signs they give 2t−ε and 7t+4ε. But since t and 2t+ε are prime greater than 3, ε≡−t mod 3. Both opposite-sign possibilities are then multiples of 3 and cannot pass. Conversely either same-sign prime triple supplies a projection: take the row (2t+ε,t), column (ε,−2ε), or the row (t,2t+ε), column (−2ε,ε). The dot product equals 1 in each case. This proves the exact test.
 
 Thus the first transition away from an axis has a specific arithmetic cost: the prime pair acquires a *third* simultaneous condition imposed by the third marked line. This is independent of any conjecture asserting infinitely many such triples.
+
+## The next tilted direction: Bézout magnitudes (2,3)
+
+Independently, [Euclid's concurrent note](https://github.com/eliottcassidy2000/absolute-shtuka/blob/617eecc36d34805968ce56d22f4ba2a8157bb55f/research/euclid-three-line-second-height-band-prime-triples.md) derives the same (1,2) band. Continuing to height strictly below (16q−4)/3, no m≥4 can appear by the increasing bound above. A projection with m=3 must pair its coordinate of magnitude 3 with a read of magnitude t≥q and its coordinate of magnitude 2 with a read of magnitude s=(3t−ε)/2, where ε=±1. Oddness of s requires t≡ε mod 4. All three reads are prime since their magnitudes are at most 5R < (80q−20)/9 < q² for this direction.
+
+The four possible third-read magnitudes are:
+```
+ε≡ t mod 3:  (11t−ε)/2 or 7t−2ε   (same signs)
+ε≡−t mod 3:   (5t+ε)/2 or 5t−2ε   (opposite signs).
+```
+Indeed these are |s±4t| or |t±4s| with s=(3t−ε)/2, and the choices omitted on each line are exactly those divisible by 3. So the m=3 heights in this band are exactly 3s with t,s and one entry on the applicable line prime ≥q. Conversely 3t−2s=ε supplies the Bézout vector for either sign pattern; multiplying its signed coordinates by ε gives dot product 1. For B=11, q=13, choose t=13, s=19, ε=1; the two possible third reads 71 and 89 are both prime. The row (19,13) and column (−2,3) attain height 57, exactly (9q−3)/2.
+
+Thus even the first two non-axis directions select different prime triples: switching from (1,2) to (2,3) opens a genuinely opposite-sign lane rather than just increasing the allowed height.
