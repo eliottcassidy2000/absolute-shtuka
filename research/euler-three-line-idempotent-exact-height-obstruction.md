@@ -1,0 +1,13 @@
+# The three-line integral projection obstruction costs more than B in height
+
+For the [fixed forward columns](https://github.com/eliottcassidy2000/absolute-shtuka/blob/eff837da2f6283347ee32eef0591f6239fd9e3d6/research/common-idempotent-finite-prime-smith-lift-and-all-prime-obstruction.md) e₁,e₂,(1,4), the lower bound B/5 can be strengthened to **at least the least prime strictly greater than B**, for B≥5. In fact the integral projection problem with an arbitrary finite bank of forward primitive columns in rank two reduces to a pair of integers and a shortest Bézout vector.
+
+An integral rank-one idempotent is (P=v\ell), with (v\) an integral primitive column, (ell=(a,b)) an integral row, and (ell(v)=1). Thus a,b are coprime. A primitive input column w retains its Smith factor at p iff (ell(w)) is a p-adic unit. Also the max-entry height is exactly (|P|_\infty=|v|_\infty|ell|_\infty). For the three displayed inputs, finite admissibility is exactly that a,b,a+4b are nonzero integers with no prime factor at most B.
+
+If both |a| and |b| are smaller than the least prime q>B, then each must be 1. But a+4b is then ±3 or ±5 and fails. So at least one of |a|,|b| is ≥q, and the projection height is ≥q. This uses the first two coordinate tests themselves, rather than bounding the size of an arbitrary failing read by five times the height.
+
+## When the lower bound is attained
+
+For B≥5 the optimum is exactly q iff at least one of (4q-1,4q+1,q-4,q+4) has no prime divisor at most B. Indeed if (|P|_\infty=q), then the preceding lower bound implies (|ell|_\infty=q) and (|v|_\infty=1). The other row entry has absolute value either 1 or q, by the same rough-number criterion. The latter would contradict coprimality, so one entry is a unit and the other is ±q. Conversely each of these choices has a standard coordinate Bézout vector of height one and works exactly when its last read passes. For example the optimum is 7 at B=5 or 6 (7+4=11), 11 at B=7 (11−4 has a forbidden prime, but 4·11−1=43 works), and strictly above q at B=23: here q=29 and all four candidates 115,117,25,33 have small factors.
+
+For any finite forward bank, if the row is primitive then a Bézout vector exists and can be checked independently of the bank. At all primes every primitive column read must be ±1. If two of the columns are rationally independent, their four possible sign choices determine at most four candidate rational rows, so all-place feasibility reduces to checking integrality and the other reads in a finite list. A unit read guarantees primitivity and supplies a Bézout vector. This is a projection-height obstruction in the fixed comparison model, not a global height estimate for an absolute shtuka.
