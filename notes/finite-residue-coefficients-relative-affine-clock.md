@@ -1,0 +1,3 @@
+# Relative affine clock for finitely defined Witt coefficients
+
+[Proof on math/main](https://github.com/eliottcassidy2000/math/blob/b4b42b4ebfe25d071cccb006427c56be5c241ba0/research/absolute-shtuka-finite-residue-coefficients-one-affine-clock.md). A contracting summand is forced; a homogeneous Lang frame and a marked particular solution identify the remaining register with a constant lattice on which relative Frobenius acts by one integral affine automorphism. This transfers fixed-point counts and minimum degrees to nonconstant coefficients over a fixed finite residue field, not to descent across primes.
