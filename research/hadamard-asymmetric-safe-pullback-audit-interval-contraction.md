@@ -1,0 +1,15 @@
+# Exact safe audit with unequal pullback deadlines
+
+The [equal-depth interval audit](https://github.com/eliottcassidy2000/math/blob/12b372b075c6ac34b6a1f882a720ce47876ebeab/research/dvr-pullback-additivity-optimal-depth-read-budget.md) extends to unequal deadlines in a way that genuinely uses the write mask. This note treats the two finite Smith lists a_i,b_j (discard zero exponents) and allows independent entries K_ji only on allowed cells. A split extension is exactly one with v(K_ji)>=min(a_i,b_j) at every allowed cell. A *safe* query must return zero for every split extension, not just for the zero comparison matrix.
+
+At deadlines x for the first constraint and y for the second, the correction vanishes iff on every allowed cell
+```
+v(K_ji) >= w_ji(x,y) = min(y,b_j) − max(x−a_i,0).
+```
+Indeed each scaled column in the marked comparison must vanish in the diagonal second quotient. So a query is safe iff w<=min(a_i,b_j) everywhere, and it detects the hardest nonsplit state on a cell iff equality holds there.
+
+**Exact contraction rule.** Regard integer depths as a line. Delete the step from j to j+1 whenever it lies inside an allowed *upward* interval [a_i,b_j'] with a_i<b_j' (target index written j' to distinguish it from the depth). Contract each remaining connected interval of the depth line to one block. Then the minimum number of safe queries is the minimum number of blocks that intersect every allowed closed interval [min(a_i,b_j),max(a_i,b_j)]. This is ordinary interval stabbing on the contracted line, solvable by the smallest-right-endpoint rule.
+
+To prove it, when x<y an upward cell is unsafe exactly when a_i<y and b_j'>x, that is, when its open interval meets (x,y). A downward cell is never unsafe. Thus [x,y] lies in one uncut block precisely when the query is safe. For a downward cell, equality in the safe threshold is exactly b<=y and a>=x, i.e. its interval meets [x,y]. For an upward cell, a safe positive-length query can only reach equality by touching a at y or b at x; this is again exactly intersection. A singleton query obeys the original closed-interval test. Consequently one can enlarge every increasing query to its whole block (truncate unbounded blocks to the extreme marked depths). A decreasing query x>y cannot improve the symmetric read at x: upward cells never attain equality and any downward interval it detects contains x. This proves the reduction. On the clean transcript a single entry of valuation min(a,b)−1 can hide unless one detecting query is used, giving the same optimum for adaptive safe queries.
+
+**Strict gain.** Permit only the two named cells with (a,b)=(2,3) and (5,6). The symmetric audit needs two reads. One asymmetric query (x,y)=(3,5) touches both intervals safely; it tests thresholds two and five respectively. Allow the missing cross-cell (2,6), and this query is no longer safe. This result does not cover strategies allowed to query false positives on split instances and interpret their entire transcripts, nor Frobenius gluing.
