@@ -1,0 +1,21 @@
+# An ordinary-line obstruction to small integral height
+
+For a prime p and k≥3, let M be an integer matrix of rank k over both ℚ and F_p. In a rank-k factorization mod p, suppose the row and column banks each represent every projective direction once. Let H=max |M_ij|, and put N=(p^k−1)/(p−1). Then
+```
+H ≥ p,                    and       N ≤ Σ_(j=0)^H binom(k+2j−1,2j).
+```
+The first bound still holds after removing at most p^(k−3)−1 row directions and at most p−2 column directions, provided the retained mod-p and rational ranks are k. Only the stated prime chart is assumed; for p>2 this is not an all-prime pair-preservation claim.
+
+## 1. Why a nonzero multiple of p must occur
+
+Suppose H<p. The modular zero pattern then agrees with the literal zero pattern over ℝ. Factor the real rank-k matrix into row covectors and column vectors. Distinct remaining projective columns mod p are distinct real projective points: their rank over F_p is two, so some integer 2×2 minor stays nonzero over ℝ. The resulting real configuration spans rank k.
+
+For two retained points, the projective line joining their labels over F_p contains p+1 points. Even after the stated deletions, at least three remain. In the full row bank the covectors annihilating this line form a projective (k−3)-space; they number (p^(k−2)−1)/(p−1), and any proper vector subspace of these covectors contains at most (p^(k−3)−1)/(p−1) directions. Their difference is p^(k−3). Therefore the retained annihilating bank spans the full (k−2)-dimensional space. Choose k−2 independent rows there. Their real covectors are independent too, by a nonzero integer minor of the corresponding rows. The common real kernel has dimension two, and it contains the three retained columns because each modular zero was literal. So the real line through any two remaining points contains a third. This contradicts [the real projective Sylvester–Gallai theorem](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0008414X00045302#page=1). In particular some matrix entry is a *nonzero* multiple of p even when a small number of directions were removed.
+
+## 2. When the alphabet is fixed and rank grows
+
+Use the indicator of divisibility by p on the integers in [−H,H]. Interpolation at squared arguments gives an even polynomial of degree at most 2H. Its entrywise evaluation produces the point–hyperplane incidence matrix A of PG(k−1,p). The diagonal of AAᵗ is (p^(k−1)−1)/(p−1), and the off-diagonal is (p^(k−2)−1)/(p−1). Thus AAᵗ is p^(k−2) times the identity plus a nonnegative multiple of the all-ones matrix, so A has rank N. Evaluate the polynomial in a real rank-k factorization, as in the [binary parity-rank proof](https://github.com/eliottcassidy2000/absolute-shtuka/blob/cb442870066d75981445d897c4f50bef74d9a091/research/weil-full-cube-height-walsh-rank-lower-bound.md). The degree-2j terms factor through the homogeneous monomials of that degree and give the asserted inequality.
+
+For each fixed p, writing α=2H/k yields asymptotic lower coefficient α/2, where (1+α)log(1+α)−α log α=log p. As p grows that coefficient is asymptotic to p/(2e); the order of limits is first k→∞ at fixed p. For p=2 the appended-zero Walsh proof supplies 2^k rather than N on the left.
+
+Three archive comparisons: the [paired projection atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/493fc9c8e1ccd431125261b7dacc4839f689abcd/concepts/marked-integral-lattice/paired-projection-spreads-and-smith-gluing.md) distinguishes row and column carriers; the [one-sided Boolean threshold](https://github.com/eliottcassidy2000/absolute-shtuka/blob/6392bbb2d2064bcb3aba9bb3c5c4613342a662c0/research/boolean-moment-threshold-box-versus-flat-smith.md) shows how an integral comparison can disagree with its modular shadow, while here a disagreement somewhere is mandatory; and the [tribonacci projective line](https://github.com/eliottcassidy2000/math/blob/e7f18cfffd75bec818080a9f6d9bce963e94cf8a/research/weil-chan-pak-tribonacci-five-slot-zero-stencil.md) uses the same rank-three point/line incidence but never identifies modular and real zeros. These height bounds do not construct a global comparison or say anything about actual-prime gap bounds.
