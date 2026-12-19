@@ -7,7 +7,7 @@ Let M be a free rank-r module over a discrete valuation ring with uniformizer p.
 - **Minimum:** the sum of the r smallest exponents anywhere among the m lists, counting multiplicities.
 - **Maximum:** the sum of the coordinatewise minima after aligning all m lists in their nondecreasing order.
 
-In particular for three rank-two lists (0,2), (1,3), (2,4) the separate defects are 2,4,6, while their shared-source defect can be 1,2,3. The independently sourced sum 12 is not a possible shared-source value here.
+In particular for three rank-two lists (0,3), (1,3), (2,4) the separate defects are 3,4,6, while their shared-source defect can be 1,2,3. The independently sourced sum 13 is not a possible shared-source value here.
 
 ## Proof
 
