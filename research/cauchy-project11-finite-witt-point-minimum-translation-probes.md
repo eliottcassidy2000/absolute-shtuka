@@ -20,6 +20,14 @@ For the lower bound use R=L[A]=L[U_1,...,U_m]/(U_i^(p^d)), with U_i=T_(g_i)−1.
 
 The same argument works for several lanes of residue degrees m_l and lengths d_l, with different depths r_l: the output dimension is the product of q_l^(r_l), and the exact minimum probe count is the sum of m_l over lanes where r_l<d_l.
 
+## The full budget curve for a single lane
+
+For k convolution probes that must retain every desired coset-invariant function, the smallest possible kernel dimension is
+
+    p^(md − (d−r) min(k,m)).
+
+Let N=p^(d−r). Each candidate a_i belongs to I, so a_i^N=0 by Frobenius and the coordinate nilpotence: every monomial of I contains one U_j to exponent at least p^r. Regard R as a module over L[Z_1,...,Z_k]/(Z_1^N,...,Z_k^N), mapping Z_i to a_i. The dimension of its quotient by the maximal ideal is precisely the joint kernel dimension, by duality. Nakayama's lemma says that this many elements generate R as a module, so dim R is at most N^k times the joint kernel dimension. For k<=m the k coordinate probes U_1^(p^r),...,U_k^(p^r) attain the bound directly by counting surviving monomials. For k>=m one can use the full basis and the target dimension q^r is unavoidable. This also proves the one-probe W_2(F_4) bound without enumeration.
+
 ## Exact small check
 
 For W_2(F_4) at r=1 on F_2-valued functions, the ring is F_2[U,V]/(U^4,V^4), the ideal is (U²,V²), and the desired kernel has dimension 4. A single admissible probe has square zero (every term contains U² or V²), so its rank is at most 8. U² attains this; hence the single-probe minimum kernel dimension is 8, not 4. Two basis probes achieve 4. An exact enumeration of all 4096 candidates in the ideal gave kernel dimensions and multiplicities 8:3072, 10:768, 11:96, 12:128, 13:24, 14:6, 15:1, 16:1.
