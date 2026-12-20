@@ -20,3 +20,17 @@ For a short vector m let W=Σw_i m_i and J(m)=min_i w_i(H(m_i)−m_i). The vecto
 W < N ≤ W+J(m).
 ```
 Indeed coordinate i can descend iff a slice containing H(m_i) fits, which is equivalent to W+w_i(H(m_i)−m_i)<N. The dimension of the intersection is exactly the number of short vectors satisfying the displayed test. A common-field class contributes excess iff a vector with a finite barrier is terminal: its distinct canonical common-field minimum always fits when it does. Thus the largest obstructed integer cutoff is the maximum of W+J(m) over vectors with finite barrier (for integral weights; no such vectors means no obstruction). This is an exact finite formula independent of the size of the eventual cutoff, although it can still be exponential in the number of lanes.
+
+## Computing the last cutoff without enumerating all short vectors
+
+Scan the finite values t=w_i(H(x)−x), x≤a. For each coordinate j and scan value t, let x_j(t) be the largest short exponent whose weighted barrier is at least t, allowing infinity. For a fixed t use one anchor i whose barrier is exactly t and place there the largest such exponent y_i(t). Every other coordinate can independently use x_j(t). The largest bad cutoff is therefore the maximum over t and anchors of
+```
+t + w_i y_i(t) + Σ_(j≠i) w_j x_j(t).
+```
+Every entry scanned comes from an actual terminal vector, and every terminal vector has one such minimum-barrier anchor. This is a polynomial-size scan in the lane count and smallest period a, once the one-dimensional barriers are known.
+
+For F₄ and F₈, H(2)=8 and H(3)=9, by the interval graph with periods 3 and 7. Thus the finite unweighted barriers both equal 6. With arbitrary positive integer weights the first permanently correct strict cutoff simplifies to
+```
+1 + Σ_j w_j + max_(t in {w_j}) [ 2 Σ_(w_j≥t) w_j + 6t ].
+```
+At the candidate t, take exponent 3 on every lane of weight ≥t and exponent 1 elsewhere. This yields 3m+7 for m unit lanes and 20 for (1,2), in agreement with [Lagrange's independent calculation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/91940219eba9de051ef808a59a79fd46a05dc148/research/lagrange-witt-alias-exact-weighted-stabilization.md). For (1,100) it gives 902, attained as the first correct cutoff after the obstruction at 901.
