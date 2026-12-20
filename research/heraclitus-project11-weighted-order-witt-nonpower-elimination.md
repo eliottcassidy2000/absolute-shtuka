@@ -2,7 +2,7 @@
 
 The [monotone-order precision theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/fc04d1a9e41c4594fd25987cb6a8f0b5ac56f01b/research/heraclitus-project11-higher-witt-probes-monotone-order-budget.md) proves powers-of-p sufficiency up to power caps when unweighted orders do not decrease with the digit. Here the caps may be arbitrary integers M_i. Write P_i for the largest power of p at most M_i, and give digit i weight p^i. If **the weighted caps p^i P_i are nondecreasing**, then all pure orders through M_i generate **exactly the same integral translation-operator algebra** as just the orders 1,p,...,P_i in each digit. No division by p is used, so they also agree over every modular quotient of a mixed-characteristic ring. This does not assert that nonmonotone banks have the diagonal Smith formula of the monotone theorem.
 
-For example on W₃ at p=2, caps (7,3,1) retain the same algebra as the seven pure probes of orders (1,2,4), (1,2), and (1). The weighted power cap is 4 everywhere; raw caps decrease. In particular weights below 8 at the origin are all visible integrally, although higher mixed-characteristic slots can still lose precision. On W₂ at p=3 the same claim gives caps (8,2) and full visibility below weight 9.
+For example on W₃ at p=2, caps (7,3,1) retain the same algebra as the six pure probes of orders (1,2,4), (1,2), and (1). The weighted power cap is 4 everywhere; raw caps decrease. In particular weights below 8 at the origin are all visible integrally, although higher mixed-characteristic slots can still lose precision. On W₂ at p=3 the same claim gives caps (8,2) and full visibility below weight 9.
 
 ## Full low-weight layer in a marked tail
 
