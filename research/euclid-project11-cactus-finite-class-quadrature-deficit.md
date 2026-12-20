@@ -25,3 +25,20 @@ For the sharper asymptotic write f(x)=K^x. The optimal quadrature deficit is O(1
 This follows by the integral mean value estimate on each short interval; equality to leading order for the quadrature problem comes from equal increments of ∫√f'. The integral is 2(√K−1)/√log K. The other side of the displayed bracket follows by expanding the actual rotating m-class construction, whose deficit is (K−1)/(2m)+O_K(m⁻²).
 
 The quadrature bound is for the priced cactus model, not integral descent. Optimizing the row relaxation independently may not be tight for all rows of the matrix simultaneously.
+
+## Second-order term for the relaxed optimum
+
+The optimal quadrature deficit itself has the expansion
+```
+J²/(2m) − J² log(K)/(12m²) + O_K(m⁻³),
+J = 2(√K−1)/√log(K).
+```
+This refines [Cauchy's mesh bound](https://github.com/eliottcassidy2000/math/blob/db425385cedb986d0106e146e8e9bd0effc9afe5/research/cauchy-project11-cactus-unequal-weights-adaptive-quadrature-bound.md), not the unknown matrix optimum.
+
+For a maximizing mesh all lengths h are positive (splitting a nonzero interval strictly improves the left sum). At an interior endpoint stationarity gives h_next=(1−exp(−t h))/t, t=log K. In particular h_next≥h exp(−t h), so the largest and smallest h differ by at most a factor K and h=O_K(1/m). Put y(x)=∫₀ˣ√f'/J and let δ be an interval length in the y coordinate. Consecutive δ differ by O_K(h³): after factoring out the same endpoint exp(tx/2), compare 1−exp(−th/2) with exp(t h_next/2)−1, whose linear and quadratic terms agree. Thus every δ=1/m+O_K(m⁻²).
+
+Write g=dx/dy. A short interval starting at y has quadrature error f' h²/2+f''h³/6+O_K(h⁴). With h=gδ+g'δ²/2+O_K(δ³) and f'g²=J², this becomes
+```
+J²δ²/2 − f''g³δ³/12 + O_K(δ⁴).
+```
+Sum the squares using Σδ=1, giving Σδ²=1/m+O_K(m⁻³). In the cubic term replace δ³ by δ/m² with total O_K(m⁻³) error, then use a Riemann sum. The resulting integral is ∫₀¹ f''g³ dy = J²∫₀¹(f''/f')dx = J²t. This proves the expansion.
