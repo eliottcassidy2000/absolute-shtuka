@@ -22,6 +22,6 @@ Set L=b−dk and U=b+(q−1)dk. For a terminal reduced vector let its first esca
     dk      if Lw<λ≤Uw,
     d       if Uw<λ.
 
-Add these exponents with their respective weights, then add λ, take the maximum over the scan, and add 1 to obtain the first permanently correct strict cutoff. For each λ in the scan, at least one lane can be chosen noncanonical. The maximizing vector may have actual escape cost greater than λ; this only increases its actual last cutoff. Conversely take λ equal to the actual escape cost of a maximizing vector to see exactness. For m unit lanes the formula is 1+max(ma+L, mdk+U). At weights (1,2), q=2, the four candidates before adding 1 are 49, 51, 71, 75, giving 76.
+Add these exponents with their respective weights, then add λ, take the maximum over the scan, and add 1 to obtain the first permanently correct strict cutoff. For each λ in the scan, at least one lane can be chosen noncanonical. The maximizing vector may have actual escape cost greater than λ; this only increases its actual last cutoff. Conversely take λ equal to the actual escape cost of a maximizing vector to see exactness. For m unit lanes the formula is 1+max(ma+L, mdk+U). At weights (1,2), q=2, the four candidates before adding 1 are 49, 51, 67, 75, giving 76.
 
 The same lane polynomials as in the existing alias-dimension convolution now only require thresholds at these two values per lane. The argument concerns truncated operator intersections, not an integral shtuka or elliptic curve descent.
