@@ -1,0 +1,15 @@
+# Witt jets separate formal and discrete translation in the same algebra
+
+[Gauss's minimal jet grid](https://github.com/eliottcassidy2000/math/blob/c9128465637dca345eed2305b82526860ab5b1d4/research/gauss-project11-minimal-finite-witt-jet-quotient.md) keeps Witt Hasse probes through the orders 1,p,…,p^(r−1). [Cauchy's finite-point test](https://github.com/eliottcassidy2000/absolute-shtuka/blob/4bee6f549eb7059c6ad3b0ae34d0441c5e3f6f51/research/cauchy-project11-finite-witt-point-minimum-translation-probes.md) keeps the finite Witt group translations instead. They coexist without extra dimension. In the right coordinates they act on separate tensor factors.
+
+Let W=W_d be the p-typical Witt additive group over a field K containing F_q. Its coordinate Frobenius F sends X_i to X_i^p. Let E=W_d(F_q) be the constant subgroup scheme of named finite points and G_r=ker(F^r) the infinitesimal group scheme at the origin. The minimal jet grid J_r is cut out by (X_i^q−X_i)^(p^r). There is a canonical group-scheme isomorphism
+
+    E × G_r → J_r,    (a,ε) ↦ a+_W ε.
+
+In fact J_r is the kernel of F^r ∘ (F^m−1), where q=p^m. Equivalently F^r maps it into E, since coordinate Frobenii commute. On E, F^r is an automorphism, so the inverse sends x to a=(F^r|_E)^(−1)(F^r x) and ε=x−_W a. These descriptions make sense as maps of group schemes and use no perfection of K. Alternatively, CRT identifies the individual fibers, and translating each fiber back to the Witt origin identifies it with G_r.
+
+At the algebra level write O(J_r)=K^E ⊗ O(G_r). Translation by a finite Witt point shifts only the E factor. Formal translation by [t] modulo t^(p^r) shifts only G_r, since F^r([t])=[t^(p^r)]=0 in this parameter ring. Thus the original formal probes up to the retained order act only on O(G_r), and every finite-point convolution acts only on K^E. This is a simultaneous normal form for both probe families, not just for their kernels.
+
+Given any subgroups of finite-point translations B⊆E, the common kernel of the full formal bank and invariance under B is exactly K^(E/B), inside the jet algebra, since the formal joint kernel on O(G_r) is K by the retained formal-probe theorem. Its dimension is [E:B]. More generally replace the formal bank by its first s layers with 0≤s≤r; the common kernel becomes K^(E/B) ⊗ K[ε_i^(p^s)]⊂K^E⊗O(G_r) and has dimension [E:B] p^((r−s)d), by the same residue-exponent argument over the Frobenius subring. For B=p^bE this is q^min(b,d) p^((r−s)d). In particular the two earlier kernel sizes q^d and q^b measure genuinely separate operations; enforcing both selects their intersection in this common model.
+
+Minimality at full formal depth still follows from preserving the formal operators and named evaluations alone. The finite translates preserve this minimal quotient automatically by its group-scheme form, so there is no additional dimension cost. For d=2,q=4,r=1 the ambient dimension remains 64; first formal probes leave 16, translation by 2E alone leaves 16, and together they leave 4. This is a local comparison, not a global descent construction.
