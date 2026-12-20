@@ -51,4 +51,11 @@ if(a.orbits!==52||b.rank!==118||a.rank!==124||a.tested!==262144||b.tested!==1677
 console.log(a,b);
 ```
 
+
+## Equivalent Artin–Schreier quotient on 16 by 16 points
+
+Put S=X²+X and T=Y²+Y. Modding out by the marked translations makes (S,T) range over the trace-zero field hyperplane squared. Equivariance is equivalently F=X+f(S,T) and G=Y+g(S,T). Here f,g are reduced to degree at most 15 in each variable, and they satisfy f²+f=S and g²+g=T as functions on that grid, with f(0,0)=g(0,0)=0 and the simultaneous Frobenius rule with output squared. Conversely these relations characterize the binary-valued pinned maps with the two symmetries.
+
+The polynomial function space on F₃₂² has the filtered triangular basis X^ε Y^η S^i T^j with ε,η in {0,1} and i,j in {0,...,15}. Its distinct leading monomials X^(2i+ε)Y^(2j+η) give the exact total degree even when the field functions have been reduced. Hence FG has degree ≤31 precisely when f,g and their **grid-reduced** product fg all have total degree at most 15. At degree 30 one needs f and g of degree at most 14 and fg of degree at most 15. This gives the same problem on the smaller grid with a named Artin–Schreier constraint, rather than an unmarked incidence array.
+
 This is a finite point-filter obstruction, not a proof about integral descent, nor an exclusion of all degree-30 maps.
