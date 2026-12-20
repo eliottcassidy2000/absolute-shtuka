@@ -6,6 +6,8 @@
 \]
 This holds even when \(J\le\lfloor\log_p(N)\rfloor\) and the final Pascal coefficient alone gives the wrong answer.
 
+If the optimal saving is \(D>0\), there are exactly \(P-(s+1)p^{D-1}\) optimal ordered splits. To count them, use the central interval \([s+1,P-1]\) and exclude each block of \(s+1\) choices starting at a nonzero multiple of \(p^{m-D+1}\) below \(P\). The excluded blocks are disjoint. When \(D=0\), all \(N+1\) splits tie. The pure-power case \(s=0\) also appears in the [independent radix-power calculation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/5e08db8a3d1137ce83ae06f6c806a49c838e45f2/research/euclid-two-witt-jets-optimal-splits-at-all-separations.md).
+
 More precisely, a noncentral split \(A\le s\) or \(B\le s\) has loss \((N+1)J\). A central split \(s<A<P\) has loss
 \[
 (N+1)J-\min\left((s+1)J,\ m-\max_{0\le i\le s}v_p(A-i)\right).
