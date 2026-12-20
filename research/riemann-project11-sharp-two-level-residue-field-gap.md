@@ -1,0 +1,7 @@
+# Sharp two-level selector premium in residue characteristic p
+
+The computation in [the binary bundle note](riemann-project11-sharp-binary-bundle-gap.md) extends to every two-terminal path bundle over a quotient of a DVR by the square of its uniformizer, with residue field size p. The sharp ratio of common to separate cost is 4p/(3p+1), rather than 8/7 for all characteristics.
+
+Use the [path contraction and residue trie](euclid-project11-theta-minimal-mixed-depth-obstruction.md). Choose a first-level class of maximum mass A with best leaf a, and a class containing a globally best leaf b, of mass B. If the maxima can be nested there is no gap. Otherwise A>B>0 and b>a. Total mass W≥A+B, b≤B, a≥A/p. A common optimizer can use either chosen class, so the excess is at most min(b−a,A−B); the separate cost 2W−A−b is at least A+B. Writing t=A/B gives the ratio bound 1+min(1−t/p,t−1)/(t+1). Its maximum occurs at t=2p/(p+1).
+
+Take p leaves in one first-level class with weight 2 apiece and one leaf in another with weight p+1. Then common and separate costs are 4p and 3p+1, respectively. All equality conditions force this profile up to uniform scaling and bin symmetries. In particular two layers already beat the theta ceiling in odd characteristic: 12/10 at p=3, 20/16 at p=5. No issue with the theta theorem: the witness needs p+1 paths. The same construction works for residue fields of prime-power size if p denotes that size.
