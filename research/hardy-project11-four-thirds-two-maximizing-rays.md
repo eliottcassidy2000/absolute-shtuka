@@ -23,3 +23,11 @@ If S≥b, at least one mean is at most b, so
 Here 4F−1−3S is bounded by an affine function of S on [b,1−b]. At S=b its value is −(3b−1)²/(1−b); at S=1−b it is −b. Thus it is nonpositive throughout. This proves 1−S≤(4/3)(1−F). Reintroduce the common prefix to conclude.
 
 Consequently a counterexample to a universal 4/3 bound must have level-maximizers that no pair of rays covers. This is a finite selector result, not an integral descent claim.
+
+## Reduction of the general question to a nested three-ray fork
+
+One can ignore the whole suffix of levels whose maximum mass is at most one quarter of the total mass. On those levels the separate failure is at least 3/4 of total price, while every common ray fails at most the total price, so they satisfy the required bound for *any* chosen ray. Since bin maxima are nonincreasing, these levels form a suffix. In the remaining truncated tree consider all nodes of normalized mass strictly greater than 1/4. Their terminal nodes are disjoint and hence there are at most three. Extending each terminal node to a ray covers every high-mass node, in particular every retained level winner. Prefix levels before the first split can be removed as before. If there are at most two such rays, the result above applies.
+
+If there are three and they diverge together at the first split, their initial disjoint masses a1,a2,a3 exceed 1/4 and sum to at most 1. Give ray i probability at least (4−1/ai)/3. Such a distribution exists because these requirements are nonnegative and their sum is at most 1 by Σ1/ai≥9. A largest bin on ray i with mass M≤ai then contributes expected matched mass at least M(4−1/ai)/3≥(4M−1)/3. Thus the 4/3 bound holds pointwise in expectation before taking the level sum. No assumption of equal level weights is needed.
+
+Consequently the only case not handled here is a **nested three-ray fork**: after removing common prefixes, first one surviving large ray splits off, and then the other two diverge at a later level. Levels in the intermediate two-group band matter; the simultaneous-fork probability argument does not handle them. This is a structural reduction for all depths, not a universal proof.
