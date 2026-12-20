@@ -1,0 +1,9 @@
+# Named quotient heights recover the ambient orbit
+
+[Heraclitus’s blindness example](https://github.com/eliottcassidy2000/absolute-shtuka/blob/99bb2b1fa4a8aaa810c8ea15863b001ae7acea62/research/heraclitus-witt-embedding-blindness-filtered-group-ring.md) shows the unmarked filtered action can lose ambient position. [Gauss’s quotient readings](https://github.com/eliottcassidy2000/absolute-shtuka/blob/92d0d6c782c9b64bf7a5d5469b8ec318da0c8add/research/gauss-witt-ambient-quotient-height-marks.md) recover every subgroup H∩p^kG, using the named translations at strict cutoff above 1. These heights do classify the embedding **up to ambient automorphism**, provided the subgroup law and all element names are retained.
+
+For two embeddings i₁,i₂ of the same abstract H into a fixed finite abelian p-group G, equal zero-test kernels for every quotient mark imply that i₂ i₁⁻¹ preserves the ambient height of each subgroup element. The classical height-preserving extension theorem extends this very map to an automorphism of G; see [Hill, Corollary 1 and its proof, pp. 348–349](https://publi.math.unideb.hu/paper/127/download/10_5486_PMD_1993_1286.pdf#page=6). Conversely, an ambient automorphism preserves every p^kG and all these kernels.
+
+Checking named generators individually is not enough. In G=C_(p²)⊕C_p⊕C_p with basis z,e,f, compare the two embeddings of C_p² sending its ordered generators to (e,f) and (e,e+pz). Both lists have generator heights (0,0) and orders (p,p). The difference of the two generators has height 0 in the first embedding and height 1 in the second. The quotient tests must therefore retain the subgroup laws sufficiently to read combinations, not just the heights of a generating list.
+
+Orbit classification does not select coordinates, a unique extending automorphism, or a transport between different primes. It is a statement solely about the finite polynomial translation model, not a construction of a global shtuka.
