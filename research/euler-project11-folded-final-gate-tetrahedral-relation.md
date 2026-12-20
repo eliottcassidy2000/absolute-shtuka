@@ -1,0 +1,15 @@
+# The final folded gate always has one global facet relation
+
+The [folded graph and first-cubic formulas](https://github.com/eliottcassidy2000/math/blob/96263700e5dbac0ca0768305d656272ef728bf19/research/project11-hyperbola-folded-graph-through-first-cubic.md) exhibit a tetrahedral relation at n=4. At the **last** gate of every n-position pure block, n≥3, precisely the same relation holds in arbitrary dimension. Let the residual rotation clock have odd order u and d=n/u vertex orbits. The last gate adds d chain generators, but adds exactly d−1 reads. One top homology class always survives. Before that gate the invariant reduced homology has dimension d−1.
+
+## Exact adjacent stages at the top
+
+In the shortened circle put q'=2^n. A facet, with all but one position present, has rotated maximum binary value q'−2. Every smaller face has value at most q'−4: at least two bits are missing, whose smallest possible weights are 1 and 2. Thus the last gate is T=2q'−4; throughout 2q'−8≤T<2q'−4 the complex consists exactly of faces of cardinality at most n−2. The full mask is always excluded. Multiply these caps by the [fold rescaling factor](https://github.com/eliottcassidy2000/absolute-shtuka/blob/07b29dacf92b64f5ac0fd212802ec7a562cdebf2/research/euler-project11-dyadic-fold-exact-degree-rescaling.md) for original degrees.
+
+The complete proper-face complex of the n-vertex simplex is its boundary sphere. Its top cycle is the sum of all n facets, and this is the only relation among their boundaries: each codimension-one face of the boundary is incident with exactly two facets, so a vanishing boundary forces each pair of facet coefficients to agree. The rotation-invariant facet space has dimension d, and this relation remains invariant. Hence the final gate contributes exactly d−1 fresh independent boundaries. All other differential ranks are unchanged. For the penultimate complex, its top cycles are exactly the image of the omitted facet boundaries, since the completed sphere has no homology in that degree; there is no homology below it. Taking invariants is exact for the odd clock, giving d−1 there and one in the completed sphere. Odd-stabilizer conjugacy transfers these results from augmented boundary to complement.
+
+For the full odd rotation clock, d=1, so the final gate adds **no read**, only one surviving global class. For the trivial clock on four positions, d=4, so it adds three reads and the remaining top class is the tetrahedral cycle. In the terminal order-12 example the shorter circle has n=3, d=1, and the final gate is 7020, agreeing with the previous exact table.
+
+## Closed rank endpoints
+
+Let B=(1/u)Σ_(j=0)^(u−1)2^gcd(n,dj), counting all face orbits by rotation (including the full mask). The completed chain dimension is B−1 and complement rank is (B−2)/2. The penultimate chain dimension is B−1−d and rank is (B−2d)/2. These counts keep the global relation rather than assigning an independent read to each new facet. This is a finite pure-block calculation, not a claim about integral descent.
