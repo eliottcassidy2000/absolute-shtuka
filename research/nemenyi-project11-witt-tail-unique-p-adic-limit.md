@@ -29,7 +29,7 @@ For \(p=2,a=2\), the pivot is \(c_2=-81\); the limiting tail is 48 mod 128 and 1
 
 ## Exact replay
 
-800 modular tail comparisons. Computing the pivot modulo \(p^{K+1}\) suffices for the normalized pivot term at visible precision \(K\): repeated \(p\)-th powers lift an agreement of positive depth by at least one at each step.
+768 modular tail comparisons. Computing the pivot modulo \(p^{K+1}\) suffices for the normalized pivot term at visible precision \(K\): repeated \(p\)-th powers lift an agreement of positive depth by at least one at each step.
 
 ```js
 function pow(a,n,m){let y=1n;a%=m;for(;n;n>>=1n,a=a*a%m)if(n&1n)y=y*a%m;return y}
