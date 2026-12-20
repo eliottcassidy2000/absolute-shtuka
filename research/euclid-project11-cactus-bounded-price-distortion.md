@@ -16,6 +16,6 @@ For different proportional level weights, c_{e,j}=λ_j w_e r_{e,j}, the same arg
 ```
 D − (D−1) (sum_j λ_j^2)/(sum_j λ_j)^2
 ```
-as an upper bound. Indeed if A=sum_j λ_j and b_j=min_e w_e r_{e,j}, assigning e_j costs at most [D A−(D−1)λ_j] b_j. A slightly sharper bound is A/[sum_j λ_j/(D A−(D−1)λ_j)]: multiply the pointwise lower bounds on b_j from the common cost by λ_j and sum. The displayed bound follows by the weighted arithmetic-harmonic mean inequality. Sharpness above is for equal λ_j.
+as an upper bound. Indeed if A=sum_j λ_j and b_j=min_e w_e r_{e,j}, assigning e_j costs at most [D A−(D−1)λ_j] b_j. The exact sharper factor is 1/[sum_j λ_j/(D A−(D−1)λ_j)]: multiply the pointwise lower bounds on b_j from the common cost by λ_j and sum. The displayed bound follows by the weighted arithmetic-harmonic mean inequality. For sharpness, assign one edge per level j a base price 1/[D A−(D−1)λ_j], with distortion 1 on its named level and D elsewhere. These base prices have ratio at most D, so each named cheap edge still attains its own level minimum. Each named edge costs exactly 1 as a full repair. Give any additional cycle edges sufficiently large base price. The separate cost is then exactly the denominator of the sharper factor.
 
 This measures bounded price variation in the gain-graph selector model. It does not establish integral descent for the Lean comparison.
