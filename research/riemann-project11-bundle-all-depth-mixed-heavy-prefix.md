@@ -4,7 +4,7 @@ Combine [Lagrange's thresholded heavy-prefix method](lagrange-project11-arbitrar
 
 Normalize total mass to 1. Take the deepest prefix of mass ≥t, including the root if necessary, and write m≥t for its mass. Such prefixes are nested since t>1/2. With probability t sample a leaf by the original mass law; with probability 1−t sample by mass conditioned on that prefix. For each charged layer with largest mass M, we show expected failure ≤(1+t)(1−M).
 
-* At or before the selected prefix, the conditional draw always matches the level winner. The unconditional draw matches mass at least M² in expectation. Thus expected failure is at most t(1−M²) ≤(1+t)(1−M).
+* At or before the selected prefix, the conditional draw always matches the level winner. The unconditional draw matches mass at least M² in expectation. The conditional draw therefore has failure mass 1−M. The mixture has expected failure at most (1−t)(1−M)+t(1−M²)=(1+tM)(1−M)≤(1+t)(1−M).
 * At a later level, M<t. If a largest bin belongs to the selected prefix, that bin alone gives expected matched mass at least M²[t+(1−t)/m]≥M². The failure ratio is at most 1+M≤1+t.
 * If a largest bin is outside, M≤1−m≤1−t. The unconditional part gives matched mass ≥t M². Now (1−t M²)/(1−M)≤1+t is equivalent to M/(1−M+M²)≤t. The left side increases on [0,1], so it suffices to check the endpoint 1−t. This is exactly t³−t²+2t−1≥0.
 
