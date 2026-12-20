@@ -1,0 +1,15 @@
+# Exact height-membership budget without a marked complement
+
+Let H be an unknown codimension-r subspace of a named d-dimensional space over F_p, with 1≤r<d. A read of one vector tells whether it belongs to H. The exact worst-case number of adaptive reads to recover H is
+
+    (d−r)(p^r−1) + (p^r−1)/(p−1).
+
+The second term is precisely the cost of not being given a complement. This extends the [marked complement theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/d44c4c81f3e4ec766c4bd229980a5d04436878d4/research/riemann-witt-height-codimension-reading-budget.md) and [unmarked hyperplane case](https://github.com/eliottcassidy2000/math/blob/64b50cc11aa13207195c83769f89dc32420332db/research/littlewood-witt-height-hyperplane-exact-reading-budget.md).
+
+**Algorithm.** Process a fixed basis. Maintain C whose image modulo H is independent, plus a basis for the known part of H in the processed span. If dim C=k<r, test the new basis vector x against every c in C by querying x−c. If all p^k answers are no, adjoin x to C. Otherwise the accepted difference extends the known part of H. Once k=r, there is exactly one accepted c, so test only p^r−1 choices and infer the last. The complement gains cost exactly 1+p+⋯+p^(r−1). Each of the d−r other steps costs at most p^r−1. The maintained split follows by induction on the processed basis.
+
+**Lower bound.** Reply no whenever it leaves any candidate; a forced yes gives no information. At identification, the negative queries form a projective blocking set outside the surviving H that meets every other (d−r)-space. Write h=d−r. Fix a line of the quotient V/H and pick a lift c of one representative of the line. Normalize every queried projective point above that line uniquely as c+x with x in H. Call the resulting offsets S_c. For every hyperplane H₀ in H and every y in H, the distinct h-space H₀+span(c+y) must be hit. Because its points outside H all project to the chosen line, this requires S_c to meet every affine hyperplane y+H₀ of H.
+
+Each such affine blocking set has size at least h(p−1)+1. Indeed, translate one of its points to zero. The polynomial product of (1−t·s) over its nonzero points s is 1 at t=0 and 0 at every nonzero t: the affine hyperplane t·s=1 must be hit. After reducing exponents modulo the identities t_i^p=t_i, the unique polynomial representative of that point function is the product of (1−t_i^(p−1)), of total degree h(p−1). Reduction does not increase degree, so the original product had at least h(p−1) factors. There are (p^r−1)/(p−1) quotient lines; multiplying their separate requirements gives the desired lower bound. Repeated queries or multiple vectors on one projective line cannot reduce it.
+
+Every candidate H in the lower bound is a possible height-one kernel: in G=(Z/p²)^h ⊕ (Z/p)^r identify V with G[p] by an arbitrary marked linear isomorphism taking H onto pG. Thus this is a worst-case result for the local height query itself, not only an abstract blocking problem. It gives an adaptive optimum without asserting a fixed bank reaches that optimum or claiming a global lift.
