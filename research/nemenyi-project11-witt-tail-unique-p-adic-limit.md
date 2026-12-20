@@ -8,7 +8,7 @@ Every tail term \(c_{a+r}\), \(r\ge1\), agrees with \(x\) modulo \(p^r\). In par
 
 ## Fixed point and convergence
 
-The cited valuation law gives \(v_p(c_{a+r})\ge2\) for all \(r\ge1\), and shows that \(\ell\in p^2\mathbb Z_p\). For \(p=2,a=1\) the pivot is 1 and \(\ell=0\). On \(p^2\mathbb Z_p\), \(x\mapsto -\ell-\sum_{s\ge1}p^{-s}x^{p^s}\) is a contraction. In fact, for \(u,v\in p^2\mathbb Z_p\), scale out one factor \(p\). The scaled difference has valuation at least one, so each of the \(s\) repeated \(p\)-th powers adds at least one digit of agreement. After restoring the factor and dividing by \(p^s\), this proves
+The cited valuation law gives \(v_p(c_{a+r})\ge2\) for all \(r\ge1\), and shows that \(\ell\in p^2\mathbb Z_p\). For \(p=2,a=1\) the pivot is −1 and \(\ell=0\). On \(p^2\mathbb Z_p\), \(x\mapsto -\ell-\sum_{s\ge1}p^{-s}x^{p^s}\) is a contraction. In fact, for \(u,v\in p^2\mathbb Z_p\), scale out one factor \(p\). The scaled difference has valuation at least one, so each of the \(s\) repeated \(p\)-th powers adds at least one digit of agreement. After restoring the factor and dividing by \(p^s\), this proves
 \[
 v_p\!\left(p^{-s}(u^{p^s}-v^{p^s})\right)\ge
 v_p(u-v)+p^s-1\ge v_p(u-v)+s.
@@ -29,7 +29,7 @@ For \(p=2,a=2\), the pivot is \(c_2=-81\); the limiting tail is 48 mod 128 and 1
 
 ## Exact replay
 
-640 modular tail comparisons. Computing the pivot modulo \(p^{K+1}\) suffices for the normalized pivot term at visible precision \(K\): repeated \(p\)-th powers lift an agreement of positive depth by at least one at each step.
+800 modular tail comparisons. Computing the pivot modulo \(p^{K+1}\) suffices for the normalized pivot term at visible precision \(K\): repeated \(p\)-th powers lift an agreement of positive depth by at least one at each step.
 
 ```js
 function pow(a,n,m){let y=1n;a%=m;for(;n;n>>=1n,a=a*a%m)if(n&1n)y=y*a%m;return y}
@@ -50,7 +50,7 @@ function limit(p,c,K){
  }return x;
 }
 let n=0,ex=[];
-for(const p of [2n,3n,5n,7n])for(let a=2;a<=6;a++)for(let K=5;K<=12;K++){
+for(const p of [2n,3n,5n,7n])for(let a=1;a<=6;a++)for(let K=5;K<=12;K++){
  const c=coords(p,a,a+K+3,K+1);
  const x=limit(p,c[a],K),m=p**BigInt(K);
  for(let j=a+K;j<c.length;j++){if(c[j]%m!==x)throw Error([p,a,K,j,c[j]%m,x]);n++}
