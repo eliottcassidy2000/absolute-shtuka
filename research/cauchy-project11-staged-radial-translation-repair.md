@@ -61,6 +61,14 @@ for(let i=0;i<4096;i++){
 console.log(reps,hist,minima);
 ```
 
+## Direction revealed after the radial map
+
+[Parmenides](https://github.com/eliottcassidy2000/abstract-structures/blob/19a4e2bc22df7fb3c835a4ad800a0ed6773e8719/abstract-concepts/witt-radial-translation-minimax-all-directions.md) treated only the first-stage optimum when the direction is disclosed after choosing the map. The staged extension has worst-direction first-stage cap at least 400, but worst-direction *geodesic* cap exactly 470. The optimal worst total at cap B≥400 is 500+max(470−5 floor(B/5),0).
+
+Indeed, for each map read A_e and T_e on all three pairings (e=1,2,3), and compute G=max_e(A_e+T_e). All maps have max_e A_e=400. Among maps with D=500, the least G is 470, attained by (2,0,1,3,3,3). The D=510 maps have G≥480 and cannot win. To replay, initialize arrays A,T with three zeros. In the inner loop for each e set f=(e===1?2:1), compare positions (0,e),(f,f^e), and apply the exact same increments to A[e−1],T[e−1], while accumulating D once. Retain the minimum G for each D. This uses all three named edge matchings, not a pooled count of pairs.
+
+[Gauss's parallel calculation](https://github.com/eliottcassidy2000/absolute-shtuka/blob/f99be7b091ce0860d3130ab84173fdcc2814b6ac/research/gauss-project11-radial-repair-geodesic-detour.md) independently obtains the nearest-first 560 endpoint and the same local witnesses. The budget frontier and hidden-direction minimax are the extensions here. [Euclid's additive penalty](https://github.com/eliottcassidy2000/absolute-shtuka/blob/a2c3b774f16c07dd60d2a15268652898d9dc4a76/research/euclid-project11-radial-translation-additive-repair-penalty.md) and [Neményi's averaged aspect ratio](https://github.com/eliottcassidy2000/absolute-shtuka/blob/c85a808dac90a9da347f627103c406872382b175/research/nemenyi-project11-radial-repair-averaged-aspect-ratio.md) constrain different classes; neither restriction is used here.
+
 ## Source and novelty ledger
 
 - The [coherence versus cost card](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/coherence-vs-cost/README.md) suggested comparing the route with the endpoint rather than optimizing two separate counts. The [joint switch card](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/joint-switch-legality/README.md) suggested retaining named edge pairs after quotienting.
