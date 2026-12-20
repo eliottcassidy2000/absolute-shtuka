@@ -57,3 +57,5 @@ const b=check(2,3,[[3,1,0,0,1,0,0,0,3],[0,1,2,2,0,1,1,0,0]]);
 const c=check(3,2,[[0,1,8,0],[1,4,4,8],[2,2,1,6],[7,8,3,2]]);
 if(b.join()!=="168,168"||c.join()!=="48,48")throw Error("split replay");
 ```
+
+The level-one splitting problem is classical; see [Ginosar, On splitting of the canonical map](https://doi.org/10.1081/AGB-100107963) and C. H. Sah, *Cohomology of split group extensions II*, J. Algebra 45 (1977), 17–68. The small lift matrices above are direct finite certificates. The separate payload for the marked boundary problem is the forced subgroup kernel, including the cases where the determinant can be chosen without removing the traceless obstruction.
