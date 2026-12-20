@@ -1,0 +1,15 @@
+# The mixed-minor norm needs a metric, not a chosen generating bank
+
+For the [global mixed-minor content identity](https://github.com/eliottcassidy2000/absolute-shtuka/blob/f77da954373a5af94bbba8bd39433266f80bbc08/research/shannon-global-mixed-minor-content-exterior-product-budget.md), fix a genuine positive definite metric G on the primal vector space, independently of the observation generator array. If the row lattice is L and B any lattice basis, write A=B^{-T} G B^{-1} for the Gram of its dual basis, and T=Y B^{-1} for the output map. For an orthonormal convention in the output space, the intrinsic normalized pencil is
+    det(G+t Y^T Y)/det(G) = det(A+t T^T T)/det(A)
+                         = det(I+t Y G^{-1}Y^T).
+The equality is a change of dual coordinates and the rectangular determinant identity. Its coefficient c_j is the squared Hilbert–Schmidt norm of exterior degree j of Y, with the prescribed metrics; no duplicate presentation row of L can inflate it. A different lattice basis leaves it unchanged, but changing the metric can change the coefficients. In particular the lattice alone does not select an archimedean bound.
+
+**Certificate with an integral metric.** If A is the identity in some dual integral basis (i.e. the basis is orthonormal), then c_j is the sum of squares of the j-minors of T. Write δ_j for the gcd of these minors when T has integral entries. The normalized slack is sqrt(c_j)/δ_j. For arbitrary A this particular inequality need not hold: scaling G by a large scalar shrinks all c_j of positive order, while δ_j is unchanged. Thus a frame-free height proof cannot take an arbitrary metric and still inherit the same unit comparison.
+
+**A metric-dependent uniform substitute.** For any A>0 in any dual basis, let λ_max(A) be its largest eigenvalue there. Cauchy–Binet in the Euclidean coordinates of that basis gives the sum of squared minors of T as ||wedge^j T||_HS². Since T=(T A^(-1/2))A^(1/2), the operator ideal bound gives
+    δ_j ≤ sqrt(c_j) · sqrt(product of the j largest eigenvalues of A)
+        ≤ sqrt(c_j) · λ_max(A)^(j/2).
+One can take the infimum of the first factor over integral dual bases for a presentation-independent upper bound. Optionally divide by det(A)^(j/(2m)) to separate scale from the eccentricity of the lattice; this is the term an actual height theorem must control. The wedge bound is sharp on an orthogonal coordinate j-plane aligned with the largest stretches.
+
+**Cross-degree consistency for free.** For r=rank(Y), c_j are the elementary symmetric polynomials in the r positive eigenvalues of YG^{-1}Y^T. Thus c_j/binom(r,j) is log-concave by the real-rooted polynomial product (Newton inequalities). In particular if j fixed the invariant coefficients are internally consistent; taking mixed-minor contents p-adically and applying archimedean log-concavity are different operations. Neither condition supplies Frobenius transport, an absolute shtuka construction, or the missing unbounded arithmetic height estimate.
