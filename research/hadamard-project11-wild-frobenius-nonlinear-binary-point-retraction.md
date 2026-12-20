@@ -4,7 +4,7 @@ The [intermediate-clock obstruction](https://github.com/eliottcassidy2000/abstra
 
     ((p^g−1)/(p^(g/s)−1)) p^(g/s−1),
 
-where d=gcd(e,g), s is the p-part of g/d, and the required clock is σ=Frob^e on F_(p^g). For p=2 this is also the minimum degree for pulling back the **entire** point register, because all binary target functions are affine in its coordinate. The strict cutoff is one plus this degree. For p>2 no assertion is made here about the exact full-register optimum.
+where d=gcd(e,g), s is the p-part of g/d, and the required clock is σ=Frob^e on F_(p^g). The full point register has a related exact formula for *every* p and every target subfield fixed by the clock, proved below. For p=2 and target F₂ the two formulas coincide.
 
 ## Remove the wild exponent orbits, not the field points
 
@@ -23,3 +23,18 @@ On K₀ the induced clock has order g/(ds), prime to p, with fixed field F_(p^d)
 is an invariant retraction and has exactly the lower-bound degree. This uses the norm, not an additive transport; it does not make the wild additive obstruction disappear or establish integral Witt descent.
 
 In particular F₄→F₂ under its full Frobenius has s=2, g/s=1, so X↦X³ is optimal, at strict cutoff 4. For F₁₆→F₂ under its square Frobenius, s=2 and K₀=F₄; the exact degree is 10 and cutoff 11. In the tame case s=1 the formula reduces to the ordinary marked trace degree.
+
+
+## Full register for any clock-fixed target
+
+Let the target instead be F_(p^f) with f dividing d=gcd(e,g), so the clock fixes it pointwise. Put r=g/s and N=(p^g−1)/(p^r−1). Then the exact least degree for the **whole** point register, over all invariant retractions including nonlinear ones, is
+
+    N (p^r−p^(r−f)),
+
+and the strict cutoff is one more.
+
+The deletion argument improves as follows. A wild index orbit vanishes on **all of K₀**: at x∈K₀ its sequence x^(j p^(ie)) has period dividing the prime-to-p order of the clock on K₀, while the length of the index orbit is divisible by p. Each value repeats a multiple of p times. For any invariant point retraction F, apply deletion separately to each fiber indicator I_a=1[F=a]. The result is D_a(X^N), whose values on K₀ still agree with I_a. On K₀ the norm is the power x↦x^s, a bijective Frobenius. Thus D_a is actually an indicator on K₀, with fiber size unchanged up to that permutation; it is not merely an arbitrary function. At least one fiber of F|K₀ is nonempty of size at most p^(r−f), because the retraction hits all target points. Its D_a vanishes on at least p^r−p^(r−f) points of K₀ and is nonzero, proving the lower bound by the root count.
+
+For equality, take a marked trace K₀→F_(p^f) with coefficient fixed by the clock and relative trace 1. It exists as above since the tame clock order is invertible and the trace from its fixed field onto the target is surjective. Compose this trace with the norm X↦X^N, and undo the power x↦x^s on the target. This is a retraction. Relabeling the target by that Frobenius inverse does not change the set of all target functions. Their pullbacks have degree at most N·p^(r−f)(p^f−1), since target functions have degree at most p^f−1 and the trace has degree p^(r−f). This meets the root-count lower bound.
+
+For example the full Frobenius on F₉ has s=1: the F₃ coordinate needs degree 3, while its entire register needs degree 6. The full Frobenius on F₂₇ has s=3: the minimum full F₃ register degree is 26, attained by the norm. This exact result is for one depth-one lane and does not price all higher Witt levels.
