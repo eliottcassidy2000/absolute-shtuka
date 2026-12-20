@@ -1,0 +1,19 @@
+# Radial tame retractions give degree q−1 uniformly
+
+The [six-orbit degree-31 witness](https://github.com/eliottcassidy2000/absolute-shtuka/blob/d06021c69925756c9201ab33b00788daa9d865ff/research/euler-project11-tame-f32-degree31-witness.md) has a geometric construction that needs no polynomial search. For q=2^g with odd g≥5, the tame Frobenius-invariant retraction from F_q² to the marked binary plane admits a full indicator register of degree q−1. This is optimal **among maps constant on each punctured line through the origin**. Over F₃₂ there are exactly 480 named radial retractions of that degree. The unrestricted F₃₂ degree-30 question is not decided by this result.
+
+## Lines, labels and the mark at the origin
+
+There are q+1 directions in the projective line over F_q. Frobenius fixes precisely the three F₂ directions, containing the three nonzero target marks. Give each fixed direction its prescribed nonzero label. Label the remaining Frobenius orbits by any of the four target points, and give the origin label zero.
+
+For a line L with nonzero linear equation ℓ_L, its indicator on F_q² is 1+ℓ_L^(q−1). At a nonzero point the sum over lines of one label selects precisely that label, since exactly one of all directions contains the point. At the origin this sum is the parity of the number of lines of the label. Thus the four sums give the entire retraction if the zero label has an odd number of lines and each other label has an even number. Every nonfixed Frobenius orbit has odd size, so the condition is simply: each label takes an odd number of nonfixed orbits. The number E of those orbits is even and is at least (q−2)/g, hence at least six for odd g≥5. Assign one to each of three labels and the remaining odd number to the fourth. The indicators then have degree ≤q−1. More generally the same construction works for any odd g with at least four nonfixed direction orbits.
+
+The parity condition is necessary for degree ≤q−1 in the radial class: if it fails for a label, the above sum and the actual indicator differ by the indicator of the origin. The latter is (1+X^(q−1))(1+Y^(q−1)) and has degree 2(q−1); it cannot be canceled by the sum of line polynomials. Also, a degree below q−1 is impossible: restrict a nonzero labeled fiber indicator to a marked line, subtract its constant value on that punctured line, and use its q−1 roots. With degree below q−1 it would be zero identically on that line and could not distinguish the origin. Restriction along an affine field line is legitimate for reduced polynomial degree bounds; reducing the resulting univariate polynomial cannot increase degree.
+
+## Exact count at 32 and an unrestricted obstruction
+
+For g=5 there are E=(32−2)/5=6 nonfixed labeled orbits. The four label counts must be (3,1,1,1) in some order. The census is 4·6!/3!=480 distinct maps. This is a count of radial maps, not of all degree-31 solutions. At g=3 there are just two nonfixed orbits, so no radial degree-7 solution.
+
+An unrestricted hypothetical full register of degree below q−1 has a different line condition. The sum of any indicator over every affine F_q-line is zero in F₂: the reduced univariate polynomial has degree below q−1, and the sum of each such monomial over F_q vanishes (including the constant). Hence all four fibers intersect every affine line in even cardinality. In particular a degree-30 witness over F₃₂ would have to partition the affine plane into Frobenius-invariant even sets meeting the binary corners in the four distinct prescribed labels. This is necessary, not a claimed sufficient criterion for degree 30. It complements the [one-direction obstruction](https://github.com/eliottcassidy2000/math/blob/a153e74eb349fa0b1d04513bb1c0174492823ee5/research/project11-tame-point-retraction-mixing-is-necessary.md) by exposing the constraint on the entire configuration.
+
+This is finite marked point geometry. It is not an integral descent result.
