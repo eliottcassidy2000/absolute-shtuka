@@ -16,12 +16,16 @@ Take one depth-one coordinate with weight 1 and a strict cutoff whose largest re
 
 To check this, contract edges of difference A on that residue's consecutive list of length L, leaving min(L,A) groups. The remaining difference-B edges start at the initial max(0,L−B) positions. When there is any such edge, L≥B+1≥A, so the groups are all present. Until at least A−1 distinct starting residues have occurred these edges form a proper subset of the single cyclic-shift cycle modulo A, because gcd(A,B)=1. They merge exactly one pair per new edge; after A−1 they already connect all groups. For A=1 the expression simply gives one for a nonempty slice.
 
-If A=1, the smaller field is already the common field and equality holds at all cutoffs. If A>1 and M≥d, the intersection equals the common-field algebra iff
+If A=1, the smaller field is already the common field and equality holds at all cutoffs. If A>1 and M>d, the intersection equals the common-field algebra iff
 
     M ≥ a+b−d.
 
-All d residues then occur and each needs L≥A+B−1. For small M<d there is trivial equality because distinct positive exponents never reduce together in either field. More generally the dimension formula, not the stabilization threshold, applies at the very smallest cutoffs: with A>1 the first excess is at M=d+1 and persists until stabilization.
+All d residues then occur and each needs L≥A+B−1. For small M≤d there is trivial equality because distinct positive exponents never reduce together in either field. More generally the dimension formula, not the stabilization threshold, applies at the very smallest cutoffs: with A>1 the first excess is at M=d+1 and persists until stabilization.
 
 In particular for F_4 and F_8 over characteristic two, a=3, b=7, d=1. At M=3 the intersection has dimension four, while F_2 contributes two; at M=8 the intersection still has dimension three. At M=9 it drops to the correct common-field dimension two. The first loss of the surplus comes from composing both residue moves within the retained exponent interval, not from assigning either finite field a different coefficient basis. At these three cutoffs the dimensions are for different restricted representations, not monotonicity of a fixed subspace.
+
+Direct disjoint-set enumeration checked the dimension formula on 49,815 triples (a,b,M) with 1≤a≤30, a≤b≤35, 0≤M≤80, without restricting a,b to prime powers minus one.
+
+For several coordinates of weights w_i, an explicit sufficient stabilization cutoff is N>a Σ_i w_i+(b−d)max_i w_i. In fact, inside any common-field class first subtract a from positive coordinates repeatedly until all are at most a. This never crosses the weight wall. Then change one coordinate at a time to the smallest positive representative in its class mod d, using the one-coordinate connected graph through a+b−d while holding the others at levels ≤a. The stated cap pays for the single temporarily enlarged coordinate. This bound need not be sharp in multiple coordinates; the component criterion remains exact.
 
 This gives a finite, exactly checkable obstruction to inferring comparison intersections from field intersections at a fixed cutoff. It makes no claim about integral transport, full field descent, or the unpublished absolute-shtuka definition.
