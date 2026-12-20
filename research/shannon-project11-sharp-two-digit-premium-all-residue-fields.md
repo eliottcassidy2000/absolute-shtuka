@@ -17,3 +17,9 @@ Let x be the weight of the repaired old first-digit errors, y=O−x of those not
 At least one deterministic selection of lifts meets the expectation bound. Compare with the original candidate B+O. Since O≤B, taking the smaller of the two gives the claimed first inequality. Finally A≤B; for B>0 the ratio is maximized at A/B=(p+1)/(2p), giving 4p/(3p+1). For B=0 both costs vanish.
 
 The lower-bound bundle has p paths of weight 2, all with the same first digit but distinct second digits, and one path of weight p+1 whose first digit differs. Taking all paths of length two or subdividing gives simple graphs at any desired girth. This is a selector-model theorem, not a statement of integral descent.
+
+## Arbitrary two chosen depths or abelian quotients
+
+The proof uses only a surjection of abelian groups, a finite kernel of cardinality K, and a nontrivial lower group. A uniform lift in a fiber exists without any ring structure. If the lower and upper groups are O/π^r and O/π^s, 1≤r<s, then K=p^(s−r), and the sharp ratio for the sum of failure weights at **those two levels only** is 4K/(3K+1), not 4p/(3p+1).
+
+For sharpness in any surjection, take K paths of weight 2 with totals exhausting one fiber, and one path of weight K+1 with total in another fiber. The separate costs are A=K+1 and B=2K; every common optimum costs 4K. This includes the trivial-kernel case K=1, where the premium is 1. It is the size of the discarded fiber, not the size of either group, that determines the sharp two-test premium. Charging additional intermediate levels is a different problem.
