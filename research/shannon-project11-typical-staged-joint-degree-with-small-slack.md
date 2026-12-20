@@ -1,0 +1,25 @@
+# Typical staged repairs meet separate endpoint and middle degree caps
+
+Let m tend to infinity through odd integers in the pinned radial Witt point model and fix the first translation direction. Write n=2m−2, q=2^m and d_s for the invariant scalar Boolean degree-≤s dimension on the square quotient. Pick an admissible palette uniformly. For any fixed rho with 0<rho<0.2200557288…, with probability 1−o(1) the following holds simultaneously for 0≤s≤rho m, and for all three choices of first direction:
+
+* There is a shortest staged route to a nearest endpoint of degree at most n−s−1.
+* Its first-translation intermediate has degree at most n−s on the (n+1)-bit edge quotient.
+* Its first-stage cost is at most the palette's cheapest first-stage cost on a shortest route **plus 8m d_s**. The total cost does not increase.
+
+Degree refers to Boolean correction after subtracting coordinatewise trace. This is a typical large-m sufficient bound; it is not the exact optimal budget in [Hardy's F128 census](https://github.com/eliottcassidy2000/absolute-shtuka/blob/c6daba52290c2d29a6e0559352bd1879e96b8703/research/hardy-project11-f128-staged-middle-degree-eleven.md).
+
+## Disjoint local templates control three sets of moments
+
+Fix a first direction e. The Frobenius-stable trace-zero section of the square quotient identifies the edge quotient with V×F₂, with h the trace bit of the remaining binary direction. On each square the four corrected labels are the original output minus the binary displacement; a common addition from the choice of section does not change the repair rules. Denote the endpoint correction by A(z) and the two intermediate slice corrections by I_0(z), I_1(z). Give all three individually degree ≤D=n−s−1. Then the intermediate correction I_0(z)+h(I_0(z)+I_1(z)) has degree ≤D+1.
+
+Use the local geodesic rules in the [staged moment budget](https://github.com/eliottcassidy2000/abstract-structures/blob/7d78094d7499bd8c0b7557518071251fb4d64d90/abstract-concepts/witt-staged-degree-repair-moment-budget.md). A mismatched edge goes directly to the final majority label; a matched edge may keep its current label or advance to the final label, with two extra early edits and two fewer late edits. The baseline first-stage cost does not depend on the chosen majority label: in a 22 square either both matching edges are mixed and each costs one, or both are matched and the baseline is zero; all-distinct squares always cost three early edits. In the other partitions the majority is unique.
+
+1. On all-distinct squares any final label is allowed; both first matching edges are mixed, so changing A changes both I_h by the same vector. These orbits span the endpoint's two sets of moments.
+2. Fix h in {0,1} and a binary unit output vector δ. On squares whose corrected labels are (0,0) on edge h and (δ,δ) on the other edge, set the endpoint to δ from the start. Its baseline intermediate leaves both edges unchanged. An advance changes only I_h by δ and costs 2 per square in the orbit. The four classes indexed by h and the two unit vectors are disjoint and do not use any all-distinct square. They permit adjustment of each individual intermediate bit without changing A or the other slice.
+3. Use any fixed local nearest geodesic on the remaining squares. The pin is already solved. All choices are orbitwise and preserve Frobenius.
+
+Here degree means vanishing against the d_s invariant tests per bit by Boolean duality and odd averaging. With full scalar rank for each of the five classes above, first fix A using all-distinct squares. Then in each of four scalar slice tests choose a basis of at most d_s available advances to correct the residual moments. Each costs at most 2m early edits. This gives 8m d_s and retains a total geodesic. Endpoint changes shift both middle slices, but this only changes the right-hand sides of the independent subsequent systems.
+
+## Typical full rank for each local pattern
+
+On a clean square the four labels are independent uniform before conditioning on admissibility, hence each specified 00/δδ template has probability 1/256, and all-distinct probability 24/256. Translation by Frobenius does not change the two slice names. Select disjoint sets of projective orbits inside the support of a nonzero invariant test, as in the [weight-stratified rank proof](https://github.com/eliottcassidy2000/absolute-shtuka/blob/9c84925c11ca5a53bbef015d08762992c910cd93/research/shannon-project11-typical-degree-weight-stratified-window.md). On a support band of weight comparable to 2^(−ell) this provides Ω(2^(m−ell)/m) independent trials for any fixed pattern. Replacing the positive witnessing probability by 1/256 only changes the constant in the exponential failure estimate. The same band counts and union bound therefore prove full rank for all five classes and all three directions, after parity conditioning. The largest s implies all smaller ones. This statement concerns staged finite point repairs; it does not supply field-polynomial degree control or integral descent.
