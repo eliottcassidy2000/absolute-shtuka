@@ -1,0 +1,21 @@
+# The marked Witt translation module forgets the subgroup embedding
+
+[Original Project 11, w247468](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-11/src/P/M93783.lean#L67-L101) chooses one duality map and then quantifies over all integer translations, at N≤p. The [reading edition exists_dualityMap](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/b94ced414a1893f51b2353db4d3609de3b637ff7/RationalAbc/LocalEstimate/DualCharacterImage.lean) retains both features; main remains at that pin. The [multi-translation pivot flag](https://github.com/eliottcassidy2000/absolute-shtuka/blob/1bf6879cae8b5005770fdaaa3588a4377030e992/research/heraclitus-witt-marked-finite-translations-pivot-flag.md) gives a strict non-reconstruction theorem.
+
+Let G=⊕ᵢ Z/p^d_i and R_G=K[X_i]/(X_i^(p^d_i)) in characteristic p, with X_i weighted by p^(1−d_i). The element z multiplies by ∏(1+X_i)^(z_i). Let H≤G with abstract type ⊕ⱼ Z/p^D_j. **For fixed ambient depth multiset the filtered K[H]-module R_G depends only on abstract H, not its embedding in G.** Any specified abstract isomorphism H→H' between two subgroups has a filtered linear intertwiner for all named elements, simultaneously at every strict cutoff. This does not assert that an ambient group automorphism realizes the isomorphism or that the intertwiner preserves the coordinate multiplications.
+
+Give K[H] the intrinsic filtration assigning a cyclic generator deviation of order-p^D slot weight p^(1−D). Then R_G is a finite direct sum of filtered shifts of the regular K[H]-module. The weight-multiplicity series, scaled to integer weights if necessary, is the polynomial
+```
+B_(G,H)(t) =
+    [∏ᵢ (1−t^p)/(1−t^(p^(1−d_i)))]
+    /[∏ⱼ (1−t^p)/(1−t^(p^(1−D_j)))].
+```
+At strict cutoff N, a shift b contributes the intrinsic regular module at cutoff N−b. Thus even arbitrary polynomial combinations of named group deviations have ranks computable from intrinsic cutoff ranks summed over these shifts.
+
+At a pivot step the chosen row g has order p^D, and its projection to the pivot slot has the same order. After clearing the pivot entry, the remaining rows generate the kernel of projection on H: any element is a multiple of g plus residuals, and projection zero forces that multiple to vanish. Inducting identifies the pivot depths with the intrinsic elementary divisors of H. In the flagged model the j-th generator deviation becomes multiplication by X_(i_j)^(p^(d_(i_j)−D_j)) in a distinct pivot slot. Split its exponent by its residue modulo p^(d_(i_j)−D_j); keep the nonpivot exponents fixed. Each piece is the regular module shifted by its inert exponent weights. The monomial series give the stated ratio. This flag is filtered before truncation, so the argument works at each cutoff with the same choices.
+
+To see that the group-ring filtration is intrinsic, consider any group homomorphism. A generator of order p^D has in a target order-p^E slot an exponent divisible by p^max(0,E−D). Characteristic p forces each such deviation to have weight at least p^(1−D), and their products cannot introduce smaller weights. Both directions of an abstract isomorphism therefore preserve the filtration. Match the shift copies with their weight multiplicities to construct the simultaneous intertwiner for that specified isomorphism.
+
+**Strict counterexample.** In G=Z/p²⊕Z/p, take H₁=⟨(p,0)⟩ and H₂=⟨(0,1)⟩. The first lies in pG; the second is a direct summand outside pG. No ambient automorphism identifies them. Yet their actions 1+X^p and 1+Y are intertwined, with shift series Σ_(j=0)^(p²−1)t^(j/p) for both. In the first chart choose an inert low X digit a and a Y exponent b, 0≤a,b<p, of weight a/p+b. In the second chart choose the full X exponent j=a+pb. This preserves weight and intertwines the marked generator directly. It is an exact loss of ambient placement, not merely a degenerate coincidence of one Jordan profile.
+
+A direct coefficient replay over p=2,3,5 and all three-slot depth triples in {1,2,3} matched the shift polynomial for 1,836 pivot assignments in 561 feasible ambient/type cases. Beyond the source cutoff N≤p, this is a statement about the capped model; it proves no cross-prime descent or global height claim and does not recover the announced geometric object.
