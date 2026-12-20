@@ -1,10 +1,10 @@
 # Two wrong reports already restore a genuine feedback advantage
 
-For an unknown binary two-plane in F₂^d, d≥4, the exact fixed cost with two wrong reports is 2N−S_d, where N=2^d−1 and S_d is the maximum four-sum-free set of nonzero vectors. The [one-error adaptive theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/1b60f2c42c6c96bcacc69cca559db1a9eb77ab43/research/euclid-witt-two-plane-one-error-adaptive-all-dimensions.md) shows no feedback gain at one error. At two errors there is a simple adaptive bank with worst-case cost
+For an unknown binary two-plane in F₂^d, d≥4, the exact fixed cost with two wrong reports is 2N−S_d, where N=2^d−1 and S_d is the maximum four-sum-free set of nonzero vectors. The [one-error adaptive theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/1b60f2c42c6c96bcacc69cca559db1a9eb77ab43/research/euclid-witt-two-plane-one-error-adaptive-all-dimensions.md) shows no feedback gain at one error. At two errors the exact adaptive cost is
 ```
 N + (2^(d−1)−2) = 3·2^(d−1)−3.
 ```
-This is already a strict improvement in every d≥4. In F₂⁴ it gives *at most 21* instead of the exact fixed 24. No global adaptive optimality is claimed.
+This is already a strict improvement in every d≥4. In F₂⁴ it gives *exactly 21* instead of the fixed 24.
 
 ## Read once, then use the shape of the received support
 
@@ -15,7 +15,13 @@ Otherwise every candidate lies at distance exactly two, so **no wrong report rem
 - |S|=3: each candidate contains exactly two of the three marked points, and those two determine it. There are at most three candidates. Any two remaining candidates differ somewhere, giving a clean distinguishing query; at most two reads suffice.
 - |S|=5: each candidate is a plane contained in the support. If two exist they share a nonzero point (disjoint ones would use six points); their span is three-dimensional and the five sites now lie in it. In the seven nonzero sites of that span, deleting two sites leaves exactly two plane triples, since each deleted site hits three triples and both hit one common triple. Thus the clean suffix costs at most one read.
 
-This proves the upper bound. Within strategies that insist on the full first sweep, the bound is sharp: a single-yes transcript leaves the plane-through-a candidates with zero additional errors, and each clean read away from a names at most one of them. This does not rule out a strategy that mixes earlier queries across the two stages.
+This proves the upper bound. Within strategies that insist on the full first sweep, the bound is sharp: a single-yes transcript leaves the plane-through-a candidates with zero additional errors, and each clean read away from a names at most one of them. The next argument rules out any better adaptive strategy, without a prescribed sweep.
+
+## Matching lower bound: answer the very first query truthfully
+
+Whatever nonzero point a the algorithm queries first, answer yes and restrict the target to the 2^(d−1)−1 planes containing a. The entire two-error budget is still unspent for every candidate. A later query at a is constant; every other nonzero query names precisely one of these candidates via its pair {b,b+a}. Thus the residual problem is exactly the [noisy line/singleton search](https://github.com/eliottcassidy2000/absolute-shtuka/blob/2bdf6d1d0aebc45c2d88f210072b1203e8d897ba/research/weil-witt-line-fixed-adaptive-errors-erasures-exact-gap.md), whose two-error adaptive budget is 3Q−1 for Q candidates. The first yes adds one read, so the lower bound is 3Q = 3·2^(d−1)−3, as claimed. If the algorithm starts with a zero-vector query, that query is uninformative and cannot improve the bound.
+
+The same lower bound with t errors is (t+1)Q. It need not be sharp for other t: the single-error theorem gives a stronger bound when d≥4. With flagged erasures the exact two-error adaptive budget is 3Q+e: retry each erased query for the upper bound and allow the adversary to erase the first e reads for the lower bound.
 
 The strict fixed gap follows since S_d≤sqrt(2N)+1 by distinct pair sums (and S_4=6); equivalently N+1−S_d>2^(d−1)−2 for d≥4. In particular even at the smallest noisy case the gain reappears once there are two errors, unlike the one-error case. Flagged erasures can be retried immediately, adding one per erasure to this upper bound.
 
