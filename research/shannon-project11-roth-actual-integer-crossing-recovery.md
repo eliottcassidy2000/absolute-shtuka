@@ -46,3 +46,27 @@ The finite congruence cases with leading-power tie are decided, including roundi
 - [Habiro fixed-field jump Haar law](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/fermat_habiro_fixed_field_jump_haar_law_20261211.md): recovery is a register-specific law; one cannot average over hidden chart labels without tracking the local valuation/radius. This is a structural analogy, not an identification of the mechanisms.
 
 The next step is a higher-order expansion of the optimizer using the full derivative of the selector baseline, or a Diophantine bound for actual radius jump crossings. The explicit Roth threshold is a public source calculation, not construction of an absolute shtuka.
+
+## Second-order refinement: the selector baseline correction
+
+Independent parallel proofs by Riemann and Lagrange reach the first-order recovery tie. We can continue one order beyond it without needing exact optimization of the discrete steps. Put B_k=log₂(32 n0 d² tau), and define
+    w''_k = tau / (6 e ln 2 (V_k+B_k) 2^j_k).
+Then
+    A_k = w''_k [1+O_d(log k/k²)].
+
+To see this, preserve the term previously bounded by O(1/k). The exact normalized multiplier of the common selector baseline B is n Gamma(n)/(N Gamma(N)) = 1+3δ+O(δ²+δ/N), δ=n/N−1, so this baseline contributes 3Bδ+O_d(kδ²+kδ/N). Together with the exact frozen new F term it contributes 3(V+B)δ+O_d(k²δ²+k²δ/N). Use y=(V+B)v instead of Vv; then the normalized new-side variable cost is log₂ v+6alpha/v+O_d(log k/k²), uniformly on the minimizing compact v interval. The O(log k/k²) comes from the variation of the coefficient of log₂ y, while S, log₂(n/N), and the quadratic displacement remainder are all O_d(1/k²). Everything on the old side is still exponentially small. The previous interval-count proof therefore works with relative margin C_d log k/k² around w'' instead of C_d/k.
+
+In particular B_k=(3/2)k+O_d(1), so the correction to w'_k is a non-negligible multiplicative factor 1−B_k/V_k+O_d(log k/k²), of asymptotic size 1−1092/k+o(1/k). It is not yet legitimate to discard it in a single-window estimate to second order in 1/m.
+
+For recovery across one radius reset, however, B_k/V_k−B_k0/V_k0=O_d(m^−3) on q=O(m) because both B and V change by relative O(1/m) and B/V=O(m^−2). Hence the second-order comparison is
+    ln(A_(k0+q)/A_k0)
+     = ln2 [q/2−(m+1)/364]
+       − ln((k0+q+2)/(k0+2))
+       − 2 ln((2m+3)/(2m+1))
+       + O_d(m^−3),
+where the two O(log k/k²) count errors are o(m^−3).
+Write a=1/182. At the exact arithmetic tie q=a(m+1), k0=m²+O(1); expansion yields
+    ln(A_new/A_old)=−(2+a)/m+(2−a+a²/2)/m²+O_d(m^−3).
+Thus the true fractional count deficit has the second-order coefficient
+    1−A_new/A_old = (2+a)/m − (4+a+a²)/m² + O_d(m^−3).
+This is an additional refinement beyond the exact recovery index. It relies on the explicit selector denominator and does not generalize to an undisclosed arithmetic height law.
