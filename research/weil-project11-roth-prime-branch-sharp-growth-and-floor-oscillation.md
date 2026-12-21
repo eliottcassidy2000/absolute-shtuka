@@ -25,7 +25,7 @@ For fixed t, increasing floor(log₂ d) sweeps an arithmetic progression in n wi
 
 ## Separate the gain from tightening the original envelope
 
-With the **original** source witness e=32nd²T at fixed t, the exact integer k is dominated by the elimination contribution from (e+1)^(4n−4) in [M10391](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-11/src/P/M10391.lean#L7-L17); the additive and cubic guards have logarithm only O(log d+ℓ). Therefore
+With the **original** source witness e=32nd²T at fixed t, the exact integer k is dominated by the elimination contribution from (e+2n+2)^(4n−2) in [M74725's native selector](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-11/src/P/M74725.lean#L8-L12), with e from [M10391](https://github.com/Deicyde/alpoge-dec14/blob/97456339ecfa53d170bb67810b5134415d4f9598/Arithmetic/project-11/src/P/M10391.lean#L7-L10); the additive and cubic guards have logarithm only O(log d+ℓ). Therefore
 ```
 log₂ k = 8n log₂ d + O(nℓ),  log₂ X = 64n log₂ d + O(nℓ),
 log₂ D = 1,075,200 n² log₂ d + O(n²ℓ²).
