@@ -40,7 +40,7 @@ forces κ>2.952, hence α>2.962. Use α_min=2962/1000 in the lower clock guard a
 ```
 e=41849, r=14129, ν=14169, K=339144,
 h=41871^38+339184, k=5h+41849,
-λ=4793/14171.
+λ=13511/14171.
 ```
 Here A=41853,B=14171. The positive strict binary comparison is checked by integer powers, and the upper clock guard follows from 3r≤K+e+1. The lower guard at α_min follows from 2962r−1000(e+1)>0 and the displayed k (so it also holds at larger α). The elementary guards all follow from the formulas above. At fixed α_min, scanning e in increasing order using r0 shows that 41849 is its first binary-feasible e; no later clock can rescue a smaller e. This is not a claim that α_min is the exact admissibility threshold.
 
