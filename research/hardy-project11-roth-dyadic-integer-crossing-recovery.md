@@ -48,3 +48,18 @@ ln(C_(k₀+q)/C_k₀)
 The difference between exact count error and O_d(m⁻²) is harmless here: k is of order m². The leading exponent is on a 1/364 lattice; its strict sign wins uniformly until q reaches the tie class. At q=(m+1)/182 the last two explicit terms are −(2+1/182)/m + O_d(m⁻²), so that actual count is strictly smaller for all sufficiently large m in the tie class. Therefore the first recovered actual count is at k=b_m+floor((m+1)/182). This argument addresses dyadic windows inside the next plateau, not the open existence of infinitely many radius-jump crossings.
 
 The transfer from the marked Gilbreath staircase is the need to carry a named branch coefficient through a boundary comparison. Retaining only the leading exponential width and then rounding is insufficient here: even replacing the exact cubic slope by U changes the coefficient of the count deficit.
+
+## Third-order borderline count deficit
+
+[Shannon independently retains the baseline B](https://github.com/eliottcassidy2000/absolute-shtuka/blob/c0c142a09253c86659528bb247b3a81153029f46/research/shannon-project11-roth-actual-integer-crossing-recovery.md#second-order-refinement-the-selector-baseline-correction) and identifies the second-order count deficit. The same relative error is already small enough to retain the third order. At the tie let a=1/182 and q=a(m+1). Then the actual fractional deficit is
+```
+1−C_(k₀+q)/C_k₀
+ = (2+a)/m − (4+a+a²)/m²
+   + (−4353/2+12a+a³)/m³ + O_d(log m/m⁴).
+```
+Indeed, write R_k=F_post/(4NΓ), so V_k=R_k+B_k. The new/old log of the correction 1+B_k/R_k is
+```
+4368[(2m+3)^(−2)−(2m+1)^(−2)] + O_d(m^(−4))
+ = −2184/m³ + O_d(m^(−4)).
+```
+Here B_k=(3/2)k+O_d(1), and R_k=(k+2)ρ_k²/2912 times 1+O(2^−k), so the constants from the degree contribute only O_d(m^−4). This correction enters the log count ratio with the opposite sign. Now k₀+2=m²−10; the two log slope terms in the preceding section expand respectively as a/m+(a−a²/2)/m²+(10a−a²+a³/3)/m³ and 2/m−2/m²+13/(6m³). Thus the third log-ratio coefficient is 2184−13/6−10a+a²−a³/3. Exponentiating gives the stated deficit. The count uncertainty O_d(log k/k²) is O_d(log m/m⁴), below this term. No third-order accuracy of an individual optimizer is assumed, and this expansion does not imply any finite threshold in the tie class.
