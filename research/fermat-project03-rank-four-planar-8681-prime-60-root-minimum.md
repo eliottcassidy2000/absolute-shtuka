@@ -31,7 +31,11 @@ Its determinant is 8681: one intrinsic p-channel, others units. Use oriented tri
 
 ## Rank-five next arithmetic gate
 
-For rank 5 Littlewood and Riemann give τ≤B^5/648, attained continuously by the equal-weight octahedral dual, whereas the other maximal planar graph K2 joined to P4 has capacity 9B^5/6250. For a length-two p-primary channel, q≥2,h≥6, hence p≥12(B−3)(B+1)+1. The two inequalities τ≥p² yield B≥93,308, i.e. ≥186,616 physical nonpivot roots and p≥104,474,354,941. This is a necessary planar-class price, not a primality or cyclic p² witness. Euclid's [weighted asymmetry theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/00dbf829320df06824c2d6fb96b8b79bafb1ba76/research/euclid-project03-rank-optimal-planar-torsion-forces-complete-asymmetry.md) excludes the exactly symmetric optimizer at rank5, so the remaining question is an asymmetric arithmetic construction.
+For rank 5 Littlewood and Riemann give τ≤B^5/648, attained continuously by the equal-weight octahedral dual, whereas the other maximal planar graph K2 joined to P4 has capacity 9B^5/6250. For a length-two p-primary channel, q≥2,h≥6, hence p≥12(B−3)(B+1)+1. The two inequalities τ≥p² yield B≥93,308, i.e. ≥186,616 physical nonpivot roots and p≥104,474,354,941. The prime gate sharpens this continuous lower bound. The first prime passing the capacity and pairwise-coprime clock fences is 104,492,270,653, at B=93,315 and B=93,316, with m=93,313, n=93,317, q=2,h=6. For p at most this threshold, Q=(p−1)/(mn) must equal 12, because the next possible qh multiplier is ≥14 and its price at B=93,308 already exceeds the threshold. The only smaller coprime pairs passing the exact tree ceiling are:
+- B=93,310: p=104,478,833,725 divisible by 5;
+- B=93,312: p=104,485,552,117 divisible by 29;
+- B=93,314: p=104,490,031,045 divisible by 5.
+Trial division verifies the first surviving prime. Also the capacity at B=93,314 is smaller than that prime squared. Consequently **p≥104,492,270,653 and R≥186,630** are exact arithmetic-gate lower bounds for the rank-five even-path model, not a determinant-occupation or cyclic p² witness. [Riemann's independent universal label-capacity theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b2a1db71fe662a87342e607bfab49c079d82ee78/research/riemann-project03-rank-five-universal-label-capacity-octahedral.md) extends the tree ceiling to nonplanar cores, so these necessary inequalities apply there as well. Euclid's [weighted asymmetry theorem](https://github.com/eliottcassidy2000/absolute-shtuka/blob/00dbf829320df06824c2d6fb96b8b79bafb1ba76/research/euclid-project03-rank-optimal-planar-torsion-forces-complete-asymmetry.md) excludes the exactly symmetric optimizer at rank5, so the remaining question is an asymmetric arithmetic construction.
 
 ## Replay
 
@@ -63,6 +67,18 @@ for(let B=4;B<=28;B++)if(3*B**4>=256*(10*(B-2)*(B+1)+1))throw Error("early");
 if(3*29**4>=256*10*27*31+256||3*29**4>=256*12*27*30+256)throw Error("B29 exclusion");
 if(10*29*32+1<=8681||3*29**4>=256*8681)throw Error("min");
 for(let B=5n;B<93308n;B++){let p=12n*(B-3n)*(B+1n)+1n;if(B**5n>=648n*p*p)throw Error("rank5 early")}
+const lim=104492270653n,gcd=(a,b)=>b?gcd(b,a%b):a;
+if(14n*(93308n-3n)*(93308n+1n)+1n<=lim||93314n**5n>=648n*lim*lim)throw Error("rank5 price");
+let pass=[];
+for(let B=93308n;12n*(B-3n)*(B+1n)+1n<=lim;B++)
+ for(let m=B-3n;12n*m*(B+1n)+1n<=lim;m++)
+ for(let n=B+1n;12n*m*n+1n<=lim;n++){
+  if(gcd(m,n)>1n||gcd(m,6n)>1n||gcd(n,6n)>1n)continue;
+  let p=12n*m*n+1n;if(B**5n<648n*p*p)continue;
+  let f=2n;while(f*f<=p&&p%f)f++;
+  if(f*f>p)pass.push([B,p].join(","));
+ }
+if(pass.join(";")!=="93315,104492270653;93316,104492270653")throw Error("rank5 gate");
 ```
 
 ## Archive routes
