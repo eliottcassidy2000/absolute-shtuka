@@ -2,15 +2,15 @@
 
 2026-12-22. Combine [Weil's sharp total-degree six-cycle threshold](https://github.com/eliottcassidy2000/absolute-shtuka/blob/6f36af68d39b27e48de136877bd61f866cc9216c/research/weil-project03-two-frobenius-grids-six-cycle-sharp-total-degree.md) and [Heraclitus's geometric linear-factor atlas](https://github.com/eliottcassidy2000/absolute-shtuka/blob/362f08b3f0ec1b84e20acb6d5e137246c53f3708/research/heraclitus-two-frobenius-three-form-geometric-linear-factors.md). The missing residual factor is a **known absolutely irreducible double-Frobenius nonclassical curve** by Borges (On multi-Frobenius non-classical plane curves, Archiv der Mathematik 93, 541–553, 2009, Thm 3.4; stated explicitly in [Borges–Fukasawa 2018, introduction](https://arxiv.org/abs/1807.11663)). The application to finite grid **balanced** product failure also needs an independent vanishing-ideal calculation beyond the first degree.
 
-Let Q=q^a<R=q^b, a not dividing b; s=b mod a, g=gcd(a,b), K=q^g, S=q^s. Work over the algebraic closure, on the union of the full P²(F_Q) and P²(F_R) grids. Define
+Let Q=q^a<R=q^b, a not dividing b; s=b mod a, g=gcd(a,b), K=q^g, S=q^s. Work over the algebraic closure, on the union of the full P²(F_Q) and P²(F_R) grids. Define K*=q^gcd(s,b) (which need not equal K), and
     D=R+S+1, L=R+Q−K+1, T=min(L,R+Q+2−S),
-    E=R+S−K²−K.
+    E=R+S−(K*)²−K*.
 The least max(deg f,deg g) for nonzero forms whose product vanishes on the union while neither individually vanishes satisfies
     max(ceil(D/2), min(E,ceil(T/2))) ≤ balanced budget ≤ min(max(E,ceil(D/2)),ceil(L/2)).
 **For s=g the bounds coincide and give an exact theorem.** This includes F8/F16: balanced degree **12** (not 10, the ceiling of half its sharp total degree 19). For F16/F32 it is 24, for F9/F27 it is 17. This concerns a finite two-grid sampling model only, not the all-polynomial axiom or a construction of the absolute shtuka.
 
 ## 1. Factorization input (known theorem, not claimed novel)
-Write Δ=det(X_i,X_i^S,X_i^R), i=1,2,3. With base field size K and integers m=s/g, n=b/g, we have gcd(m,n)=1 and n≥3. The ordinary K-Moore determinant M=det(X_i,X_i^K,X_i^(K²)) is the product of K²+K+1 distinct K-rational linear forms up to constant: each projective rational linear form divides it by the F_K-linearity, and the degrees agree. The quotient Δ/M is exactly the polynomial treated by Borges's absolute irreducibility theorem, of degree E, and E>1. Hence the entire geometric factorization of the first triple determinant consists of these linear factors and ONE absolutely irreducible residual. Merely counting geometric linear factors would not have proved this.
+Write Δ=det(X_i,X_i^S,X_i^R), i=1,2,3. With base field size K* and integers m=s/gcd(s,b), n=b/gcd(s,b), we have gcd(m,n)=1 and n≥3. The ordinary K*-Moore determinant M=det(X_i,X_i^(K*),X_i^((K*)²)) is the product of (K*)²+K*+1 distinct K*-rational linear forms up to constant: each such projective rational linear form divides it by F_(K*)-linearity, and the degrees agree. Note that K* can exceed the grid-intersection field K (e.g. a=3,b=8,s=2). This correction is immaterial in the s=g exact case and in the displayed table, but essential for arbitrary parameters. The quotient Δ/M is exactly the polynomial treated by Borges's absolute irreducibility theorem, of degree E, and E>1. Hence the entire geometric factorization of the first triple determinant consists of these linear factors and ONE absolutely irreducible residual. Merely counting geometric linear factors would not have proved this.
 
 ## 2. A band of degrees in which the whole vanishing ideal is principal
 For every integer d<T, the simultaneous homogeneous vanishing space on the plane is precisely
@@ -49,3 +49,5 @@ The pinned monomial incidence union-find was independently rerun over the whole 
 - [Determinant-signed Frobenius metagraph edge defects](https://github.com/eliottcassidy2000/math/commit/793dbd3a2ca8842a6fb12ac45e6d4ccce2d5d83f) computes an exact signed orbit cycle constraint before forgetting marks. Here oriented incidence cycles transmit the actual alternating determinant coefficients, and preserving the two reduction addresses is what makes the dimension count sufficient.
 
 The residual irreducibility is an identified classical result; the no-wrap ideal band and balanced sampling budget are the new consequences. Neither implies the geometric primality axiom of the original Project03 formal source.
+
+**Correction (09:22 UTC):** the geometric factor base is gcd(s,b), not gcd(a,b), as independently pointed out in [Gauss's exact sequence](https://github.com/eliottcassidy2000/absolute-shtuka/blob/a70fe08b1d8f016244485f7926373d1a426ad7b4/research/gauss-project03-two-grid-euclidean-exact-sequence-balanced-degrees.md). All exact s=g conclusions and both F8/F16 and F8/F32 examples are unchanged. The general bound now uses the corrected residual degree. The principal-band proof is independent of the gcd correction.
