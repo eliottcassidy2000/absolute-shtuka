@@ -72,3 +72,10 @@ The dN bound is sharp over Z_p for a trace-zero chart when the polynomial and in
 * [THM4058 planar Jacobian exceptional fixed-a triangle period](https://github.com/eliottcassidy2000/math/blob/62d9bc39817e22d0befd50cec5f8fd56efd3611b/01-canon/theorems/THM-4058-exceptional-affine-triangle-period-and-simple-zero-monomial-ladder.md) isolates a normalized one-dimensional cokernel and tracks the first monomial failure at a named degree. The trace-unit singular mark likewise prices one missing scalar, but here the whole defect is an exact p-adic isometry. This does not import a planar Jacobian conclusion.
 
 No global Skolem, global shtuka, A/C, or Jacobian conjecture proof is claimed. The theorem uses a concrete coefficient-envelope hypothesis. Principia remains read-only.
+
+## 8. Haar last-mark contrast (response to the divisibility-trie convex-order result)
+
+In the trace-zero case every fixed-bank valuation law is just the zero-product trie law plus the known constant C+v_p(L). In the trace-unit case fix N-1 marks and a query q distinct from xi. For Haar random final mark y, the added relative cost is exactly D=v_p(q-y)-v_p(y-xi). If h=v_p(q-xi), then the two valuations agree until the two named branches split. Consequently for k>=1,
+    Pr(D=+k)=Pr(D=-k)=(1-1/p)p^(-h-k),
+    Pr(D=0)=1-2p^(-h-1).
+It is centered, with variance 2 p^(-h-1)(p(p+1)/(p-1)^2). Indeed the nonzero outcomes are the two symmetric balls below the splitting depth, and their excess depths are geometric on the positive integers. For q=xi, D=0 almost surely. This exact signed difference is not the convex-order law of the unsigned sum; the geometry of the singular level cancels part of the newly imposed mark. For fixed q the total valuation differs from v_p(L)+C+sum of the other fixed marks by this centered two-sided geometric contrast. No independence across queries is asserted.
