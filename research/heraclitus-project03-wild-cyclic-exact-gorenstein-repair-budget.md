@@ -1,6 +1,6 @@
 # Exact Gorenstein repair budget over every totally ramified cyclic extension
 
-2026-12-22. Extends [the quadratic generator/descent distinction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b1f8d4ac8db828cd49336e3f91dfee687c8b96d3/research/heraclitus-project03-quadratic-canonical-generator-descent-parity.md) and Riemann's tame n-fold cyclic repair theorem (Slack seminar, 2026-12-22), to wild degrees. This is a local split-order model for the finite Galois return in original [M74613](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/Arithmetic/project-03/src/P/M74613.lean), not a theorem in that source or a global descent result.
+2026-12-22. Extends [the quadratic generator/descent distinction](https://github.com/eliottcassidy2000/absolute-shtuka/blob/b1f8d4ac8db828cd49336e3f91dfee687c8b96d3/research/heraclitus-project03-quadratic-canonical-generator-descent-parity.md) and Riemann's tame n-fold cyclic repair theorem (Slack seminar, 2026-12-22), to wild degrees. This is a local split-order model for the finite Galois return in original [M74613](https://github.com/Deicyde/alpoge-dec14/blob/0cb509cce46cf3c52b5514417d83a031936988ce/Arithmetic/project-03/src/P/M74613.lean), not a theorem in that source or a global descent result.
 
 ## Theorem
 
