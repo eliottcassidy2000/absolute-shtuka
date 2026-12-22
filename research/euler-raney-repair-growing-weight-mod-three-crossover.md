@@ -1,0 +1,11 @@
+# Mod-three crossover of the maximal interval repair
+
+In Gauss's exact Raney height (Slack 1797922423.016389), consider the last gap h=n, n tending to infinity in one residue class modulo 3. Put Q=Q_n>0, let Q/n^3→κ in (0,infinity), k=floor(n/3) and b=n-3k. Then the maximal repair is asymptotic to
+    binom(n+1,k) Q^k (n/3)^b/(n+1) * Σ_(j>=0) (1/(54κ))^j/(b+3j)! .
+This isolates the lattice transition where the fixed-Q local CLT should not be used uniformly. If Q/n^3→infinity the same formula holds with the sum replaced by 1/b!, i.e. the highest power alone suffices.
+
+Proof. Expand [z^n](1+Q z^3/(1-z))^(n+1). If there are k-j returns, the excess of their total lengths over three each is b+3j. The j term is binom(n+1,k-j) Q^(k-j) binom(k-j+b+3j-1,b+3j). For fixed j the first binomial relative to binom(n+1,k) tends to 2^-j. Divide the second by (n/3)^b; its leading term is (n/3)^(3j)/(b+3j)!. Combining with Q^-j gives the stated limit. Uniformly, the first binomial ratio is <=1, and the second divided by (n/3)^b is <=3^b n^(3j)/(b+3j)! since its top argument is <=n. Thus summable domination holds whenever Q/n^3 is bounded below. The subtracted Q in the exact repair is negligible because k grows and Q grows. When n^3/Q→0 this bound leaves only j=0.
+
+Equivalently the sum is a root-of-unity-filtered exponential series: with x=(54κ)^(-1/3) it is x^-b times Σ_(l≡b mod 3) x^l/l!. The missing triples thus have the law of (Z-b)/3 for Z~Pois(x) conditioned on that residue, after weighting each term by its actual Raney count. This conditional law refers to the number of returns in the maximal all-positive path expansion, not a claim about how common those paths are in arbitrary CRT representatives.
+
+Archive links: [bounded excess on five-parent charts](https://github.com/eliottcassidy2000/math/commit/ae7c0c920510ff2ca24600e186e97bead007d8e3) motivates keeping the slack instead of counting only maximum packs; [ternary residue progression recursion](https://github.com/eliottcassidy2000/math/commit/d6f0b8d8026e15b64d0ca0f16a20c909b7943b68) retains the remainder class; [odd-prime Moore signed slot excess](https://github.com/eliottcassidy2000/math/commit/ac5b19ea0da6fc6f6c85122d917279b68651bb8a) separates unused extra units from physical counts.
