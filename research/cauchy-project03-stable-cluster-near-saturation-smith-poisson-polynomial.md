@@ -114,3 +114,18 @@ if(tests!==108)throw Error("checks");
 - [March S71l tribonacci coordinate and three-strand Pascal exploration](https://github.com/eliottcassidy2000/math/commit/684d7409c3f3c74455e261354bcf02e1f9e31122) puts evaluations in a named coordinate rather than treating all numerical bases as interchangeable. Here the exact p-adic trie truncation Q and the weighted polynomial evaluation lambda/Q keep the correct physical residue coordinate; the historical claims about forbidden tournament counts are not used.
 
 This remains local single-root integral Smith preservation. Mixed roots, global absolute shtuka descent, and the prime-2 Gilbreath wall remain separate.
+
+## Further uniform result: sharp large-deficit correction in the Poisson window
+
+[Euclid independently obtained the complementary Pascal Poisson-polynomial limit](https://github.com/eliottcassidy2000/math/blob/f59dbafdee0f6f877028110abc282f5c3b320d90/research/euclid-pascal-complement-boundary-random-erasure-poisson-polynomial.md). Our finite formula above allows any physical child size B. The following quantitative refinement of the limiting factor is new. For fixed p, lambda, as j tends to infinity with Q the least p-power >=j,
+
+    e^(-lambda) I_j(lambda/Q)
+        = 1 - lambda²/(2Q) + O_(p,lambda)(j^(-2)).
+
+Thus the first loss comes exclusively from two Poisson defects colliding in the same finest relevant residue class. The sharp first-order coefficient changes at each jump of Q, even if the limiting slope r/T does not change.
+
+Proof: use independent Poisson(lambda/Q) occupancies of Q addresses. The probability all are at most one is e^(-lambda)(1+lambda/Q)^Q, giving the displayed first-order term. If j=Q the basis is the entire Q-grid, so this already equals the success probability. Otherwise write Q=pP with P the largest p-power below j; set j=aP+b with 1<=a<p, 0<=b<P. Aggregate the independent counts into the P residues mod P, each Poisson(lambda/P).
+
+On the event of no duplicate at level Q, any support with at most one depth-P bucket containing two points and every other bucket containing at most one is extendable to a balanced j-set. Indeed if a>=2 every bucket can meet its quota a or a+1, with balanced choice of the b larger quotas. If a=1 and one doubly occupied bucket requires a+1, then b>0 (since j>P), and a balanced b-set containing that named bucket exists by translation of any balanced b-set on the P-grid. In both cases complete the chosen child loads with distinct finest addresses; this uses the marked locations, not an unrestricted Poisson count.
+
+Hence failure beyond finest-level duplication requires some depth-P bucket with at least three Poisson points or two different depth-P buckets each with at least two. A union bound and independence give O_lambda(P^-2)=O_(p,lambda)(j^-2). This proves the sharp expansion uniformly across all lower-digit patterns. In particular the fixed-deficit profiles tend to 1 as j increases, but their leading approach rate is governed by the actual digit cutoff Q. It applies to the Poisson limiting polynomial; any triangular-array limit with varying j and T still needs its own finite-to-Poisson error check.
