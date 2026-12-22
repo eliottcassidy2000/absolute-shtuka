@@ -4,7 +4,7 @@
 
 ## Exclusion
 
-Use the same incidence-polytope estimate: with half-length sum B, p^2 <= product l_i <= M(B) := a^(5-z)(a+1)^z for B=5a+z. The five disjoint cycles require B<=m-1 and h>=6 nonblind labels plus ground (five nonblind labels). Write p-1=Qmn with Q=tqh>=12, and m<=n. Consequently (m-1)^5 >= 5^5 p^2 and p>Q m^2 imply p>(25Q)^5. Since 325^5 exceeds the displayed witness, Q=12 is forced, so q=2,h=6,t=1. Coprimality makes m,n odd and prime to 3, and n>=m+2.
+Use the same incidence-polytope estimate: with half-length sum B, p^2 <= product l_i <= M(B) := a^(5-z)(a+1)^z for B=5a+z. The five disjoint cycles require B<=m-1 and h>=6 total labels (five nonblind labels plus ground). Write p-1=Qmn with Q=tqh>=12, and m<=n. Consequently (m-1)^5 >= 5^5 p^2 and p>Q m^2 imply p>(25Q)^5. Since 325^5 exceeds the displayed witness, Q=12 is forced, so q=2,h=6,t=1. Coprimality makes m,n odd and prime to 3, and n>=m+2.
 
 The continuous inequality fails at m=450008 even with n=m+2, hence fails at every smaller m: the logarithmic derivative of (m-1)^5/(12m(m+2)+1)^2 is positive for m>1 (bounded below by 5/(m-1)-2/m-2/(m+2)). Direct exact enumeration below the displayed witness leaves 17 coprime pairs, 12 rejected by M(m-1), five by base-2 Fermat. At the witness M(450017)<p^2<=M(450018), proving the minimum root count even for larger primes.
 
