@@ -1,0 +1,47 @@
+# Source Project03 geometric irreducibility is not a finite Frobenius point test
+
+2026-12-22, pinned source comparison. The external revisions remain unchanged: original [Deicyde/alpoge-dec14@0cb509c](https://github.com/Deicyde/alpoge-dec14/tree/0cb509cce46cf3c52b5514417d83a031936988ce), MIT readable archive [AndrewVSutherland@d4095ec](https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/d4095ece07abc1a29b3b774a14932f72dc158b13), independent reading edition [1337isnot1337@89c1871](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/tree/89c18719ab6e85eec95ed09d8bcd0a8456d594a8). No new independent Lean build is claimed.
+
+## Exact source edge
+
+[Original M98976.lean](https://github.com/Deicyde/alpoge-dec14/blob/0cb509cce46cf3c52b5514417d83a031936988ce/Arithmetic/project-03/src/P/M98976.lean#L12-L23) declares v973323: nonempty, nonzero projective coordinate family x, injectivity up to scale, equivariance under absolute Galois, closedness through all annihilating polynomials, and the final field w403806. [Reading edition TorusAndGaloisProjStructures](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/89c18719ab6e85eec95ed09d8bcd0a8456d594a8/Edition/P/AdditionalResults/T/TorusAndGaloisProjStructures.lean) calls this GaloisProjVariety and the last field exists_torsion_mul_eval_ne_zero. Its literal logical content is: if pq vanishes on every scalar multiple of every x(a), then p or q vanishes on every such vector. This is primality over the algebraic closure, not over the base or a fixed residue field.
+
+[Original M64859](https://github.com/Deicyde/alpoge-dec14/blob/0cb509cce46cf3c52b5514417d83a031936988ce/Arithmetic/project-03/src/P/M64859.lean) w573201 uses exactly this field in its NoZeroDivisors proof after the two coefficient-span reductions (w795845, w207425). The subsequent w690042 constructs a proper geometrically integral projective scheme; [reading edition ProjectiveModelFromConeIdeal](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/89c18719ab6e85eec95ed09d8bcd0a8456d594a8/Edition/P/AdditionalResults/P/ProjectiveModelFromConeIdeal.lean) clarifies the construction. M74768 v960740 then adds a descended subtraction law and a rational identity to make the group variety. The prior trace bank addresses coefficients; it does not imply primality.
+
+## 1. Sharp characteristic-zero countermodel
+
+For n≥2 take x(a)=(1,a) for the distinct roots of t^n−2 over Q, with the natural absolute Galois action. All the preceding fields of v973323 are satisfied: the points are nonzero, projectively injective, equivariant, and their finite union of affine cone lines is closed. The base cone ideal is the prime principal ideal (Y^n−2X^n) by Eisenstein and homogenization. But over Qbar it splits into n distinct linear factors and the axiom w403806 fails. More precisely, for nonzero homogeneous p,q that do not individually vanish on the cone but whose product does, deg p+deg q≥n. The least possible maximum degree is ceil(n/2), attained by partitioning the n distinct linear factors as evenly as possible. Thus a bounded geometric product test through factor degree d cannot certify geometric primality even for a closed Galois-transitive projective orbit: take n>2d.
+
+## 2. The exact finite Frobenius threshold, all projective dimensions
+
+Let Q be a prime power, N≥2, and use the FULL point set P^(N−1)(F_Q) with arbitrary scalar multiples over the algebraic closure. It is a finite sampling model, not the original characteristic-zero family. Work first with homogeneous polynomials with F_Q coefficients.
+
+No nonzero polynomial of degree ≤Q vanishes on this whole projective set. In the affine patch X0=1, divide by the polynomials Xi^Q−Xi whose leading terms are relatively prime. The reduced remainder has degree less than Q in each variable and vanishes on the full grid, hence is zero successively by univariate interpolation. For total degree<Q the polynomial is zero. For degree Q it is a constant linear combination of Xi^Q−Xi. After homogenizing, evaluation at infinity at each coordinate vector forces every constant to vanish.
+
+At degree Q+1 the same division leaves linear quotients, so affine f equals Σ_i (Xi^Q−Xi)(a_i+Σ_j b_ij Xj). The homogenized polynomial at infinity evaluates to the ordinary quadratic Σ b_ij Xi Xj on F_Q. Coordinate vectors and their pairwise sums force b_ii=0 and b_ij=−b_ji, including characteristic two. The lower-degree cross terms cancel. Consequently the entire degree-(Q+1) vanishing space is
+```
+F_A(X) = Σ_(i<j) a_ij (Xi^Q Xj−Xi Xj^Q),
+```
+one distinct basis term per unordered coordinate pair. The proof of the degree bound and basis also works with coefficients in any extension, interpreting alternating matrices over that extension.
+
+Now restrict the coefficients of A to F_Q. The polynomial is geometrically reducible iff A is nonzero of rank2. Indeed rank2 alternating matrices over F_Q have A=u v^T−v u^T with independent coefficient vectors, so F_A is L_u^Q L_v−L_u L_v^Q. This splits into the Q+1 distinct projective linear factors of the two-dimensional pencil, all over F_Q. For rank≥4, the gradient consists of the entries of A^T X^[Q], up to sign convention; its singular locus has affine codimension rank A≥4. A reducible homogeneous polynomial of positive degree either has a repeated factor (singular on a hypersurface) or two distinct factors (singular on their intersection of codimension≤2, over the algebraic closure). Both contradict the codimension. Thus no rank≥4 polynomial splits. Do not extend the rank2 sufficiency to coefficients in arbitrary extensions without checking descent of the two-dimensional row plane.
+
+It follows that the first nontrivial violation of the source product axiom for the full finite projective grid occurs at total degree Q+1, balanced factor degree ceil((Q+1)/2), and every minimal homogeneous product violation over F_Q is literally a split rank2 Frobenius pencil. There are [N choose 2]_Q such pencils modulo scalar, or (Q−1)[N choose 2]_Q nonzero polynomial representatives. Every pencil gives binom(Q+1,floor((Q+1)/2)) balanced splits, halved when Q+1 is even to identify the complementary pair. Higher alternating rank gives absolutely irreducible sample-vanishing polynomials at the same degree, so observing one irreducible equation is not a certificate for the full vanishing ideal.
+
+## 3. Finite multilevel limit
+
+For P1 over F_p, unite the marked points from F_(p^r) for r in a finite nonempty set R. The distinct projective points are D=1+|union F_(p^r)|. By inclusion-exclusion, D=1+Σ_(∅≠J⊆R)(−1)^(|J|+1) p^(gcd J). The homogeneous vanishing ideal over the algebraic closure is principal with squarefree generator the product of the D linear point equations. Its first product witness has total degree D, balanced maximum ceil(D/2). Example R={2,3}: D=p²+p³−p+1. Each finite level only moves the witness threshold; the infinite union over unbounded r is Zariski dense in P1, thus the full vanishing ideal is zero. This is an explicit gap between checking finitely many Frobenius levels and the actual all-polynomial condition.
+
+## 4. Exact checks
+
+Primitive rank enumeration and full affine grid evaluations at (Q,N)=(2,4),(3,4),(5,3),(7,3): rank2 counts 35,260,124,342; rank4 counts 28,468,0,0. 193,347 explicit coefficient/evaluation checks. The mathematical classification holds for all finite fields (these are prime-field fixtures only).
+```js
+let out=[];for(let [q,n] of [[2,4],[3,4],[5,3],[7,3]]){let ij=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)ij.push([i,j]);let ranks={},checks=0;for(let z=0;z<q**ij.length;z++){let a=z,A=Array.from({length:n},()=>Array(n).fill(0));for(let [i,j] of ij){A[i][j]=a%q;A[j][i]=(q-A[i][j])%q;a=Math.floor(a/q)}let B=A.map(r=>r.slice()),rank=0;for(let i=0;i<n;i++){let p=B.findIndex((r,k)=>k>=rank&&r[i]!==0);if(p<0)continue;[B[rank],B[p]]=[B[p],B[rank]];let u=B[rank][i],inv=1;while(u*inv%q!==1)inv++;for(let k=rank+1;k<n;k++){let b=B[k][i]*inv%q;B[k]=B[k].map((x,j)=>(x-b*B[rank][j]+q*q)%q)}rank++}ranks[rank]=(ranks[rank]??0)+1;for(let w=0;w<q**n;w++){let u=w,x=[];for(let i=0;i<n;i++){x.push(u%q);u=Math.floor(u/q)}let value=ij.reduce((s,[i,j])=>(s+A[i][j]*(x[i]**q*x[j]-x[i]*x[j]**q))%q,0);if(value!==0)throw Error("eval");checks++}}out.push({q,n,ranks,checks})}return out;
+```
+
+## 5. Three independently read archive routes
+- [Projective elliptic branch test with the marked point at infinity](https://github.com/eliottcassidy2000/math/commit/867fee9a104cb66af96ab89071ff350c37093b92): the missing infinity point changes the exact local character. Here it is equally decisive: the affine degree-Q vanishing combinations disappear only at infinity.
+- [Exact projective line multicover](https://github.com/eliottcassidy2000/math/commit/6f46f9124a797bfb1a450bf52862993979fbec07): pencil incidence is named, not a coarse cardinality. Here the Q+1 pencil factors are precisely the complete physical cover.
+- [Paley7 torus point–plane nonincidences](https://github.com/eliottcassidy2000/math/commit/d9d9e3e9c880a55b1232cf49749b62fd65711e30): a literal rank factorization is stronger than a code distance histogram. Here alternating rank2 has a genuine geometric meaning, and rank4 irreducibility is certified by codimension.
+
+Scope: the source predicate is explicitly present and its use was located. No claim that the announced absolute shtuka has been reconstructed. This explains an independent missing condition not supplied by descent, Frobenius invariance, trace rank, or finite marked-point agreement.
