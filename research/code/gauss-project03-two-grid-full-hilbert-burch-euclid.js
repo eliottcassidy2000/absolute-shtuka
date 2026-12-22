@@ -1,0 +1,7 @@
+const r=(()=>{function gen(q,a,b){if(a>b)[a,b]=[b,a];let B=q**b,A=q**a;if(b%a===0)return {G:[B+1,B+1,B+1],S:[B+2,2*B+1]};let s=b%a,S=q**s,r=gen(q,s,a),sh=B-S;return {G:[B+S+1,...r.G.map(x=>x+sh)],S:[2*B+1,...r.S.map(x=>x+sh)]}}
+function H(q,a,b,d){let {G,S}=gen(q,a,b),C=t=>t<0?0:(t+1)*(t+2)/2;return G.reduce((s,g)=>s+C(d-g),0)-S.reduce((s,g)=>s+C(d-g),0)}
+function test(q,a,b,d){let Q=q**a,R=q**b,vertices=new Map,par=[];function key(v,s){let m=[...v],j=m.findLastIndex(x=>x>0);for(let i=0;i<j;i++)if(m[i]){let y=1+(m[i]-1)%(s-1);m[j]+=m[i]-y;m[i]=y;}return s+":"+m.join(",")}
+function id(x){if(!vertices.has(x)){vertices.set(x,par.length);par.push(par.length)}return vertices.get(x)}
+function root(i){while(par[i]!==i){par[i]=par[par[i]];i=par[i]}return i}
+let cyc=0;for(let i=0;i<=d;i++)for(let j=0;j<=d-i;j++){let v=[i,j,d-i-j],x=root(id(key(v,Q))),y=root(id(key(v,R)));if(x===y)cyc++;else par[x]=y}return cyc}
+let cnt=0,rows=[];for(let [q,a,b] of [[2,2,3],[2,3,4],[2,3,5],[2,4,5],[2,4,6],[2,5,8],[3,2,3],[3,3,4],[3,3,5]]){let {G,S}=gen(q,a,b),A=q**a,B=q**b,g=(a,b)=>b?g(b,a%b):a,L=q**g(a,b),N=A*A+A+B*B+B-L*L-L+1,deg=S.reduce((s,d)=>s+d*(d-1)/2,0)-G.reduce((s,d)=>s+d*(d-1)/2,0);if(N!==deg)throw Error("degree");let probes=Array.from(new Set([...G,...S,...G.map(x=>x-1),...S.map(x=>x-1),2*B+3]));for(let d of probes){let h=H(q,a,b,d),t=test(q,a,b,d);if(h!==t)throw Error(JSON.stringify({q,a,b,d,h,t}));cnt++}rows.push({q,a,b,G,S,N})}return {cnt,rows};})();if(r.cnt!==100)throw Error("count");console.log(JSON.stringify(r,null,2));
