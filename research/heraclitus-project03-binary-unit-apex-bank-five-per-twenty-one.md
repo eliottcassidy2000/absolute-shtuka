@@ -54,7 +54,7 @@ Run the first block, then append the normalized-set comparison. For the independ
 ```js
 function pols(n){let d=[1n],c=0n;for(let k=1;k<=n;k++){if(k>=3)c^=d[k-3];d.push((d[k-1]<<1n)^c)}return d}
 function mul(a,b){let r=0n;while(b){if(b&1n)r^=a;a<<=1n;b>>=1n}return r}
-function bank(top,t,D){let masks=new Set(),mask=(1n<<BigInt(t))-1n;for(let j=0;j<t;j++){let s=top-j;for(let a=0;a<t;a++)masks.add(Number((mul(D[a],D[s-a])>>BigInt(top-t+1))&mask))}return masks}
+function bank(top,t,D){let masks=new Set(),mask=(1n<<BigInt(t))-1n;for(let j=0;j<t;j++){let s=top-j;for(let a=0;a<t&&a<=s;a++)masks.add(Number((mul(D[a],D[s-a])>>BigInt(top-t+1))&mask))}return masks}
 let t=21,top=100,D=pols(top),masks=bank(top,t,D),q=new Int32Array(1<<t),ds=new Int8Array(1<<t).fill(-1);ds[0]=0;let tail=1,ws=Int32Array.from(masks),hist=[1,0,0,0,0,0];for(let i=0;i<tail;i++){let v=q[i];for(let k=0;k<ws.length;k++){let x=v^ws[k];if(ds[x]<0){let d=ds[v]+1;if(d>5)throw Error("radius");ds[x]=d;q[tail++]=x;hist[d]++}}if(tail===q.length)break;}
 if(masks.size!==207||tail!==2**21||!hist[5])throw Error("census");
 let G=(1n<<6n)|3n,P=1n;for(let i=0;i<9;i++)P=mul(P,G);D=pols(54);let E=[[6,9],[5,9],[3,8],[7,15],[7,16],[6,25],[6,33],[5,42],[0,50]],r=D[54];for(let [a,b] of E){if(!(a<=7&&7<=b&&b-a>=2))throw Error("port");r^=mul(D[a],D[53-b]);}if(r!==P)throw Error("witness");
