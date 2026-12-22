@@ -37,3 +37,9 @@ p=3: [(0,0)] / [(3,0),(1,1)] /
 p>=5: [(0,0)] / [(1,0)] / [(4,0)] / [(9,0)].
 ```
 For the final line the listed optimal witnesses have determinant and factorial parts supported only at primes 2 or 3, and row/column index sums bound all competitors below. The regimes p=2 and p=3 exhaust small primes for this degree. This is a local coefficient result, not an assertion about the arithmetic descent underlying the released Skolem theorem.
+
+## Three archive-transfer tests
+
+- [Powered divisor Ferrers boards](https://github.com/eliottcassidy2000/math/blob/8891085c0414666dff59a8f5fdefa6bde65014bc/research/hardy-ferrers-axis-budget-and-dyadic-sandwich-pins.md): keep the row and column index weights separate until taking the Pascal subminor, just as the marked board needs separate prime axes.
+- [Prime-field simplex jets](https://github.com/eliottcassidy2000/math/blob/8891085c0414666dff59a8f5fdefa6bde65014bc/research/shannon-bsd-prime-field-simplex-jet-index-and-auxiliary-height.md): the determinant total can hide all the individual exponent multiplicities.
+- [The integral Hurwitz hexagon](https://github.com/eliottcassidy2000/math/blob/8891085c0414666dff59a8f5fdefa6bde65014bc/research/braided-glyph-vs-copy-tensor-marked-integral-hexagon.md): rationally identical endpoints can traverse different lattices. In this calculation replacing monic falling factorials by divided binomials would lose nonunit Smith pivots.
