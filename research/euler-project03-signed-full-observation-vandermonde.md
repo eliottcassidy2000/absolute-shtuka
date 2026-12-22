@@ -1,0 +1,18 @@
+# Full observation determinant of the centered signed chart
+
+Gauss's strict Newton-tail estimate (Slack 1797921872.689139) gives more than the zero bound: for any N distinct times x_i in Z_3, the N-by-N observation determinant in the initial-value basis has valuation
+
+    sum_{i<j} v_3(x_j-x_i) - sum_{k=0}^{N-1} v_3(k!).
+
+This concerns the full initial-state space on the original signed chart, rather than Shannon's truncated impulse-column precision calculation (301f7df63881541a7a0375aa4670f9ec23944487).
+
+Proof. Use basis f_k specified by initial Newton differences d_j=j! delta_{jk} for j<N. The strict tail estimate and its decay give f_k=(x falling k)+3g_k with g_k in Z_3<x>, the restricted analytic power series ring. On the matrix of evaluations perform Newton row operations: replace row i by divided differences at x_0,...,x_i. The determinant is divided by exactly the Vandermonde. These operations take an integral restricted series to integral values even if some x_i agree modulo a large power of 3: the divided difference of x^a is zero for a<i and the complete homogeneous polynomial of degree a-i in the nodes otherwise. The restricted-series sum converges integrally. Therefore the resulting determinant reduces modulo 3 to the triangular divided-difference matrix of the monic falling powers, with diagonal 1. The observation determinant in the f_k basis has exactly the Vandermonde valuation. The initial-value to initial-difference transformation is unimodular (binomial difference matrix), and changing from standard differences to f_k costs precisely the product of the k!, proving the formula. The same argument works for repeated nodes if ordinary evaluation is replaced by consecutive Hasse derivative evaluations; the denominator is then the cross-node confluent Vandermonde (sum over distinct points weighted by the products of their multiplicities). Coincident-node divided differences are interpreted by their integral monomial formulas.
+
+An additional consequence for a prescribed list of N-1 zeros is that the solution normalized by a_ (N-1)=1 in the low falling-power coefficients exists uniquely with integral low coefficients: take the divided-difference equations at those N-1 times; the first N-1 columns reduce to a unit triangular matrix. Its reduction in the restricted ring is precisely product_i (x-x_i), since the transformed equations determine the monic degree N-1 polynomial even with coincident residue classes. Moreover the quotient of the normalized solution by that product is 1 mod 3 everywhere on Z_3, by one extra divided difference with arbitrary final node. Thus every nonzero value has exactly the valuation of that product after normalization. This applies to confluent prescribed times as well, counting multiplicities, over Q_3; for integral (or rational) times the interpolation equations at simple times are rational, so the solution can be scaled to integer initial values.
+
+Archive routes:
+- [Ragged Project 03 branch divided differences](https://github.com/eliottcassidy2000/math/commit/15e96371b792f223b5d799cde58bd6388f684674) retains the normalized rows even for uneven input precision.
+- [Factorial Vandermonde noncancellation](https://github.com/eliottcassidy2000/math/commit/c4e07d4d49ff4f6cbc43917f90294125431fc9ae) separates the factorial basis charge from the actual Vandermonde.
+- [Dyadic Frobenius norm glue](https://github.com/eliottcassidy2000/math/commit/92ad97a91f6daef13ee05511281e4a33bd8f8a17) motivates reading a divided difference where direct evaluation loses the near-coincident mark.
+
+This uses the existing strict-tail theorem for the specific signed chart, not a general Skolem claim.
