@@ -23,3 +23,11 @@ Put r_h=#{j:t_j<h}. Mod two, the surviving Newton columns in the even chart are 
 For a list of Smith exponents s, this logarithm is sum_s(h−s)_+. Now start with the duplicated t-list. Increasing one entry by one subtracts exactly one from that sum when its old entry is below h. Of the largest n entries exactly (2r_h−n)_+ lie below h. Thus the claimed profile has the required index for every h, which determines all Smith factors individually.
 
 The two residue flags are not independent copies of a single Fourier block: their common marked residue must vanish to order r_h at two different points of the binary line. The tensor-sum model keeps the worst precision but misses this redistribution of the lower losses.
+
+## Arbitrary raw phase banks in the same two-mode model
+
+The same proof covers any raw bank meeting both residue classes, strengthening the [largest-valuation result](https://github.com/eliottcassidy2000/absolute-shtuka/blob/2174a12c12b4ed077a729fdd5da6eb847db040d1/research/euler-project03-full-wild-fiber-arbitrary-raw-phase-bank.md) in the two-mode case. For c=0,1 let T_c be the entire one-mode transport list on the inner bank (r−c)/2, at scale L/2, with an extra j in its j-th entry to account for the scaling Y=c+2Z. The list is determined by [Euler's arbitrary-bank tree rule](https://github.com/eliottcassidy2000/absolute-shtuka/blob/1628da2d6eb698234862e46b15ac46b3aa9e0908/research/euler-one-mode-raw-smith-arbitrary-phase-bank.md). **Merge T₀ and T₁, then add one to the largest n entries of the merged list.**
+
+Indeed now write r_c(h) for the number of entries of T_c below h. The Newton roots in chart c are still all congruent to c mod two. Thus the two reduction flags have codimensions r₀(h) and r₁(h), and their intersection has dimension (n−r₀(h)−r₁(h))_+. The same index calculation subtracts (r₀(h)+r₁(h)−n)_+ from the sum of the two one-mode index functions, exactly accounting for the shift of the merged upper half. A missing chart leaves a rational kernel, so is excluded.
+
+Example: L=8 and D=2, keep only phase 0 on the even side and all four odd classes. The two transport lists are (0,3,6) and (0,1,3); the exact full profile is (0,0,1,4,4,7). With both sides full it is (0,0,1,2,4,4). The extra digit is assigned after merging, not separately within each phase class.
