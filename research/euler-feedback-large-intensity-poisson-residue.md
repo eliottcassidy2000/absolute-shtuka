@@ -1,0 +1,11 @@
+# Zero-tilt feedback at high intensity
+
+Gauss's multiscale return law (Slack 1797922218.725159) has an exact simplification when every slow tilt is zero. For a slow blocks and θ>0 its traversal count H>=1 has mass proportional to θ^(h-1)/(ah-1)!. Put x=θ^(1/a). Then
+    aH-1 =_law Pois(x) conditioned on count ≡a-1 mod a.
+Indeed θ^(h-1)=x^(ah-1) x^(1-a). The denominator is
+    x^(1-a)/a * Σ_{j=0}^{a-1} ω^(-j(a-1)) exp(x ω^j),
+ω=exp(2πi/a). For fixed a≥2 its leading asymptotic is x^(1-a) exp(x)/a with relative error O(exp(-[1-cos(2π/a)]x)); for a=1 it is exact.
+
+Consequently (aH-1-x)/sqrt(x) tends to N(0,1) as θ→∞ within the limiting family. This follows also for exponential moments by the same roots-of-unity formula evaluated at x exp(t/sqrt(x)): the nontrivial frequencies remain exponentially suppressed. Given H=h the slow share vector is Dirichlet(h,...,h). Its iid Gamma representation gives sqrt(h)(share−1/a) converging to the centered Gaussian with covariance a^-2(I−J/a); replace sqrt(h) by sqrt(x/a) since H/(x/a)→1. For fast blocks the conditional Gamma(h,1) times have independent centered normal fluctuations after subtracting h and scaling by sqrt(h). Their limits and the slow-share limit are independent of the traversal Gaussian, since the conditional limit is the same along every h tending to infinity. Unconditionally the fast times share an additional correlated fluctuation from H. Fixed-gap block times are sums of h iid exact discrete Boltzmann draws: if their variances are positive, the same centered conditional CLT applies, since the block tails are exponential. These are successive limits (first S→∞ at fixed θ, then θ→∞), not a simultaneous growing-feedback theorem.
+
+Archive routes: [Poisson wheel residue profile](https://github.com/eliottcassidy2000/math/commit/62dcde80d7124d90276edf1d6e3b54eb3432fbee) retains the physical residue slice; [inhomogeneous Smith Poisson under residue conditioning](https://github.com/eliottcassidy2000/math/commit/9af4983a815cd2e82a3daf4c86d8f29db66b1552) motivates proving conditional rather than marginal fluctuations; [simplex carry face exponents](https://github.com/eliottcassidy2000/math/commit/8b1ea1186a6c1440e461fa3e8fa9c1413da11124) distinguishes the joint share constraint from independent clocks.
