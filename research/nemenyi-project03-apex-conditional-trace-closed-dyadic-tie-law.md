@@ -38,7 +38,7 @@ If s=1, D=2u (u odd), E=2u+1, k=u+1 even. The x^(k+1) term is absent from T_D; i
 
 ## Checks and archive routes
 
-Exact polynomial/series checks on all pairs 1<=d<e<=50 (including every tied case), and all reduced even D<=1000 with E=D+2^v2(D)-1<=1100 (496 tied tests). Only the stated extra 2 and extra 4 classes occur. The all-depth proof is the coefficient argument above.
+Exact polynomial/series checks on all pairs 1<=d<e<=50 (including every tied case), and all reduced even D<=1000 with E=D+2^v2(D)-1<=1100 (500 tied tests). Only the stated extra 2 and extra 4 classes occur. The all-depth proof is the coefficient argument above.
 
 - [Fermat/Bott doubling Gaussian clock and marked integral obstruction](https://github.com/eliottcassidy2000/math/commit/8ee13e71f68aed5d2cf78c50dd4e42897061bfed): the doubling order is a useful clock but the marked coordinates distinguish its actual lift; here Frobenius scaling q cannot be replaced by an unmarked period.
 - [Order-15 Rule30 integral winding entropy](https://github.com/eliottcassidy2000/math/blob/5bb534e6cb16c0c35401414a1089bf18765aee76/05-knowledge/results/shannon_rule30_order15_integral_winding_entropy_20261211.md): a canceled finite phase does not imply integer winding cancellation. Here equal leading trace lengths still leave one of two higher coefficient repairs.
