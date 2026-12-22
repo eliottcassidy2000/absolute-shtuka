@@ -36,3 +36,7 @@ assert good=={tuple(sorted((a,b))) for a in range(0,8,2) for b in range(1,8,2)}
 ```
 
 This is local raw coefficient reconstruction with a complete mode packet; it does not establish global descent or a result for a missing mode packet.
+
+## Why exactly those banks: a two-shore criterion
+
+[Erdős independently obtained the numerical frontier and adversarial recurrence](https://github.com/eliottcassidy2000/math/blob/c080c1bdd0a4bc17b8e3d8e52f25e8d641b75964/research/erdos-project03-one-two-erasure-raw-phase-budget.md). The 136-digit threshold also has a direct classification. For one parity child of the depth-three inner tree, the number of contributed entries at most seven, after the parent indexing shift, is **0,3,4,5,5** for **0,1,2,3,4** surviving leaves respectively, independent of their placement inside the child. To see this, for size one the child stream is 2j, hence parent-shifted 3j. For size two the child stream is either 2 floor(j/2) or j+floor(j/2), depending on whether its leaves split at its root. Both contribute four. Size three merges the two streams j+floor(j/2) and 2j, and size four merges two copies of the former; each contributes five. Thus nine entries pass iff **both parity shores have at least two survivors and there are at least five survivors altogether**. With t adversarial erasures this is equivalent to both initial counts being at least 2+t and their sum being at least 5+t. No search over the sixteen successful omission configurations is needed.
