@@ -19,7 +19,7 @@ For an order-only integer budget take J≤S and B≤N^N. Thus
 
     R_new(N,M)=ceil(sqrt(N^N)) (N−1)^S (M+1)^(S+1).
 
-For N=1 use max(1,M); N=0 use 1 (empty determinant). Unlike the old N² exponents, both large exponents are halved, and when the roots are simple J=0 removes the (N−1)^S price altogether. At N=10,M=2, log10 of old R0 is about 163.27, new universal about 69.90, and the simple-root bound about 26.95. The expression with B(m) is computable without floating point: compare integer squares after clearing the product's rational denominator. A conservative integer budget can use the ceiling of the square root separately.
+For N=1 use max(1,M); N=0 use 1 (empty determinant). Unlike the old N² exponents, both large exponents are halved, and when the roots are simple J=0 removes the (N−1)^S price altogether. At N=10,M=2, log10 of old R0 is about 154.27, new universal about 69.89, and the simple-root bound about 26.95. The expression with B(m) is computable without floating point: compare integer squares after clearing the product's rational denominator. A conservative integer budget can use the ceiling of the square root separately.
 
 ## 2. Exact multiplier factorization via confluent Vandermonde
 
