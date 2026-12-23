@@ -1,0 +1,52 @@
+# Project-01: polarized triangular fixtures and the exact local iterate-fibre law
+
+2026-12-23. PROVED mathematical model satisfying the actual source's polarized-system data, with explicit local fibre counts even beyond its shift-chain degree gate. This extends [tame prefix Galois-bound pass](https://github.com/eliottcassidy2000/absolute-shtuka/commit/e53655a3267afdc50a227cdbf2795cc269fe407a), not a Lean formalization, global replacement of that hypothesis, or recovered absolute-shtuka definition.
+
+## 1. Actual definitions recovered
+
+Original pinned [M33801.lean lines 33–89](https://github.com/Deicyde/alpoge-dec14/blob/0cb509cce46cf3c52b5514417d83a031936988ce/Arithmetic/project-01/src/P/M33801.lean#L33-L89); reading edition [PolarizedDynamicalSystemDefinitions.lean lines 39–95](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/89c18719ab6e85eec95ed09d8bcd0a8456d594a8/Edition/P/AdditionalResults/P/PolarizedDynamicalSystemDefinitions.lean#L39-L95). Both heads unchanged. The original structure w593071 / PolarizedDynamicalSystem includes n main coordinates, M extra integral coordinates, prime normal ideal I, main independence, polynomial endomorphism F preserving I, and the exact pole axiom comparing max(1,max_i v(y_i))^d with the maximum of the main coordinate images at every valuation over k. The homogeneous extension w911996 / Scheme2 also requires n>0, I homogeneous, every F_i homogeneous of degree d.
+
+The source's exact names:
+- w733139 / ShiftChainCondition asks model-field degree times d^n <p at every generic point in positive characteristic p.
+- w305471 / localIterateFiber at depth l consists of points on the system with same l-th image, every coordinate residue equal to the marked source.
+- Loc(l,D,e) quantifies over generic points and valuations centered at divisor D, requiring localIterateFiber cardinality e.
+- w103285 / IsRamified2(D) means not Loc(1,D,1).
+- push(D) = comap under polynomial pullback, hence the ideal of the forward image divisor.
+- w781681 / adjoin_map_finiteDimensional (generic one-step degree d^n), w554880 / shiftChain_on_bound (one-step separability even at nongeneric points), w098043 (iterate separability) and w986397 / iterate_preimage_count (generic d^(ln) preimages) in [M26042 lines 1586–1597, 2371–2459, 2710–2748](https://github.com/Deicyde/alpoge-dec14/blob/0cb509cce46cf3c52b5514417d83a031936988ce/Arithmetic/project-01/src/P/M26042.lean#L2371-L2459); reading edition [PolarizedDynamicsDivisorsAndOrbits](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/89c18719ab6e85eec95ed09d8bcd0a8456d594a8/Edition/P/AdditionalResults/P/PolarizedDynamicsDivisorsAndOrbits.lean#L2377-L2465). These source lemmas are distinct from the Galois-bound lemma in M96616; the previous pass did not claim the general ShiftChainCondition can be replaced.
+
+## 2. A bona fide field-theoretic polarized-system fixture
+
+Let k be algebraically closed of characteristic p>0, d≥2, p∤d, n≥1. Take M=0,I=(0), F triangular
+`F_i(X)=X_i^d+G_i(X_1,...,X_(i−1)), deg G_i≤d.`
+If every G_i is zero or homogeneous of degree d, this also gives a homogeneous Scheme2 fixture. Prime, normal, independence and preservation conditions follow for the polynomial ring with zero ideal; extra integral coordinates are vacuous.
+
+For any valuation O over k the value of a nonzero k-element is 1 (its inverse also lies in O). Put R=max(1,max |y_i|). If R=1, all F_i have value≤1. If R>1, choose the FIRST coordinate i with |y_i|=R. Every earlier coordinate has strictly smaller value, so every monomial of G_i has value strictly less than R^d (lower total degree also suffices); by ultrametric domination |F_i(y)|=R^d. Every other coordinate has value≤R^d. This proves the actual pole axiom for ALL ordered value groups, not just generic points or real-valued norms.
+
+The morphism is finite free of rank d^n: over k[Z_1,...,Z_n] adjoin X_i successively with monic relation X_i^d=Z_i−G_i(X_<i). Each step has free monomial basis 1,...,X_i^(d−1); eliminating the Z_i identifies the resulting ring with k[X]. Composition gives finite free rank d^(ln), and generic target preimage fields have that degree. Since independent Z_i cannot equal a function of the previous algebraic roots, every generic radicand is nonzero, giving exactly d children along each prefix, d^(ln) actual leaves. For any special target and point in its fibre, every prefix adjunction is Kummer (when the radicand nonzero), with degree dividing d because all d-th roots of unity are in k; a zero radicand gives just the root zero. Thus the generated field extension is separable even at special points and has degree dividing d^n. For l iterates it divides d^(ln). The splitting field of all preimages is likewise built by Kummer adjunctions, all prime divisors among the prime divisors of d. These prove the corresponding separability, generic degree, preimage count and prime-to-p Galois conclusions in this explicit subclass.
+
+However ShiftChainCondition is false as soon as d^n≥p, since the model-field degree is 1. The fixture is therefore in the actual data type, not in that extra restricted hypothesis. For d=2,p=3,n=3 the homogeneous coupled map F=(x²,y²,z²+xy) has generic field degree8 and splitting degree16: over k(x,y,c) with x²=a,y²=b, the two radicands c−xy,c+xy have independent square classes by their distinct valuation-one divisors. The four sign choices for x,y act by swapping the two quadratic factors exactly when their product sign flips, yielding D8×C2. This is genuinely coupled and nonabelian, rather than an independent coordinate product.
+
+## 3. Exact local iterate fibre (source Loc)
+
+Let Ω be algebraically closed over k, y a generic point, O a valuation subring over k with y integral and center D of height one. Write a bar for reduction. Let z' be any target close to F(y) in all coordinates (same residue), with generic coordinates. Then the number of points y' with F(y')=z' and all residues equal to y is exactly
+`d^m(y),  m(y)=#{i: |y_i|<1}.`
+
+Proof by the triangular inverse process. Given a close prefix y'_<i, the radicand z'_i−G_i(y'_<i) is integral and reduces to bar(y_i)^d. It is NONZERO because the target generic coordinates are algebraically independent and the prefix is algebraic over the earlier target coordinates. If bar(y_i)=0, all d distinct roots have value<1 and are close to y_i. If bar(y_i)≠0, all d roots are units, and their residues are distinct because the d-th roots of unity lie in k, are pairwise distinct and retain their values under reduction; exactly one root has residue bar(y_i) (the d roots of the residue polynomial are precisely these residues). This holds for every previous choice, so multiplication of the actual child counts proves the result.
+
+For iterates take y^(j)=F^j(y). Every point with F^l(y')=F^l(y) and y' close has intermediate images close to the marked y^(j) (polynomial coefficients integral). Conversely lift backwards recursively to a close point at every intermediate step. Genericity is preserved in all these choices by finiteness and transcendence degree. Distinct histories have distinct final back-lift points since their intermediate images are determined by F. Consequently
+```
+Loc_l(y,O) = d^L_l(D),
+L_l(D)= Σ_(j=0)^(l−1) #{i: (F^j)_i ∈ D}.
+```
+Every summand depends only on the center ideal. Because finite F preserves dimension of the image of a divisor, D_j=push^j D is height one and (F^j)_i∈D iff X_i∈D_j. A prime height-one ideal in k[X] contains at most one coordinate variable; if it contains one it is that coordinate hyperplane. Thus L_l(D) is literally the number of forward divisor visits to the union of coordinate hyperplanes. In the source's notation Loc(l,D,d^L_l(D)) holds for this class, and IsRamified2(D) iff D is a coordinate hyperplane (each standard divisor admits such a generic valuation center, e.g. its DVR extended to an algebraic closure). This is an actual uniform local-fibre formula, not just ramification at a generic root.
+
+Example p=3,d=2,n=2, F=(x²,y²+x²). Along divisor x=0 the hyperplane is fixed and L_l=l, local count 2^l. Along y=0, slope y/x maps by s↦s²+1, so 0→1→2→2 in F3. L_l=1 at every l≥1, local count exactly2, despite equal one-step count and ever-growing entire generic fibre 4^l. Crucially final image is not enough: this count remembers prior leg visits. The Jacobian determinant is d^n∏X_i^(d−1), consistent with the one-step coordinate divisor result. Other preperiodic lines may hit the ramification coordinate later; no claim about the full backward-orbit divisor finiteness theorem in the source.
+
+## 4. Bridges and limits
+
+- [Zero-Regiment Collatz first-hit handoff](https://github.com/eliottcassidy2000/math/commit/0915fc128199b846b5accd93d10aec1342afab8d) distinguishes actual first passage from eventual shared endpoint. The triangular example gives an exact arithmetic divisor analogue: count the hits at intermediate centers, not just the final shared reduction. No Collatz descent implication.
+- [Meromorphic relative Frobenius inverse orbit divisors](https://github.com/eliottcassidy2000/math/commit/491ccfafbba695b7da91d2152fd3107f656d90b6) accumulates signed orders along named inverse-Frobenius orbits. Here logarithm base d of actual local fibre size adds nonnegative geometric ramification visits. It is an explicit local analogue of a leg register, not a meromorphic gauge identity.
+- [July S305 two-leg tournament law](https://github.com/eliottcassidy2000/math/commit/655e1169ff6d404b7bd459935447089d01a308db) detects a score defect at named ends rather than all interior scores. Here the coordinate hyperplanes are the only one-step local branch sites, while the iterate defect retains their exact history. This is a structural analogy, not an identification with Frobenius descent.
+- [Hadamard S5920 Eisenstein quotient](https://github.com/eliottcassidy2000/each-problem/commit/8e53b031ee23980beebf3c7cb3ef76ed8ee2dd2d) distinguishes split chart exchange from internal automorphism. Likewise generic total Kummer splitting degree and a particular valuation-centered fibre cardinality differ, as the 4^l global/2 local example demonstrates.
+
+Next: generalize to integral covers M>0 and test when the residue-degree and field-tower hypotheses still permit exact prime-to-p normal closure; follow w285905 / w700337 for which divisor rigidity genuinely requires the larger ShiftChain condition. No claim of full source replacement or recovered global absolute shtuka; no Lean compile.
