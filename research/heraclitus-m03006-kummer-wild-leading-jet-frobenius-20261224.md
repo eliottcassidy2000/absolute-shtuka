@@ -19,7 +19,7 @@ A_bar = product_(xi^h=beta) k[epsilon]/epsilon^q, epsilon=Z−xi.
 ```
 The h roots xi are distinct and nonzero. The reduction of the *coefficient* lattice retains dimension g. Point readings retain dimension h. At each xi take Hasse derivatives orders 0,...,q−1, i.e. coefficients of P(xi+epsilon) mod epsilon^q. The resulting g×g confluent Vandermonde is invertible by CRT, with no division by factorials. The jet order q−1 is necessary if only a uniform truncation at each root is used: using orders 0,...,j<q−1 leaves dimension h(q−j−1) invisible. More generally any set of fewer than g scalar linear readings cannot recover the entire packet.
 
-Absolute Frobenius on this algebra is semilinear over the perfect residue field. It permutes the labelled reduced branches as dictated by xi -> xi^p (if the leading coefficient is defined over F_p), with the corresponding twisted base change for general coefficients; it sends nilpotent coordinate epsilon to epsilon^p in the relevant branch. Its r-th iterate has image dimension
+Absolute Frobenius on this algebra is semilinear over the perfect residue field. As an absolute ring map it fixes every primitive idempotent; in the chosen product coordinates its restriction is coefficientwise p-power and epsilon -> epsilon^p. Arithmetic Galois Frobenius on the geometric root labels, or a relative Frobenius with twisted base, is a different comparison and is not identified with this absolute map. Its r-th iterate has image dimension
 ```
 rank Frob^r = h p^max(a−r,0), r>=0.
 ```
