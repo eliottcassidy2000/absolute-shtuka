@@ -1,0 +1,18 @@
+# Project 01 M26042: the equal valuation envelope fixes total degree, not Frobenius degree
+
+Actual original source reading: [M26042 L1001–1270](https://github.com/Deicyde/alpoge-dec14/blob/0cb509cce46cf3c52b5514417d83a031936988ce/Arithmetic/project-01/src/P/M26042.lean#L1001-L1270). Reading-edition main checked unchanged at ebfb7833ed6b1d16a628033b1788a0b22f8dde2b. Not a standalone Lean build.
+
+Read dependencies: w547815 is invariance of transcendence degree after adjoining algebraic elements; w015284 says a generating transcendence-sized tuple is algebraically independent; w836776 raises the maximum valuation envelope to the power e; w620601 compares chart degrees using two applications of w242273, the spanning tuple u₀ from w721912, and coordinate powers w724197. It identifies v201174 as the maximal (positive) relative finite degree of a transcendence-sized linear chart, and obtains e^m times that number for an equal envelope scaled by e. w791066 supplies finite transcendence degree; w231291 and w828001 show algebraicity over the initial coordinate field. Next source begins at L1271.
+
+## Independent model: sharp failure of separability detection
+
+Let K be any field of characteristic p>0, let t_1,...,t_m be algebraically independent, E a finite extension of K(t_1,...,t_m), and e>0. For any a_i between 0 and v_p(e), define a monic polynomial f_i of degree e:
+- if a_i=v_p(e), f_i(T)=T^e;
+- otherwise f_i(T)=T^e+T^{p^{a_i}}.
+Put u_i=f_i(t_i). At every valuation of E trivial on K (in multiplicative convention), max(1,|u_i|)=max(1,|t_i|)^e: for |t_i|>1 the unique highest degree term dominates strictly, and for |t_i|≤1 both sides are 1. Thus the full coordinatewise envelope, not just its maximum, is identical for every choice of the a_i.
+
+Nevertheless [K(t):K(u)]=e^m, and its inseparable degree is precisely p^{Σ a_i}; separable degree e^m/p^{Σ a_i}. Proof: the polynomial rings are finite free, with basis ∏ t_i^{r_i}, 0≤r_i<e, by successive monic division and distinct leading exponent residue vectors modulo e. Localizing gives the claimed field degree. Set v_i=t_i^{p^{a_i}}; K(t)/K(v) is purely inseparable of degree p^{Σ a_i} by the same monomial-basis argument. The polynomials giving u_i from v_i have nonzero derivative: either T^{e/p^{a_i}} with p∤e/p^{a_i}, or T^{e/p^{a_i}}+T. Hence the finite extension K(v)/K(u) is separable, by adjoining independent roots of separable polynomials (in the second case derivative is 1). Multiply separable and inseparable degrees in the tower through E. Every integer from 0 through m v_p(e) is a possible inseparability exponent for the rational chart layer, with exactly the same full valuation profiles and total degree. The extreme e=p example already contrasts t^p and t^p+t.
+
+An anisotropic choice e_i gives exactly ∏e_i and the same independently selectable inseparable exponent bank. This is a power-coordinate model, not a generalization of w620601 to an arbitrary unmarked max-envelope. In particular the source's numerical total-degree identity cannot by itself distinguish a genuine Frobenius map from a separable cover with equal norm heights. A separate differential rank or inseparable-degree register is necessary; even differentials alone lose the distinction between a_i=1 and a_i>1. The valuations across all places in this model agree exactly and do not cure the loss.
+
+This reuses the archive's distinction between absolute height and named transport, the exact independent coordinate field from w015284, and the separable local ramification test in the earlier w808150 audit. It identifies a limitation of a numerical layer, not a counterexample to the stated Lean theorem, a reconstructed absolute shtuka, or verification of abc/GRH.
