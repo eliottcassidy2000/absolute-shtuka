@@ -1,0 +1,21 @@
+# M26042: abstract chart invariance versus marked algebraic relations
+
+Actual original read [M26042 L1271–1450](https://github.com/Deicyde/alpoge-dec14/blob/0cb509cce46cf3c52b5514417d83a031936988ce/Arithmetic/project-01/src/P/M26042.lean#L1271-L1450), reading edition main rechecked unchanged ebfb7833ed6b1d16a628033b1788a0b22f8dde2b. Next L1451. This records a mathematical interpretation and model test, not a standalone Lean build or global absolute-shtuka construction.
+
+w121720 derives positivity of the maximal chart degree from the exponent-one case of w620601. w349636 and w757351 give transcendence-degree monotonicity for commuting coefficient and algebra maps in opposite injective/surjective directions. w260555 identifies marked adjoin under a field embedding; w644396 transports transcendence degree; w860917 transports v201174 using the image of the actual linear coordinate span and preservation of relative field degrees. Crucially, w814284 uses equality of evaluation kernels w001567 to construct a marked-field embedding: identify both coordinate algebras with the polynomial quotient, then extend the injection to its fraction field. w470578 accordingly transports total chart degree under equality of kernels. Equal numerical degree is not stated as a converse. The next w954344 derives the universal valuation bound on a linear span; w517044 begins integrality transport.
+
+## Sharp marked kernel obstruction despite equal low-degree valuation data
+
+Over any field K take independent t and integer d≥2. In the same ambient K(t) consider ordered coordinate tuples
+  y=(t,t^d), y'=(t,t^d+t).
+They have equal named transcendence rank data (each nonempty subtuple has transcendence degree one). Their largest relative degree of a nonconstant linear chart is exactly d: every linear combination of the two coordinates is a polynomial of degree ≤d, and the second coordinate has degree d; the function-field degree [K(t):K(f(t))] equals deg f for any nonconstant polynomial f, by monic division and distinct highest degrees of t^j f(t)^i. Both generated fields are K(t). Thus in the ambient affine-plane chart with both coordinates primary, the numerical v201174 model agrees and is positive.
+
+More strongly, for EVERY valuation of K(t) trivial on K, and every polynomial P(X,Y) of total degree <d, the numerical envelopes
+  max(1, |P(t,t^d)|) = max(1, |P(t,t^d+t)|)
+are identical. If |t|≤1 all terms have value≤1. If |t|>1, the exponents i+dj for monomials X^iY^j of total degree <d are pairwise distinct: i−i' has absolute value <d. So exactly one highest exponent occurs among nonzero coefficients. Under substitution Y=t^d+t its leading coefficient and degree remain unchanged. Nonarchimedean dominance gives the claimed envelope equality, even over higher-rank value groups. For P=0 equality is trivial.
+
+Nevertheless their polynomial relation ideals are respectively (Y−X^d) and (Y−X^d−X), as Euclidean division by the monic linear polynomial in Y shows. Neither has any nonzero relation of smaller total degree, and they differ precisely at total degree d. There is no K-field embedding carrying the ordered tuple y to y': the first coordinate forces t to t and therefore forces t^d to t^d, not t^d+t. This is the explicit sharp failure of trying to reverse w470578 or to replace the kernel promise of w814284 by numerical height/dimension data of bounded order. The two fields are of course abstractly identical; the obstruction concerns their **named** coordinate embeddings.
+
+In characteristic p, choose d=p^a. The second-coordinate charts can further differ maximally in separability (purely inseparable vs derivative 1), while agreeing on all of the above low-degree valuations and total chart degree. This specializes the earlier w620601 envelope-vs-Frobenius defect and connects it to the next actual source dependency rather than positing a global geometry. The finite-degree cutoff here is d and is sharp on this model. A globally uniform observer bound cannot follow just from transcendence dimension; it must also control actual algebraic degree or relation complexity.
+
+The result is consistent with every source statement: equality of kernels really is stronger than equality of a numerical image. No claim that the source adopts a weaker promise elsewhere.
