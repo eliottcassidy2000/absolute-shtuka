@@ -1,0 +1,30 @@
+# M98927 degree saturation with several projective blocks forces an exact Kummer fiber
+
+Dec 25. Read [original M98927 L901–1150](https://github.com/Deicyde/alpoge-dec14/blob/0cb509cce46cf3c52b5514417d83a031936988ce/Arithmetic/project-01/src/P/M98927.lean#L901-L1150). This ends w161437's compositum degree bound, w773324 sup norm on sum, w939625 polynomial evaluation in the chosen field. w617698 uses w358306 and w214712 to get the full relative degree d^M for a combined transformed tuple; uses the generic Y degree ≤d^n and recovery of normalized Q coordinates to cap the remaining scalar degree by d. Saturation M≥n+1 then forces M=n+1 and the first degree d^n. w126697 is field inclusion, w509856/w695208 commute automorphism and evaluation, w015142 obtains transitivity on the full fiber by comparing embedding count to the fiber bound. w424696 lifts roots of monic polynomials through a valuation reduction in an algebraically closed field, w037817/w557993 lift integral elements, and w162238 begins lifting the second tuple after specialization. Reading edition HEAD unchanged [ebfb7833ed6b1d16a628033b1788a0b22f8dde2b](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/commit/ebfb7833ed6b1d16a628033b1788a0b22f8dde2b). This is a precise new field-degree theorem extending the source's pair argument, not a compiled Lean or global reconstruction.
+
+## Multi-block saturation lemma
+
+Let k contain μ_d, char(k)∤d, d≥2 (as in the source algebraically closed characteristic-zero setting). Let Y be one tuple with transformed coordinates f(Y). Let Q_1,...,Q_r be nonzero finite tuples with homogeneous degree-d transforms g_i(Q_i), each nonzero. Inside a common field set
+    A=k(f(Y),g_1(Q_1),...,g_r(Q_r)),
+    E=k(Y,g_1(Q_1),...,g_r(Q_r)),
+    C=k(Y,Q_1,...,Q_r).
+Assume f(Y) polynomial in Y, and all g_i polynomial; [k(Y):k(f(Y))]≤d^n, every within-Q_i ratio belongs to E, and [C:A]=d^M with M≥n+r. The last degree is precisely what source w214712 provides under its common relation ideal and exact valuation norm scaling conditions; we take it as hypothesis rather than repeat the full theorem.
+
+Then:
+* M=n+r, [E:A]=d^n, [C:E]=d^r.
+* For each choice of nonzero pivots β_i∈Q_i, C=E(β_1,...,β_r), β_i^d∈E. The classes β_i^d in E^*/E^{*d} generate a free (Z/d)^r submodule (no nontrivial exponent relation).
+* C/E is Galois with group exactly (μ_d)^r; every independent multiplication β_i↦ξ_i β_i defines one automorphism, fixing E. On Q_i it is the literal common scalar ξ_i.
+
+Proof: ratios recover Q_i/β_i over E. Since g_i(Q_i) nonzero, at least one coordinate of its normalized transform is nonzero; homogeneity gives β_i^d as quotient of that known transformed coordinate by its nonzero normalized value. Hence C=E(β_i) and each pivot adjoin has degree ≤d. Independently compositum base-change gives [E:A]≤d^n. Multiplicativity bounds d^M≤d^(n+r); equality forces both bounds and every successive pivot degree to be attained, in every pivot order.
+
+C is a splitting field of ∏(X^d−β_i^d) over E (all dth roots of unity are in E), and the polynomials are separable. Its Galois group embeds in (μ_d)^r by scalar action on pivots. Degree d^r gives the full group. For the independent Kummer classes, if ∏(β_i^d)^(a_i) is a dth power in E, then ∏β_i^(a_i) is in E since its ratio to that root is a dth root of unity. Applying the independently available pivot automorphisms forces every a_i≡0 mod d. Conversely if the full scalar group exists, the degree and Kummer independence are immediate. This proof works for composite d without decomposing it into unrelated prime powers.
+
+## Quantified defect
+
+If M<n+r, the pivot-field index can quantify the missing independent directions even though the true Y-base-change degree may not be a pure power of d. Write [E:A]=a, [C:E]=b, so ab=d^M, a≤d^n, b|d^r. The image of Gal(C/E) in (μ_d)^r has index d^r/b=d^(r−M)a, an integer. It is exactly the order of the subgroup of exponent relations among the pivot classes, by the perfect finite character pairing between (Z/d)^r and (μ_d)^r: annihilating exponents give pivot monomials in E, equivalently dth power products. Hence aggregate transcendence degree or local norm scaling cannot reconstruct the subgroup unless saturation forces it to be trivial. Full degree relative to E does not by itself say that E/A is Galois or that a larger tower splits.
+
+Example r=2, d=3, E=k(x,y) with independent x,y, choose β1^3=x, β2^3=y: full C3². Replacing the second root by β2^3=x² y³ gives a single independent root, C3, and a kernel relation (1,1) modulo three. Identical per-block homogeneous degree but different joint Kummer independence. This illustrates the defect statement, not a counterexample to the source's saturated degree hypotheses.
+
+## Source and prior archive connection
+
+The previous [coupled torus scaling theorem](https://github.com/eliottcassidy2000/absolute-shtuka/commit/4eb3f5e5fc0624052d77c8661c1d7347e020619b) described which invariant pivot products survive a linear weight kernel. Here actual degree saturation forces the full independent scalar action, while the deficit recovers an annihilator of coupling. The earlier [Smith-profile construction](https://github.com/eliottcassidy2000/absolute-shtuka/commit/0f0656ca6eb2fc1e26c74a8b9a2726f4f8ae2749) demonstrates that valuation norm degree alone does not specify local group type; the added ratio recovery is what fixes this particular Kummer group. Historical [marked frame height and Smith](https://github.com/eliottcassidy2000/math/blob/a549a41454d427b4f26c774080bf96f8bc8ebb20/research/marked-global-frame-height-covering-radius-and-identical-local-smith.md) and [normality/ratio bank](https://github.com/eliottcassidy2000/math/blob/a549a41454d427b4f26c774080bf96f8bc8ebb20/research/heraclitus_project04_normality_and_lattice_polytope_ratio_bank.md) keep lattice independence separate from height. This directly generalizes the arithmetic content of w617698; w015142's transitivity needs the source's separate geometric bound as well. No absolute shtuka existence or global descent proof. Next M98927 L1151.
