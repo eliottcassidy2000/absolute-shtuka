@@ -1,0 +1,26 @@
+# Sparse Frobenius-phase observations: exact weighted cycle obstructions
+
+Continuation of the [finite-residue Chevalley comparison](https://github.com/eliottcassidy2000/absolute-shtuka/blob/5a7ebe840a149e9f1f90f604dda3b55274de5403/research/M82773-chevalley-finite-residue-capacity-and-diagonal-Frobenius-phase.md). Keep the residue degrees f_i and one base embedding in each named branch. Phase a_i is an element of Z/f_i. A physical overlap edge ij compares the two phases on the common subfield, hence reports a_j−a_i modulo gcd(f_i,f_j). The comparison graph need not be complete. Here we compute both (1) missed global phase classes and (2) inconsistent edge readings. These are different groups.
+
+## The forest decoder
+
+Fix a rational prime p (a prime dividing the **degrees**, not necessarily the residue characteristic). Write d_i=v_p(f_i), put w(ij)=min(d_i,d_j), and discard vertices and edges with exponent zero in this p-primary chart. Orient the edges arbitrarily. Let G_l consist of all vertices d_i≥l with the edges w≥l, and c_l be its component count. Let F be a maximum spanning forest constructed by descending w. Then every non-tree edge e has an F-path between its endpoints, all of whose weights are at least w(e).
+
+For a written edge reading, at a non-tree edge e subtract the signed sum of the F-path readings, reducing modulo p^w(e). This defines a homomorphism onto the direct product of Z/p^w(e) over the non-tree edges; surjectivity is immediate by making forest readings zero and writing arbitrary chord readings. Its kernel is exactly the image of the vertex-phase map: any forest labels lift by choosing a root phase in each component and solving along the tree one edge at a time. A younger vertex may lift freely above the edge precision; the relevant forest-path sums are still unchanged modulo the chord precision. The converse is telescoping. Thus the entire p-primary **cokernel of consistent comparisons** (i.e. comparison space modulo the image of vertex phases) is the product of these named chord groups. Equivalently every oriented cycle in every G_l must have sum zero modulo p^l. There is no stronger hidden finite condition in this additive phase model.
+
+## What a consistent bank fails to determine
+
+The forest labels are independent, so its attainable reading group has size p^(Σ_{e∈F}w(e)). Since F contains a spanning forest at each level, that exponent is Σ_l(|V(G_l)|−c_l). The kernel of the vertex-phase map has size p^(Σ_l c_l), whereas the common Frobenius shift has p-primary image of order p^(max_i d_i). Thus among phase tuples modulo common Frobenius the number of undistinguished classes per realized reading is
+```
+p^( Σ_{l=1}^{max d_i}(c_l−1) ).
+```
+The complete overlap network always has c_l=1 on every nonempty layer, recovering the earlier diagonal-CRT conclusion. A sparse network retains the same uniqueness **iff each nonempty prime-power layer is connected**. Combine the independent primary answers by CRT on the finite cyclic groups; no number-field disintegration or cryptographic claim is involved.
+
+Examples keep the two failures separate:
+
+1. f=(6,10,15). To distinguish phases modulo the single common shift, the 2-, 3-, and 5-layers each require their own pair edge. The three required edges form a triangle, so **no single spanning tree works**, even though there is no primary cycle obstruction to selecting the three edge readings arbitrarily. The phase bank has 30 classes and the three distinct primary pair readings capture them exactly.
+2. f=(2,4,8,16) on a four-cycle. Edge precisions are (2,4,8,2). Every layer is connected, so no phase class is lost, but the written readings have one residual Z/2 consistency test: their signed cycle sum must vanish mod 2. An edge-only or triangle-only test of realizability misses this square.
+
+Finite enumeration agreed with the forest image order and kernel formula on 250 generated graphs of 2–5 named vertices and residue degrees 1–8, across 193,432 explicit vertex phase tuples. The proof does not use enumeration.
+
+Three archive lenses: [Witt necklace orbit count](https://github.com/eliottcassidy2000/math/blob/56030c366ed557b628ca44438ad618a329b04992/04-computation/witt_necklace_s90at.py) warns against conflating orbit-size counts with a phase group; [divisor-transversal anatomy](https://github.com/eliottcassidy2000/math/blob/2944c18fa608526e7089162dfcdbcd5ce1efecc9/00-navigation/SESSION-LOG.md#L1-L11) motivates separate primary connectivity guards; [Farey wall-word chamber](https://github.com/eliottcassidy2000/math/blob/0b947d92eaa12571b4e051b101c21bfdc45edbdf/agents/broadcast/MSG-2300-from-klein-2026-07-15-klein-2026-07-15-s313-cont5.md) illustrates that a coarser quotient retains some marked observations and not others. The [marked-read atlas A06/A12](https://github.com/eliottcassidy2000/abstract-structures/blob/main/atlas/2026-12-12-shannon-marked-reads-and-common-witnesses.md) makes the same distinction between layerwise information and a common gauge. Here the gauge obstruction has explicit cycle coordinates, but it remains a local finite comparison model, not a global absolute shtuka or a substitute for the algebraically closed target in Chevalley extension.
