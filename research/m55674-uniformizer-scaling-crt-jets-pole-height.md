@@ -1,0 +1,21 @@
+# M55674: uniformizer value-group rescaling and simultaneous jets with explicit height
+
+Read original pinned [M55674 L2150–2220](https://github.com/Deicyde/alpoge-dec14/blob/0cb509cce46cf3c52b5514417d83a031936988ce/Arithmetic/project-01/src/P/M55674.lean#L2150-L2220) and parallel edition [L2156–2226](https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/ebfb7833ed6b1d16a628033b1788a0b22f8dde2b/Edition/P/AdditionalResults/V/ValuationsFieldDegreesAndSpecialization.lean#L2156-L2226). w681372 = valuation_eq_uniformizer_pow_order, w731827 = exists_uniformizer_avoiding_primes. Actual full proofs read, and opening of w239353 = ncard_place_embeddings_of_prime_data read; the latter's entire proof remains next. No compiled Lean claim.
+
+w681372 is stronger than equality of normalized discrete valuations: the other value group Γ can be arbitrary ordered multiplicative group-with-zero. Equality of unit balls makes every u-unit map to one under μ (use both x and x^-1). Factoring nonzero x as unit times uniformizer^ord gives μ(x)=μ(π)^ord. Since π is strictly inside the ball under u but π^-1 is not, 0<μ(π)<1. Thus the numerical scale is not fixed by ball equality, but the entire character on the discrete exponent group is fixed by one value.
+
+w731827 uses Dedekind Chinese remainder: y congruent to a local uniformizer π mod P² and congruent 1 mod every other named prime. The valuation is exactly one by strict inequality for y−π; other specified prime valuations are zero. This selects one local branch without claiming that y has no additional unmarked zeros.
+
+## Joint marked orders and the exact open cost
+
+Let S be a Dedekind domain, distinct nonzero primes P_i and prescribed nonnegative orders e_i. At each choose x_i in P_i^{e_i}\P_i^{e_i+1} (exists by localization, or ideal strictness), with e_i=0 allowed. CRT modulo the pairwise comaximal P_i^{e_i+1} gives y≡x_i at every mark. Then ord_{P_i}(y)=e_i. Thus simultaneous marked orders are possible without an assumption that any P_i is principal. But if one requests that all other finite prime orders are exactly zero, there exists such a y iff the integral ideal product ∏P_i^{e_i} is principal. For the single uniformizer case this is equivalent to P principal; in the finite mark theorem the omitted primes absorb the divisor-class obstruction. This is the precise additional condition erased by a finite local observer.
+
+## Function-field height bound for finite approximation
+
+Suppose S is the affine coordinate ring of a smooth projective geometrically integral curve of genus g over k with a chosen closed point ∞ removed. For finitely many finite points P_i and arbitrary prescribed jets modulo P_i^{m_i}, m_i>=1, put D=∑m_i P_i and d=deg(D)=∑m_i deg(P_i). Choose an integer N>=0 with N deg(∞)>=d+2g−1. The restriction
+L(N∞) -> H^0(D,O_D)
+is surjective. Indeed its kernel is L(N∞−D); both divisors have degree≥2g−1, so Riemann–Roch gives dimension difference d, exactly the k-dimension of the jet target. This includes g=0 and all finite residue degrees; choose N large enough for the displayed inequality. Every target tuple has a regular-away-from-∞ realization with pole order <=N, hence degree-height <=N deg∞. For prescribing exact e_i use m_i=e_i+1 and local residues as above. This supplies an explicit uniform pole budget, not merely CRT's abstract existence.
+
+At fixed ∞, a function with precisely the specified finite zero divisor and no other finite zeros exists exactly when the degree is divisible by deg∞ and the degree-zero divisor ∑e_i P_i −(∑e_i degP_i/deg∞)∞ has zero class in Pic^0. Finite avoidance can cost a residual effective divisor beyond the marks. On the rational line with rational ∞, the bound d+2g−1=d−1 is sharp for arbitrary jets: polynomials of degree <d give the unique CRT representative, and the jet of t^{d−1} forces degree d−1. These are exact analogues of the earlier finite branch Smith ledger and zeckendorf marked carry debt, but require an actual choice of archimedean/pole normalization.
+
+No global absolute shtuka, universal cohomology or proof of the conjectures is claimed; the numerical scaling and finite marked-jet existence remain distinct from all-place descent and geometric height control.
