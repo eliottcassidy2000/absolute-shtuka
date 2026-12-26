@@ -51,4 +51,4 @@ Example R=k[u], t_1²=u²+u t_1 and t_2³=u^6. Weights a=1,b=(1,2) satisfy both 
 
 ## Cursor
 
-v894845 through end of its proof has been compared: all valuation-to-monic calls, finite box selection, denominator basis, coefficient maximum, and final rank sum are read. The next unread complete declaration is w510093 / le_of_shifted_choose_bounds (first few lines were inspected, not credited as full). Upstream main should be rechecked for changes before next pass.
+v894845 through end of its proof has been compared: all valuation-to-monic calls, finite box selection, denominator basis, coefficient maximum, and final rank sum are read. The next unread complete declaration is w510093 original L1573– / le_of_shifted_choose_bounds edition L1579– (first few lines were inspected, not credited as full). Upstream edition main file blob 178c80465b14ed11b14d0e4af350d32263880dd7 checked unchanged against the pinned edition for this pass.
